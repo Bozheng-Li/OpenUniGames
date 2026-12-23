@@ -1,11 +1,13 @@
+[English](README.md) · 中文
+
 # 折纸高校-众创版 · 网页试玩
 
 本目录是《折纸高校-众创版》的 Unity WebGL 导出，可直接作为静态网站运行。不需要后端、密钥或特殊响应头。
 
 ## 本地游玩
 
+- **下载试玩：**下载本分支或本目录的 ZIP，先完整解压，再用桌面版 Chrome 打开 `index.html`。保留 `Build`、`StreamingAssets`、`Flight.jpg` 与 `index.html` 的相对位置。
 - **静态服务器（推荐）：**在本目录运行 `python3 -m http.server 8000`，再用桌面浏览器打开 `http://localhost:8000/`。
-- **直接打开：**用桌面版 Chrome 打开 `index.html`。保留 `Build`、`StreamingAssets`、`Flight.jpg` 与 `index.html` 的相对位置。
 
 首次加载约 174 MiB，需要浏览器支持 WebGL 2 和 WebAssembly。保留目录结构和文件名大小写。
 

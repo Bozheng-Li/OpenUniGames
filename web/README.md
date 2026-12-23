@@ -1,11 +1,13 @@
+English · <a href="README.zh.md">Chinese</a>
+
 # Origami Campus — Web Playtest
 
-`web/` is the Unity WebGL export of Origami Campus (Community Edition). It is a static site: no backend, API key, or special response headers are required.
+This folder is the Unity WebGL export of Origami Campus (Community Edition). It is a static site: no backend, API key, or special response headers are required.
 
 ## Play locally
 
+- **Download:** download this branch or folder as a ZIP, unzip it completely, and open `index.html` in desktop Chrome. Keep `Build/`, `StreamingAssets/`, and `Flight.jpg` beside `index.html`.
 - **Static server (recommended):** run `python3 -m http.server 8000` in this folder, then open `http://localhost:8000/` in a desktop browser.
-- **Direct file:** open `index.html` in desktop Chrome. Keep `Build/`, `StreamingAssets/`, and `Flight.jpg` beside `index.html`.
 
 The first load is about 174 MiB and needs WebGL 2 and WebAssembly. Keep the relative folder layout and the case of every file name.
 
