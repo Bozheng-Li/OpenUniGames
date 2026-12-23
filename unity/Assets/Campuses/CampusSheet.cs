@@ -1,0 +1,181 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.Mathf;
+
+// Coordinates are the actual Blender cutting plan, in metres, with north along +Z.
+[Serializable]
+internal sealed class CampusSheet
+{
+    [Serializable]
+    internal sealed class Site
+    {
+        public string id, title, form, caption, room, note;
+        public int zone, floors;
+        public float x, z, w, d, angle;
+        public float[] front;
+        [NonSerialized] internal Quaternion rotation;
+        [NonSerialized] internal Vector3 signTop;
+        internal bool Open => !string.IsNullOrEmpty(room);
+        internal bool Collectible => !string.IsNullOrEmpty(note);
+        internal Vector3 Centre => new(x, 0, z);
+        internal Vector3 Door => new(front[0], 0, front[1]);
+        // Aim inside the free strip between the door leaves and the first furnishing.
+        internal Vector3 Foyer => Centre + rotation * (Vector3.back * Max(.1f, d*.5f - 1.84f));
+        internal string Label => string.IsNullOrEmpty(caption) ? title : caption;
+        internal Vector3 Local(Vector3 at) => Quaternion.Inverse(rotation) * (at - Centre);
+        internal bool Inside(Vector3 at, float pad = 0)
+        {
+            if (!Open || at.y > 2.5f) return false;
+            var p = Local(at);
+            return Abs(p.x) < w * .5f + pad && Abs(p.z) < d * .5f + pad;
+        }
+    }
+
+    [Serializable] internal sealed class Road { public string kind; public float width; public float[] line; }
+    [Serializable] internal sealed class Crossing { public float x, z, width, depth, angle; }
+    [Serializable] internal sealed class Water
+    {
+        public string id;
+        public bool navigable;
+        public float[] bank;
+        [NonSerialized] internal Outline shore;
+    }
+
+    internal sealed class Outline
+    {
+        readonly Vector2[] points;
+        internal IReadOnlyList<Vector2> Corners => points;
+        readonly Rect rect;
+        internal Bounds Bounds { get; }
+
+        internal Outline(float[] coords)
+        {
+            if (coords == null || coords.Length < 6 || coords.Length % 2 != 0 ||
+                !Array.TrueForAll(coords, float.IsFinite))
+                throw new FormatException("Invalid cut line");
+            points = new Vector2[coords.Length / 2];
+            var b = new Bounds(new Vector3(coords[0],0,coords[1]), Vector3.zero);
+            for (int i = 0; i < points.Length; i++)
+            {
+                var p = new Vector2(coords[2*i], coords[2*i+1]);
+                points[i] = p;
+                b.Encapsulate(new Vector3(p.x,0,p.y));
+            }
+            Bounds = b;
+            rect = Rect.MinMaxRect(b.min.x, b.min.z, b.max.x, b.max.z);
+        }
+
+        // Positive inset removes a strip from the usable sheet. Negative inset
+        // includes the shore lip. Corners use a circular foot instead of a box.
+        internal bool Contains(Vector3 at, float inset = 0)
+        {
+            float x = at.x, y = at.z, gap = Min(0,inset);
+            if (x < rect.xMin+gap || x > rect.xMax-gap || y < rect.yMin+gap || y > rect.yMax-gap)
+                return false;
+            bool inside = false;
+            var p = new Vector2(x,y);
+            var a = points[^1];
+            foreach (var b in points)
+            {
+                if ((a.y>y) != (b.y>y) && x < (b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)
+                    inside = !inside;
+                if (inset != 0)
+                {
+                    var step = b-a;
+                    float length = step.sqrMagnitude;
+                    var d = p-a;
+                    if (length > 0) d -= step*Clamp01(Vector2.Dot(d,step)/length);
+                    if (d.sqrMagnitude < inset*inset) return inset < 0;
+                }
+                a = b;
+            }
+            return inside;
+        }
+    }
+
+    public int edition;
+    public string name, title;
+    public string[] regions;
+    public float[] entry, edge, relief, overpass;
+    public Site[] sites;
+    public Road[] roads;
+    public Water[] waters;
+    public Crossing[] crossings;
+    [NonSerialized] internal Outline border;
+    [NonSerialized] internal int total;
+    [NonSerialized] internal Site bridge;
+    internal Vector3 Start => new(entry[0],.029f,entry[1]);
+    internal bool Old => name == CampusDoor.Jiaogong;
+
+    internal static CampusSheet Read(string scene)
+    {
+        var sheet = JsonUtility.FromJson<CampusSheet>(Resources.Load<TextAsset>(scene+"Plan").text);
+        if (sheet == null || sheet.name != scene || sheet.edition <= 0 ||
+            sheet.regions?.Length != 3 || sheet.entry?.Length != 3 ||
+            !(sheet.sites?.Length > 0) || !(sheet.waters?.Length > 0) ||
+            !(sheet.roads?.Length > 0) || !sheet.Old && sheet.relief?.Length != 6)
+            throw new FormatException("Incomplete campus plan for "+scene);
+        sheet.border = new Outline(sheet.edge);
+        var ids = new HashSet<string>();
+        foreach (var s in sheet.sites)
+        {
+            if (string.IsNullOrEmpty(s.id) || !ids.Add(s.id) || string.IsNullOrEmpty(s.title) ||
+                s.front?.Length != 2 || !(s.w>0 && s.d>0) || s.zone is < 0 or > 2 ||
+                !sheet.border.Contains(s.Door))
+                throw new FormatException("Invalid site "+s.id);
+            s.rotation = Quaternion.Euler(0,s.angle,0);
+            if (s.Collectible) sheet.total++;
+            if (s.form=="bridge") sheet.bridge = s;
+        }
+        foreach (var w in sheet.waters) w.shore = new Outline(w.bank);
+        if (sheet.Old && (sheet.bridge == null || sheet.overpass?.Length!=3 ||
+            !(sheet.overpass[0]>0 && sheet.overpass[0]<sheet.bridge.w*.5f &&
+              sheet.overpass[1]>2 && sheet.overpass[2]>.05f)) || !sheet.border.Contains(sheet.Start))
+            throw new FormatException("Missing crossing or entrance in "+scene);
+        return sheet;
+    }
+
+    internal float DeckTop => bridge==null ? 0 : Elevation(bridge.Centre)+overpass[1];
+
+    internal bool UnderDeck(Vector3 p)
+    {
+        if (bridge==null || p.y>DeckTop-overpass[2]) return false;
+        var d=bridge.Local(p);
+        return Abs(d.x)<overpass[0] && Abs(d.z)<=bridge.d*.5f+.02f;
+    }
+
+    // Mesh cuts and floor triggers share the same deck thickness. A ray
+    // from below can hit the soffit even if it misses both steel railings.
+    internal bool DeckHit(Ray ray,float margin,out float distance)
+    {
+        distance=0;
+        if (bridge==null) return false;
+        var q=Quaternion.Inverse(bridge.rotation);
+        var local=new Ray(bridge.Local(ray.origin),q*ray.direction);
+        var span=new Vector3(2*overpass[0],overpass[2],bridge.d);
+        var board=new Bounds(Vector3.up*(DeckTop-.5f*overpass[2]),span+Vector3.one*(margin*2));
+        return board.IntersectRay(local,out distance);
+    }
+
+    internal float Elevation(Vector3 at)
+    {
+        if (relief == null || relief.Length == 0) return .029f;
+        float distance = Min(-at.x-relief[0], -at.z-relief[1]);
+        return .029f + (Clamp(distance,0,relief[2]) +
+            Clamp(distance-relief[3],0,relief[4]-relief[3])) * relief[5];
+    }
+
+    internal bool Wet(Vector3 at, float margin, bool boat = false)
+    {
+        foreach (var w in waters)
+            if ((!boat || w.navigable) && w.shore.Contains(at,margin)) return true;
+        return false;
+    }
+
+    internal Site Room(Vector3 at, float margin = 0)
+    {
+        foreach (var site in sites) if (site.Inside(at, margin)) return site;
+        return null;
+    }
+}

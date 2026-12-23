@@ -1,0 +1,1337 @@
+[
+  {
+    "id": "Paper1",
+    "seed": 36381,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698808,
+        "rmsDb": -28.4325
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802534,
+        "rmsDb": -38.561
+      },
+      {
+        "id": "Cellulose",
+        "seed": 2428438293,
+        "rmsDb": -33.8629
+      },
+      {
+        "id": "Fibres",
+        "seed": 3946704729,
+        "rmsDb": -36.1993
+      },
+      {
+        "id": "UnderSheets",
+        "seed": 2899389828,
+        "rmsDb": -35.2455
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100502914,
+        "rmsDb": -45.2618
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.1,
+      "dbtp": -9.2
+    },
+    "lowestGainDb": -2.13,
+    "meanReductionDb": -0.696,
+    "finalTrimDb": 6.08
+  },
+  {
+    "id": "Paper2",
+    "seed": 36382,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698809,
+        "rmsDb": -33.4991
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802535,
+        "rmsDb": -39.4436
+      },
+      {
+        "id": "Cellulose",
+        "seed": 2428438294,
+        "rmsDb": -34.6113
+      },
+      {
+        "id": "Fibres",
+        "seed": 3946704730,
+        "rmsDb": -35.2985
+      },
+      {
+        "id": "UnderSheets",
+        "seed": 2899389829,
+        "rmsDb": -34.9935
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100502915,
+        "rmsDb": -46.4369
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -29.3,
+      "dbtp": -12.4
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 5.87
+  },
+  {
+    "id": "Paper3",
+    "seed": 36383,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698810,
+        "rmsDb": -29.9313
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802536,
+        "rmsDb": -39.2019
+      },
+      {
+        "id": "Cellulose",
+        "seed": 2428438295,
+        "rmsDb": -33.8752
+      },
+      {
+        "id": "Fibres",
+        "seed": 3946704731,
+        "rmsDb": -35.7838
+      },
+      {
+        "id": "UnderSheets",
+        "seed": 2899389830,
+        "rmsDb": -34.723
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100502916,
+        "rmsDb": -45.2306
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -29.0,
+      "dbtp": -7.5
+    },
+    "lowestGainDb": -5.504,
+    "meanReductionDb": -1.173,
+    "finalTrimDb": 7.74
+  },
+  {
+    "id": "Paper4",
+    "seed": 36384,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698811,
+        "rmsDb": -33.2964
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802537,
+        "rmsDb": -39.0972
+      },
+      {
+        "id": "Cellulose",
+        "seed": 2428438296,
+        "rmsDb": -34.8756
+      },
+      {
+        "id": "Fibres",
+        "seed": 3946704732,
+        "rmsDb": -32.6505
+      },
+      {
+        "id": "UnderSheets",
+        "seed": 2899389831,
+        "rmsDb": -36.559
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100502917,
+        "rmsDb": -46.9516
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.3,
+      "dbtp": -10.8
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 4.91
+  },
+  {
+    "id": "Wood1",
+    "seed": 36481,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698908,
+        "rmsDb": -34.99
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802634,
+        "rmsDb": -45.2325
+      },
+      {
+        "id": "Plank",
+        "seed": 3888823812,
+        "rmsDb": -24.9987
+      },
+      {
+        "id": "WoodGrain",
+        "seed": 1806678319,
+        "rmsDb": -45.7268
+      },
+      {
+        "id": "Bearer",
+        "seed": 3505315796,
+        "rmsDb": -33.1171
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503014,
+        "rmsDb": -37.9724
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -26.1,
+      "dbtp": -6.5
+    },
+    "lowestGainDb": -2.665,
+    "meanReductionDb": -0.422,
+    "finalTrimDb": 3.72
+  },
+  {
+    "id": "Wood2",
+    "seed": 36482,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698909,
+        "rmsDb": -34.1253
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802635,
+        "rmsDb": -44.8435
+      },
+      {
+        "id": "Plank",
+        "seed": 3888823813,
+        "rmsDb": -28.0349
+      },
+      {
+        "id": "WoodGrain",
+        "seed": 1806678320,
+        "rmsDb": -43.7805
+      },
+      {
+        "id": "Bearer",
+        "seed": 3505315797,
+        "rmsDb": -32.9677
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503015,
+        "rmsDb": -41.6823
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.6,
+      "dbtp": -9.9
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 4.01
+  },
+  {
+    "id": "Wood3",
+    "seed": 36483,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698910,
+        "rmsDb": -30.8655
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802636,
+        "rmsDb": -44.4801
+      },
+      {
+        "id": "Plank",
+        "seed": 3888823814,
+        "rmsDb": -24.2385
+      },
+      {
+        "id": "WoodGrain",
+        "seed": 1806678321,
+        "rmsDb": -45.7174
+      },
+      {
+        "id": "Bearer",
+        "seed": 3505315798,
+        "rmsDb": -32.9272
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503016,
+        "rmsDb": -36.643
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -25.1,
+      "dbtp": -3.7
+    },
+    "lowestGainDb": -6.336,
+    "meanReductionDb": -1.525,
+    "finalTrimDb": 4.38
+  },
+  {
+    "id": "Wood4",
+    "seed": 36484,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561698911,
+        "rmsDb": -35.1841
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802637,
+        "rmsDb": -45.0875
+      },
+      {
+        "id": "Plank",
+        "seed": 3888823815,
+        "rmsDb": -27.1659
+      },
+      {
+        "id": "WoodGrain",
+        "seed": 1806678322,
+        "rmsDb": -40.4563
+      },
+      {
+        "id": "Bearer",
+        "seed": 3505315799,
+        "rmsDb": -34.0502
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503017,
+        "rmsDb": -40.8195
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -26.0,
+      "dbtp": -6.8
+    },
+    "lowestGainDb": -0.95,
+    "meanReductionDb": -0.146,
+    "finalTrimDb": 2.65
+  },
+  {
+    "id": "Snow1",
+    "seed": 36581,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699008,
+        "rmsDb": -27.6042
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802734,
+        "rmsDb": -49.2725
+      },
+      {
+        "id": "PackedSnow",
+        "seed": 1160637776,
+        "rmsDb": -26.5265
+      },
+      {
+        "id": "Crystals",
+        "seed": 2257919591,
+        "rmsDb": -31.7745
+      },
+      {
+        "id": "SnowCrust",
+        "seed": 3695981737,
+        "rmsDb": -35.5939
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -23.3,
+      "dbtp": -5.9
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 0.41
+  },
+  {
+    "id": "Snow2",
+    "seed": 36582,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699009,
+        "rmsDb": -29.9024
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802735,
+        "rmsDb": -48.9713
+      },
+      {
+        "id": "PackedSnow",
+        "seed": 1160637777,
+        "rmsDb": -26.7061
+      },
+      {
+        "id": "Crystals",
+        "seed": 2257919592,
+        "rmsDb": -31.7119
+      },
+      {
+        "id": "SnowCrust",
+        "seed": 3695981738,
+        "rmsDb": -35.3553
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -25.5,
+      "dbtp": -10.7
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 1.8
+  },
+  {
+    "id": "Snow3",
+    "seed": 36583,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699010,
+        "rmsDb": -29.9759
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802736,
+        "rmsDb": -47.8882
+      },
+      {
+        "id": "PackedSnow",
+        "seed": 1160637778,
+        "rmsDb": -25.7793
+      },
+      {
+        "id": "Crystals",
+        "seed": 2257919593,
+        "rmsDb": -31.3233
+      },
+      {
+        "id": "SnowCrust",
+        "seed": 3695981739,
+        "rmsDb": -37.0416
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -24.3,
+      "dbtp": -7.5
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 1.87
+  },
+  {
+    "id": "Snow4",
+    "seed": 36584,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699011,
+        "rmsDb": -30.5862
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802737,
+        "rmsDb": -47.384
+      },
+      {
+        "id": "PackedSnow",
+        "seed": 1160637779,
+        "rmsDb": -28.1621
+      },
+      {
+        "id": "Crystals",
+        "seed": 2257919594,
+        "rmsDb": -31.4519
+      },
+      {
+        "id": "SnowCrust",
+        "seed": 3695981740,
+        "rmsDb": -34.7305
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -24.3,
+      "dbtp": -7.6
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 0.64
+  },
+  {
+    "id": "Lawn1",
+    "seed": 36681,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699108,
+        "rmsDb": -29.506
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802834,
+        "rmsDb": -47.6053
+      },
+      {
+        "id": "Earth",
+        "seed": 2330257709,
+        "rmsDb": -28.6841
+      },
+      {
+        "id": "Blades",
+        "seed": 2991811519,
+        "rmsDb": -38.5001
+      },
+      {
+        "id": "BentStems",
+        "seed": 166848305,
+        "rmsDb": -42.2402
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.6,
+      "dbtp": -10.6
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 4.67
+  },
+  {
+    "id": "Lawn2",
+    "seed": 36682,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699109,
+        "rmsDb": -32.2822
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802835,
+        "rmsDb": -47.4982
+      },
+      {
+        "id": "Earth",
+        "seed": 2330257710,
+        "rmsDb": -27.9758
+      },
+      {
+        "id": "Blades",
+        "seed": 2991811520,
+        "rmsDb": -37.1682
+      },
+      {
+        "id": "BentStems",
+        "seed": 166848306,
+        "rmsDb": -39.8328
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.5,
+      "dbtp": -8.9
+    },
+    "lowestGainDb": -1.141,
+    "meanReductionDb": -0.229,
+    "finalTrimDb": 4.96
+  },
+  {
+    "id": "Lawn3",
+    "seed": 36683,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699110,
+        "rmsDb": -28.7474
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802836,
+        "rmsDb": -46.9314
+      },
+      {
+        "id": "Earth",
+        "seed": 2330257711,
+        "rmsDb": -29.5704
+      },
+      {
+        "id": "Blades",
+        "seed": 2991811521,
+        "rmsDb": -39.1941
+      },
+      {
+        "id": "BentStems",
+        "seed": 166848307,
+        "rmsDb": -42.2325
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -29.1,
+      "dbtp": -11.0
+    },
+    "lowestGainDb": -0.931,
+    "meanReductionDb": -0.088,
+    "finalTrimDb": 6.73
+  },
+  {
+    "id": "Lawn4",
+    "seed": 36684,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699111,
+        "rmsDb": -34.1441
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802837,
+        "rmsDb": -47.1469
+      },
+      {
+        "id": "Earth",
+        "seed": 2330257712,
+        "rmsDb": -28.7244
+      },
+      {
+        "id": "Blades",
+        "seed": 2991811522,
+        "rmsDb": -36.4258
+      },
+      {
+        "id": "BentStems",
+        "seed": 166848308,
+        "rmsDb": -41.1729
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.6,
+      "dbtp": -8.7
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 3.9
+  },
+  {
+    "id": "Track1",
+    "seed": 36781,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699208,
+        "rmsDb": -28.7799
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802934,
+        "rmsDb": -45.2607
+      },
+      {
+        "id": "Rubber",
+        "seed": 3175897217,
+        "rmsDb": -26.4654
+      },
+      {
+        "id": "Shear",
+        "seed": 3421728388,
+        "rmsDb": -38.963
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503314,
+        "rmsDb": -41.548
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -24.7,
+      "dbtp": -4.8
+    },
+    "lowestGainDb": -3.285,
+    "meanReductionDb": -1.304,
+    "finalTrimDb": 3.21
+  },
+  {
+    "id": "Track2",
+    "seed": 36782,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699209,
+        "rmsDb": -34.1652
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802935,
+        "rmsDb": -44.8804
+      },
+      {
+        "id": "Rubber",
+        "seed": 3175897218,
+        "rmsDb": -26.1322
+      },
+      {
+        "id": "Shear",
+        "seed": 3421728389,
+        "rmsDb": -37.4017
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503315,
+        "rmsDb": -46.1776
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.1,
+      "dbtp": -9.9
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 4.5
+  },
+  {
+    "id": "Track3",
+    "seed": 36783,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699210,
+        "rmsDb": -28.4702
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802936,
+        "rmsDb": -45.2741
+      },
+      {
+        "id": "Rubber",
+        "seed": 3175897219,
+        "rmsDb": -25.6627
+      },
+      {
+        "id": "Shear",
+        "seed": 3421728390,
+        "rmsDb": -46.5079
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503316,
+        "rmsDb": -43.6406
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.6,
+      "dbtp": -6.7
+    },
+    "lowestGainDb": -5.034,
+    "meanReductionDb": -1.132,
+    "finalTrimDb": 6.37
+  },
+  {
+    "id": "Track4",
+    "seed": 36784,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699211,
+        "rmsDb": -33.3653
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794802937,
+        "rmsDb": -44.4725
+      },
+      {
+        "id": "Rubber",
+        "seed": 3175897220,
+        "rmsDb": -28.6516
+      },
+      {
+        "id": "Shear",
+        "seed": 3421728391,
+        "rmsDb": -36.589
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503317,
+        "rmsDb": -45.7168
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.3,
+      "dbtp": -7.3
+    },
+    "lowestGainDb": -3.521,
+    "meanReductionDb": -0.777,
+    "finalTrimDb": 5.44
+  },
+  {
+    "id": "Tile1",
+    "seed": 36881,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699308,
+        "rmsDb": -32.234
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803034,
+        "rmsDb": -45.867
+      },
+      {
+        "id": "Glaze",
+        "seed": 4229770836,
+        "rmsDb": -30.9184
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503414,
+        "rmsDb": -37.844
+      },
+      {
+        "id": "Corridor",
+        "seed": 799610132,
+        "rmsDb": -41.8541
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.3,
+      "dbtp": -7.2
+    },
+    "lowestGainDb": -4.023,
+    "meanReductionDb": -0.971,
+    "finalTrimDb": 6.15
+  },
+  {
+    "id": "Tile2",
+    "seed": 36882,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699309,
+        "rmsDb": -34.2359
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803035,
+        "rmsDb": -44.8116
+      },
+      {
+        "id": "Glaze",
+        "seed": 4229770837,
+        "rmsDb": -29.3915
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503415,
+        "rmsDb": -36.0771
+      },
+      {
+        "id": "Corridor",
+        "seed": 799610133,
+        "rmsDb": -40.114
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.8,
+      "dbtp": -4.0
+    },
+    "lowestGainDb": -6.809,
+    "meanReductionDb": -1.321,
+    "finalTrimDb": 5.24
+  },
+  {
+    "id": "Tile3",
+    "seed": 36883,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699310,
+        "rmsDb": -29.295
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803036,
+        "rmsDb": -45.8002
+      },
+      {
+        "id": "Glaze",
+        "seed": 4229770838,
+        "rmsDb": -31.6541
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503416,
+        "rmsDb": -36.3022
+      },
+      {
+        "id": "Corridor",
+        "seed": 799610134,
+        "rmsDb": -39.7514
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.8,
+      "dbtp": -8.2
+    },
+    "lowestGainDb": -4.355,
+    "meanReductionDb": -1.395,
+    "finalTrimDb": 7.41
+  },
+  {
+    "id": "Tile4",
+    "seed": 36884,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699311,
+        "rmsDb": -31.6489
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803037,
+        "rmsDb": -44.8987
+      },
+      {
+        "id": "Glaze",
+        "seed": 4229770839,
+        "rmsDb": -29.6657
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100503417,
+        "rmsDb": -36.5488
+      },
+      {
+        "id": "Corridor",
+        "seed": 799610135,
+        "rmsDb": -40.7833
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.0,
+      "dbtp": -7.2
+    },
+    "lowestGainDb": -1.25,
+    "meanReductionDb": -0.197,
+    "finalTrimDb": 3.38
+  },
+  {
+    "id": "Leaves1",
+    "seed": 36981,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699408,
+        "rmsDb": -32.1752
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803134,
+        "rmsDb": -46.1507
+      },
+      {
+        "id": "DryFans",
+        "seed": 1511583918,
+        "rmsDb": -33.0107
+      },
+      {
+        "id": "LeafLitter",
+        "seed": 2017707596,
+        "rmsDb": -31.1498
+      },
+      {
+        "id": "Veins",
+        "seed": 150858940,
+        "rmsDb": -42.1372
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.2,
+      "dbtp": -9.1
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 4.32
+  },
+  {
+    "id": "Leaves2",
+    "seed": 36982,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699409,
+        "rmsDb": -32.8541
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803135,
+        "rmsDb": -45.6307
+      },
+      {
+        "id": "DryFans",
+        "seed": 1511583919,
+        "rmsDb": -33.5436
+      },
+      {
+        "id": "LeafLitter",
+        "seed": 2017707597,
+        "rmsDb": -31.2331
+      },
+      {
+        "id": "Veins",
+        "seed": 150858941,
+        "rmsDb": -40.863
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.0,
+      "dbtp": -10.9
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 3.33
+  },
+  {
+    "id": "Leaves3",
+    "seed": 36983,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699410,
+        "rmsDb": -30.5332
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803136,
+        "rmsDb": -45.0132
+      },
+      {
+        "id": "DryFans",
+        "seed": 1511583920,
+        "rmsDb": -33.0784
+      },
+      {
+        "id": "LeafLitter",
+        "seed": 2017707598,
+        "rmsDb": -29.1487
+      },
+      {
+        "id": "Veins",
+        "seed": 150858942,
+        "rmsDb": -40.9285
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -26.3,
+      "dbtp": -6.3
+    },
+    "lowestGainDb": -3.537,
+    "meanReductionDb": -0.604,
+    "finalTrimDb": 4.4
+  },
+  {
+    "id": "Leaves4",
+    "seed": 36984,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699411,
+        "rmsDb": -32.8632
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803137,
+        "rmsDb": -45.462
+      },
+      {
+        "id": "DryFans",
+        "seed": 1511583921,
+        "rmsDb": -35.1958
+      },
+      {
+        "id": "LeafLitter",
+        "seed": 2017707599,
+        "rmsDb": -31.2008
+      },
+      {
+        "id": "Veins",
+        "seed": 150858943,
+        "rmsDb": -41.5985
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.4,
+      "dbtp": -11.4
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 3.77
+  },
+  {
+    "id": "Jump",
+    "seed": 37548,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561699975,
+        "rmsDb": -33.8263
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803701,
+        "rmsDb": -44.284
+      },
+      {
+        "id": "PushOff",
+        "seed": 1225179301,
+        "rmsDb": -32.4903
+      },
+      {
+        "id": "Air",
+        "seed": 2217644231,
+        "rmsDb": -25.4659
+      },
+      {
+        "id": "Spine",
+        "seed": 1393513591,
+        "rmsDb": -34.5876
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100504081,
+        "rmsDb": -41.2769
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -25.6,
+      "dbtp": -8.9
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 3.7
+  },
+  {
+    "id": "Land",
+    "seed": 37592,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "Paw",
+        "seed": 561700019,
+        "rmsDb": -27.4985
+      },
+      {
+        "id": "FoldedPaw",
+        "seed": 2794803745,
+        "rmsDb": -41.4997
+      },
+      {
+        "id": "BodyWeight",
+        "seed": 1726861003,
+        "rmsDb": -23.4605
+      },
+      {
+        "id": "Tail",
+        "seed": 3691359803,
+        "rmsDb": -30.5749
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100504125,
+        "rmsDb": -37.1076
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -23.0,
+      "dbtp": -1.4
+    },
+    "lowestGainDb": -6.462,
+    "meanReductionDb": -1.444,
+    "finalTrimDb": 2.4
+  },
+  {
+    "id": "Ruffle",
+    "seed": 37722,
+    "loop": false,
+    "offsetSamples": 0,
+    "sourceLayers": [
+      {
+        "id": "BodySheet",
+        "seed": 3433989014,
+        "rmsDb": -31.809
+      },
+      {
+        "id": "Ears",
+        "seed": 278888784,
+        "rmsDb": -43.7033
+      },
+      {
+        "id": "LooseCorner",
+        "seed": 1491262278,
+        "rmsDb": -37.9179
+      },
+      {
+        "id": "Air",
+        "seed": 2217644405,
+        "rmsDb": -37.3496
+      },
+      {
+        "id": "Creases",
+        "seed": 4212961472,
+        "rmsDb": -36.5118
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100504255,
+        "rmsDb": -46.8034
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -28.2,
+      "dbtp": -11.7
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 6.0
+  },
+  {
+    "id": "Roll",
+    "seed": 37820,
+    "loop": true,
+    "offsetSamples": -46,
+    "sourceLayers": [
+      {
+        "id": "Rumble",
+        "seed": 3074062792,
+        "rmsDb": -29.4252
+      },
+      {
+        "id": "RollingPaper",
+        "seed": 1360105797,
+        "rmsDb": -33.8317
+      },
+      {
+        "id": "Spine",
+        "seed": 1393513863,
+        "rmsDb": -38.4911
+      },
+      {
+        "id": "LooseEdge",
+        "seed": 2190402156,
+        "rmsDb": -39.1606
+      },
+      {
+        "id": "RollingFibres",
+        "seed": 2352968702,
+        "rmsDb": -37.7102
+      },
+      {
+        "id": "Reflections",
+        "seed": 3100504353,
+        "rmsDb": -45.1944
+      }
+    ],
+    "untrimmedMeter": {
+      "lufs": -27.1,
+      "dbtp": -11.0
+    },
+    "lowestGainDb": 0.0,
+    "meanReductionDb": 0.0,
+    "finalTrimDb": 3.3
+  }
+]

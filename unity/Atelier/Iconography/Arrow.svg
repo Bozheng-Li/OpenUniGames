@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Arrow-0">
+<g id="direction-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M8 34 L48 34 L48 13 L89 48 L48 82 L48 61 L8 61 L18 48Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.3" d="M8 34 L48 34 L48 13 L89 48 L48 82 L48 61 L8 61 L18 48Z"/>
+</g>
+<path fill="#cb3928" d="M8 34 L48 34 L48 13 L89 48 L48 82 L48 61 L8 61 L18 48Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4" d="M8 34 L48 34 L48 13 L89 48 L48 82 L48 61 L8 61 L18 48Z"/>
+<path fill="#ef593c" d="M13 36 L51 36 L51 18 L85 48 L21 48Z"/>
+<path fill="#902b25" d="M51 60 L83 49 L51 77Z"/>
+<path fill="#ffc945" d="M13 36 L30 48 L13 59 L21 48Z"/>
+<path fill="#ffdf80" d="M13 36 L30 48 L21 48Z"/>
+<path fill="none" stroke="#fff8e8" stroke-width="2.3" d="M55 27 L68 38"/>
+</g>
+</g>
+</svg>

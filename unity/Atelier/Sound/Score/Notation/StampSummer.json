@@ -1,0 +1,31 @@
+{
+  "name": "StampSummer",
+  "grid": 2,
+  "bars": 1,
+  "seconds": 2.0,
+  "seed": 257,
+  "loop": false,
+  "target": -18.9,
+  "tail": 0.061,
+  "onset": 0.0,
+  "swing": 0.0,
+  "breathe": 0,
+  "frames": 90890,
+  "events": 21,
+  "barStarts": [
+    0.0,
+    2.0
+  ],
+  "sections": [
+    {
+      "bar": 1,
+      "name": "Seal and reply",
+      "at": 0.0
+    }
+  ],
+  "offsetSamples": 0,
+  "trimDb": -3.6,
+  "lufs": -18.9,
+  "lra": 0.0,
+  "dbtp": -7.3
+}

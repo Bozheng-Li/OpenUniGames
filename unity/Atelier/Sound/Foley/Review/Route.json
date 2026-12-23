@@ -1,0 +1,223 @@
+{
+  "monitorDb": 13.1,
+  "events": [
+    {
+      "id": "Paper1",
+      "time": 0.19,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Paper2",
+      "time": 0.48,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Paper3",
+      "time": 0.77,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Paper4",
+      "time": 1.06,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Lawn2",
+      "time": 1.35,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Lawn1",
+      "time": 1.64,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Lawn4",
+      "time": 1.93,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Lawn3",
+      "time": 2.22,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Leaves1",
+      "time": 2.51,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Leaves3",
+      "time": 2.8,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Leaves2",
+      "time": 3.09,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Leaves4",
+      "time": 3.38,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Wood4",
+      "time": 3.67,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Wood3",
+      "time": 3.96,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Wood2",
+      "time": 4.25,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Wood1",
+      "time": 4.54,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Jump",
+      "time": 4.87,
+      "gain": 0.18,
+      "copies": 1
+    },
+    {
+      "id": "Land",
+      "time": 5.63,
+      "gain": 0.2,
+      "copies": 1
+    },
+    {
+      "id": "Tile1",
+      "time": 5.647,
+      "gain": 0.06,
+      "copies": 1
+    },
+    {
+      "id": "Tile2",
+      "time": 5.933,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Tile4",
+      "time": 6.223,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Tile1",
+      "time": 6.513,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Tile3",
+      "time": 6.803,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Track3",
+      "time": 7.093,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Track4",
+      "time": 7.383,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Track2",
+      "time": 7.673,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Track1",
+      "time": 7.963,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Roll",
+      "time": 8.308,
+      "gain": 0.12,
+      "copies": 2
+    },
+    {
+      "id": "Snow4",
+      "time": 11.73,
+      "gain": 0.12,
+      "copies": 1
+    },
+    {
+      "id": "Snow3",
+      "time": 12.02,
+      "gain": 0.12,
+      "copies": 1
+    },
+    {
+      "id": "Snow1",
+      "time": 12.31,
+      "gain": 0.12,
+      "copies": 1
+    },
+    {
+      "id": "Snow2",
+      "time": 12.6,
+      "gain": 0.12,
+      "copies": 1
+    },
+    {
+      "id": "Ruffle",
+      "time": 13.067,
+      "gain": 0.135,
+      "copies": 1
+    },
+    {
+      "id": "Paper2",
+      "time": 14.087,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Paper4",
+      "time": 14.377,
+      "gain": 0.14,
+      "copies": 1
+    },
+    {
+      "id": "Paper1",
+      "time": 14.667,
+      "gain": 0.14,
+      "copies": 1
+    }
+  ],
+  "lufs": -27.1,
+  "dbtp": -3.8
+}

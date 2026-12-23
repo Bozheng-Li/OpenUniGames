@@ -1,0 +1,118 @@
+"""Small stencils for the fold-out maps. Positions come from the pressed trees and courts."""
+from __future__ import annotations
+
+import gzip
+from collections.abc import Callable, Iterator
+from math import cos, pi, radians, sin, tau
+from pathlib import Path
+from struct import iter_unpack, unpack
+from typing import BinaryIO
+
+from PIL.ImageDraw import ImageDraw
+
+CREAM = "#fffbed"
+Pixel = Callable[[float, float], tuple[int, int]]
+
+
+def crowns(path: Path) -> Iterator[tuple[float, float, float]]:
+    """Read each unique crown once, including its hand-trimmed branch spread."""
+    sizes={}
+    def size(stream: BinaryIO) -> int:
+        return unpack("<I", stream.read(4))[0]
+
+    with gzip.open(path, "rb") as src:
+        if src.read(8) != b"FOLIO04\n":
+            raise ValueError(f"Print the new stencil after updating the folio reader for {path}")
+        for index in range(size(src)):
+            name = src.read(size(src))
+            parent, x, _, z, *pose = unpack("<i10f", src.read(44))
+            tree=name.startswith(b"Crown_") and parent == -1
+            src.read(size(src) + 16)
+            owner=size(src)
+            if owner != index:
+                if tree:
+                    yield x,z,pose[-1]*sizes[owner]
+                continue
+            vertices, slots = size(src), size(src)
+            if tree:
+                points=iter_unpack("<f4xf24x",src.read(vertices*36))
+                sizes[index]=max(u*u+v*v for u,v in points)**.5/2.5
+                yield x,z,pose[-1]*sizes[index]
+            else:
+                src.seek(vertices * 36, 1)
+            for _ in range(slots):
+                src.seek(size(src), 1)
+                src.seek(size(src) * 4, 1)
+        if src.read(1):
+            raise ValueError(f"Unexpected trailing mesh buffers in {path}")
+
+
+def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
+    angle = radians(s["angle"])
+    w, d = s["w"], s["d"]
+    ink = max(2, round(.165 * density))
+
+    def local(x: float, z: float) -> tuple[int, int]:
+        return pixel(s["x"] + x*cos(angle) + z*sin(angle),
+                     s["z"] + z*cos(angle) - x*sin(angle))
+
+    def box(x: float, z: float, a: float, b: float, fill: str | None) -> None:
+        corners = [local(x+u, z+v) for u, v in ((-a, -b), (-a, b), (a, b), (a, -b))]
+        draw.polygon(corners, fill, CREAM, width=ink)
+
+    def circle(x: float, z: float, radius: float) -> None:
+        ring = [local(x + radius*cos(t*tau/32), z + radius*sin(t*tau/32)) for t in range(32)]
+        draw.polygon(ring, None, CREAM, width=ink)
+
+    if s["form"] == "field" or s["id"] == "OldCourt":
+        cross, along = min(w, d), max(w, d)
+        span = (along-cross)*.5
+        vertical = w < d
+        # Use the same long axis as campus_sport.field, including the
+        # oblique 74° turn of the Tonglu athletics grounds.
+        for fraction, color in ((0, "#c1533c"), (.05, "#ffcb97"), (.066, "#d26a41"), (.12, "#64956a")):
+            radius = cross*(.5-fraction)
+            turns = []
+            for sign in (-1, 1):
+                for i in range(33):
+                    t = pi*(i/32-.5)
+                    a, b = sign*(span+radius*cos(t)), sign*radius*sin(t)
+                    turns.append(local(b, a) if vertical else local(a, b))
+            draw.polygon(turns, color)
+        if s["id"] == "OldCourt":
+            box(0, 0, 6.825, 1.895, "#508681")
+            for side in (-1,1):
+                box(side*5.73,0,1.055,.91,"#e9ac51")
+                for n in range(4):
+                    draw.line([local(x*side,(n-1.5)*1.68) for x in (14,17.67)],"#ae8e68",ink)
+            circle(0,0,.75)
+            draw.line([local(0,-1.895),local(0,1.895)],CREAM,ink)
+            return
+        a, b = cross*.277, along*.316
+        box(0, 0, a if vertical else b, b if vertical else a, "#73ab69")
+        for sign in (-1, 1):
+            if vertical:
+                box(0, sign*b*.87, a*.49, b*.13, None)
+            else:
+                box(sign*b*.87, 0, b*.13, a*.49, None)
+        circle(0, 0, a*.32)
+        end = (a, 0) if vertical else (0, a)
+        draw.line([local(*end), local(-end[0], -end[1])], CREAM, width=ink)
+        return
+
+    count = 2 if s["id"] == "Ball" else 1
+    tennis = s["id"] in {"Racquets", "TeachingCourt"}
+    a, b = w/count*.43, d*.397
+    box(0, 0, w/2, d/2, "#cb7653")
+    for j in range(count):
+        x = (j-(count-1)*.5)*w/count
+        box(x, 0, a, b, "#5a9ba7" if tennis else "#438275")
+        if tennis:
+            box(x, 0, a*.79, b, None)
+            box(x, 0, a*.79, b*.61, None)
+            draw.line([local(x, -b*.61), local(x, b*.61)], CREAM, width=ink)
+        else:
+            circle(x, 0, min(a, b)*.31)
+            for sign in (-1, 1):
+                box(x, b*sign*.844, .36*a, b*.15, "#dfa852")
+        draw.line([local(x-a, 0), local(x+a, 0)], CREAM, width=ink)

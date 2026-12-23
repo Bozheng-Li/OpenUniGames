@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Archive-0">
+<g id="file-box-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M9 40 L17 22 L79 22 L87 39 L82 79 L14 80Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.3" d="M9 40 L17 22 L79 22 L87 39 L82 79 L14 80Z"/>
+</g>
+<path fill="#24777d" d="M9 40 L17 22 L79 22 L87 39 L82 79 L14 80Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4" d="M9 40 L17 22 L79 22 L87 39 L82 79 L14 80Z"/>
+<path fill="#17334e" d="M11 40 L19 25 L78 25 L85 39 L80 56 L14 56Z"/>
+</g>
+<g id="tabs-3" transform="matrix(1 0 0 1 0 0)">
+<path fill="#cb3928" d="M23 12 L42 12 L47 18 L72 18 L74 44 L23 44Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3.5" d="M23 29 L23 12 L42 12 L47 18 L72 18 L74 44"/>
+<path fill="#ffc945" d="M16 28 L55 28 L60 22 L77 22 L79 48 L18 48Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3.1" d="M16 28 L55 28 L60 22 L77 22 L79 48 L18 48Z"/>
+<path fill="#fff8e8" d="M15 34 L80 34 L80 50 L15 49Z"/>
+<path fill="none" stroke="#17334e" stroke-width="2.7" d="M15 34 L80 34 L80 50 L15 49Z"/>
+</g>
+<path fill="#24777d" d="M9 41 L87 41 L82 79 L14 80Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3.6" d="M9 41 L87 41 L82 79 L14 80Z"/>
+<path fill="#51b3ac" d="M12 43 L84 43 L17 77Z"/>
+<path fill="#315678" d="M49 77 L84 44 L80 77Z"/>
+<path fill="#ffdf80" d="M29 50 L67 50 L65 66 L30 66Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3" d="M29 50 L67 50 L65 66 L30 66Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4.4" d="M39 58 L57 58"/>
+</g>
+</svg>

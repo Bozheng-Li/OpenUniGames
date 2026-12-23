@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Bone-0">
+<g id="bone-folder-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M12 66 L49 29 Q67 12 85 10 Q85 26 66 47 L32 81 Q25 87 17 81 Q9 75 12 66Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.3" d="M12 66 L49 29 Q67 12 85 10 Q85 26 66 47 L32 81 Q25 87 17 81 Q9 75 12 66Z"/>
+</g>
+<path fill="#fff8e8" d="M12 66 L49 29 Q67 12 85 10 Q85 26 66 47 L32 81 Q25 87 17 81 Q9 75 12 66Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4" d="M12 66 L49 29 Q67 12 85 10 Q85 26 66 47 L32 81 Q25 87 17 81 Q9 75 12 66Z"/>
+<path fill="#efd8aa" d="M81 16 Q78 32 64 46 L31 79 Q27 83 20 80Z"/>
+<path fill="#ffebba" d="M31 50 L49 32 Q64 17 81 14 L43 48Z"/>
+<path fill="none" stroke="#dba35c" stroke-width="2.4" d="M43 38 L48 43"/>
+<path fill="none" stroke="#dba35c" stroke-width="2.4" d="M50 31 L54 35"/>
+<path fill="none" stroke="#dba35c" stroke-width="2.4" d="M57 26 L60 29"/>
+<path fill="#cb3928" d="M20 57 L35 42 L53 59 L38 75Z"/>
+<path fill="none" stroke="#17334e" stroke-width="2.5" d="M20 57 L38 75"/>
+<path fill="none" stroke="#17334e" stroke-width="2.5" d="M35 42 L53 59"/>
+<path fill="none" stroke="#ffc945" stroke-width="2.6" d="M25 54 L40 68"/>
+<path fill="none" stroke="#ffc945" stroke-width="2.6" d="M30 49 L45 63"/>
+<path fill="#9f542f" d="M18.5,70C18.5,66.9624325,20.9624325,64.5,24,64.5C27.0375675,64.5,29.5,66.9624325,29.5,70C29.5,73.0375675,27.0375675,75.5,24,75.5C20.9624325,75.5,18.5,73.0375675,18.5,70Z"/>
+<path fill="#ffc945" d="M21,70C21,68.34314499999999,22.343145,67,24,67C25.656855,67,27,68.34314499999999,27,70C27,71.65685500000001,25.656855,73,24,73C22.343145,73,21,71.65685500000001,21,70Z"/>
+</g>
+<path fill="none" stroke="#902b25" stroke-width="5" d="M24 71 Q18 91 9 81 Q4 74 12 70"/>
+<path fill="none" stroke="#ef593c" stroke-width="2.2" d="M24 71 Q18 91 9 81"/>
+</g>
+</svg>

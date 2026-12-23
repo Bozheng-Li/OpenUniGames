@@ -1,30 +1,54 @@
 <p align="center">
-  <img src="assets/logo.png" width="160" alt="折纸高校">
+  <img src="assets/logo.png" width="160" alt="Origami Campus">
 </p>
 
-<h1 align="center">折纸高校</h1>
+<h1 align="center">Origami Campus</h1>
 
 <p align="center">
-  English · <a href="README.zh.md">中文</a>
+  English · <a href="README.zh.md">Chinese</a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="License: PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
   <img src="https://img.shields.io/badge/campuses-3-e53c2a" alt="Three campuses">
-  <img src="https://img.shields.io/badge/source-preparing-173451" alt="Source preparing for release">
+  <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="WebGL build included">
 </p>
 
 <p align="center"><b>Fold a university onto paper, then walk into the pop-up book.</b></p>
 
 **Origami Campus** is an open-source paper university game. The first model is Zhejiang Gongshang University, folded as three campuses: Xiasha, Jiaogong Road, and Tonglu. Wander with a paper lantern, fold a broken road into a bridge with a friend on the local network, or carry a letter through the four seasons.
 
-This folder is its own GitHub repository. The planned name is **Open University Game** (`OpenUniversityGame`). The official site lives in a separate repository. Source is being prepared for a public release. Prompts used to make the game will be published later.
+This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames). The official site lives in a separate repository. The Unity project and the Unity WebGL export are both included here.
+
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| [`unity/`](unity) | Unity 6000.7.1f1 project: `Assets/`, `Packages/`, `ProjectSettings/`, and the `Atelier/` art and sound source pipeline. |
+| [`web/`](web) | Unity WebGL static export. Open `web/index.html` or serve the folder over HTTP. |
+| [`assets/`](assets) | Logo used by this README. |
+
+### Run the web build
+
+`web/` is a static site with no backend, API key, or special headers.
+
+```bash
+cd web
+python3 -m http.server 8000
+# open http://localhost:8000/ in a desktop browser
+```
+
+You can also open `web/index.html` directly in desktop Chrome. Keep `Build/`, `StreamingAssets/`, and `Flight.jpg` beside `index.html`. The first load is about 174 MiB and needs WebGL 2 and WebAssembly. In the browser, exploration covers Xiasha, Jiaogong Road, and Tonglu, and the story starts from Xiasha. Duo play over the local network is not available in the browser; use a desktop or mobile build for duo. See [`web/README.md`](web/README.md).
+
+### Open the Unity project
+
+Open [`unity/`](unity) with Unity **6000.7.1f1**. Saved scenes live in `unity/Assets/Scenes/` (`Xiasha`, `Jiaogong`, `Tonglu`). Build commands are available under the `Foldbook` menu in the Unity Editor. `Library/`, `Logs/`, `UserSettings/`, and local `Build/` output are not tracked.
 
 ## Watch
 
-- Bilibili: [折纸高校-众创版](https://b23.tv/2rglgu1)
-- YouTube: [折纸高校 众创版](https://youtu.be/s-3h1FhwT3I?si=yVH0pckQr0ClDXhS)
+- Bilibili: [Origami Campus — Community Edition](https://b23.tv/2rglgu1)
+- YouTube: [Origami Campus — Community Edition](https://youtu.be/s-3h1FhwT3I?si=yVH0pckRq0ClDXhS)
 
 ## The game
 
@@ -52,7 +76,7 @@ Zhejiang Gongshang University is the first university model. Other schools can f
 
 ## Open source, and maintain your own campus
 
-We plan to open the full source so the game can be shared, played, and kept alive.
+The full source is open so the game can be shared, played, and kept alive.
 
 Students, clubs, and developers in China and overseas are welcome to claim a university, keep a maintenance branch, and submit a campus sheet. Each campus can live on its own branch. The main branch keeps the playable stable build. Campus maintainers edit places, signs, seals, and notes, then promote a verified pack.
 
@@ -61,6 +85,17 @@ Students, clubs, and developers in China and overseas are welcome to claim a uni
 - `maps/grove` maintains Jiaogong Road
 - `maps/valley` maintains Tonglu
 - `maps/ocean` is reserved for an overseas campus
+
+### Send a pull request
+
+Pull requests are welcome, and opening one is the easiest way to try contributing. Pick a branch, make a change, and send a PR:
+
+1. Fork this repository and clone your fork.
+2. Check out the branch you want to help with: `main` for shared fixes, or `maps/xiasha`, `maps/grove`, `maps/valley`, `maps/ocean` for campus work. You can also create your own branch from it.
+3. Edit places, signs, seals, notes, docs, or code, and test the change locally with the web build or the Unity project.
+4. Push your branch to your fork and open a pull request against the matching branch here.
+
+New campuses, bug fixes, documentation, and translations are all welcome. You can also open a PR against a campus branch first just to try the workflow.
 
 The prompts used to make this game will be published later, so other teams can follow the same path and fold their own campus into the game.
 

@@ -1,0 +1,57 @@
+{
+  "source": "Offline mix",
+  "cues": [
+    {
+      "id": "Theme",
+      "start": 0.0,
+      "source": 0.0
+    },
+    {
+      "id": "Spring",
+      "start": 5.5,
+      "source": 29.86
+    },
+    {
+      "id": "Summer",
+      "start": 16.0,
+      "source": 16.46
+    },
+    {
+      "id": "Autumn",
+      "start": 26.0,
+      "source": 39.73
+    },
+    {
+      "id": "Winter",
+      "start": 36.0,
+      "source": 0.0
+    },
+    {
+      "id": "Finale",
+      "start": 46.0,
+      "source": 0.0
+    },
+    {
+      "id": "StampSpring",
+      "start": 10.73
+    },
+    {
+      "id": "StampSummer",
+      "start": 25.827
+    },
+    {
+      "id": "StampAutumn",
+      "start": 32.746
+    },
+    {
+      "id": "StampWinter",
+      "start": 42.337
+    },
+    {
+      "monitorDb": 5.5
+    }
+  ],
+  "lufs": -24.0,
+  "lra": 5.5,
+  "dbtp": -7.9
+}

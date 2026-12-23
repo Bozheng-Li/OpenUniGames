@@ -1,0 +1,34 @@
+[studio]
+rate = 44100
+oversample = 2
+seed = 36281
+highpass = 48
+lowpass = 14300
+peak_ceiling_dbtp = -4.6
+step_period = 0.29
+step_count = 12
+jump_duration = 0.76
+roll_period = 1.6
+
+[level]
+step_lufs = -22.9
+jump_lufs = -21.9
+land_lufs = -22.0
+ruffle_lufs = -22.2
+roll_lufs = -23.8
+step_gain = 0.14
+night_step_gain = 0.12
+land_overlay_gain = 0.06
+jump_gain = 0.18
+land_gain = 0.20
+ruffle_gain = 0.135
+roll_gain = 0.12
+
+[checks]
+max_lufs_error = 0.3
+max_variant_correlation = 0.72
+max_seam_ratio = 0.24
+max_dc = 0.00001
+max_gait_spread_lu = 0.9
+max_onset_ms = 17.0
+max_tail_dbfs = -68.0

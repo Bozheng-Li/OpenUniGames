@@ -1,0 +1,8 @@
+{
+  "sampleRate": 22050,
+  "ambient": 0.065,
+  "step": 0.16,
+  "effect": 0.28,
+  "music": 0.041,
+  "seed": 1911
+}

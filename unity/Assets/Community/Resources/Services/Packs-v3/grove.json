@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "service": "grove",
+  "scene": "Jiaogong",
+  "branch": "maps/grove",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "WestGate",
+      "title": "西院入口",
+      "note": "教工路校区西门。穿过门廊，迎宾池的水声一路引到老图书馆。",
+      "caption": "教工路校区"
+    },
+    {
+      "id": "Fountain",
+      "title": "喷水池 · 迎宾池",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Museum",
+      "title": "纸艺展厅",
+      "note": "一张纸，折成挑担和帆船。沿着展柜去找藏在帆下的小纸鱼。",
+      "caption": ""
+    },
+    {
+      "id": "WestLibrary",
+      "title": "西区图书馆",
+      "note": "穿过书架，西窗外就是蓝花园。把书脊的颜色留在这一页。",
+      "caption": "图书馆"
+    },
+    {
+      "id": "Annex",
+      "title": "图书馆 · 新拼接",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthStacks",
+      "title": "图书馆 · 北阅览室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthStacks",
+      "title": "图书馆 · 南阅览室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Chulan",
+      "title": "蓝花园",
+      "note": "老树把光裁成小块。沿弯道走一圈，鞋底就沾满了树影。",
+      "caption": ""
+    },
+    {
+      "id": "WestGym",
+      "title": "体育馆 · 篮球馆",
+      "note": "三分线绕到篮下，球馆顶上排着一串折纸屋架。",
+      "caption": "体育馆"
+    },
+    {
+      "id": "WestCourt",
+      "title": "篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Workout",
+      "title": "健身房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Logistics",
+      "title": "后勤办公室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Youth",
+      "title": "绿茵广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestFive",
+      "title": "5 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestCourtHouse",
+      "title": "16 号学生宿舍 · 4 号教学楼",
+      "note": "",
+      "caption": "4 号教学楼"
+    },
+    {
+      "id": "WestField",
+      "title": "西区运动场",
+      "note": "运动场南边的两栋宿舍，离球门只有一条小路。",
+      "caption": ""
+    },
+    {
+      "id": "WestFifteen",
+      "title": "15 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestFourteen",
+      "title": "14 号单教宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Admin",
+      "title": "1 号行政楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Tech",
+      "title": "科技楼 · 17 号学生宿舍",
+      "note": "",
+      "caption": "科技楼"
+    },
+    {
+      "id": "WestCanteen",
+      "title": "食堂 · 九食堂 · 兰苑",
+      "note": "",
+      "caption": "兰苑"
+    },
+    {
+      "id": "Service",
+      "title": "食堂附属用房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Catering",
+      "title": "食堂办公室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestPump",
+      "title": "水泵房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestDesk",
+      "title": "西门传达室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastDesk",
+      "title": "东门传达室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestOne",
+      "title": "1 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestTwo",
+      "title": "2 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestThree",
+      "title": "3 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LabOne",
+      "title": "1 号实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "PowerFour",
+      "title": "4 号变电所",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LabTwo",
+      "title": "2 号实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Store",
+      "title": "仓库",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WaterWorks",
+      "title": "污水处理站",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Crossing",
+      "title": "林荫路天桥",
+      "note": "从西区科技楼一侧上桥。下面是林荫路，对岸是中区创业园。",
+      "caption": ""
+    },
+    {
+      "id": "JiaogongRoad",
+      "title": "林荫路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Wener",
+      "title": "北园路方向",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Enterprise",
+      "title": "中区创业园 · 创业孵化园",
+      "note": "天桥的另一端，老宿舍和教学楼围着小球场。",
+      "caption": ""
+    },
+    {
+      "id": "Workshop",
+      "title": "金工车间",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralStaff",
+      "title": "教工宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Stack",
+      "title": "书库",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Register",
+      "title": "接待室 · 招待所",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Print",
+      "title": "出版社",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Readers",
+      "title": "走读生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "OldCourt",
+      "title": "跑道球场 · 煤停车场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralTwelve",
+      "title": "12 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Assembly",
+      "title": "东院礼堂 · 学生电脑房 · 自习室",
+      "note": "黑板上的线还没擦，窗边的纸电脑又亮了起来。",
+      "caption": "东院礼堂"
+    },
+    {
+      "id": "CentralSeven",
+      "title": "7 号教学楼 · 5 号学生宿舍",
+      "note": "",
+      "caption": "7 号教学楼"
+    },
+    {
+      "id": "Green",
+      "title": "中区运动场",
+      "note": "球落在短短的边线里，西边的铃声刚好传过天桥。",
+      "caption": ""
+    },
+    {
+      "id": "Courtyard",
+      "title": "8 号教学楼",
+      "note": "从南门廊穿过一进院子。廊柱间的风把讲义翻了一页。",
+      "caption": ""
+    },
+    {
+      "id": "CentralTen",
+      "title": "10 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralEleven",
+      "title": "11 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralSix",
+      "title": "6 号学生宿舍 · 六食堂",
+      "note": "",
+      "caption": "六食堂"
+    },
+    {
+      "id": "CentralLaundry",
+      "title": "洗衣房及车库改造",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralSub",
+      "title": "2 号变压器房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralThree",
+      "title": "3 号变电所",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CentralThirteen",
+      "title": "13 号学生宿舍 · 单教",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Fire",
+      "title": "垃圾房 · 消防房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastStaffOne",
+      "title": "教工宿舍 · 北排",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastStaffTwo",
+      "title": "教工宿舍 · 南排",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastStack",
+      "title": "成教书库",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastAdmin",
+      "title": "2 号行政楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastOffice",
+      "title": "2 号办公楼后平房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastEight",
+      "title": "8 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastNine",
+      "title": "9 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastSeven",
+      "title": "7 号学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastReception",
+      "title": "原招待所账房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastPower",
+      "title": "配电房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastPump",
+      "title": "水泵房",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Tower",
+      "title": "水塔",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Kindergarten",
+      "title": "幼儿园",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastGate",
+      "title": "东院东大门",
+      "note": "东院东大门开向东园路。回头望，跑道尽头的白线还泛着光。",
+      "caption": "东院东大门"
+    },
+    {
+      "id": "Baochu",
+      "title": "东园路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastField",
+      "title": "东区操场 · 运动场",
+      "note": "横向跑道的东头是国教中心，转过弯就能看到东院东大门。",
+      "caption": ""
+    },
+    {
+      "id": "International",
+      "title": "国教中心",
+      "note": "窗外有人在跑最后一圈。把新认得的地名读给同桌听。",
+      "caption": ""
+    },
+    {
+      "id": "EastFive",
+      "title": "东 5 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastFood",
+      "title": "学生食堂 · 新苑",
+      "note": "从操场一路走到食堂，热汤的香气藏在折纸窗口后。",
+      "caption": "新苑"
+    },
+    {
+      "id": "EastSub",
+      "title": "东院 1 号变电所",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Motor",
+      "title": "车队",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastThirteen",
+      "title": "13 号教学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Parking",
+      "title": "停车场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Electronics",
+      "title": "电子车间 · 电工间",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Press",
+      "title": "东院原印刷厂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Repair",
+      "title": "修建队仓库 · 修理仓库",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastTemporary",
+      "title": "临时工房 · 临时工宿舍",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}

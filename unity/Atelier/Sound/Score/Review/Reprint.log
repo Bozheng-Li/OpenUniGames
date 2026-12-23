@@ -1,0 +1,30 @@
+Mix Theme 131 voices
+Printed Theme {'lufs': -20.0, 'lra': 1.4, 'dbtp': -8.1} trim -4.2 offset 6
+Matched Theme
+Mix Spring 594 voices
+Printed Spring {'lufs': -20.5, 'lra': 4.4, 'dbtp': -7.4} trim -3.3 offset 115
+Matched Spring
+Mix Summer 990 voices
+Printed Summer {'lufs': -20.5, 'lra': 2.9, 'dbtp': -7.6} trim -3.8 offset -89
+Matched Summer
+Mix Autumn 575 voices
+Printed Autumn {'lufs': -20.5, 'lra': 4.2, 'dbtp': -7.7} trim -2.4 offset 196
+Matched Autumn
+Mix Winter 318 voices
+Printed Winter {'lufs': -21.7, 'lra': 4.0, 'dbtp': -9.4} trim -2.5 offset 15
+Matched Winter
+Mix Finale 331 voices
+Printed Finale {'lufs': -19.6, 'lra': 3.4, 'dbtp': -7.8} trim -3.3 offset 0
+Matched Finale
+Mix StampSpring 12 voices
+Printed StampSpring {'lufs': -18.9, 'lra': 0.0, 'dbtp': -8.3} trim -2.0 offset 0
+Matched StampSpring
+Mix StampSummer 21 voices
+Printed StampSummer {'lufs': -18.9, 'lra': 0.0, 'dbtp': -7.3} trim -3.6 offset 0
+Matched StampSummer
+Mix StampAutumn 14 voices
+Printed StampAutumn {'lufs': -18.9, 'lra': 0.0, 'dbtp': -9.4} trim -4.3 offset 0
+Matched StampAutumn
+Mix StampWinter 14 voices
+Printed StampWinter {'lufs': -18.9, 'lra': 0.0, 'dbtp': -7.8} trim 0.7 offset 0
+Matched StampWinter

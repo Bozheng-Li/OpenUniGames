@@ -1,0 +1,114 @@
+{
+  "origins": {
+    "FirstPitch": [
+      -78.5,
+      37.5
+    ],
+    "SkyTennis": [
+      -94.15,
+      60.7
+    ],
+    "SkateCourt": [
+      -94.15,
+      37.5
+    ],
+    "GateFour": [
+      -66.3,
+      99.3
+    ],
+    "GarageOne": [
+      -24.725,
+      88.5
+    ],
+    "ExerciseRow": [
+      -85.1,
+      96.825
+    ]
+  },
+  "places": [
+    {
+      "id": "FirstPitch",
+      "label": "第一足球场",
+      "centre": [
+        -78.5,
+        37.5
+      ],
+      "front": [
+        -74.91,
+        46.26
+      ],
+      "width": 21.0,
+      "depth": 15.0
+    },
+    {
+      "id": "SkyTennis",
+      "label": "天空网球场",
+      "centre": [
+        -94.15,
+        60.7
+      ],
+      "front": [
+        -94.15,
+        52.43
+      ],
+      "width": 4.5,
+      "depth": 14.6
+    },
+    {
+      "id": "SkateCourt",
+      "label": "轮滑场",
+      "centre": [
+        -94.15,
+        37.5
+      ],
+      "front": [
+        -94.15,
+        44.96
+      ],
+      "width": 4.5,
+      "depth": 13.0
+    },
+    {
+      "id": "GateFour",
+      "label": "4 号门",
+      "centre": [
+        -66.3,
+        99.3
+      ],
+      "front": [
+        -66.3,
+        97.34
+      ],
+      "width": 7.6,
+      "depth": 2.0
+    },
+    {
+      "id": "GarageOne",
+      "label": "1 号地下车库",
+      "centre": [
+        -24.725,
+        88.5
+      ],
+      "front": [
+        -24.725,
+        84.82
+      ],
+      "width": 4.35,
+      "depth": 5.7
+    },
+    {
+      "id": "ExerciseRow",
+      "label": "健身器械区",
+      "centre": [
+        -85.1,
+        96.825
+      ],
+      "front": [
+        -85.1,
+        94.87
+      ],
+      "width": 7.8,
+      "depth": 2.85
+    }
+  ]
+}

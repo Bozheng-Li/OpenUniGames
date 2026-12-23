@@ -1,0 +1,28 @@
+{
+  "source": "Offline mix",
+  "cues": [
+    {
+      "id": "Theme",
+      "join": 3
+    },
+    {
+      "id": "Spring",
+      "join": 9
+    },
+    {
+      "id": "Summer",
+      "join": 15
+    },
+    {
+      "id": "Autumn",
+      "join": 21
+    },
+    {
+      "id": "Winter",
+      "join": 27
+    }
+  ],
+  "lufs": -21.7,
+  "lra": 3.6,
+  "dbtp": -8.7
+}

@@ -1,0 +1,31 @@
+{
+  "name": "StampAutumn",
+  "grid": 2,
+  "bars": 1,
+  "seconds": 2.0,
+  "seed": 352,
+  "loop": false,
+  "target": -18.9,
+  "tail": 0.329,
+  "onset": 0.0,
+  "swing": 0.0,
+  "breathe": 0,
+  "frames": 102709,
+  "events": 14,
+  "barStarts": [
+    0.0,
+    2.0
+  ],
+  "sections": [
+    {
+      "bar": 1,
+      "name": "Seal and reply",
+      "at": 0.0
+    }
+  ],
+  "offsetSamples": 0,
+  "trimDb": -4.3,
+  "lufs": -18.9,
+  "lra": 0.0,
+  "dbtp": -9.4
+}

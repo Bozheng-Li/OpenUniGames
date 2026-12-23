@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Map-0">
+<g id="foldout-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M6 24 L34 13 L60 23 L88 12 L89 71 L61 83 L35 73 L7 84Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.3" d="M6 24 L34 13 L60 23 L88 12 L89 71 L61 83 L35 73 L7 84Z"/>
+</g>
+<path fill="#fff2d2" d="M6 24 L34 13 L60 23 L88 12 L89 71 L61 83 L35 73 L7 84Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4" d="M6 24 L34 13 L60 23 L88 12 L89 71 L61 83 L35 73 L7 84Z"/>
+<path fill="#efd8aa" d="M34 16 L60 26 L61 81 L35 71Z"/>
+<path fill="#8cbe7a" d="M9 28 L32 18 L32 35 L10 47Z"/>
+<path fill="#8cbe7a" d="M55 49 L61 46 L86 53 L86 68 L60 78 L52 70Z"/>
+<path fill="#51b3ac" d="M9 65 L35 48 L61 39 L86 21 L86 34 L61 51 L35 58 L9 77Z"/>
+<path fill="none" stroke="#fff8e8" stroke-width="1.5" d="M12 69 L34 55 L58 45"/>
+<path fill="none" stroke="#17334e" stroke-width="2.7" d="M34 15 L35 72"/>
+<path fill="none" stroke="#17334e" stroke-width="2.7" d="M60 25 L61 81"/>
+<path fill="none" stroke="#cb3928" stroke-width="3.5" d="M17 51 L21 46"/>
+<path fill="none" stroke="#cb3928" stroke-width="3.5" d="M28 41 L34 40"/>
+<path fill="none" stroke="#cb3928" stroke-width="3.5" d="M40 45 L45 52"/>
+<path fill="none" stroke="#cb3928" stroke-width="3.5" d="M50 57 L55 58"/>
+<path fill="none" stroke="#cb3928" stroke-width="3.5" d="M64 56 L68 51"/>
+<path fill="#cb3928" d="M11.2,52C11.2,49.349032,13.349032,47.2,16,47.2C18.650968,47.2,20.8,49.349032,20.8,52C20.8,54.650968,18.650968,56.8,16,56.8C13.349032,56.8,11.2,54.650968,11.2,52Z"/>
+</g>
+<path fill="#cb3928" d="M72 44 Q57 31 57 21 C57 3 84 4 85 20 Q85 31 72 44Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3.4" d="M72 44 Q57 31 57 21 C57 3 84 4 85 20 Q85 31 72 44Z"/>
+<path fill="#ef593c" d="M71 10 Q61 10 60 21 Q61 29 71 39Z"/>
+<path fill="#fff8e8" d="M65.7,21C65.7,17.796747,68.296747,15.2,71.5,15.2C74.703253,15.2,77.3,17.796747,77.3,21C77.3,24.203253,74.703253,26.8,71.5,26.8C68.296747,26.8,65.7,24.203253,65.7,21Z"/>
+</g>
+</svg>

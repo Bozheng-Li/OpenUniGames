@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "service": "valley",
+  "scene": "Tonglu",
+  "branch": "maps/valley",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "Library",
+      "title": "图书馆",
+      "note": "从湖边望过来，整幢楼像一个方形取景框。穿过中间的风廊，就到了东门。",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "绿茵广场",
+      "note": "往北是图书馆，往南是青叶湖。图书馆的大窗里有天光。",
+      "caption": ""
+    },
+    {
+      "id": "MainGate",
+      "title": "东门 · 东北 1 门",
+      "note": "",
+      "caption": "桐庐校区"
+    },
+    {
+      "id": "Fengchuan",
+      "title": "山川大道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Chunjiang",
+      "title": "江边路 · 北门外",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthGate",
+      "title": "北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Office",
+      "title": "综合楼 · 行政中心",
+      "note": "",
+      "caption": "行政中心"
+    },
+    {
+      "id": "Humanities",
+      "title": "人文楼",
+      "note": "沿着北面的树影走，课间就能从人文楼走到经法楼。",
+      "caption": ""
+    },
+    {
+      "id": "Law",
+      "title": "经法楼",
+      "note": "纸上案例夹在讲台的书里，窗外的球场刚下课。",
+      "caption": ""
+    },
+    {
+      "id": "Public",
+      "title": "公共教学楼 · 人工智能楼",
+      "note": "",
+      "caption": "公共教学楼"
+    },
+    {
+      "id": "TeachingCourt",
+      "title": "教学区网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Management",
+      "title": "管理楼",
+      "note": "坐在近窗的一排，能看见湖岸转弯，也能听到看台下的脚步。",
+      "caption": ""
+    },
+    {
+      "id": "Language",
+      "title": "外语楼",
+      "note": "从连廊望向图书馆，蓝窗把课间的云装进一排方格。",
+      "caption": ""
+    },
+    {
+      "id": "Lecture",
+      "title": "报告厅",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Keming",
+      "title": "青叶湖",
+      "note": "向湖的东南角走，水面收成一条溪。桥下的光，先从图书馆的窗里落下来。",
+      "caption": ""
+    },
+    {
+      "id": "Bank",
+      "title": "溪畔小桥",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthDining",
+      "title": "兰苑餐厅",
+      "note": "托盘上放一碗热面。沿溪往南，山脚的路就在宿舍门口。",
+      "caption": "兰苑"
+    },
+    {
+      "id": "SouthGate",
+      "title": "南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "RingRoad",
+      "title": "南环路 · 南侧校界",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthDining",
+      "title": "新苑餐厅",
+      "note": "从北门进来再转一个弯，沿着食堂朝宿舍的窗就能找到书院。",
+      "caption": "新苑"
+    },
+    {
+      "id": "ChunjiangHall",
+      "title": "溪边书院",
+      "note": "回到书院，读一会儿书，听听隔壁舍堂的新点子。",
+      "caption": ""
+    },
+    {
+      "id": "TangwanHall",
+      "title": "山间书院",
+      "note": "小水道从青山边绕来，纸背包里还夹着小私塾的讲义。",
+      "caption": ""
+    },
+    {
+      "id": "WangjiangHall",
+      "title": "河畔书院 · 江畔别页",
+      "note": "沿江读书的考研同学住在主校园外。这一页把到江边的路折短了。",
+      "caption": "河畔书院"
+    },
+    {
+      "id": "House1",
+      "title": "1 号学生公寓 · 一舍",
+      "note": "",
+      "caption": "1 号学生公寓"
+    },
+    {
+      "id": "House2",
+      "title": "2 号学生公寓 · 二舍",
+      "note": "",
+      "caption": "2 号学生公寓"
+    },
+    {
+      "id": "House3",
+      "title": "3 号学生公寓 · 三舍",
+      "note": "三舍的信箱朝着客厅。给下一个晚归的人留一盏小灯。",
+      "caption": "3 号学生公寓"
+    },
+    {
+      "id": "House4",
+      "title": "4 号学生公寓 · 四舍",
+      "note": "",
+      "caption": "4 号学生公寓"
+    },
+    {
+      "id": "House5",
+      "title": "5 号学生公寓 · 五舍",
+      "note": "窗外有棵树，影子落在五舍的书桌上。读到这里，正好翻页。",
+      "caption": "5 号学生公寓"
+    },
+    {
+      "id": "House6",
+      "title": "6 号学生公寓 · 六舍",
+      "note": "",
+      "caption": "6 号学生公寓"
+    },
+    {
+      "id": "House7",
+      "title": "7 号学生公寓 · 七舍",
+      "note": "从新苑带回来的晚饭还热着。七舍的长桌旁有人等你。",
+      "caption": "7 号学生公寓"
+    },
+    {
+      "id": "Trail",
+      "title": "青山 · 山体公园",
+      "note": "沿山脊折上去，湖水、球场、屋顶在脚下一层层摊开。",
+      "caption": ""
+    },
+    {
+      "id": "Pavilion",
+      "title": "山径 · 六角亭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Clouds",
+      "title": "山顶凉亭",
+      "note": "山顶凉亭里歇脚，回头还能看见来时的桥。",
+      "caption": ""
+    },
+    {
+      "id": "Culture",
+      "title": "文体中心",
+      "note": "红色折板盖住看台的影子。走出球馆向南，就是体育场。",
+      "caption": ""
+    },
+    {
+      "id": "Gym",
+      "title": "体育馆",
+      "note": "在顶棚下投一只纸球，再去隔壁的田径场跑一圈。",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "体育场 · 足球场",
+      "note": "这一圈跑道朝着文体中心。看台靠近教学楼，南边还有一排篮球场。",
+      "caption": ""
+    },
+    {
+      "id": "Grandstand",
+      "title": "田径看台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Racquets",
+      "title": "网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Play",
+      "title": "体育馆西侧球场",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}

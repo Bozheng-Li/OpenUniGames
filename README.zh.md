@@ -12,19 +12,43 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="许可证：PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
   <img src="https://img.shields.io/badge/campuses-3-e53c2a" alt="三个校区">
-  <img src="https://img.shields.io/badge/source-preparing-173451" alt="源码准备公开">
+  <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="含 WebGL 网页试玩">
 </p>
 
 <p align="center"><b>把一所高校折到纸上，再走进这本立体书。</b></p>
 
-《折纸高校》是一款准备公开源代码的纸艺高校游戏。第一所模型学校取自浙江工商大学，下沙、教工路、桐庐三个校区各有一张纸页。你可以独自提灯逛校园，也可以和局域网里的同伴一起，把断掉的路折成桥，给四季写一封信。
+《折纸高校》是一款开源的纸艺高校游戏。第一所模型学校取自浙江工商大学，下沙、教工路、桐庐三个校区各有一张纸页。你可以独自提灯逛校园，也可以和局域网里的同伴一起，把断掉的路折成桥，给四季写一封信。
 
-这个文件夹是单独的 GitHub 仓库。计划取英文名 **Open University Game**（`OpenUniversityGame`）。官网在另一个仓库。源码正在整理，准备公开。制作时用过的提示词会在后续放出。
+这个文件夹是单独的 GitHub 仓库：[sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames)。官网在另一个仓库。Unity 工程和 Unity 导出的网页端都已放进本仓库。
+
+## 仓库结构
+
+| 路径 | 内容 |
+| --- | --- |
+| [`unity/`](unity) | Unity 6000.7.1f1 工程：`Assets/`、`Packages/`、`ProjectSettings/`，以及美术与配乐源管线 `Atelier/`。 |
+| [`web/`](web) | Unity WebGL 静态导出。可直接打开 `web/index.html`，或用静态服务器托管。 |
+| [`assets/`](assets) | README 使用的标志图片。 |
+
+### 试玩网页版
+
+`web/` 是纯静态网站，不需要后端、密钥或特殊响应头。
+
+```bash
+cd web
+python3 -m http.server 8000
+# 用桌面浏览器打开 http://localhost:8000/
+```
+
+也可以用桌面版 Chrome 直接打开 `web/index.html`。保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 与 `index.html` 的相对位置。首次加载约 174 MiB，需要 WebGL 2 和 WebAssembly。网页端可探索下沙、教工路和桐庐，剧情从下沙出发。网页端未开放双人局域网模式，双人请使用桌面或移动客户端。详见 [`web/README.zh.md`](web/README.zh.md)。
+
+### 打开 Unity 工程
+
+用 Unity **6000.7.1f1** 打开 [`unity/`](unity)。场景在 `unity/Assets/Scenes/`（`Xiasha`、`Jiaogong`、`Tonglu`）。构建命令在 Unity 编辑器的 `Foldbook` 菜单里。`Library/`、`Logs/`、`UserSettings/` 和本地 `Build/` 输出不纳入版本管理。
 
 ## 观看
 
 - 哔哩哔哩：[折纸高校-众创版](https://b23.tv/2rglgu1)
-- YouTube：[折纸高校 众创版](https://youtu.be/s-3h1FhwT3I?si=yVH0pckQr0ClDXhS)
+- YouTube：[折纸高校 众创版](https://youtu.be/s-3h1FhwT3I?si=yVH0pckRq0ClDXhS)
 
 ## 游戏介绍
 
@@ -52,7 +76,7 @@
 
 ## 开源，并维护自己的高校
 
-为了推广和维护，我们计划开放全部源代码，欢迎大家加入，维护自己的高校。国内高校和海外高校都收。
+为了推广和维护，我们把全部源代码开放出来，欢迎大家加入，维护自己的高校。国内高校和海外高校都收。
 
 你可以认领自己的学校，开维护分支，提交校区纸页，也可以一起修问题、补文档。主分支保留可玩的稳定版本。校区维护者在对应分支上改地点、路牌、纸印和说明，验证通过后再合入稳定包。
 
@@ -61,6 +85,17 @@
 - `maps/grove` 维护教工路
 - `maps/valley` 维护桐庐
 - `maps/ocean` 预留给海外校区
+
+### 提交 PR
+
+欢迎提交 PR，也欢迎先提一个试试手。选一个分支，改一点东西，然后发起 pull request：
+
+1. Fork 本仓库，并克隆自己的 fork。
+2. 切换到想参与的分支：公共修复用 `main`，校区维护用 `maps/xiasha`、`maps/grove`、`maps/valley`、`maps/ocean`；也可以从该分支新建自己的分支。
+3. 修改地点、路牌、纸印、说明、文档或代码，并在本地用网页版或 Unity 工程验证。
+4. 把分支推到自己的 fork，再向本仓库的对应分支发起 pull request。
+
+新校区、修问题、文档和翻译都欢迎。也可以先向校区分支提一个 PR，试试整个流程。
 
 后续会放出制作时用过的提示词，方便别人按同样的路径，把自己的校园折进游戏。
 

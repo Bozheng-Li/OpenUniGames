@@ -1,0 +1,2040 @@
+{
+  "lines": [
+    {
+      "id": "Botanics.001",
+      "text": "开学"
+    },
+    {
+      "id": "Campus.001",
+      "text": "纸翼门"
+    },
+    {
+      "id": "Campus.002",
+      "text": "综合楼 · 玻璃金字塔"
+    },
+    {
+      "id": "Campus.003",
+      "text": "镜湖"
+    },
+    {
+      "id": "Campus.004",
+      "text": "图书馆外 · 花钟"
+    },
+    {
+      "id": "Campus.005",
+      "text": "教学楼 B"
+    },
+    {
+      "id": "Campus.006",
+      "text": "鸽子广场"
+    },
+    {
+      "id": "Campus.007",
+      "text": "向日葵田"
+    },
+    {
+      "id": "Campus.008",
+      "text": "田径场 · 文体中心"
+    },
+    {
+      "id": "Campus.009",
+      "text": "秋日林荫"
+    },
+    {
+      "id": "Campus.010",
+      "text": "科创大楼"
+    },
+    {
+      "id": "Campus.011",
+      "text": "图书馆之夜"
+    },
+    {
+      "id": "Campus.012",
+      "text": "纸翼门 · 回信"
+    },
+    {
+      "id": "Courtyard.001",
+      "text": "夏"
+    },
+    {
+      "id": "Courtyard.002",
+      "text": "寻鸽启事"
+    },
+    {
+      "id": "Duet.002",
+      "text": "请确认两台电脑在同一局域网，并选了相同的校区。"
+    },
+    {
+      "id": "Duet.003",
+      "text": "折桥同行   ·   局域网内"
+    },
+    {
+      "id": "Duet.004",
+      "text": "创建房间   ·   橘色一方"
+    },
+    {
+      "id": "Duet.006",
+      "text": "粘贴同伴的局域网邀请"
+    },
+    {
+      "id": "Duet.009",
+      "text": "粘贴"
+    },
+    {
+      "id": "Duet.010",
+      "text": "加入房间   ·   青色一方"
+    },
+    {
+      "id": "Duet.017",
+      "text": "请私下发送局域网邀请，内含连接信息"
+    },
+    {
+      "id": "Duet.018",
+      "text": "等同伴加入……"
+    },
+    {
+      "id": "Duet.019",
+      "text": "复制邀请"
+    },
+    {
+      "id": "Duet.020",
+      "text": "复制同机邀请"
+    },
+    {
+      "id": "Duet.021",
+      "text": "房主保管这段同行进度。"
+    },
+    {
+      "id": "Duet.022",
+      "text": "正在叩响另一页的门……"
+    },
+    {
+      "id": "Duet.023",
+      "text": "返回"
+    },
+    {
+      "id": "Duet.024",
+      "text": "一起出发吧。走散了还可以再会合。"
+    },
+    {
+      "id": "Duet.025",
+      "text": "连接中断或邀请失效，请重新获取邀请。"
+    },
+    {
+      "id": "Duet.026",
+      "text": "已经对齐，可以夹好了。"
+    },
+    {
+      "id": "Duet.027",
+      "text": "向上翻一次。"
+    },
+    {
+      "id": "Duet.028",
+      "text": "向下压一次。"
+    },
+    {
+      "id": "Embossing.001",
+      "text": "对折的信头"
+    },
+    {
+      "id": "Embossing.002",
+      "text": "揉皱的折页"
+    },
+    {
+      "id": "Embossing.003",
+      "text": "订在页角的铆钉"
+    },
+    {
+      "id": "Embossing.004",
+      "text": "压住笔画的雪纸"
+    },
+    {
+      "id": "Embossing.005",
+      "text": "向上提起红纸耳"
+    },
+    {
+      "id": "Embossing.006",
+      "text": "在两边来回压平"
+    },
+    {
+      "id": "Embossing.007",
+      "text": "让红针指向上方"
+    },
+    {
+      "id": "Embossing.008",
+      "text": "把右上角揭到左边"
+    },
+    {
+      "id": "Embossing.009",
+      "text": "跳起来，够到红纸耳。"
+    },
+    {
+      "id": "Embossing.010",
+      "text": "侧过身，把纸边送进褶里。"
+    },
+    {
+      "id": "Embossing.011",
+      "text": "沿左边的斜线压一下。"
+    },
+    {
+      "id": "Embossing.012",
+      "text": "接下来压右边。"
+    },
+    {
+      "id": "Embossing.013",
+      "text": "这边已经平啦，换到对面。"
+    },
+    {
+      "id": "Embossing.014",
+      "text": "，再夹好。"
+    },
+    {
+      "id": "Embossing.015",
+      "text": "，夹进去了。"
+    },
+    {
+      "id": "Embossing.016",
+      "text": "提起上折角"
+    },
+    {
+      "id": "Embossing.017",
+      "text": "压左边"
+    },
+    {
+      "id": "Embossing.018",
+      "text": "压右边"
+    },
+    {
+      "id": "Embossing.019",
+      "text": "纸面平整"
+    },
+    {
+      "id": "Embossing.020",
+      "text": "拧松铆钉"
+    },
+    {
+      "id": "Embossing.021",
+      "text": "揭下雪纸"
+    },
+    {
+      "id": "Embossing.022",
+      "text": "    ·    沿着折痕夹好纸角"
+    },
+    {
+      "id": "Envelope.001",
+      "text": "春天来了一封没有地址的信。"
+    },
+    {
+      "id": "Envelope.002",
+      "text": "第一枚邮票，是春天的花。"
+    },
+    {
+      "id": "Envelope.003",
+      "text": "嘘……黑天鹅一家来巡湖啦。"
+    },
+    {
+      "id": "Envelope.004",
+      "text": "在这里，时间会开花。"
+    },
+    {
+      "id": "Envelope.005",
+      "text": "给未来的自己写封信"
+    },
+    {
+      "id": "Envelope.006",
+      "text": "嘿！谁把我的信叼走了？"
+    },
+    {
+      "id": "Envelope.007",
+      "text": "你也想寄走一束阳光呀！"
+    },
+    {
+      "id": "Envelope.008",
+      "text": "追上秋天，还差最后一脚！"
+    },
+    {
+      "id": "Envelope.009",
+      "text": "把这片金黄，夹进书里。"
+    },
+    {
+      "id": "Envelope.010",
+      "text": "再添上最后一句……"
+    },
+    {
+      "id": "Envelope.011",
+      "text": "下一页，等你来写。"
+    },
+    {
+      "id": "Envelope.012",
+      "text": "第一行，写给未来的你。"
+    },
+    {
+      "id": "Envelope.013",
+      "text": "我在花钟旁，借了一分钟。"
+    },
+    {
+      "id": "Envelope.014",
+      "text": "请替今天的我保存这阵风。"
+    },
+    {
+      "id": "Envelope.015",
+      "text": "雪落下来的声音，你听过吗？"
+    },
+    {
+      "id": "Envelope.016",
+      "text": "来年春天，我们再去镜湖吧。"
+    },
+    {
+      "id": "Envelope.017",
+      "text": "等你拆信，纸上又是春天。"
+    },
+    {
+      "id": "Envelope.018",
+      "text": "转动纸行星仪"
+    },
+    {
+      "id": "Envelope.019",
+      "text": "拨动试风轮"
+    },
+    {
+      "id": "Envelope.020",
+      "text": "翻开课桌上的书"
+    },
+    {
+      "id": "Envelope.021",
+      "text": "踩住爪印，等另一只纸猫就位"
+    },
+    {
+      "id": "Envelope.022",
+      "text": "站上橘色爪印，两人一起点亮纸翼门"
+    },
+    {
+      "id": "Envelope.023",
+      "text": "站上青色爪印，两人一起点亮纸翼门"
+    },
+    {
+      "id": "Envelope.024",
+      "text": "沿走过的路回访"
+    },
+    {
+      "id": "Envelope.025",
+      "text": "用和纸胶带补好撕口"
+    },
+    {
+      "id": "Envelope.026",
+      "text": "抓起断路，折出通往"
+    },
+    {
+      "id": "Envelope.027",
+      "text": "的桥"
+    },
+    {
+      "id": "Envelope.028",
+      "text": "拾起一枚金边圆纸屑"
+    },
+    {
+      "id": "Envelope.029",
+      "text": "让两边的桨保持平衡"
+    },
+    {
+      "id": "Envelope.030",
+      "text": "侧过身，沿金线穿过右侧纸缝"
+    },
+    {
+      "id": "Envelope.031",
+      "text": "靠近纸阶，跳上去"
+    },
+    {
+      "id": "Envelope.032",
+      "text": "抚平纸翼门折印"
+    },
+    {
+      "id": "Envelope.033",
+      "text": "东、南、西、北   ·   站到「"
+    },
+    {
+      "id": "Envelope.034",
+      "text": "东南西北"
+    },
+    {
+      "id": "Envelope.035",
+      "text": "」垫"
+    },
+    {
+      "id": "Envelope.036",
+      "text": "折起双尖船"
+    },
+    {
+      "id": "Envelope.037",
+      "text": "抚平左边的天鹅"
+    },
+    {
+      "id": "Envelope.038",
+      "text": "抚平右边的天鹅"
+    },
+    {
+      "id": "Envelope.039",
+      "text": "靠岸"
+    },
+    {
+      "id": "Envelope.040",
+      "text": "把纸屑放进中轴"
+    },
+    {
+      "id": "Envelope.041",
+      "text": "扶住红纸分针"
+    },
+    {
+      "id": "Envelope.042",
+      "text": "拿起黑板擦"
+    },
+    {
+      "id": "Envelope.043",
+      "text": "贴上第一句"
+    },
+    {
+      "id": "Envelope.044",
+      "text": "侧身沿金线钻过鸽翼   "
+    },
+    {
+      "id": "Envelope.045",
+      "text": "揭开第二排胶带"
+    },
+    {
+      "id": "Envelope.046",
+      "text": "转动花盘，让三排都朝上   "
+    },
+    {
+      "id": "Envelope.047",
+      "text": "卷成纸筒，冲过最后一道弯"
+    },
+    {
+      "id": "Envelope.048",
+      "text": "沿弯道滚过终点"
+    },
+    {
+      "id": "Envelope.049",
+      "text": "沿跑道追金纸页   "
+    },
+    {
+      "id": "Envelope.050",
+      "text": "夹起一片完整的金叶"
+    },
+    {
+      "id": "Envelope.051",
+      "text": "走过主脉，压平金叶"
+    },
+    {
+      "id": "Envelope.052",
+      "text": "找叶柄上的白箭头   "
+    },
+    {
+      "id": "Envelope.053",
+      "text": "1   ·   跳起取纸"
+    },
+    {
+      "id": "Envelope.054",
+      "text": "2   ·   侧身取纸"
+    },
+    {
+      "id": "Envelope.055",
+      "text": "3   ·   扳动红针"
+    },
+    {
+      "id": "Envelope.056",
+      "text": "4   ·   揭雪纸"
+    },
+    {
+      "id": "Envelope.057",
+      "text": "堆出一级雪阶"
+    },
+    {
+      "id": "Envelope.058",
+      "text": "向后跳上雪阶，抚平折痕"
+    },
+    {
+      "id": "Envelope.059",
+      "text": "贴上最后一句"
+    },
+    {
+      "id": "Envelope.060",
+      "text": "合上四季信"
+    },
+    {
+      "id": "Envelope.061",
+      "text": "回望"
+    },
+    {
+      "id": "Envelope.062",
+      "text": "   ·   翻开返程路"
+    },
+    {
+      "id": "Envelope.063",
+      "text": "翻看十二张书签"
+    },
+    {
+      "id": "Envelope.064",
+      "text": "我是橘猫    /    青猫同行"
+    },
+    {
+      "id": "Envelope.065",
+      "text": "我是青猫    /    橘猫同行"
+    },
+    {
+      "id": "Envelope.066",
+      "text": "相距 {0:0.0} 米"
+    },
+    {
+      "id": "Envelope.067",
+      "text": "展开边角信 · "
+    },
+    {
+      "id": "ExplorePanels.001",
+      "text": "设定   ·   昼夜、季节和天气"
+    },
+    {
+      "id": "ExploreStreets.001",
+      "text": "柳洲生活区"
+    },
+    {
+      "id": "ExploreStreets.002",
+      "text": "落叶港生活区"
+    },
+    {
+      "id": "ExploreStreets.003",
+      "text": "北河湾生活区"
+    },
+    {
+      "id": "ExploreWeatherSlip.001",
+      "text": "白天"
+    },
+    {
+      "id": "ExploreWeatherSlip.002",
+      "text": "黑夜"
+    },
+    {
+      "id": "ExploreWeatherSlip.003",
+      "text": "春"
+    },
+    {
+      "id": "ExploreWeatherSlip.004",
+      "text": "夏"
+    },
+    {
+      "id": "ExploreWeatherSlip.005",
+      "text": "秋"
+    },
+    {
+      "id": "ExploreWeatherSlip.006",
+      "text": "冬"
+    },
+    {
+      "id": "ExploreWeatherSlip.007",
+      "text": "晴"
+    },
+    {
+      "id": "ExploreWeatherSlip.008",
+      "text": "阴"
+    },
+    {
+      "id": "ExploreWeatherSlip.009",
+      "text": "雨"
+    },
+    {
+      "id": "ExploreWeatherSlip.010",
+      "text": "雪"
+    },
+    {
+      "id": "ExploreWeatherSlip.011",
+      "text": "雾"
+    },
+    {
+      "id": "ExploreWeatherSlip.012",
+      "text": "时间"
+    },
+    {
+      "id": "ExploreWeatherSlip.013",
+      "text": "季节"
+    },
+    {
+      "id": "ExploreWeatherSlip.014",
+      "text": "天气"
+    },
+    {
+      "id": "ExploreWeatherSlip.015",
+      "text": "樱花把路染成了粉色。"
+    },
+    {
+      "id": "ExploreWeatherSlip.016",
+      "text": "风把花田翻向太阳。"
+    },
+    {
+      "id": "ExploreWeatherSlip.017",
+      "text": "银杏叶正好夹进书里。"
+    },
+    {
+      "id": "ExploreWeatherSlip.018",
+      "text": "把手心的暖意留给纸灯。"
+    },
+    {
+      "id": "ExploreWeatherSlip.019",
+      "text": "提灯散步"
+    },
+    {
+      "id": "ExploreWeatherSlip.020",
+      "text": "原地换一场天气"
+    },
+    {
+      "id": "ExploreWeatherSlip.021",
+      "text": "接着上次的脚印"
+    },
+    {
+      "id": "ExploreWeatherSlip.022",
+      "text": "下沙校区"
+    },
+    {
+      "id": "ExploreWeatherSlip.023",
+      "text": "随机抽到了一场反季雪。"
+    },
+    {
+      "id": "ExploreWeatherSlip.024",
+      "text": "这是你指定的反季雪。"
+    },
+    {
+      "id": "ExploreWeatherSlip.025",
+      "text": "随机  ·  "
+    },
+    {
+      "id": "ExploreWeatherSlip.026",
+      "text": "随机"
+    },
+    {
+      "id": "ExploreWeatherSlip.027",
+      "text": "应用，继续散步"
+    },
+    {
+      "id": "ExploreWeatherSlip.028",
+      "text": "回到上次的位置"
+    },
+    {
+      "id": "ExploreWeatherSlip.029",
+      "text": "走进纸上校园"
+    },
+    {
+      "id": "ExploreWeatherSlip.030",
+      "text": "返回"
+    },
+    {
+      "id": "ExploreWeatherSlip.031",
+      "text": "天气会随这张纸签一起展开。"
+    },
+    {
+      "id": "Finale.001",
+      "text": "橘猫与青猫"
+    },
+    {
+      "id": "Finale.002",
+      "text": "四季来信"
+    },
+    {
+      "id": "Finale.003",
+      "text": "下一页，等你来写。"
+    },
+    {
+      "id": "Finale.004",
+      "text": "给未来的自己"
+    },
+    {
+      "id": "Finale.005",
+      "text": "翻看十二张书签"
+    },
+    {
+      "id": "Finale.006",
+      "text": "合上四季信"
+    },
+    {
+      "id": "FlowerTime.001",
+      "text": "橘盘拨分针   ·   线索是 {0} 点"
+    },
+    {
+      "id": "FlowerTime.002",
+      "text": "青盘拨时针   ·   线索是 {0} 分"
+    },
+    {
+      "id": "FlowerTime.003",
+      "text": "    ·    现在 {0:00}:{1:00}"
+    },
+    {
+      "id": "FlowerTime.004",
+      "text": "先站稳在你的爪印上。"
+    },
+    {
+      "id": "FlowerTime.005",
+      "text": "{0:00}:{1:00}  ·  花开有时，手账里多了一枚双人邮戳。"
+    },
+    {
+      "id": "FlowerTime.006",
+      "text": "等红针碰到那朵白花。"
+    },
+    {
+      "id": "FlowerTime.007",
+      "text": "红针指向「开学」，正好一刻钟。"
+    },
+    {
+      "id": "FlowerTime.008",
+      "text": "开学日"
+    },
+    {
+      "id": "FlowerTime.009",
+      "text": "转动红针，让两枚指针回到约定的时刻。"
+    },
+    {
+      "id": "FoldingDesk.001",
+      "text": "骨夹  /  "
+    },
+    {
+      "id": "FoldingDesk.002",
+      "text": "余时"
+    },
+    {
+      "id": "FoldingDesk.003",
+      "text": " 秒"
+    },
+    {
+      "id": "FoldingDesk.004",
+      "text": "两角合上了。用骨夹轻轻刮平。"
+    },
+    {
+      "id": "FoldingDesk.005",
+      "text": "转动纸瓣，让金色谷折对准红箭头。"
+    },
+    {
+      "id": "FoldingDesk.006",
+      "text": "一起转动纸瓣，再抚平折痕"
+    },
+    {
+      "id": "FoldingDesk.007",
+      "text": "左转"
+    },
+    {
+      "id": "FoldingDesk.008",
+      "text": "右转"
+    },
+    {
+      "id": "FoldingDesk.009",
+      "text": "抚平纸瓣"
+    },
+    {
+      "id": "FoldingDesk.010",
+      "text": "选一句，夹进信里"
+    },
+    {
+      "id": "FoldingDesk.011",
+      "text": "桥的侧影"
+    },
+    {
+      "id": "FoldingDesk.012",
+      "text": "金线标出桥脚"
+    },
+    {
+      "id": "FoldingDesk.013",
+      "text": "联动折桥"
+    },
+    {
+      "id": "FoldingDesk.014",
+      "text": "山折与谷折"
+    },
+    {
+      "id": "FoldingDesk.015",
+      "text": "第 "
+    },
+    {
+      "id": "FoldingDesk.016",
+      "text": " 桥   /   "
+    },
+    {
+      "id": "FoldingDesk.017",
+      "text": "让纸边碰到金色桥脚"
+    },
+    {
+      "id": "FoldingDesk.018",
+      "text": "翻到尽头，可单独调后一道。"
+    },
+    {
+      "id": "FoldingDesk.019",
+      "text": "桥脚已合拢，可以压实了"
+    },
+    {
+      "id": "FoldingDesk.020",
+      "text": "第 {0} 道折痕  /  {1}"
+    },
+    {
+      "id": "FoldingDesk.021",
+      "text": "两人接力，轮流沿折痕翻转纸桥。"
+    },
+    {
+      "id": "FoldingDesk.022",
+      "text": "一人折好，换另一人接手。"
+    },
+    {
+      "id": "FoldingDesk.023",
+      "text": "沿折痕翻起纸角，后面的纸也会跟着动。"
+    },
+    {
+      "id": "FoldingDesk.024",
+      "text": "撤销"
+    },
+    {
+      "id": "FoldingDesk.025",
+      "text": "提示"
+    },
+    {
+      "id": "FoldingDesk.026",
+      "text": "压实折痕。"
+    },
+    {
+      "id": "FoldingDesk.027",
+      "text": "向上翻一次。"
+    },
+    {
+      "id": "FoldingDesk.028",
+      "text": "向下压一次。"
+    },
+    {
+      "id": "FoldingDesk.029",
+      "text": "山折   +45°"
+    },
+    {
+      "id": "FoldingDesk.030",
+      "text": "谷折   −45°"
+    },
+    {
+      "id": "FoldingDesk.031",
+      "text": "压实"
+    },
+    {
+      "id": "FrontCover.001",
+      "text": "单人的信匣"
+    },
+    {
+      "id": "FrontCover.002",
+      "text": "书签 {0}/12    ·    {1}"
+    },
+    {
+      "id": "FrontCover.003",
+      "text": "还没有夹入书签"
+    },
+    {
+      "id": "FrontCover.004",
+      "text": "暂时没有上一封"
+    },
+    {
+      "id": "FrontCover.005",
+      "text": "手里的信      "
+    },
+    {
+      "id": "FrontCover.006",
+      "text": "上一封信      "
+    },
+    {
+      "id": "FrontCover.007",
+      "text": "将手里的信放入旧信位，替换上一封。请再次确认。"
+    },
+    {
+      "id": "FrontCover.008",
+      "text": "将手里的信和上一封互换。请再次确认。"
+    },
+    {
+      "id": "FrontCover.009",
+      "text": "这里单独保管本校区的剧情进度。"
+    },
+    {
+      "id": "FrontCover.010",
+      "text": "确认开始新游戏"
+    },
+    {
+      "id": "FrontCover.011",
+      "text": "开始新游戏"
+    },
+    {
+      "id": "FrontCover.012",
+      "text": "确认取回上一封信"
+    },
+    {
+      "id": "FrontCover.013",
+      "text": "取回上一封信"
+    },
+    {
+      "id": "FrontCover.014",
+      "text": "返回模式选择"
+    },
+    {
+      "id": "Frontispiece.001",
+      "text": "东南西北"
+    },
+    {
+      "id": "Frontispiece.002",
+      "text": "把玻璃纸的尖角送到天窗。"
+    },
+    {
+      "id": "Frontispiece.003",
+      "text": "还要向里折。"
+    },
+    {
+      "id": "Frontispiece.004",
+      "text": "过了，往回收一格。"
+    },
+    {
+      "id": "Frontispiece.005",
+      "text": "棱线合上了，可以压实了。"
+    },
+    {
+      "id": "Frontispiece.006",
+      "text": "尖角还没碰到那盏灯。"
+    },
+    {
+      "id": "Frontispiece.007",
+      "text": "脊   ·   "
+    },
+    {
+      "id": "Frontispiece.008",
+      "text": "天窗合拢"
+    },
+    {
+      "id": "Frontispiece.009",
+      "text": "把尖角折到相同的高度，再压实。"
+    },
+    {
+      "id": "GoldenWalk.001",
+      "text": "走岔了。沿中间的白脉再试一次。"
+    },
+    {
+      "id": "GoldenWalk.002",
+      "text": "往右下方压，扶住白色主脉。"
+    },
+    {
+      "id": "GoldenWalk.003",
+      "text": "往右上方压，白箭头会合上。"
+    },
+    {
+      "id": "GoldenWalk.004",
+      "text": "找深绿叶柄，踩到白色箭头上。"
+    },
+    {
+      "id": "Heliotropes.001",
+      "text": "从右往左，把纸边卷回轴上。"
+    },
+    {
+      "id": "Heliotropes.002",
+      "text": "两只尖角碰到一起了。"
+    },
+    {
+      "id": "Heliotropes.003",
+      "text": "把白色箭头送到红折痕。"
+    },
+    {
+      "id": "Heliotropes.004",
+      "text": "再卷一点。最后一截还粘着呢。"
+    },
+    {
+      "id": "Heliotropes.005",
+      "text": "花盘上的箭头要对着红折痕。"
+    },
+    {
+      "id": "Heliotropes.006",
+      "text": "咔哒。第二排的转轴粘住了。"
+    },
+    {
+      "id": "Heliotropes.007",
+      "text": "小纸卷，留着补下一道缝。"
+    },
+    {
+      "id": "Heliotropes.008",
+      "text": "揭开和纸胶带"
+    },
+    {
+      "id": "Heliotropes.009",
+      "text": "第 {0} 排    ·    追着光"
+    },
+    {
+      "id": "Heliotropes.010",
+      "text": "将金色纸角向左卷"
+    },
+    {
+      "id": "Heliotropes.011",
+      "text": "转动齿轮，调整花盘"
+    },
+    {
+      "id": "Heliotropes.012",
+      "text": "    ·    对齐后固定"
+    },
+    {
+      "id": "JournalLeaves.001",
+      "text": "上一页"
+    },
+    {
+      "id": "JournalLeaves.002",
+      "text": "下一页"
+    },
+    {
+      "id": "JournalLeaves.003",
+      "text": "路"
+    },
+    {
+      "id": "JournalLeaves.004",
+      "text": "收"
+    },
+    {
+      "id": "JournalLeaves.005",
+      "text": "近看地图"
+    },
+    {
+      "id": "JournalLeaves.006",
+      "text": "沿路走去"
+    },
+    {
+      "id": "JournalLeaves.007",
+      "text": "放大这里"
+    },
+    {
+      "id": "JournalLeaves.008",
+      "text": "你就在入口"
+    },
+    {
+      "id": "JournalLeaves.009",
+      "text": "直线约 {0} 步"
+    },
+    {
+      "id": "JournalLeaves.010",
+      "text": "定位页页"
+    },
+    {
+      "id": "JournalLeaves.011",
+      "text": "下一折"
+    },
+    {
+      "id": "JournalLeaves.012",
+      "text": "夹在四季里的十二天"
+    },
+    {
+      "id": "JournalLeaves.013",
+      "text": "已夹好 {0} / 12 枚"
+    },
+    {
+      "id": "JournalLeaves.014",
+      "text": "选一枚书签，回访走过的地方。"
+    },
+    {
+      "id": "JournalLeaves.015",
+      "text": "第 "
+    },
+    {
+      "id": "JournalLeaves.016",
+      "text": " 页"
+    },
+    {
+      "id": "JournalLeaves.017",
+      "text": "沿原路回访"
+    },
+    {
+      "id": "JournalLeaves.018",
+      "text": "还没有写到这里"
+    },
+    {
+      "id": "JournalLeaves.019",
+      "text": "两人沿着书签走回去"
+    },
+    {
+      "id": "JournalLeaves.020",
+      "text": "先完成眼前的动作"
+    },
+    {
+      "id": "JournalLeaves.021",
+      "text": "在地图上看"
+    },
+    {
+      "id": "JournalLeaves.022",
+      "text": "四  季  信"
+    },
+    {
+      "id": "JournalLeaves.023",
+      "text": "致未来的自己"
+    },
+    {
+      "id": "JournalLeaves.024",
+      "text": "在教室里，留下一句开头。"
+    },
+    {
+      "id": "JournalLeaves.025",
+      "text": "最后一句，留给冬夜。"
+    },
+    {
+      "id": "JournalLeaves.026",
+      "text": "橘猫和青猫"
+    },
+    {
+      "id": "JournalLeaves.027",
+      "text": "页页"
+    },
+    {
+      "id": "JournalLeaves.028",
+      "text": "邮票  {0}/4      数卡  {1}/4      圆纸屑  {2}      胶带  {3}      折纸  {4} 次"
+    },
+    {
+      "id": "JournalLeaves.029",
+      "text": "重读四季信"
+    },
+    {
+      "id": "JournalLeaves.030",
+      "text": "确认存旧信并重新寄信"
+    },
+    {
+      "id": "JournalLeaves.031",
+      "text": "重新寄信"
+    },
+    {
+      "id": "JournalLeaves.032",
+      "text": "两个人的信"
+    },
+    {
+      "id": "JournalLeaves.033",
+      "text": "边角信"
+    },
+    {
+      "id": "JournalLeaves.034",
+      "text": "花钟   ·   {0:00}:{1:00}   ·   同行"
+    },
+    {
+      "id": "JournalLeaves.035",
+      "text": "重读纸飞机"
+    },
+    {
+      "id": "JournalLeaves.036",
+      "text": "在 B 楼教室里，折一架纸飞机给对方。"
+    },
+    {
+      "id": "JournalLeaves.037",
+      "text": "各自在自己的屏幕上阅读"
+    },
+    {
+      "id": "JournalLeaves.038",
+      "text": "春夏秋冬"
+    },
+    {
+      "id": "JournalLeaves.039",
+      "text": "日拾遗"
+    },
+    {
+      "id": "JournalLeaves.040",
+      "text": "打开重读"
+    },
+    {
+      "id": "JournalLeaves.041",
+      "text": "查看线索"
+    },
+    {
+      "id": "JournalLeaves.042",
+      "text": "选择要读的信"
+    },
+    {
+      "id": "Journey.001",
+      "text": "青猫"
+    },
+    {
+      "id": "Keepsakes.001",
+      "text": "借来的涟漪"
+    },
+    {
+      "id": "Keepsakes.002",
+      "text": "长椅上的半张票"
+    },
+    {
+      "id": "Keepsakes.003",
+      "text": "银杏的背面"
+    },
+    {
+      "id": "Keepsakes.004",
+      "text": "闭馆前五分钟"
+    },
+    {
+      "id": "Keepsakes.005",
+      "text": "镜湖南岸，码头左边的芦苇旁。"
+    },
+    {
+      "id": "Keepsakes.006",
+      "text": "鸽子广场，东南角的长椅。"
+    },
+    {
+      "id": "Keepsakes.007",
+      "text": "林荫道北侧，靠东的银杏树下。"
+    },
+    {
+      "id": "Keepsakes.008",
+      "text": "夜读区，西边亮灯的书桌。"
+    },
+    {
+      "id": "Keepsakes.009",
+      "text": "船推开一圈水。过了一会儿，岸把它送了回来。"
+    },
+    {
+      "id": "Keepsakes.010",
+      "text": "那天你替我占了座。另一半，让给了鸽子。"
+    },
+    {
+      "id": "Keepsakes.011",
+      "text": "你说扇面太小，写不下一整个秋天。我写了你的名字。"
+    },
+    {
+      "id": "Keepsakes.012",
+      "text": "最后一盏灯熄灭之前，我把这一页折给了你。"
+    },
+    {
+      "id": "Keepsakes.013",
+      "text": "四张边角信，拼成了另一封信。"
+    },
+    {
+      "id": "Keepsakes.014",
+      "text": "夹进地图内页了。"
+    },
+    {
+      "id": "Keepsakes.015",
+      "text": "把折起的左页向右翻开。"
+    },
+    {
+      "id": "Keepsakes.016",
+      "text": "放回信册"
+    },
+    {
+      "id": "Keepsakes.017",
+      "text": "收进地图内页"
+    },
+    {
+      "id": "Keepsakes.018",
+      "text": "从左往右翻开纸页"
+    },
+    {
+      "id": "LakeDuet.001",
+      "text": "两张纸，一条船。一起划到湖心吧！"
+    },
+    {
+      "id": "LakeDuet.002",
+      "text": "下一程，去对岸。"
+    },
+    {
+      "id": "LakeDuet.003",
+      "text": "等同伴上船"
+    },
+    {
+      "id": "LakeDuet.004",
+      "text": "折起橘色船尾"
+    },
+    {
+      "id": "LakeDuet.005",
+      "text": "折起青色船头"
+    },
+    {
+      "id": "LakeDuet.006",
+      "text": "登船    ·    两人一起靠岸"
+    },
+    {
+      "id": "LakeDuet.007",
+      "text": "船偏了！橘色一方划左桨，青色一方划右桨。"
+    },
+    {
+      "id": "LakeDuet.008",
+      "text": "船偏了！青色一方划右桨，橘色一方划左桨。"
+    },
+    {
+      "id": "LakeDuet.009",
+      "text": "划左桨"
+    },
+    {
+      "id": "LakeDuet.010",
+      "text": "划右桨"
+    },
+    {
+      "id": "LakeDuet.011",
+      "text": "同舟前行"
+    },
+    {
+      "id": "LakeDuet.012",
+      "text": "停桨看湖"
+    },
+    {
+      "id": "LakeDuet.013",
+      "text": "等另一桨"
+    },
+    {
+      "id": "LensRig.001",
+      "text": "跟拍"
+    },
+    {
+      "id": "LensRig.002",
+      "text": "远景"
+    },
+    {
+      "id": "LensRig.003",
+      "text": "近看"
+    },
+    {
+      "id": "LensRig.004",
+      "text": " 倍视距"
+    },
+    {
+      "id": "Letter.001",
+      "text": "折痕还没重合。"
+    },
+    {
+      "id": "Letter.002",
+      "text": "颈线弯成了一笔 S。"
+    },
+    {
+      "id": "Letter.003",
+      "text": "给未来的自己写封信"
+    },
+    {
+      "id": "Letter.004",
+      "text": " · 数卡入信。"
+    },
+    {
+      "id": "Letter.005",
+      "text": "折痕平了，纸还记得。"
+    },
+    {
+      "id": "Letter.006",
+      "text": "纸垫顺序：东、南、西、北。"
+    },
+    {
+      "id": "Letter.007",
+      "text": "再靠近一点金折印。"
+    },
+    {
+      "id": "Letter.008",
+      "text": "雪阶垒好了。往南跳！"
+    },
+    {
+      "id": "Letter.009",
+      "text": "小船偏航了。让桨歇一歇。"
+    },
+    {
+      "id": "Letter.010",
+      "text": "圆纸屑，先夹在信里。 "
+    },
+    {
+      "id": "Letter.011",
+      "text": "折角还没落在金色桥脚上。"
+    },
+    {
+      "id": "Letter.012",
+      "text": "接上了！走过你折的路。 "
+    },
+    {
+      "id": "Letter.013",
+      "text": "已经对齐，可以夹好了。"
+    },
+    {
+      "id": "Letter.014",
+      "text": "这条折痕往上翻。"
+    },
+    {
+      "id": "Letter.015",
+      "text": "这条折痕往下压。"
+    },
+    {
+      "id": "Letter.016",
+      "text": "换张练习纸。"
+    },
+    {
+      "id": "Letter.017",
+      "text": "已保留原件，页页从最近的安全位置接着走。"
+    },
+    {
+      "id": "Linkages.001",
+      "text": "同向"
+    },
+    {
+      "id": "Linkages.002",
+      "text": "反向"
+    },
+    {
+      "id": "MovingPaper.001",
+      "text": "文 体 中 心"
+    },
+    {
+      "id": "PairJourney.001",
+      "text": "青猫"
+    },
+    {
+      "id": "Postcards.001",
+      "text": "教学楼  ·  写给同行的你"
+    },
+    {
+      "id": "Postcards.002",
+      "text": "一架纸飞机，飞到了你手里"
+    },
+    {
+      "id": "Postcards.003",
+      "text": "对方已经封好信了。"
+    },
+    {
+      "id": "Postcards.004",
+      "text": "双方封好后才会互寄，收到的信会保存在本机。"
+    },
+    {
+      "id": "Postcards.005",
+      "text": "已封好，等待两架纸飞机一起出发。"
+    },
+    {
+      "id": "Postcards.006",
+      "text": "打开菜单"
+    },
+    {
+      "id": "Postcards.007",
+      "text": "{0} / {1}  ·  封好后不能改写"
+    },
+    {
+      "id": "Postcards.008",
+      "text": "用一句问候"
+    },
+    {
+      "id": "Postcards.009",
+      "text": "想把今天的风，夹在你的书里。"
+    },
+    {
+      "id": "Postcards.010",
+      "text": "和你一起走，回去的路也很短。"
+    },
+    {
+      "id": "Postcards.011",
+      "text": "封好这封信"
+    },
+    {
+      "id": "Postcards.012",
+      "text": "来自青猫"
+    },
+    {
+      "id": "Postcards.013",
+      "text": "来自橘猫"
+    },
+    {
+      "id": "Postcards.014",
+      "text": "夹进手账"
+    },
+    {
+      "id": "Ramble.001",
+      "text": "信上还缺一笔。先回"
+    },
+    {
+      "id": "Ramble.002",
+      "text": "看看。"
+    },
+    {
+      "id": "Ramble.003",
+      "text": "等另一枚爪印，一起合上信。"
+    },
+    {
+      "id": "Ramble.004",
+      "text": "看，信封折成了飞机。"
+    },
+    {
+      "id": "Ramble.005",
+      "text": "春天的光，刚好照进来。"
+    },
+    {
+      "id": "Ramble.006",
+      "text": "天鹅换了队形。"
+    },
+    {
+      "id": "Ramble.007",
+      "text": "花钟还在替我们数秒。"
+    },
+    {
+      "id": "Ramble.008",
+      "text": "黑板上，第一行还在。"
+    },
+    {
+      "id": "Ramble.009",
+      "text": "这次，鸽子让出了路。"
+    },
+    {
+      "id": "Ramble.010",
+      "text": "每一朵都记得太阳。"
+    },
+    {
+      "id": "Ramble.011",
+      "text": "屋顶还留着那阵掌声。"
+    },
+    {
+      "id": "Ramble.012",
+      "text": "回来的路，叶脉也认得。"
+    },
+    {
+      "id": "Ramble.013",
+      "text": "四张卡，站得真稳。"
+    },
+    {
+      "id": "Ramble.014",
+      "text": "路上还有一处折角。走近一点再试。"
+    },
+    {
+      "id": "Ramble.015",
+      "text": "这里需要你接手。"
+    },
+    {
+      "id": "ReadingBreak.001",
+      "text": "设置"
+    },
+    {
+      "id": "ReadingBreak.002",
+      "text": "四季音乐"
+    },
+    {
+      "id": "ReadingBreak.003",
+      "text": "校园环境声"
+    },
+    {
+      "id": "ReadingBreak.004",
+      "text": "脚步与动作提示"
+    },
+    {
+      "id": "ReadingBreak.005",
+      "text": "底部旅途札记"
+    },
+    {
+      "id": "ReadingBreak.006",
+      "text": "开"
+    },
+    {
+      "id": "ReadingBreak.007",
+      "text": "关"
+    },
+    {
+      "id": "ReadingBreak.008",
+      "text": "旅途中的书签会留在本机。"
+    },
+    {
+      "id": "ReadingBreak.009",
+      "text": "返回"
+    },
+    {
+      "id": "ReadingBreak.010",
+      "text": "同行 · 另一位仍可走动"
+    },
+    {
+      "id": "ReadingBreak.011",
+      "text": "在这里夹一枚书签"
+    },
+    {
+      "id": "ReadingBreak.012",
+      "text": "继续"
+    },
+    {
+      "id": "ReadingBreak.013",
+      "text": "设置"
+    },
+    {
+      "id": "ReadingBreak.014",
+      "text": "离开双人房间"
+    },
+    {
+      "id": "ReadingBreak.015",
+      "text": "保存并回到模式选择"
+    },
+    {
+      "id": "ReadingBreak.016",
+      "text": "退出游戏"
+    },
+    {
+      "id": "ReadingBreak.017",
+      "text": "保存并退出"
+    },
+    {
+      "id": "Relief.001",
+      "text": "科创大楼"
+    },
+    {
+      "id": "Relief.002",
+      "text": "管理与信息系"
+    },
+    {
+      "id": "Relief.003",
+      "text": "一圈是一年。给未来的信，要转几圈？"
+    },
+    {
+      "id": "Relief.004",
+      "text": "风还在赶路，帮它一把。"
+    },
+    {
+      "id": "Routes.001",
+      "text": "纸翼门"
+    },
+    {
+      "id": "Routes.002",
+      "text": "综合楼"
+    },
+    {
+      "id": "Routes.003",
+      "text": "镜湖"
+    },
+    {
+      "id": "Routes.004",
+      "text": "花钟"
+    },
+    {
+      "id": "Routes.005",
+      "text": "教学楼 B"
+    },
+    {
+      "id": "Routes.006",
+      "text": "鸽子广场"
+    },
+    {
+      "id": "Routes.007",
+      "text": "向日葵田"
+    },
+    {
+      "id": "Routes.008",
+      "text": "文体中心"
+    },
+    {
+      "id": "Routes.009",
+      "text": "银杏大道"
+    },
+    {
+      "id": "Routes.010",
+      "text": "科创大楼"
+    },
+    {
+      "id": "Routes.011",
+      "text": "图书馆"
+    },
+    {
+      "id": "SchoolMap.001",
+      "text": "校园图"
+    },
+    {
+      "id": "SchoolMap.002",
+      "text": "十二书签"
+    },
+    {
+      "id": "SchoolMap.003",
+      "text": "四季信"
+    },
+    {
+      "id": "SchoolMap.004",
+      "text": "下沙校区"
+    },
+    {
+      "id": "SchoolMap.005",
+      "text": "合上"
+    },
+    {
+      "id": "SchoolMap.006",
+      "text": "柳洲"
+    },
+    {
+      "id": "SchoolMap.007",
+      "text": "落叶港"
+    },
+    {
+      "id": "SchoolMap.008",
+      "text": "北河湾"
+    },
+    {
+      "id": "SchoolMap.009",
+      "text": "北环街"
+    },
+    {
+      "id": "SchoolMap.010",
+      "text": "北"
+    },
+    {
+      "id": "SchoolMap.011",
+      "text": "校园全图"
+    },
+    {
+      "id": "SchoolMap.012",
+      "text": "分区地图"
+    },
+    {
+      "id": "Seminar.001",
+      "text": "给未来的自己写封信"
+    },
+    {
+      "id": "Seminar.002",
+      "text": "课程表"
+    },
+    {
+      "id": "Seminar.003",
+      "text": "公告栏"
+    },
+    {
+      "id": "Seminar.004",
+      "text": "借来的笔，记得还给春天。"
+    },
+    {
+      "id": "Seminar.005",
+      "text": "最后一排也能听见蝉鸣。"
+    },
+    {
+      "id": "Seminar.006",
+      "text": "有人把一片叶脉夹进了书里。"
+    },
+    {
+      "id": "Seminar.007",
+      "text": "窗外的鸽子偷走了一个逗号。"
+    },
+    {
+      "id": "Seminar.008",
+      "text": "先上台阶，去一楼教室。"
+    },
+    {
+      "id": "Seminar.009",
+      "text": "从左到右，让板擦带走浅绿纸屑。"
+    },
+    {
+      "id": "Seminar.010",
+      "text": "还有几笔，字就露出来了。"
+    },
+    {
+      "id": "Seminar.011",
+      "text": "收好黑板擦"
+    },
+    {
+      "id": "Seminar.012",
+      "text": "沿白色粉笔印擦净黑板，再收好板擦。"
+    },
+    {
+      "id": "SideStreets.001",
+      "text": "先走到门廊或路口，再从地图出发。"
+    },
+    {
+      "id": "Sideways.001",
+      "text": "结束侧身"
+    },
+    {
+      "id": "Sideways.002",
+      "text": "保持侧身"
+    },
+    {
+      "id": "Skiff.001",
+      "text": "两道船尖都要碰到金线。"
+    },
+    {
+      "id": "Skiff.002",
+      "text": "捏住两只角，船就能浮起来。"
+    },
+    {
+      "id": "Skiff.003",
+      "text": "这一角低一点。"
+    },
+    {
+      "id": "Skiff.004",
+      "text": "把船尖抬到第四个刻度。"
+    },
+    {
+      "id": "Skiff.005",
+      "text": "船尾 "
+    },
+    {
+      "id": "Skiff.006",
+      "text": "船头 "
+    },
+    {
+      "id": "Skiff.007",
+      "text": "将两角沿折痕抬起，小船就能下水了。"
+    },
+    {
+      "id": "Stationery.001",
+      "text": "春夏秋冬"
+    },
+    {
+      "id": "Together.001",
+      "text": "两枚爪印都亮了，跳上纸阶吧！"
+    },
+    {
+      "id": "Together.002",
+      "text": "松手"
+    },
+    {
+      "id": "Together.003",
+      "text": "牵手"
+    },
+    {
+      "id": "Together.004",
+      "text": "靠近牵手"
+    },
+    {
+      "id": "Together.005",
+      "text": "撤回"
+    },
+    {
+      "id": "Together.006",
+      "text": "接受牵手"
+    },
+    {
+      "id": "TrackDay.001",
+      "text": "贴着白线，跑到弯道口。"
+    },
+    {
+      "id": "TrackDay.002",
+      "text": "卷好了，沿弯道滚过终点。"
+    },
+    {
+      "id": "TravelDesk.001",
+      "text": "页页就在这里。"
+    },
+    {
+      "id": "TravelDesk.002",
+      "text": "金色折角，是下一步。"
+    },
+    {
+      "id": "TravelDesk.003",
+      "text": "两人各走自己的路，也可以牵手。"
+    },
+    {
+      "id": "TravelDesk.004",
+      "text": "先完成眼前的动作。"
+    },
+    {
+      "id": "TravelDesk.005",
+      "text": "通关后可从地图起步。"
+    },
+    {
+      "id": "TravelDesk.006",
+      "text": "先把这枚书签夹进信里。"
+    },
+    {
+      "id": "TravelDesk.007",
+      "text": "已经到门口了。"
+    },
+    {
+      "id": "TravelDesk.008",
+      "text": "走到门廊或路口，再试一次。"
+    },
+    {
+      "id": "TravelDesk.009",
+      "text": "走近路口，再试一次。"
+    },
+    {
+      "id": "TravelSheet.001",
+      "text": "文体中心"
+    },
+    {
+      "id": "TravelSheet.002",
+      "text": "两座馆的屋顶，像风琴一样展开。"
+    },
+    {
+      "id": "TravelSheet.003",
+      "text": "两座小桥。西边那座通向文科实验楼。"
+    },
+    {
+      "id": "TravelSheet.004",
+      "text": "从图书馆西廊，沿树荫走向镜湖。"
+    },
+    {
+      "id": "TravelSheet.005",
+      "text": "沿坡道走到道闸。地下层不开放。"
+    },
+    {
+      "id": "TravelSheet.006",
+      "text": "西桥路的北端，出门是 北环街。"
+    },
+    {
+      "id": "TravelSheet.007",
+      "text": "花园路的南端，往东能找到蓝花园。"
+    },
+    {
+      "id": "TravelSheet.008",
+      "text": "第二田径场南面，向阳花田西边。"
+    },
+    {
+      "id": "TravelSheet.009",
+      "text": "柳洲的南边，出门向东过桥。"
+    },
+    {
+      "id": "TravelSheet.010",
+      "text": "北河湾东院，食堂后面是河岸。"
+    },
+    {
+      "id": "TravelSheet.011",
+      "text": "第一田径场东侧，沿着球场散步。"
+    },
+    {
+      "id": "TravelSheet.012",
+      "text": "柳洲，月苑北面的那片院落。"
+    },
+    {
+      "id": "TravelSheet.013",
+      "text": "落叶港，西岸路的西边。"
+    },
+    {
+      "id": "TravelSheet.014",
+      "text": "北河湾西院，北边是河道。"
+    },
+    {
+      "id": "TravelSheet.015",
+      "text": "北河湾东院，沿河向东到研究生公寓。"
+    },
+    {
+      "id": "TravelTags.001",
+      "text": "花  ·  春信"
+    },
+    {
+      "id": "TravelTags.002",
+      "text": "阳  ·  夏信"
+    },
+    {
+      "id": "TravelTags.003",
+      "text": "叶  ·  秋信"
+    },
+    {
+      "id": "TravelTags.004",
+      "text": "雪  ·  冬信"
+    },
+    {
+      "id": "TravelTags.005",
+      "text": "南园路"
+    },
+    {
+      "id": "TravelTags.006",
+      "text": "镜湖"
+    },
+    {
+      "id": "TravelTags.007",
+      "text": "花钟"
+    },
+    {
+      "id": "TravelTags.008",
+      "text": "教学区"
+    },
+    {
+      "id": "TravelTags.009",
+      "text": "鸽子广场"
+    },
+    {
+      "id": "TravelTags.010",
+      "text": "向日葵田"
+    },
+    {
+      "id": "TravelTags.011",
+      "text": "第一田径场"
+    },
+    {
+      "id": "TravelTags.012",
+      "text": "长风路"
+    },
+    {
+      "id": "TravelTags.013",
+      "text": "科创大楼"
+    },
+    {
+      "id": "TravelTags.014",
+      "text": "图书馆"
+    },
+    {
+      "id": "TravelTags.015",
+      "text": "下沙校区"
+    },
+    {
+      "id": "TravelTags.016",
+      "text": "把你的线索告诉对方，一起拨准花钟。"
+    },
+    {
+      "id": "TravelTags.017",
+      "text": "两人松桨，船就停在湖上。"
+    },
+    {
+      "id": "TravelTags.018",
+      "text": "一人一枚，站稳再出发。"
+    },
+    {
+      "id": "TravelTags.019",
+      "text": "这一次，路要自己折。"
+    },
+    {
+      "id": "TravelTags.020",
+      "text": "金线就在脚下。"
+    },
+    {
+      "id": "TravelTags.021",
+      "text": "卷起来跳。"
+    },
+    {
+      "id": "TravelTags.022",
+      "text": "站上折印，抚平纸页。"
+    },
+    {
+      "id": "TravelTags.023",
+      "text": "沿着金色折痕走，下一封信就在路上。"
+    },
+    {
+      "id": "TravelTags.024",
+      "text": "四季信"
+    },
+    {
+      "id": "TravelTags.025",
+      "text": "手账"
+    },
+    {
+      "id": "Visitor.001",
+      "text": "纸路"
+    },
+    {
+      "id": "Visitor.002",
+      "text": "折扇亭"
+    },
+    {
+      "id": "Visitor.003",
+      "text": "东门 · 四季邮局"
+    },
+    {
+      "id": "Visitor.004",
+      "text": "风来有信"
+    },
+    {
+      "id": "Visitor.005",
+      "text": "经济学院"
+    },
+    {
+      "id": "WashiRoll.001",
+      "text": "沿白缝往右滚。盖住另一枚圆钉。"
+    },
+    {
+      "id": "WashiRoll.002",
+      "text": "沿白缝往左滚。盖住另一枚圆钉。"
+    },
+    {
+      "id": "WashiRoll.003",
+      "text": "胶带还没盖住另一枚圆钉。"
+    },
+    {
+      "id": "WashiRoll.004",
+      "text": "这道缝，风也吹不开了。"
+    },
+    {
+      "id": "WashiRoll.005",
+      "text": "和纸修补  ·  "
+    },
+    {
+      "id": "WashiRoll.006",
+      "text": "花羽叶"
+    },
+    {
+      "id": "WashiRoll.007",
+      "text": "向右铺"
+    },
+    {
+      "id": "WashiRoll.008",
+      "text": "向左铺"
+    },
+    {
+      "id": "WashiRoll.009",
+      "text": "，展开纸卷"
+    },
+    {
+      "id": "WashiRoll.010",
+      "text": "    ·    铺到边缘再压实"
+    }
+  ]
+}

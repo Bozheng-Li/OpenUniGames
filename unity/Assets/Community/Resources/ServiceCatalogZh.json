@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/sangcodex/origami-game",
+  "defaultBranch": "merged-game",
+  "services": [
+    {
+      "id": "xiasha",
+      "school": "浙江工商大学",
+      "schoolId": "zjs",
+      "region": 0,
+      "campus": "下沙校区",
+      "scene": "Xiasha",
+      "branch": "maps/xiasha",
+      "path": "Packs-v3/xiasha.json",
+      "maintenance": "维护下沙的十二处地标、信件寄送点和图书馆路牌。",
+      "modes": [
+        "Explore",
+        "Duo",
+        "Story"
+      ]
+    },
+    {
+      "id": "grove",
+      "school": "浙江工商大学",
+      "schoolId": "zjs",
+      "region": 0,
+      "campus": "教工路校区",
+      "scene": "Jiaogong",
+      "branch": "maps/grove",
+      "path": "Packs-v3/grove.json",
+      "maintenance": "维护西院、天桥、东院的路牌与纸印。",
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "valley",
+      "school": "浙江工商大学",
+      "schoolId": "zjs",
+      "region": 0,
+      "campus": "桐庐校区",
+      "scene": "Tonglu",
+      "branch": "maps/valley",
+      "path": "Packs-v3/valley.json",
+      "maintenance": "维护沿溪步道、山间书院与湖畔纸印。",
+      "modes": [
+        "Explore"
+      ]
+    }
+  ],
+  "schema": 3
+}

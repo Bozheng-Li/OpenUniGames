@@ -1,0 +1,59 @@
+{
+  "name": "Finale",
+  "grid": 8,
+  "bars": 14,
+  "seconds": 42.0,
+  "seed": 1905,
+  "loop": false,
+  "target": -19.6,
+  "tail": 3.96,
+  "onset": 0.04,
+  "swing": 0.0,
+  "breathe": 0.026,
+  "frames": 2028600,
+  "events": 331,
+  "barStarts": [
+    0.04,
+    3.067605,
+    6.091431,
+    9.038195,
+    12.122024,
+    14.917732,
+    17.739516,
+    20.486138,
+    23.328019,
+    26.012023,
+    28.735155,
+    31.621604,
+    34.781442,
+    38.250654,
+    42.04
+  ],
+  "sections": [
+    {
+      "bar": 1,
+      "name": "The skyline rises from the envelope",
+      "at": 0.04
+    },
+    {
+      "bar": 5,
+      "name": "The four stamps catch the light",
+      "at": 12.122024
+    },
+    {
+      "bar": 9,
+      "name": "The gate and the two lines in the letter",
+      "at": 23.328019
+    },
+    {
+      "bar": 13,
+      "name": "A crease left open for another letter",
+      "at": 34.781442
+    }
+  ],
+  "offsetSamples": 0,
+  "trimDb": -3.3,
+  "lufs": -19.6,
+  "lra": 3.4,
+  "dbtp": -7.8
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Leaf-0">
+<g id="blade-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M19 72 C10 51 23 26 45 22 Q69 19 81 9 C85 47 79 65 61 74 Q43 84 19 72Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.3" d="M19 72 C10 51 23 26 45 22 Q69 19 81 9 C85 47 79 65 61 74 Q43 84 19 72Z"/>
+</g>
+<path fill="#85b25e" d="M19 72 C10 51 23 26 45 22 Q69 19 81 9 C85 47 79 65 61 74 Q43 84 19 72Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4" d="M19 72 C10 51 23 26 45 22 Q69 19 81 9 C85 47 79 65 61 74 Q43 84 19 72Z"/>
+<path fill="#24777d" d="M20 71 Q48 57 80 13 Q83 53 61 72 Q43 83 20 71Z"/>
+<path fill="#adc18a" d="M20 65 Q25 30 47 26 L67 20Z"/>
+<path fill="#51b3ac" d="M26 71 L62 39 L67 64 Q50 81 26 71Z"/>
+<path fill="#ffc945" d="M62 72 L71 43 L78 51 Q73 65 62 72Z"/>
+<path fill="#ffdf80" d="M62 72 L71 43 L73 53Z"/>
+<path fill="none" stroke="#17334e" stroke-width="4.7" d="M11 84 C16 70 52 55 70 28"/>
+<path fill="none" stroke="#ffdf80" stroke-width="1.7" d="M12 84 C17 71 50 56 67 31"/>
+<path fill="none" stroke="#fff2d2" stroke-width="2.2" d="M31 61 L34 43"/>
+<path fill="none" stroke="#fff2d2" stroke-width="2.2" d="M45 50 L48 33"/>
+<path fill="none" stroke="#fff2d2" stroke-width="2.2" d="M39 61 L55 61"/>
+<path fill="none" stroke="#fff2d2" stroke-width="2.2" d="M53 48 L63 47"/>
+</g>
+<g id="foil-3" transform="matrix(0.79696 -0.06972 0.06972 0.79696 20 24)">
+<path fill="#e6a239" d="M0 -10 C1 -4 3.5 -1.2 8 0 C3 1.6 1.4 4.4 0 10 C-1.3 4 -3 1.4 -8 0 C-3 -1 -1.5 -4 0 -10Z"/>
+</g>
+</g>
+</svg>

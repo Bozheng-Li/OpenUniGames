@@ -1,0 +1,25 @@
+{
+  "west": -261, "north": 214, "width": 434, "height": 250, "maxZoom": 8.5,
+  "districts": [
+    {"name":"全校","caption":"南门入校，沿南园路向北","list":["FlightGate","Assembly","InkLake","FlowerClock","TeachingB","PigeonCourt","SunField","FieldHouse","GinkgoWalk","Innovation","Library"]},
+    {"name":"南园路","caption":"西侧语言与艺术，东侧计算机与信电","list":["FlightGate","Assembly","ForeignLanguages","International","Design","Oriental","Computing","Electronics"]},
+    {"name":"湖畔","caption":"阅览广场、馆西湖岸与北门","list":["InkLake","FlowerClock","Library","Activities","Economy","Business","NorthSports","NorthGate"]},
+    {"name":"教学区","caption":"小月湖以北，沿月亮湾到教学区","list":["Digital","TeachingA","TeachingB","TeachingC","MoonBay","PigeonCourt","TeachingD","TeachingE","TeachingF"]},
+    {"name":"东南","caption":"长风路到科创东厅","list":["Conference","Humanities","Food","Environment","GinkgoWalk","Chulan","YouthSquare","Innovation","EastGate"]},
+    {"name":"体育区","caption":"双馆、两座田径场与第一足球场","list":["SunField","SouthSports","Swimming","FieldHouse","TwinHalls","FieldTwo"]},
+    {"name":"生活区","caption":"柳洲、落叶港与北河湾","list":["NorthGate","Xingyun","Jinsha","Qingfeng","Clinic","Qianjiang"]}
+  ],
+  "shortcuts":["南门","综合楼","镜湖","花钟","教学 B","鸽子广场","向阳花田","第一田径场","银杏道","科创楼","图书馆"],
+  "titles":["南大门 · 纸翼门","综合楼 · 玻璃金字塔","镜湖","图书馆前 · 花钟","B 教学楼","鸽子广场","向阳花田 · 向日葵","第一田径场","秋日林荫","科创大楼","图书馆"],
+  "notes":["右岗亭边，夹着一道窄窄的纸缝。","南园路的尽头，弧形校舍环抱着天窗。","南岸可以折纸船，北岸有垂柳。","十二丛小花，装进了一整天。","从西侧穿廊，或沿南面的楼梯上楼。","在 D 楼前，跟着金线看鸽群转弯。","篮球场和东语楼之间的一片金黄。","两段直路，两道弧弯。北边是文体中心。","长风路南面，扇形叶脉指向下一个秋天。","管理与信息系也在这里。","从花钟向北上台阶，窗里亮着一盏灯。"],
+  "lanes":[
+    {"id":"北环街","x":-84,"z":110.4},{"id":"南园路","x":-2.1,"z":27.5,"vertical":true},
+    {"id":"长风路","x":65.7,"z":54},{"id":"长风路","x":-42.65,"z":55.54},
+    {"id":"橘园路","x":15.55,"z":97.48},{"id":"西桥路","x":-66.2,"z":42,"vertical":true},
+    {"id":"碧湖路","x":26,"z":20,"vertical":true},{"id":"花园路","x":84.8,"z":33,"vertical":true},
+    {"id":"北环街","x":30,"z":109.51},
+    {"id":"校前街","x":1.2,"z":-7},{"id":"书林街","x":-201,"z":188.6},
+    {"id":"西岸路","x":-138,"z":66,"vertical":true},
+    {"id":"书林支路","x":-29.1,"z":138,"vertical":true}
+  ]
+}

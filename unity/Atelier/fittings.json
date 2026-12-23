@@ -1,0 +1,367 @@
+{
+  "Activities": {
+    "-": [
+      "ConductorRostrum",
+      "LittleStage"
+    ],
+    "TurningLeaf": [
+      "ConcertFoyer",
+      "FacetedAuditorium",
+      "RehearsalLoggias"
+    ]
+  },
+  "Assembly": {
+    "-": [
+      "Crown",
+      "CutSection0",
+      "CutSection1",
+      "FlaredWings",
+      "Gallery",
+      "MullionEast",
+      "MullionEastButtress",
+      "MullionEastCrown",
+      "MullionNorthPier0",
+      "MullionNorthPier2",
+      "NorthDoors",
+      "NorthJamb",
+      "ReturnFin0",
+      "ReturnFin1",
+      "Shoulder-1",
+      "Shoulder1",
+      "WestCrossing",
+      "WestMusicRoom",
+      "WesternFin"
+    ],
+    "AtriumFold": [
+      "AtriumSoffit",
+      "RainLip",
+      "ServiceCasements"
+    ],
+    "AtriumReturn": [
+      "MullionNorthJamb",
+      "RoofPanel",
+      "SkyOffice"
+    ]
+  },
+  "Business": {
+    "-": [
+      "GroundGallery",
+      "MainCorridor"
+    ],
+    "Reveal": [
+      "Address",
+      "ArcadeCrown1"
+    ],
+    "UpperFold": [
+      "Corridor3",
+      "Corridor4",
+      "Corridor5"
+    ]
+  },
+  "Computing": {
+    "-": [
+      "DiskArchive",
+      "GroundGlass",
+      "SpineFerrules"
+    ]
+  },
+  "Conference": {
+    "-": [
+      "FoldedThresholds",
+      "Foyer",
+      "LayeredPlinth"
+    ]
+  },
+  "Design": {
+    "-": [
+      "GroundGlass",
+      "SpineFerrules"
+    ]
+  },
+  "Digital": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "WiredLobby"
+    ],
+    "RisingBlock": [
+      "BroadcastRibbon01",
+      "BroadcastRibbon02",
+      "BroadcastRibbon03",
+      "BroadcastRibbon04"
+    ]
+  },
+  "EastGate": {
+    "*": [
+      "AvenueFront",
+      "Dawn",
+      "GardenFront",
+      "Memorial",
+      "Sunset"
+    ]
+  },
+  "Economy": {
+    "UpperFold": [
+      "Fan3",
+      "Fan4",
+      "Fan5"
+    ]
+  },
+  "Electronics": {
+    "-": [
+      "GroundGlass",
+      "SignalKits",
+      "SpineFerrules"
+    ]
+  },
+  "Environment": {
+    "-": [
+      "GroundGlass",
+      "SpineFerrules"
+    ]
+  },
+  "FieldHouse": {
+    "-": [
+      "ArenaEastEntry",
+      "ArenaNorthEntry",
+      "ArenaOuter",
+      "ArenaWestEntry",
+      "HallStair",
+      "Parvis",
+      "PracticeEastEntry",
+      "PracticeNorthEntry",
+      "PracticeOuter",
+      "PracticeSouthEntry",
+      "PracticeWestEntry"
+    ]
+  },
+  "Food": {
+    "-": [
+      "GroundGlass",
+      "PreserveJars",
+      "SpineFerrules"
+    ]
+  },
+  "ForeignLanguages": {
+    "-": [
+      "GroundGlass",
+      "HeadphoneRack",
+      "SpineFerrules"
+    ]
+  },
+  "Humanities": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "StudioColonnade"
+    ],
+    "RisingBlock": [
+      "PrintshopRoof",
+      "TypesetterGallery01",
+      "TypesetterGallery02",
+      "TypesetterGallery03",
+      "TypesetterGallery04"
+    ]
+  },
+  "International": {
+    "-": [
+      "GroundGlass",
+      "MailSlots",
+      "SpineFerrules"
+    ]
+  },
+  "Jinsha": {
+    "-": [
+      "ParcelWindow",
+      "PressedCourtyard",
+      "ResidenceCeramics"
+    ],
+    "TurningLeaf": [
+      "ReceptionCasements",
+      "ResidenceNine"
+    ]
+  },
+  "Library": {
+    "-": [
+      "Collection1",
+      "Collection2",
+      "Collection5",
+      "Collection6"
+    ],
+    "ReadingOrder": [
+      "CurvedStacks",
+      "SpiralStair"
+    ]
+  },
+  "NorthGate": {
+    "-": [
+      "GlobePortal",
+      "GlobeStand"
+    ]
+  },
+  "Oriental": {
+    "-": [
+      "GroundGlass",
+      "SpineFerrules"
+    ]
+  },
+  "Qianjiang": {
+    "-": [
+      "ParcelWindow",
+      "PressedCourtyard",
+      "ResidenceCeramics"
+    ],
+    "TurningLeaf": [
+      "ReceptionCasements",
+      "StairBetween29And30",
+      "Wing29",
+      "Wing30"
+    ]
+  },
+  "QiantangEast": {
+    "-": [
+      "GraduateLodge",
+      "GraduateNorth",
+      "GraduateSouth"
+    ]
+  },
+  "Qingfeng": {
+    "TurningLeaf": [
+      "FacetedDiningWing",
+      "PocketDoorAndPortico",
+      "SunTerrace"
+    ]
+  },
+  "Swimming": {
+    "-": [
+      "BathTiles",
+      "BlocksAndFlags",
+      "Lockers0",
+      "Lockers2",
+      "Lockers3",
+      "Lockers4",
+      "Lockers6",
+      "Lockers7",
+      "OpenDoor",
+      "YardDoor"
+    ],
+    "Reveal": [
+      "HighBay0_1",
+      "HighBay1_1",
+      "HighBay2_1",
+      "HighBay3_1",
+      "HighBay4_1",
+      "HighBay5_1",
+      "HighBay6_1",
+      "HighBay7_1"
+    ],
+    "UpperFold": [
+      "HighBay0_2",
+      "HighBay1_2",
+      "HighBay2_2",
+      "HighBay3_2",
+      "HighBay4_2",
+      "HighBay5_2",
+      "HighBay6_2",
+      "HighBay7_2"
+    ]
+  },
+  "TeachingA": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "RiverPilotis"
+    ],
+    "RisingBlock": [
+      "ObliqueLink",
+      "QuarterCircleSeminar",
+      "RiverClass01"
+    ]
+  },
+  "TeachingB": {
+    "-": [
+      "EastLights",
+      "RearGallery",
+      "StudioStair",
+      "WestLights"
+    ],
+    "TeachingWing": [
+      "RoofNotebooks",
+      "UpperReturn03"
+    ]
+  },
+  "TeachingC": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "ReturnSupports"
+    ]
+  },
+  "TeachingD": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "RiparianSupports"
+    ],
+    "RisingBlock": [
+      "CivicAnnex01",
+      "PavilionFlashing",
+      "PublicArcade01",
+      "PublicArcade02"
+    ]
+  },
+  "TeachingE": {
+    "-": [
+      "FoldedThresholds",
+      "LayeredPlinth",
+      "QuadrantFrames"
+    ],
+    "RisingBlock": [
+      "CopperDrum01",
+      "FellowsWing01",
+      "FellowsWing02",
+      "FellowsWing03",
+      "FellowsWing04",
+      "HalfRoundLanding",
+      "HelicalFlight",
+      "LowParapet",
+      "PaperFanRoof",
+      "SeminarSpandrels01",
+      "SeminarSpandrels02",
+      "SeminarSpandrels03",
+      "SeminarSpandrels04",
+      "SeminarSpandrels05"
+    ]
+  },
+  "TeachingF": {
+    "-": [
+      "BinderyStanchions",
+      "FoldedThresholds",
+      "LayeredPlinth"
+    ],
+    "RisingBlock": [
+      "CanalSeats01",
+      "CanalSeats02",
+      "CanalSeats03",
+      "LegalColonnade01",
+      "LegalColonnade02",
+      "LegalColonnade03",
+      "LegalColonnade04",
+      "LegalColonnade05",
+      "MootWing01",
+      "MootWing02",
+      "MootWing03",
+      "MootWing04",
+      "SealOfTheCourt",
+      "UpperRiverside"
+    ]
+  },
+  "Xingyun": {
+    "TurningLeaf": [
+      "CornerLoggia",
+      "CurvedDiningLantern",
+      "FoldedRoof",
+      "PocketDoorAndPortico"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58bde37c3594b42ff8e16a2f94ee8c90, type: 3}
+  m_Name: PaperCase
+  m_EditorClassIdentifier: Assembly-CSharp::PaperCase
+  cats: {fileID: 8674308098833832263, guid: e0e4d29e3228540ab90a7c70531d8ea5, type: 3}
+  tools: {fileID: 3574809462650518651, guid: ac79bcb148c404fb2a31fdd62bfb5886, type: 3}
+  city: {fileID: 3030112632818948246, guid: d4dfee0fa083a42a894d1b702ae3980d, type: 3}

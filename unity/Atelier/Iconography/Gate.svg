@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round" color-interpolation="sRGB">
+<g id="Gate-0">
+<g id="wings-1" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-2" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M5 18 L37 31 Q48 34 59 31 L91 18 L89 29 L66 43 Q60 47 60 58 L60 74 L36 74 L36 58 Q36 47 30 43 L7 29Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="3.2" d="M5 18 L37 31 Q48 34 59 31 L91 18 L89 29 L66 43 Q60 47 60 58 L60 74 L36 74 L36 58 Q36 47 30 43 L7 29Z"/>
+</g>
+<path fill="#fff2d2" d="M5 18 L37 31 Q48 34 59 31 L91 18 L89 29 L66 43 Q60 47 60 58 L60 74 L36 74 L36 58 Q36 47 30 43 L7 29Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3.9" d="M5 18 L37 31 Q48 34 59 31 L91 18 L89 29 L66 43 Q60 47 60 58 L60 74 L36 74 L36 58 Q36 47 30 43 L7 29Z"/>
+<path fill="#efd8aa" d="M38 34 L44 39 L44 69 L38 69Z"/>
+<path fill="#efd8aa" d="M58 35 L88 23 L86 28 L65 41 L58 53Z"/>
+<path fill="#efd8aa" d="M8 22 L31 39 L36 48 L8 28Z"/>
+</g>
+<g id="flutes-3" transform="matrix(1 0 0 1 0 0)">
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M14 25 L14 31"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M20 27 L20 34"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M26 30 L26 38"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M32 31 L32 42"/>
+<path fill="none" stroke="#e6a239" stroke-width="1.6" d="M10 22 L36 33"/>
+</g>
+<g id="flutes-4" transform="matrix(-1 0 0 1 96 0)">
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M14 25 L14 31"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M20 27 L20 34"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M26 30 L26 38"/>
+<path fill="none" stroke="#ad5734" stroke-width="1.8" d="M32 31 L32 42"/>
+<path fill="none" stroke="#e6a239" stroke-width="1.6" d="M10 22 L36 33"/>
+</g>
+<path fill="none" stroke="#17334e" stroke-width="2.7" d="M36 33 L36 60"/>
+<path fill="none" stroke="#17334e" stroke-width="2.7" d="M60 33 L60 60"/>
+<path fill="none" stroke="#cb3928" stroke-width="4.3" d="M42 52 L54 52"/>
+<g id="foil-5" transform="matrix(0.55787 -0.04881 0.04881 0.55787 48 42)">
+<path fill="#e6a239" d="M0 -10 C1 -4 3.5 -1.2 8 0 C3 1.6 1.4 4.4 0 10 C-1.3 4 -3 1.4 -8 0 C-3 -1 -1.5 -4 0 -10Z"/>
+</g>
+<g id="plinth-6" transform="matrix(1 0 0 1 0 0)">
+<g id="kraft-7" transform="matrix(1 0 0 1 0.35 2.5)">
+<path fill="#dba35c" d="M28 68 L68 68 L72 77 L24 77Z"/>
+<path fill="none" stroke="#9f542f" stroke-width="2.3" d="M28 68 L68 68 L72 77 L24 77Z"/>
+</g>
+<path fill="#dba35c" d="M28 68 L68 68 L72 77 L24 77Z"/>
+<path fill="none" stroke="#17334e" stroke-width="3" d="M28 68 L68 68 L72 77 L24 77Z"/>
+</g>
+<path fill="none" stroke="#17334e" stroke-width="3.6" d="M13 78 L83 78"/>
+<path fill="none" stroke="#51b3ac" stroke-width="3.6" d="M9 70 L24 70"/>
+<path fill="none" stroke="#51b3ac" stroke-width="3.6" d="M73 70 L87 70"/>
+</g>
+</svg>

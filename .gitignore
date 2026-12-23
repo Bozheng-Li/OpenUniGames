@@ -1,3 +1,13 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Unity
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Logs/
+unity/UserSettings/
+unity/Build/
+unity/*.csproj
+unity/*.sln

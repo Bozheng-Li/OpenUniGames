@@ -1,0 +1,10 @@
+[
+  {"id":"TeachingA","label":"A 教学楼","width":14.4,"depth":6.4,"floors":5,"door":[0,0.31,-3.2],"approach":[0,0,-5.1],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.43],"signWidth":3.68,"features":["临水弓窗","东端扇厅","斜接桥"],"angle":70,"object":"启程纸飞机","note":"那天要去宣讲会，简历多印了一张，正好折只飞机。"},
+  {"id":"TeachingC","label":"C 教学楼","width":14,"depth":6.36,"floors":5,"door":[0,0.31,-3.18],"approach":[0,0,-5.08],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.41],"signWidth":3.68,"features":["内收双端","北廊","西梯格架"],"angle":70,"object":"夜读灯","note":"最后一盏灯亮着，窗上就多了一张书桌。"},
+  {"id":"TeachingD","label":"D 楼 · 公共管理学院","width":14.4,"depth":7,"floors":5,"door":[0,0.31,-3.5],"approach":[0,0,-5.4],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.73],"signWidth":4.26,"features":["折角横翼","滨水长廊","双排柱"],"angle":72,"object":"街巷风车","note":"我们把小区做成沙盘，给回家的路添了一盏灯。"},
+  {"id":"TeachingE","label":"E 教学楼","width":14.4,"depth":7.2,"floors":5,"door":[0,0.31,-3.6],"approach":[0,0,-5.5],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.83],"signWidth":3.68,"features":["西侧凹口","扇形外梯","空中廊"],"angle":72,"object":"备课转盘","note":"每人写下一个问题，转一圈，换邻座来想。"},
+  {"id":"TeachingF","label":"F 楼 · 法学院","width":13.6,"depth":6.9,"floors":5,"door":[0,0.31,-3.45],"approach":[0,0,-5.35],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.68],"signWidth":3.68,"features":["临河退台","深色梯塔","切角天窗"],"angle":72,"object":"纸天平","note":"一张小小的证词，也能让天平慢慢停下来。"},
+  {"id":"Digital","label":"现教中心","width":11.6,"depth":6.9,"floors":5,"door":[0,0.31,-3.45],"approach":[0,0,-5.35],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.68],"signWidth":3.68,"features":["弧形机房","书页挑檐","通高窄窗"],"angle":73,"object":"听力磁带","note":"戴上耳机，窗外的下课铃也录进了练习里。"},
+  {"id":"Humanities","label":"文科实验楼","width":12.6,"depth":6.6,"floors":5,"door":[0,0.31,-3.3],"approach":[0,0,-5.2],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.53],"signWidth":3.68,"features":["连续窗带","东端折板","跨间露廊"],"angle":72,"object":"印刷飞轮","note":"第一次试印，整张纸只印清了一颗星。"},
+  {"id":"Conference","label":"国际会议中心","width":10.6,"depth":6.6,"floors":2,"door":[0,0.31,-3.3],"approach":[0,0,-5.2],"visit":[0,0.31,-0.45],"sign":[0,2.91,-3.53],"signWidth":3.68,"features":["弧形报告厅","扇面台阶","落客雨棚"],"angle":77,"object":"放映片盘","note":"报告结束以后，最后一张幻灯还亮了好一会儿。"}
+]

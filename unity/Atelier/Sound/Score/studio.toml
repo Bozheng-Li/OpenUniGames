@@ -1,0 +1,33 @@
+[recording]
+rate = 44100
+tuning = 440.0
+seed = 36172
+peak_ceiling_dbtp = -3.8
+song_lufs = -20.5
+night_lufs = -21.7
+title_lufs = -20.0
+finale_lufs = -19.6
+stamp_lufs = -18.9
+high_pass = 34
+low_pass = 13700
+room_seconds = 2.73
+max_seam_factor = 0.30
+min_stereo_correlation = 0.20
+max_music_imbalance_db = 1.25
+max_stamp_imbalance_db = 2.5
+max_dc = 0.0001
+max_single_tail_dbfs = -66
+loudness_tolerance = 0.3
+test_vorbis = true
+vorbis_quality = 5
+
+[delivery]
+format = "pcm_s16le"
+music_gain = 0.28
+reading_gain = 0.15
+pause_gain = 0.072
+ending_gain = 0.34
+stamp_gain = 0.42
+crossfade = 1.9
+ending_crossfade = 0.48
+stamp_duck_db = -1.8

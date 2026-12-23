@@ -1,0 +1,107 @@
+{
+  "Activities": [
+    "FacetedAuditorium"
+  ],
+  "Assembly": [
+    "Crown",
+    "FlaredWings",
+    "Gallery",
+    "MullionEast",
+    "ServiceCasements",
+    "Shoulder-1",
+    "Shoulder1",
+    "SpringCourt",
+    "WestCrossing"
+  ],
+  "Bindings": [
+    "Leaf10_0",
+    "Leaf10_1",
+    "Leaf10_2",
+    "Leaf10_3",
+    "Leaf2_1",
+    "Leaf2_2"
+  ],
+  "Conference": [
+    "BalconyRibbon",
+    "FoldedThresholds",
+    "Foyer",
+    "LayeredPlinth"
+  ],
+  "Digital": [
+    "BroadcastRibbon01",
+    "BroadcastRibbon02",
+    "BroadcastRibbon03",
+    "BroadcastRibbon04",
+    "ListeningLab",
+    "WiredLobby"
+  ],
+  "Economy": [
+    "Fan2",
+    "Fan3",
+    "Fan4",
+    "Fan5",
+    "FanFoyer"
+  ],
+  "FieldHouse": [
+    "ArenaEastEntry",
+    "ArenaFluting",
+    "PracticeFluting"
+  ],
+  "FieldTwo": [
+    "Bank",
+    "OvalInlay"
+  ],
+  "FlightGate": [
+    "EastWing",
+    "WestWing"
+  ],
+  "Humanities": [
+    "TypesetterGallery01",
+    "TypesetterGallery02",
+    "TypesetterGallery03",
+    "TypesetterGallery04"
+  ],
+  "Jinsha": [
+    "Exhibit"
+  ],
+  "Library": [
+    "FrontDoors",
+    "SchoolName"
+  ],
+  "PigeonCourt": [
+    "Bike0",
+    "Bike1",
+    "Bike2",
+    "Bulletin",
+    "RunnerPost"
+  ],
+  "QiantangEast": [
+    "NumberedPorches"
+  ],
+  "TeachingA": [
+    "ObliqueLink",
+    "QuarterCircleSeminar",
+    "RiverPilotis"
+  ],
+  "TeachingD": [
+    "CivicAnnex01",
+    "RoundTable"
+  ],
+  "TeachingE": [
+    "CopperDrum01",
+    "FellowsWing01",
+    "FellowsWing02",
+    "FellowsWing03",
+    "FellowsWing04"
+  ],
+  "TeachingF": [
+    "Chambers",
+    "LayeredPlinth"
+  ],
+  "Xingyun": [
+    "CurvedDiningLantern"
+  ],
+  "YupingCourt": [
+    "NumberedPorches"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "StampSpring",
+  "grid": 2,
+  "bars": 1,
+  "seconds": 2.0,
+  "seed": 103,
+  "loop": false,
+  "target": -18.9,
+  "tail": 0.184,
+  "onset": 0.0,
+  "swing": 0.0,
+  "breathe": 0,
+  "frames": 96314,
+  "events": 12,
+  "barStarts": [
+    0.0,
+    2.0
+  ],
+  "sections": [
+    {
+      "bar": 1,
+      "name": "Seal and reply",
+      "at": 0.0
+    }
+  ],
+  "offsetSamples": 0,
+  "trimDb": -2.0,
+  "lufs": -18.9,
+  "lra": 0.0,
+  "dbtp": -8.3
+}

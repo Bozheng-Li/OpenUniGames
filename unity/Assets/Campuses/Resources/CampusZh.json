@@ -1,0 +1,288 @@
+{
+  "signs": [
+    {
+      "name": "LessonAssembly",
+      "text": "纸上工坊"
+    },
+    {
+      "name": "LessonCourtyard",
+      "text": "建筑速写"
+    },
+    {
+      "name": "LessonInternational",
+      "text": "沿路问好"
+    },
+    {
+      "name": "LessonOffice",
+      "text": "山水校园"
+    },
+    {
+      "name": "LessonPublic",
+      "text": "信号与计算"
+    },
+    {
+      "name": "LessonLaw",
+      "text": "权衡与公正"
+    },
+    {
+      "name": "LessonManagement",
+      "text": "经营与决策"
+    },
+    {
+      "name": "LessonLanguage",
+      "text": "课间会话"
+    },
+    {
+      "name": "SeminarAssembly",
+      "text": "自习室"
+    },
+    {
+      "name": "SeminarInternational",
+      "text": "国教中心"
+    },
+    {
+      "name": "SeminarOffice",
+      "text": "综合楼"
+    },
+    {
+      "name": "SeminarPublic",
+      "text": "公教楼"
+    },
+    {
+      "name": "SeminarLaw",
+      "text": "经法楼"
+    },
+    {
+      "name": "SeminarManagement",
+      "text": "管理楼"
+    },
+    {
+      "name": "SeminarLanguage",
+      "text": "外语楼"
+    },
+    {
+      "name": "OldPark",
+      "text": "蓝花园"
+    },
+    {
+      "name": "BusinessYard",
+      "text": "中区创业园"
+    },
+    {
+      "name": "SpringHall",
+      "text": "溪边书院"
+    },
+    {
+      "name": "MountainHall",
+      "text": "山间书院"
+    },
+    {
+      "name": "AtKeming",
+      "text": "青叶湖"
+    },
+    {
+      "name": "Trade",
+      "text": "小小货郎担"
+    },
+    {
+      "name": "Sail",
+      "text": "商船纸景"
+    },
+    {
+      "name": "MuseumYear",
+      "text": "纸艺展 · 风与帆"
+    },
+    {
+      "name": "OldLibrary",
+      "text": "书目索引"
+    },
+    {
+      "name": "LibraryWalk",
+      "text": "图书馆  ·  阅览区"
+    },
+    {
+      "name": "BoardWestGym",
+      "text": "篮球馆"
+    },
+    {
+      "name": "BoardCulture",
+      "text": "文体中心"
+    },
+    {
+      "name": "BoardGym",
+      "text": "体育馆"
+    },
+    {
+      "name": "HallHouse3",
+      "text": "山间书院  ·  三舍"
+    },
+    {
+      "name": "HallHouse5",
+      "text": "溪边书院  ·  五舍"
+    },
+    {
+      "name": "HallHouse7",
+      "text": "溪边书院  ·  七舍"
+    },
+    {
+      "name": "HallWangjiangHall",
+      "text": "河畔书院  ·  江畔别页"
+    },
+    {
+      "name": "StallWestCanteen0",
+      "text": "汤面"
+    },
+    {
+      "name": "StallWestCanteen1",
+      "text": "小炒"
+    },
+    {
+      "name": "StallWestCanteen2",
+      "text": "米饭"
+    },
+    {
+      "name": "StallEastFood0",
+      "text": "鲜汤"
+    },
+    {
+      "name": "StallEastFood1",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallEastFood2",
+      "text": "米饭"
+    },
+    {
+      "name": "StallEastFood3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallEastFood4",
+      "text": "面点"
+    },
+    {
+      "name": "StallNorthDining0",
+      "text": "鲜汤"
+    },
+    {
+      "name": "StallNorthDining1",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallNorthDining2",
+      "text": "米饭"
+    },
+    {
+      "name": "StallNorthDining3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallNorthDining4",
+      "text": "面点"
+    },
+    {
+      "name": "StallSouthDining0",
+      "text": "鲜汤"
+    },
+    {
+      "name": "StallSouthDining1",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallSouthDining2",
+      "text": "米饭"
+    },
+    {
+      "name": "StallSouthDining3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallSouthDining4",
+      "text": "面点"
+    },
+    {
+      "name": "WestAddress",
+      "text": "教工路校区西门"
+    },
+    {
+      "name": "WestCourt",
+      "text": "西区  ·  教工路校区"
+    },
+    {
+      "name": "WestMuseum",
+      "text": "教工路校区 · 西区"
+    }
+  ],
+  "heading": "高校服务",
+  "cover": "高校服务 · 选择地图",
+  "tab": "高校服务",
+  "names": [
+    "下沙校区",
+    "教工路校区",
+    "桐庐校区"
+  ],
+  "lines": [
+    "穿过南门，在湖边拾起四季纸片。",
+    "从西院沿天桥去看纸艺展。",
+    "沿溪穿过山谷宿舍和书院。"
+  ],
+  "footer": "每张地图单独保存进度，换图保留人物与装备。",
+  "returning": "返回",
+  "here": "在这里",
+  "choice": "选择纸景",
+  "trip": "走进教工路校区",
+  "button": "足迹  ·  {0}/{1}",
+  "map": "校园足迹",
+  "overview": "全校",
+  "north": "北",
+  "mark": "纸印",
+  "sealTab": "纸印簿    {0} / {1}",
+  "sealBook": "纸印簿",
+  "filled": "本册集齐",
+  "backMap": "回到地图",
+  "sealNumber": "第 {0:00} 枚",
+  "seek": "沿地图走到这里，收下纸印和一段小记。",
+  "seekInside": "纸印在室内，进门后找找看。",
+  "locate": "在地图上查看",
+  "sealKeys": "已收下的纸印可以重读",
+  "enter": "可入内",
+  "underpass": "林荫路 · 天桥下",
+  "goIn": "走进门厅",
+  "goOut": "走到门外",
+  "inside": "室内",
+  "outside": "门前",
+  "stamp": "收下纸印",
+  "reread": "再读一遍",
+  "found": "纸印已收好",
+  "read": "合上",
+  "controls": "",
+  "help": "",
+  "pauseTab": "暂停",
+  "pause": "夹好这一页",
+  "resume": "继续走",
+  "change": "高校服务",
+  "home": "保存并回到模式选择",
+  "error": "没有存好，请稍后再试",
+  "blocked": "这里放不下脚，换个落脚点吧",
+  "toward": "沿路前往 {0}",
+  "marking": "前往此处",
+  "nav": "步行前往",
+  "fly": "空中回访",
+  "unknown": "先步行到访，才能从空中回访",
+  "visited": "已到访",
+  "notYet": "未到访",
+  "legend": "入口    ·    藏青 可进室内    ·    朱红 纸印    ·    金色 当前位置",
+  "keys": "纸印簿里收着你沿路读过的小记。",
+  "cancel": "停下",
+  "mapSheet": "{0} / {1}",
+  "unfold": "靠近纸印阅读",
+  "collect": "收集纸印",
+  "silence": "校园声音",
+  "morning": "白天",
+  "night": "夜晚",
+  "recovered": "已从上一页找回足迹",
+  "volume": [
+    "关",
+    "开"
+  ]
+}

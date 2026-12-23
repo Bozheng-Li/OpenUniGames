@@ -1,0 +1,8 @@
+{
+  "avatar": 1.6, "depth": 0.08889, "storey": 2.5,
+  "door": 2.36, "doorWidth": 2.12, "step": 0.155, "tread": 0.30,
+  "lecture": 2.635, "landing": 5.89, "seminarAngle": 88, "innovationDeck": 6.42, "innovationPleat": 71.5,
+  "snowTread": 0.412, "snowOrigin": 0.21, "snowRise": [0.111, 0.222, 0.333, 0.444, 0.444, 0.444, 0.284, 0.126],
+  "chair": 0.47, "desk": 0.78, "rail": 1.02, "lamp": 3.85, "tree": 6.8,
+  "street": 4.8, "path": 2.44, "alley": 1.82, "bicycle": 1.74
+}

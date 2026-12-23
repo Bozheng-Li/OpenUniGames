@@ -1,0 +1,13 @@
+{
+  "walk": 2.62, "run": 5.45, "stroll": 1.22,
+  "maxStep": 0.06, "footfall": 0.78, "saveDelay": 4.0,
+  "notice": 2.4, "confirm": 5, "cursorPulse": 1.25,
+  "lookTime": 0.23, "focusTime": 0.135, "lensTime": 0.34,
+  "horizon": 1.32, "lead": 1.46, "aperture": 0.79,
+  "views": [
+    { "angle": 43, "height": 9.68, "behind": 9.85 },
+    { "angle": 44, "height": 17.5, "behind": 14.25 },
+    { "angle": 53, "height": 1.04, "behind": 4.2 }
+  ],
+  "interior": { "angle": 48, "height": 4.3, "behind": 4.7 }
+}

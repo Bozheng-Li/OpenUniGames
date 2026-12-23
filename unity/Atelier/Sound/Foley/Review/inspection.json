@@ -1,0 +1,1336 @@
+{
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "ffmpeg": "9.0.2"
+  },
+  "limits": {
+    "max_lufs_error": 0.3,
+    "max_variant_correlation": 0.72,
+    "max_seam_ratio": 0.24,
+    "max_dc": 1e-05,
+    "max_gait_spread_lu": 0.9,
+    "max_onset_ms": 17.0,
+    "max_tail_dbfs": -68.0
+  },
+  "gaitSpreadLu": 0.4,
+  "bandEdgesHz": [
+    0,
+    180,
+    500,
+    1800,
+    5800,
+    12001,
+    22050.0
+  ],
+  "energyQuantiles": [
+    0.05,
+    0.5,
+    0.95
+  ],
+  "clips": [
+    {
+      "id": "Paper1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.62,
+      "lufs": -22.6,
+      "dbtp": -5.1,
+      "samplePeakDbfs": -5.1602,
+      "rmsDbfs": -21.2237,
+      "crestDb": 16.0635,
+      "dc": 1.7869336706856168e-07,
+      "onsetMs": 5.85,
+      "endMs": 143.129,
+      "energyTimesMs": [
+        7.1,
+        16.53,
+        66.1
+      ],
+      "centroidHz": 723.82,
+      "bandFraction": [
+        0.25965,
+        0.39417,
+        0.233784,
+        0.105637,
+        0.006561,
+        0.000198
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Paper2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.43,
+      "lufs": -23.5,
+      "dbtp": -6.5,
+      "samplePeakDbfs": -6.549,
+      "rmsDbfs": -21.9427,
+      "crestDb": 15.3937,
+      "dc": 7.997997913343209e-08,
+      "onsetMs": 5.624,
+      "endMs": 137.914,
+      "energyTimesMs": [
+        8.93,
+        48.84,
+        94.49
+      ],
+      "centroidHz": 849.03,
+      "bandFraction": [
+        0.086246,
+        0.433851,
+        0.366983,
+        0.105868,
+        0.006806,
+        0.000245
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Paper3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.16,
+      "lufs": -22.2,
+      "dbtp": -4.8,
+      "samplePeakDbfs": -4.8323,
+      "rmsDbfs": -20.1095,
+      "crestDb": 15.2772,
+      "dc": -1.1728508118754803e-07,
+      "onsetMs": 3.515,
+      "endMs": 122.812,
+      "energyTimesMs": [
+        5.37,
+        17.01,
+        68.1
+      ],
+      "centroidHz": 817.58,
+      "bandFraction": [
+        0.080397,
+        0.452255,
+        0.341025,
+        0.118727,
+        0.007364,
+        0.000231
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Paper4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.39,
+      "lufs": -23.3,
+      "dbtp": -5.9,
+      "samplePeakDbfs": -5.9315,
+      "rmsDbfs": -23.1534,
+      "crestDb": 17.222,
+      "dc": 2.473421776819051e-07,
+      "onsetMs": 13.333,
+      "endMs": 185.601,
+      "energyTimesMs": [
+        15.96,
+        62.2,
+        152.0
+      ],
+      "centroidHz": 1057.66,
+      "bandFraction": [
+        0.18474,
+        0.220108,
+        0.415749,
+        0.171103,
+        0.007974,
+        0.000325
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Wood1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.78,
+      "lufs": -22.8,
+      "dbtp": -5.2,
+      "samplePeakDbfs": -5.1872,
+      "rmsDbfs": -21.1507,
+      "crestDb": 15.9635,
+      "dc": 2.278480807562909e-07,
+      "onsetMs": 5.873,
+      "endMs": 180.091,
+      "energyTimesMs": [
+        7.28,
+        18.46,
+        70.29
+      ],
+      "centroidHz": 308.95,
+      "bandFraction": [
+        0.456526,
+        0.435116,
+        0.093672,
+        0.014459,
+        0.000217,
+        1e-05
+      ],
+      "last5msPeakDbfs": -84.2884
+    },
+    {
+      "id": "Wood2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.59,
+      "lufs": -23.6,
+      "dbtp": -5.9,
+      "samplePeakDbfs": -5.9058,
+      "rmsDbfs": -22.0729,
+      "crestDb": 16.1671,
+      "dc": 2.0100023228735416e-07,
+      "onsetMs": 6.168,
+      "endMs": 192.449,
+      "energyTimesMs": [
+        8.41,
+        48.28,
+        98.91
+      ],
+      "centroidHz": 356.35,
+      "bandFraction": [
+        0.184834,
+        0.656855,
+        0.142328,
+        0.015554,
+        0.000415,
+        1.3e-05
+      ],
+      "last5msPeakDbfs": -80.7666
+    },
+    {
+      "id": "Wood3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.32,
+      "lufs": -22.3,
+      "dbtp": -5.0,
+      "samplePeakDbfs": -5.0112,
+      "rmsDbfs": -19.962,
+      "crestDb": 14.9508,
+      "dc": 3.459897582930926e-07,
+      "onsetMs": 3.016,
+      "endMs": 190.317,
+      "energyTimesMs": [
+        4.94,
+        24.15,
+        75.26
+      ],
+      "centroidHz": 276.8,
+      "bandFraction": [
+        0.562441,
+        0.345585,
+        0.080673,
+        0.011062,
+        0.00023,
+        7e-06
+      ],
+      "last5msPeakDbfs": -78.2678
+    },
+    {
+      "id": "Wood4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.55,
+      "lufs": -23.5,
+      "dbtp": -5.0,
+      "samplePeakDbfs": -5.0169,
+      "rmsDbfs": -22.638,
+      "crestDb": 17.6211,
+      "dc": 2.7531300161532833e-07,
+      "onsetMs": 13.197,
+      "endMs": 230.612,
+      "energyTimesMs": [
+        16.3,
+        65.8,
+        132.88
+      ],
+      "centroidHz": 339.8,
+      "bandFraction": [
+        0.269884,
+        0.597978,
+        0.108902,
+        0.022905,
+        0.000319,
+        1.1e-05
+      ],
+      "last5msPeakDbfs": -84.2884
+    },
+    {
+      "id": "Snow1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.89,
+      "lufs": -22.9,
+      "dbtp": -5.5,
+      "samplePeakDbfs": -5.4726,
+      "rmsDbfs": -22.0602,
+      "crestDb": 16.5876,
+      "dc": 9.649609127970006e-08,
+      "onsetMs": 6.054,
+      "endMs": 160.59,
+      "energyTimesMs": [
+        11.2,
+        29.46,
+        118.93
+      ],
+      "centroidHz": 649.49,
+      "bandFraction": [
+        0.321052,
+        0.298389,
+        0.303672,
+        0.073984,
+        0.002809,
+        9.4e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Snow2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.7,
+      "lufs": -23.7,
+      "dbtp": -8.9,
+      "samplePeakDbfs": -8.9899,
+      "rmsDbfs": -23.25,
+      "crestDb": 14.2601,
+      "dc": -7.883415703932262e-08,
+      "onsetMs": 6.916,
+      "endMs": 160.748,
+      "energyTimesMs": [
+        21.34,
+        64.2,
+        123.76
+      ],
+      "centroidHz": 997.56,
+      "bandFraction": [
+        0.051464,
+        0.338946,
+        0.464034,
+        0.140196,
+        0.005187,
+        0.000174
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Snow3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.43,
+      "lufs": -22.4,
+      "dbtp": -5.6,
+      "samplePeakDbfs": -5.6445,
+      "rmsDbfs": -21.2598,
+      "crestDb": 15.6153,
+      "dc": -7.828231614252001e-08,
+      "onsetMs": 5.125,
+      "endMs": 138.367,
+      "energyTimesMs": [
+        11.22,
+        33.7,
+        94.99
+      ],
+      "centroidHz": 793.28,
+      "bandFraction": [
+        0.193244,
+        0.373147,
+        0.308308,
+        0.120439,
+        0.004719,
+        0.000143
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Snow4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.66,
+      "lufs": -23.6,
+      "dbtp": -7.0,
+      "samplePeakDbfs": -6.9763,
+      "rmsDbfs": -23.6996,
+      "crestDb": 16.7234,
+      "dc": -4.996329097085789e-09,
+      "onsetMs": 13.946,
+      "endMs": 193.515,
+      "energyTimesMs": [
+        33.9,
+        76.3,
+        158.03
+      ],
+      "centroidHz": 908.7,
+      "bandFraction": [
+        0.183976,
+        0.226814,
+        0.458086,
+        0.126834,
+        0.004134,
+        0.000155
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Lawn1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.93,
+      "lufs": -23.0,
+      "dbtp": -5.9,
+      "samplePeakDbfs": -5.8974,
+      "rmsDbfs": -21.3874,
+      "crestDb": 15.49,
+      "dc": 7.097798963077817e-08,
+      "onsetMs": 5.374,
+      "endMs": 168.912,
+      "energyTimesMs": [
+        10.73,
+        19.95,
+        59.48
+      ],
+      "centroidHz": 446.93,
+      "bandFraction": [
+        0.410977,
+        0.435618,
+        0.102193,
+        0.046839,
+        0.004246,
+        0.000127
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Lawn2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.74,
+      "lufs": -23.7,
+      "dbtp": -5.0,
+      "samplePeakDbfs": -4.9759,
+      "rmsDbfs": -22.1726,
+      "crestDb": 17.1967,
+      "dc": -3.2036088730841905e-09,
+      "onsetMs": 6.463,
+      "endMs": 156.463,
+      "energyTimesMs": [
+        10.14,
+        46.53,
+        114.42
+      ],
+      "centroidHz": 634.52,
+      "bandFraction": [
+        0.241391,
+        0.48472,
+        0.186645,
+        0.080577,
+        0.006492,
+        0.000175
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Lawn3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.47,
+      "lufs": -22.5,
+      "dbtp": -5.1,
+      "samplePeakDbfs": -5.0861,
+      "rmsDbfs": -20.1474,
+      "crestDb": 15.0613,
+      "dc": 3.5672212887200465e-08,
+      "onsetMs": 3.855,
+      "endMs": 137.166,
+      "energyTimesMs": [
+        5.51,
+        23.42,
+        67.91
+      ],
+      "centroidHz": 492.9,
+      "bandFraction": [
+        0.362244,
+        0.408439,
+        0.18167,
+        0.042077,
+        0.005454,
+        0.000116
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Lawn4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.7,
+      "lufs": -23.7,
+      "dbtp": -4.8,
+      "samplePeakDbfs": -4.8138,
+      "rmsDbfs": -22.8618,
+      "crestDb": 18.048,
+      "dc": -5.302793766290182e-08,
+      "onsetMs": 13.379,
+      "endMs": 202.426,
+      "energyTimesMs": [
+        19.61,
+        61.77,
+        161.79
+      ],
+      "centroidHz": 602.52,
+      "bandFraction": [
+        0.376555,
+        0.383472,
+        0.153483,
+        0.079783,
+        0.006519,
+        0.000188
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Track1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.79,
+      "lufs": -22.8,
+      "dbtp": -4.8,
+      "samplePeakDbfs": -4.7664,
+      "rmsDbfs": -20.2524,
+      "crestDb": 15.4859,
+      "dc": 3.1272782554780333e-07,
+      "onsetMs": 5.873,
+      "endMs": 123.991,
+      "energyTimesMs": [
+        8.82,
+        15.96,
+        42.72
+      ],
+      "centroidHz": 240.39,
+      "bandFraction": [
+        0.710835,
+        0.216816,
+        0.062005,
+        0.010086,
+        0.00024,
+        1.8e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Track2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.6,
+      "lufs": -23.6,
+      "dbtp": -5.4,
+      "samplePeakDbfs": -5.354,
+      "rmsDbfs": -21.2101,
+      "crestDb": 15.8562,
+      "dc": -3.336981954276013e-07,
+      "onsetMs": 5.896,
+      "endMs": 137.506,
+      "energyTimesMs": [
+        9.89,
+        51.27,
+        93.51
+      ],
+      "centroidHz": 377.79,
+      "bandFraction": [
+        0.639586,
+        0.174309,
+        0.162024,
+        0.023667,
+        0.000385,
+        2.8e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Track3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.33,
+      "lufs": -22.3,
+      "dbtp": -4.8,
+      "samplePeakDbfs": -4.8055,
+      "rmsDbfs": -19.3919,
+      "crestDb": 14.5864,
+      "dc": 3.887589570063694e-08,
+      "onsetMs": 3.311,
+      "endMs": 109.184,
+      "energyTimesMs": [
+        6.17,
+        19.02,
+        52.31
+      ],
+      "centroidHz": 336.14,
+      "bandFraction": [
+        0.414547,
+        0.467071,
+        0.096565,
+        0.021261,
+        0.00052,
+        3.7e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Track4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.56,
+      "lufs": -23.6,
+      "dbtp": -5.1,
+      "samplePeakDbfs": -5.1205,
+      "rmsDbfs": -22.0682,
+      "crestDb": 16.9478,
+      "dc": -2.433665434641622e-07,
+      "onsetMs": 12.744,
+      "endMs": 171.973,
+      "energyTimesMs": [
+        16.3,
+        66.85,
+        136.03
+      ],
+      "centroidHz": 446.12,
+      "bandFraction": [
+        0.551078,
+        0.199898,
+        0.207985,
+        0.040397,
+        0.000604,
+        3.8e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Tile1",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.05,
+      "lufs": -23.1,
+      "dbtp": -5.0,
+      "samplePeakDbfs": -4.9825,
+      "rmsDbfs": -22.1282,
+      "crestDb": 17.1457,
+      "dc": 4.542101454430047e-08,
+      "onsetMs": 5.805,
+      "endMs": 156.757,
+      "energyTimesMs": [
+        7.3,
+        16.96,
+        49.41
+      ],
+      "centroidHz": 513.69,
+      "bandFraction": [
+        0.339368,
+        0.354872,
+        0.270127,
+        0.034731,
+        0.00086,
+        4.2e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Tile2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.86,
+      "lufs": -23.9,
+      "dbtp": -5.2,
+      "samplePeakDbfs": -5.1992,
+      "rmsDbfs": -22.6043,
+      "crestDb": 17.4051,
+      "dc": 0.0,
+      "onsetMs": 5.828,
+      "endMs": 158.685,
+      "energyTimesMs": [
+        8.71,
+        49.21,
+        83.51
+      ],
+      "centroidHz": 578.82,
+      "bandFraction": [
+        0.038816,
+        0.606248,
+        0.313637,
+        0.040569,
+        0.000697,
+        3.3e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Tile3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.59,
+      "lufs": -22.6,
+      "dbtp": -4.8,
+      "samplePeakDbfs": -4.7802,
+      "rmsDbfs": -21.057,
+      "crestDb": 16.2767,
+      "dc": -9.701465971707111e-09,
+      "onsetMs": 3.923,
+      "endMs": 133.311,
+      "energyTimesMs": [
+        5.42,
+        12.22,
+        44.01
+      ],
+      "centroidHz": 618.04,
+      "bandFraction": [
+        0.148345,
+        0.489646,
+        0.313633,
+        0.047785,
+        0.000557,
+        3.5e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Tile4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.82,
+      "lufs": -23.8,
+      "dbtp": -5.0,
+      "samplePeakDbfs": -4.9881,
+      "rmsDbfs": -23.205,
+      "crestDb": 18.2168,
+      "dc": 9.09238444508814e-08,
+      "onsetMs": 13.197,
+      "endMs": 184.286,
+      "energyTimesMs": [
+        15.49,
+        61.32,
+        94.94
+      ],
+      "centroidHz": 561.32,
+      "bandFraction": [
+        0.282903,
+        0.352822,
+        0.327018,
+        0.036499,
+        0.000738,
+        1.9e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Leaves1",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.86,
+      "lufs": -22.8,
+      "dbtp": -4.7,
+      "samplePeakDbfs": -4.7591,
+      "rmsDbfs": -23.2564,
+      "crestDb": 18.4973,
+      "dc": 1.042011510133952e-07,
+      "onsetMs": 4.286,
+      "endMs": 177.982,
+      "energyTimesMs": [
+        7.98,
+        22.83,
+        121.0
+      ],
+      "centroidHz": 1541.1,
+      "bandFraction": [
+        0.187175,
+        0.225478,
+        0.298249,
+        0.246849,
+        0.040761,
+        0.001488
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Leaves2",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.67,
+      "lufs": -23.7,
+      "dbtp": -7.6,
+      "samplePeakDbfs": -7.6433,
+      "rmsDbfs": -23.5461,
+      "crestDb": 15.9028,
+      "dc": -6.978104754192073e-08,
+      "onsetMs": 4.989,
+      "endMs": 158.662,
+      "energyTimesMs": [
+        9.93,
+        46.6,
+        99.46
+      ],
+      "centroidHz": 1267.69,
+      "bandFraction": [
+        0.206571,
+        0.271174,
+        0.298318,
+        0.200905,
+        0.022244,
+        0.000788
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Leaves3",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.4,
+      "lufs": -22.4,
+      "dbtp": -5.2,
+      "samplePeakDbfs": -5.2007,
+      "rmsDbfs": -21.5451,
+      "crestDb": 16.3444,
+      "dc": 3.101048156888437e-07,
+      "onsetMs": 2.29,
+      "endMs": 120.975,
+      "energyTimesMs": [
+        5.78,
+        14.85,
+        74.56
+      ],
+      "centroidHz": 1113.39,
+      "bandFraction": [
+        0.135653,
+        0.442209,
+        0.22508,
+        0.174704,
+        0.021628,
+        0.000725
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Leaves4",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.63,
+      "lufs": -23.6,
+      "dbtp": -7.7,
+      "samplePeakDbfs": -7.6696,
+      "rmsDbfs": -24.3037,
+      "crestDb": 16.6341,
+      "dc": 6.99225539721103e-08,
+      "onsetMs": 11.383,
+      "endMs": 217.007,
+      "energyTimesMs": [
+        20.57,
+        67.01,
+        156.71
+      ],
+      "centroidHz": 1326.85,
+      "bandFraction": [
+        0.239119,
+        0.226863,
+        0.283081,
+        0.221478,
+        0.028341,
+        0.001118
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Jump",
+      "fullScaleCodes": 0,
+      "targetLufs": -21.9,
+      "lufs": -21.9,
+      "dbtp": -5.2,
+      "samplePeakDbfs": -5.1997,
+      "rmsDbfs": -20.1479,
+      "crestDb": 14.9482,
+      "dc": 2.1470316897120902e-08,
+      "onsetMs": 4.717,
+      "endMs": 351.565,
+      "energyTimesMs": [
+        21.27,
+        106.37,
+        203.54
+      ],
+      "centroidHz": 677.19,
+      "bandFraction": [
+        0.121415,
+        0.450273,
+        0.36139,
+        0.064854,
+        0.002006,
+        6.1e-05
+      ],
+      "last5msPeakDbfs": -78.2678
+    },
+    {
+      "id": "Land",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.0,
+      "lufs": -22.0,
+      "dbtp": -5.1,
+      "samplePeakDbfs": -5.1367,
+      "rmsDbfs": -19.9111,
+      "crestDb": 14.7744,
+      "dc": -1.0053558927689013e-07,
+      "onsetMs": 5.397,
+      "endMs": 317.528,
+      "energyTimesMs": [
+        14.58,
+        41.54,
+        143.63
+      ],
+      "centroidHz": 409.09,
+      "bandFraction": [
+        0.494594,
+        0.327942,
+        0.133916,
+        0.041642,
+        0.001855,
+        5.1e-05
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Ruffle",
+      "fullScaleCodes": 0,
+      "targetLufs": -22.2,
+      "lufs": -22.2,
+      "dbtp": -5.7,
+      "samplePeakDbfs": -5.7966,
+      "rmsDbfs": -22.8499,
+      "crestDb": 17.0533,
+      "dc": 1.2293482189266454e-07,
+      "onsetMs": 9.819,
+      "endMs": 656.009,
+      "energyTimesMs": [
+        61.63,
+        248.8,
+        487.05
+      ],
+      "centroidHz": 1532.68,
+      "bandFraction": [
+        0.013959,
+        0.212116,
+        0.466765,
+        0.292612,
+        0.014093,
+        0.000455
+      ],
+      "last5msPeakDbfs": -90.309
+    },
+    {
+      "id": "Roll",
+      "fullScaleCodes": 0,
+      "targetLufs": -23.8,
+      "lufs": -23.8,
+      "dbtp": -7.7,
+      "samplePeakDbfs": -7.7088,
+      "rmsDbfs": -23.6416,
+      "crestDb": 15.9329,
+      "dc": 5.5360685941043087e-08,
+      "onsetMs": 0.045,
+      "endMs": 1599.932,
+      "energyTimesMs": [
+        55.17,
+        710.57,
+        1457.46
+      ],
+      "centroidHz": 705.69,
+      "bandFraction": [
+        0.230017,
+        0.390878,
+        0.277728,
+        0.098053,
+        0.003214,
+        0.000111
+      ],
+      "join": {
+        "stepDbfs": -60.767,
+        "firstOverP999": 0.01575,
+        "secondOverP999": 0.12732,
+        "rmsDelta40msDb": 2.3053
+      }
+    }
+  ],
+  "materials": [
+    {
+      "material": "Paper",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.28826,
+          "lagMs": -39.5
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.29039,
+          "lagMs": 1.86
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.28988,
+          "lagMs": -52.79
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.25572,
+          "lagMs": 38.89
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.18881,
+          "lagMs": -13.58
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.15141,
+          "lagMs": -37.78
+        }
+      ],
+      "mixedGait": {
+        "lufs": -22.9,
+        "dbtp": -4.8
+      }
+    },
+    {
+      "material": "Wood",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.21655,
+          "lagMs": -42.04
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.34465,
+          "lagMs": -5.15
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.32033,
+          "lagMs": -46.53
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.25657,
+          "lagMs": 36.89
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.41199,
+          "lagMs": -18.07
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.26269,
+          "lagMs": -56.73
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.0,
+        "dbtp": -5.0
+      }
+    },
+    {
+      "material": "Snow",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.14841,
+          "lagMs": -37.73
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.38642,
+          "lagMs": -1.45
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.28672,
+          "lagMs": -56.44
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.23881,
+          "lagMs": 34.35
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.14247,
+          "lagMs": -20.41
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.24972,
+          "lagMs": -56.76
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.2,
+        "dbtp": -5.5
+      }
+    },
+    {
+      "material": "Lawn",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.42697,
+          "lagMs": -28.21
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.3648,
+          "lagMs": -6.78
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.38811,
+          "lagMs": -43.88
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.30209,
+          "lagMs": 21.02
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.46192,
+          "lagMs": -15.69
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.35896,
+          "lagMs": -34.1
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.2,
+        "dbtp": -4.8
+      }
+    },
+    {
+      "material": "Track",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.50922,
+          "lagMs": -39.64
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.62144,
+          "lagMs": 2.36
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.52922,
+          "lagMs": -54.54
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.37797,
+          "lagMs": 30.77
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.3341,
+          "lagMs": -20.5
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.39445,
+          "lagMs": -41.75
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.1,
+        "dbtp": -4.8
+      }
+    },
+    {
+      "material": "Tile",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.41251,
+          "lagMs": -38.32
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.37427,
+          "lagMs": 3.15
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.45094,
+          "lagMs": -49.93
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.44404,
+          "lagMs": 36.71
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.30669,
+          "lagMs": -23.33
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.35757,
+          "lagMs": -50.48
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.3,
+        "dbtp": -4.8
+      }
+    },
+    {
+      "material": "Leaves",
+      "pairs": [
+        {
+          "takes": [
+            1,
+            2
+          ],
+          "maxAbsoluteCorrelation": 0.24206,
+          "lagMs": -34.24
+        },
+        {
+          "takes": [
+            1,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.31275,
+          "lagMs": 0.66
+        },
+        {
+          "takes": [
+            1,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.21842,
+          "lagMs": -53.81
+        },
+        {
+          "takes": [
+            2,
+            3
+          ],
+          "maxAbsoluteCorrelation": 0.29401,
+          "lagMs": 40.93
+        },
+        {
+          "takes": [
+            2,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.28984,
+          "lagMs": -15.46
+        },
+        {
+          "takes": [
+            3,
+            4
+          ],
+          "maxAbsoluteCorrelation": 0.25207,
+          "lagMs": -46.01
+        }
+      ],
+      "mixedGait": {
+        "lufs": -23.1,
+        "dbtp": -4.7
+      }
+    }
+  ]
+}

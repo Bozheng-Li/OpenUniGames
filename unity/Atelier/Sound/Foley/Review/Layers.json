@@ -1,0 +1,277 @@
+{
+  "monitorDb": 0.0,
+  "events": [
+    {
+      "id": "Paper4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 0.08
+    },
+    {
+      "id": "Paper4",
+      "role": "Body",
+      "parts": [
+        "Cellulose",
+        "UnderSheets"
+      ],
+      "start": 0.44701
+    },
+    {
+      "id": "Paper4",
+      "role": "Edges",
+      "parts": [
+        "Fibres",
+        "Reflections"
+      ],
+      "start": 0.81401
+    },
+    {
+      "id": "Paper4",
+      "role": "Composite",
+      "parts": [
+        "Cellulose",
+        "Fibres",
+        "FoldedPaw",
+        "Paw",
+        "Reflections",
+        "UnderSheets"
+      ],
+      "start": 1.18102
+    },
+    {
+      "id": "Wood4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 1.81803
+    },
+    {
+      "id": "Wood4",
+      "role": "Body",
+      "parts": [
+        "Bearer",
+        "Plank"
+      ],
+      "start": 2.18503
+    },
+    {
+      "id": "Wood4",
+      "role": "Edges",
+      "parts": [
+        "Reflections",
+        "WoodGrain"
+      ],
+      "start": 2.55204
+    },
+    {
+      "id": "Wood4",
+      "role": "Composite",
+      "parts": [
+        "Bearer",
+        "FoldedPaw",
+        "Paw",
+        "Plank",
+        "Reflections",
+        "WoodGrain"
+      ],
+      "start": 2.91905
+    },
+    {
+      "id": "Snow4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 3.55605
+    },
+    {
+      "id": "Snow4",
+      "role": "Body",
+      "parts": [
+        "PackedSnow"
+      ],
+      "start": 3.92306
+    },
+    {
+      "id": "Snow4",
+      "role": "Edges",
+      "parts": [
+        "Crystals",
+        "SnowCrust"
+      ],
+      "start": 4.29007
+    },
+    {
+      "id": "Snow4",
+      "role": "Composite",
+      "parts": [
+        "Crystals",
+        "FoldedPaw",
+        "PackedSnow",
+        "Paw",
+        "SnowCrust"
+      ],
+      "start": 4.65707
+    },
+    {
+      "id": "Lawn4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 5.29408
+    },
+    {
+      "id": "Lawn4",
+      "role": "Body",
+      "parts": [
+        "Earth"
+      ],
+      "start": 5.66109
+    },
+    {
+      "id": "Lawn4",
+      "role": "Edges",
+      "parts": [
+        "BentStems",
+        "Blades"
+      ],
+      "start": 6.0281
+    },
+    {
+      "id": "Lawn4",
+      "role": "Composite",
+      "parts": [
+        "BentStems",
+        "Blades",
+        "Earth",
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 6.3951
+    },
+    {
+      "id": "Track4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 7.03211
+    },
+    {
+      "id": "Track4",
+      "role": "Body",
+      "parts": [
+        "Rubber"
+      ],
+      "start": 7.39912
+    },
+    {
+      "id": "Track4",
+      "role": "Edges",
+      "parts": [
+        "Reflections",
+        "Shear"
+      ],
+      "start": 7.76612
+    },
+    {
+      "id": "Track4",
+      "role": "Composite",
+      "parts": [
+        "FoldedPaw",
+        "Paw",
+        "Reflections",
+        "Rubber",
+        "Shear"
+      ],
+      "start": 8.13313
+    },
+    {
+      "id": "Tile4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 8.77014
+    },
+    {
+      "id": "Tile4",
+      "role": "Body",
+      "parts": [
+        "Glaze"
+      ],
+      "start": 9.13714
+    },
+    {
+      "id": "Tile4",
+      "role": "Edges",
+      "parts": [
+        "Corridor",
+        "Reflections"
+      ],
+      "start": 9.50415
+    },
+    {
+      "id": "Tile4",
+      "role": "Composite",
+      "parts": [
+        "Corridor",
+        "FoldedPaw",
+        "Glaze",
+        "Paw",
+        "Reflections"
+      ],
+      "start": 9.87116
+    },
+    {
+      "id": "Leaves4",
+      "role": "Pad",
+      "parts": [
+        "FoldedPaw",
+        "Paw"
+      ],
+      "start": 10.50816
+    },
+    {
+      "id": "Leaves4",
+      "role": "Body",
+      "parts": [
+        "LeafLitter"
+      ],
+      "start": 10.87517
+    },
+    {
+      "id": "Leaves4",
+      "role": "Edges",
+      "parts": [
+        "DryFans",
+        "Veins"
+      ],
+      "start": 11.24218
+    },
+    {
+      "id": "Leaves4",
+      "role": "Composite",
+      "parts": [
+        "DryFans",
+        "FoldedPaw",
+        "LeafLitter",
+        "Paw",
+        "Veins"
+      ],
+      "start": 11.60918
+    }
+  ],
+  "lufs": -28.2,
+  "dbtp": -4.4
+}

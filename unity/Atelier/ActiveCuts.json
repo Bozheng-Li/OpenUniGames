@@ -1,0 +1,32 @@
+{
+  "cuts": [
+    {
+      "prefab": "Library",
+      "master": "ReadingHall"
+    },
+    {
+      "prefab": "TeachingB",
+      "master": "SeminarBlock"
+    },
+    {
+      "prefab": "Assembly",
+      "master": "Crescent"
+    },
+    {
+      "prefab": "FieldHouse",
+      "master": "TwinHalls"
+    },
+    {
+      "prefab": "Jinsha",
+      "master": "JinshaNine"
+    },
+    {
+      "prefab": "Qianjiang",
+      "master": "QianjiangPair"
+    },
+    {
+      "prefab": "Clinic",
+      "master": "ClinicLift"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "Activities": [
+    "ConcertFoyer",
+    "OverlookAndLantern"
+  ],
+  "Assembly": [
+    "AtriumSoffit",
+    "Crown",
+    "MullionEastCrown",
+    "RoofPanel",
+    "Shoulder-1",
+    "Shoulder1",
+    "SkyOffice"
+  ],
+  "Bindings": [
+    "Bindery0",
+    "Bindery2",
+    "Leaf2_0",
+    "Sights0",
+    "Sights1",
+    "Sights10",
+    "Sights2",
+    "Sights3",
+    "Sights4",
+    "Sights5",
+    "Sights6",
+    "Sights7",
+    "Sights8",
+    "Sights9",
+    "Trestle0",
+    "Trestle1",
+    "Trestle10",
+    "Trestle2",
+    "Trestle3",
+    "Trestle4",
+    "Trestle5",
+    "Trestle6",
+    "Trestle7",
+    "Trestle8",
+    "Trestle9"
+  ],
+  "Clinic": [
+    "DispensaryTerrace",
+    "RoofGardenAndWells"
+  ],
+  "Computing": [
+    "GroundGlass"
+  ],
+  "Design": [
+    "GroundGlass",
+    "NorthLights"
+  ],
+  "Digital": [
+    "LibraryReturn"
+  ],
+  "Economy": [
+    "Fan2",
+    "FanFoyer"
+  ],
+  "Electronics": [
+    "CircuitLab",
+    "CircuitLabTop"
+  ],
+  "Environment": [
+    "GroundGlass",
+    "ReturningGreenWingTop",
+    "WindLaboratory",
+    "WindLaboratoryTop"
+  ],
+  "FieldHouse": [
+    "ArenaPetals",
+    "Net-1",
+    "Net1",
+    "PracticeOuter",
+    "PracticePetals"
+  ],
+  "FieldTwo": [
+    "OvalInlay"
+  ],
+  "Food": [
+    "EastFoodLaboratories",
+    "EastFoodLaboratoriesTop",
+    "GroundGlass",
+    "WesternKitchenTop"
+  ],
+  "ForeignLanguages": [
+    "InterpretersGallery",
+    "InterpretersGalleryTop"
+  ],
+  "GinkgoWalk": [
+    "NovemberLight0",
+    "NovemberLight1",
+    "NovemberLight2",
+    "NovemberLight3"
+  ],
+  "Grounds": [
+    "CampusGuide",
+    "Finger0_-1",
+    "Finger0_1",
+    "Finger10_-1",
+    "Finger10_1",
+    "Finger1_-1",
+    "Finger1_1",
+    "Finger2_-1",
+    "Finger2_1",
+    "Finger3_-1",
+    "Finger3_1",
+    "Finger4_-1",
+    "Finger4_1",
+    "Finger5_-1",
+    "Finger5_1",
+    "Finger6_-1",
+    "Finger6_1",
+    "Finger7_-1",
+    "Finger7_1",
+    "Finger8_-1",
+    "Finger8_1",
+    "Finger9_-1",
+    "Finger9_1",
+    "Way0_0",
+    "Way0_1",
+    "Way10_0",
+    "Way10_1",
+    "Way1_0",
+    "Way1_1",
+    "Way2_0",
+    "Way2_1",
+    "Way3_0",
+    "Way3_1",
+    "Way4_0",
+    "Way4_1",
+    "Way5_0",
+    "Way5_1",
+    "Way6_0",
+    "Way6_1",
+    "Way7_0",
+    "Way7_1",
+    "Way8_0",
+    "Way9_0",
+    "Way9_1"
+  ],
+  "Humanities": [
+    "StudioColonnade"
+  ],
+  "Innovation": [
+    "Corner0_-1_2",
+    "Corner0_1_2",
+    "Corner1_-1_2",
+    "Corner1_1_2",
+    "Corner2_-1_2",
+    "Corner2_1_2",
+    "HighBridge",
+    "Lab",
+    "StonePaper"
+  ],
+  "International": [
+    "CourtSpandrelsTop"
+  ],
+  "JinshaCourt": [
+    "NumberedPorches"
+  ],
+  "Library": [
+    "RoofLights"
+  ],
+  "Oriental": [
+    "ReadingCourt"
+  ],
+  "PigeonCourt": [
+    "Dovecote0",
+    "Dovecote1",
+    "ScoreLines"
+  ],
+  "Qianjiang": [
+    "Wing29",
+    "Wing30"
+  ],
+  "Qingfeng": [
+    "SunTerrace"
+  ],
+  "Quay": [
+    "BackRange"
+  ],
+  "SunField": [
+    "Compass0",
+    "Compass1",
+    "Compass2",
+    "Disc0_1",
+    "Disc0_7",
+    "Disc1_0",
+    "Disc1_6",
+    "Disc2_3",
+    "Disc2_5"
+  ],
+  "Swimming": [
+    "InsideStair",
+    "Lockers3",
+    "Lockers4",
+    "Lockers6",
+    "Lockers7"
+  ],
+  "TeachingA": [
+    "DeltaLantern",
+    "RiverClass01",
+    "RiverClass02",
+    "RiverClass03",
+    "RiverClass04",
+    "RiverClass05",
+    "RiverPilotis"
+  ],
+  "TeachingB": [
+    "RoofNotebooks"
+  ],
+  "TeachingC": [
+    "CappedReturns",
+    "ReturnSupports"
+  ],
+  "TeachingD": [
+    "CouncilRoof",
+    "PavilionFlashing",
+    "PublicArcade01",
+    "PublicArcade02",
+    "PublicArcade03",
+    "PublicArcade04",
+    "PublicArcade05",
+    "RiparianSupports"
+  ],
+  "TeachingE": [
+    "LowParapet"
+  ],
+  "TeachingF": [
+    "WestSkylight"
+  ],
+  "Xingyun": [
+    "CornerLoggia"
+  ]
+}

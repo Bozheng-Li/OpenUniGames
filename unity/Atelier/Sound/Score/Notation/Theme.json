@@ -1,0 +1,43 @@
+{
+  "name": "Theme",
+  "grid": 8,
+  "bars": 8,
+  "seconds": 24.0,
+  "seed": 701,
+  "loop": true,
+  "target": -20.0,
+  "tail": 0.0,
+  "onset": 0.0,
+  "swing": 0.0,
+  "breathe": 0.021,
+  "frames": 1058400,
+  "events": 131,
+  "barStarts": [
+    0.0,
+    3.017666,
+    6.005027,
+    9.020266,
+    12.147695,
+    15.039454,
+    17.900727,
+    20.843623,
+    24.0
+  ],
+  "sections": [
+    {
+      "bar": 1,
+      "name": "A crease on the cover",
+      "at": 0.0
+    },
+    {
+      "bar": 5,
+      "name": "Two paws, one letter",
+      "at": 12.147695
+    }
+  ],
+  "offsetSamples": 6,
+  "trimDb": -4.2,
+  "lufs": -20.0,
+  "lra": 1.4,
+  "dbtp": -8.1
+}
