@@ -31,6 +31,8 @@
 
 ### 试玩网页版
 
+在线试玩：<https://sangcodex.github.io/OpenUniGames/>（由 `web` 分支通过 GitHub Pages 发布）。
+
 `web/` 是纯静态网站，不需要后端、密钥或特殊响应头。
 
 ```bash

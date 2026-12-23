@@ -31,6 +31,8 @@ This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://githu
 
 ### Run the web build
 
+Play in the browser: <https://sangcodex.github.io/OpenUniGames/> (published from the `web` branch with GitHub Pages).
+
 `web/` is a static site with no backend, API key, or special headers.
 
 ```bash
