@@ -78,24 +78,21 @@ Zhejiang Gongshang University is the first university model. Other schools can f
 
 The full source is open so the game can be shared, played, and kept alive.
 
-Students, clubs, and developers in China and overseas are welcome to claim a university, keep a maintenance branch, and submit a campus sheet. Each campus can live on its own branch. The main branch keeps the playable stable build. Campus maintainers edit places, signs, seals, and notes, then promote a verified pack.
+Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Create a branch for your university in your fork (for example `campus/your-university`), keep your campus sheet and edits there, and send a pull request to `main` when it is ready. The `main` branch keeps the playable stable build.
 
-- The main branch maintains the default paper campus and stable play
-- `maps/xiasha` maintains Xiasha
-- `maps/grove` maintains Jiaogong Road
-- `maps/valley` maintains Tonglu
-- `maps/ocean` is reserved for an overseas campus
+- `main` maintains the default paper campus and stable play
+- Each university or campus maintainer keeps their own branch for their own school; no branch names are reserved in advance
 
 ### Send a pull request
 
-Pull requests are welcome, and opening one is the easiest way to try contributing. Pick a branch, make a change, and send a PR:
+Pull requests are welcome, and opening one is the easiest way to try contributing. Create a branch, make a change, and send a PR:
 
 1. Fork this repository and clone your fork.
-2. Check out the branch you want to help with: `main` for shared fixes, or `maps/xiasha`, `maps/grove`, `maps/valley`, `maps/ocean` for campus work. You can also create your own branch from it.
+2. Create your own branch for your work, for example `campus/your-university` for a campus or `fix/topic` for a bug fix. Any branch name works.
 3. Edit places, signs, seals, notes, docs, or code, and test the change locally with the web build or the Unity project.
-4. Push your branch to your fork and open a pull request against the matching branch here.
+4. Push your branch to your fork and open a pull request against `main` here.
 
-New campuses, bug fixes, documentation, and translations are all welcome. You can also open a PR against a campus branch first just to try the workflow.
+New campuses, bug fixes, documentation, and translations are all welcome. You can also open a small PR first just to try the workflow.
 
 The prompts used to make this game will be published later, so other teams can follow the same path and fold their own campus into the game.
 
