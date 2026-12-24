@@ -129,7 +129,7 @@
     {"x": 51, "z": 0, "width": 28, "depth": 4.5, "angle": 90}
   ],
   "sites": [
-    {"id": "SouthGate", "title": "南门", "zone": 0, "x": 0, "z": -116, "w": 30, "d": 5, "angle": 0, "floors": 0, "form": "gate", "front": [0, -119.5], "note": "行李箱的轮子在红砖柱下停了一拍。把录取信上的折痕抚平，正好是一条向北的路。", "caption": "华南理工大学"},
+    {"id": "SouthGate", "title": "南门", "zone": 0, "x": 0, "z": -116, "w": 30, "d": 5, "angle": 0, "floors": 0, "form": "gate", "front": [0, -119.5], "note": "行李箱的轮子在红砖三拱门楼前停了一拍。把录取信上的折痕抚平，正好是一条向北的路。", "caption": "华南理工大学广州国际校区"},
     {"id": "Plaza", "title": "南门广场", "zone": 0, "x": 0, "z": -99, "w": 26, "d": 17, "angle": 0, "floors": 0, "form": "yard", "front": [5, -101]},
     {"id": "Spine", "title": "中轴草坪", "zone": 0, "x": 0, "z": -74, "w": 21, "d": 21, "angle": 0, "floors": 0, "form": "green", "front": [0, -74]},
     {"id": "Stacks", "title": "E3 · 广州国际校区图书馆", "zone": 0, "x": 0, "z": -42, "w": 30, "d": 20, "angle": 0, "floors": 5, "form": "library", "front": [0, -53.88], "room": "stacks", "note": "从书架间往外看，窗框把湖面裁成一张张蓝色借书卡。最薄的那张，夹在你还没读完的那一页。", "caption": "E3 图书馆"},

@@ -9,18 +9,19 @@ from campus_seals import _Die
 
 class ScutDie(_Die):
     def _piers(self):
-        for side in (-1, 1):
-            for offset in (18, 32):
-                x = 64 + side*offset
-                self.bar(x-5, 44, x+5, 84)
-                self.bar(x-6, 40, x+6, 43)
-                for y in (47, 51, 55):
-                    self.bar(x-5, y, x+5, y+1, 0)
-            self.line(64+25*side, 62, 64+25*side, 82, w=2)
-            self.line(64+18*side, 63, 64+32*side, 63)
-            self.line(64+8*side, 74, 64+17*side, 92, w=2)
-        self.line(28, 84, 100, 84)
-        self.arc(64, 53, 7)
+        self.line(25, 53, 64, 35, 103, 53, w=4)
+        self.line(29, 53, 29, 89, 99, 89, 99, 53, w=4)
+        self.line(24, 53, 104, 53, w=4)
+        for centre, radius in ((40, 10), (64, 12), (88, 10)):
+            spring = 84
+            arch = []
+            for j in range(25):
+                angle = 3.141592653589793*j/24
+                arch.extend((centre-radius*cos(angle), spring-radius*sin(angle)))
+            self.line(*arch, w=4)
+            self.line(centre-radius, spring, centre-radius, 89, w=4)
+            self.line(centre+radius, spring, centre+radius, 89, w=4)
+        self.line(25, 94, 103, 94, w=3)
 
     def _cap(self):
         self.cut(25, 46, 64, 32, 103, 46, 64, 59)

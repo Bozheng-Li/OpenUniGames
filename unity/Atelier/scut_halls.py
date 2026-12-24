@@ -1,4 +1,4 @@
-"""Brick piers, the mortarboard library, cantilevered Core and D3 clock court."""
+"""GZIC's three-arch south gate, folded library and lakeside clock court."""
 from __future__ import annotations
 
 from math import cos, sin, tau
@@ -16,36 +16,83 @@ LIGHT, FOAM = "ffe19a", "ffeed3"
 
 
 def entry(book: Book, s: Plot) -> None:
-    """Keep the open aisle between two sets of folded brick gateposts."""
-    p = book.part(s.id, (s.x, 0, s.z), (0, s.angle, 0))
+    """A brick three-arch south hall and a freestanding campus-name stone."""
     main = s.id == "SouthGate"
-    h = 5.3 if main else 3.85
-    for side in (-1, 1):
-        for k in range(2):
-            x = side * s.w * (.194 + .201*k)
-            w = 1.43 if main else .93
-            p.slab((x, h*.5, 0), (w, h, w), BRICK, "Kraft", SHADOW)
-            for i in (-1, 1):
-                p.slab((x+i*w*.42, h*.36, -w*.55), (w*.164, h*.72, .18), CLAY, edge=CORE)
-            for j in range(6):
-                p.slab((x, h*(.748+.043*j), 0), (w+.13, h*.024, w+.13), FOAM, edge=KRAFT)
-            p.slab((x, h+.12, 0), (w+.31, .237, w+.31), BRICK, "Kraft", CORE)
-            book.block((x, 0, 0), w+.14, w+.31, h+.24, parent=p)
-        x = side*s.w*.2945
-        span = .201*s.w
-        for y in (.35, h*.63, h*.69):
-            p.slab((x, y, 0), (span, .102, .137), NAVY)
-        for j in range(1, 12):
-            p.slab((x+span*(j/12-.5), h*.37, 0), (.064, h*.66, .063), BLUE)
-        book.block((x, 0, 0), span, .142, h*.714, parent=p)
-    # The stone inscription sits beside the approach. Its letters come from the service.
-    x, w = s.w*.295, min(s.w*.311, 8.5)
-    p.slab((x, .27, -1.63), (w+.31, .5, 1.16), CLAY, "Kraft", CORE)
-    p.slab((x, 1.157, -1.63), (w, 1.32, .83), FOAM, "Kraft", KRAFT)
-    plaque(book, s, p, (x, 1.186, -2.06), w-.22, SHADOW, .96)
-    book.block((x, 0, -1.63), w+.31, 1.17, 1.85, parent=p)
+    p = book.part(s.id, (s.x, 0, s.z), (0, s.angle, 0))
     if main:
-        canopy_tag(book, p, "GzicSouth", (-x, 2.27, -.106), 5.21, .58, TILE)
+        hall = book.part("SouthArchHall", (0, 0, 0), parent=p)
+        face = -1.82
+        depth = 3.58
+        eave, ridge = 5.65, 7.45
+        openings = ((-8.0, 2.25, 2.1), (0.0, 2.75, 2.1), (8.0, 2.25, 2.1))
+
+        # Four solid stretches form the piers between the three unobstructed
+        # archways. The centre passage stays aligned with the campus path.
+        piers = ((-13.0, -10.25), (-5.75, -2.75), (2.75, 5.75), (10.25, 13.0))
+        for left, right in piers:
+            width = right-left
+            centre = (left+right)*.5
+            wall(hall, centre, eave*.5, face+.22, width, eave, .56,
+                 "a84d3a", "Kraft", "79382f", "884032")
+            book.block((centre, 0, face+.22), width, .56, eave, parent=hall)
+            for row in range(1, 7):
+                y = row*.72
+                hall.slab((centre, y, face-.085), (width-.12, .045, .07),
+                          "cc7858" if row%2 else "d28a67", "Kraft", "8c4434")
+
+        # The clear arch heads are built as faceted brick voussoirs. Their
+        # two fine bands read at a distance while the openings remain open.
+        for centre, radius, spring in openings:
+            for ring, color, stroke in ((.06, "db9a73", .13), (.25, "824235", .09)):
+                points = []
+                r = radius+ring
+                for j in range(33):
+                    angle = 3.141592653589793*(1-j/32)
+                    points.append((centre+r*cos(angle), spring+r*sin(angle), face-.105))
+                hall.stroke(points, stroke, color, "Kraft", .09)
+            for side in (-1, 1):
+                x = centre+side*radius
+                hall.slab((x, spring*.5, face-.105), (.105, spring, .095),
+                          "d1906b", "Kraft", "824235")
+
+        # Brick spandrel, shallow raised trim and the triangular gable.
+        wall(hall, 0, 5.4, face+.18, 26, .8, .56,
+             "a84d3a", "Kraft", "79382f", "884032")
+        book.block((0, 5.4, face+.18), 26, .56, .8, parent=hall)
+        hall.slab((0, 5.82, face-.12), (26.15, .15, .72), "d2946c", "Kraft", "824235")
+        hall.panel([(-13, eave, face), (13, eave, face), (0, ridge, face)],
+                   (0, 0, .56), "a84d3a", "Kraft", "79382f", "884032")
+        hall.panel([(-13, eave, face+depth), (13, eave, face+depth), (0, ridge, face+depth)],
+                   (0, 0, -.14), "a84d3a", "Kraft", "79382f", "884032")
+        for side in (-1, 1):
+            hall.panel([(0, ridge, face-.23), (side*13.55, eave-.16, face-.23),
+                        (side*13.55, eave-.16, face+depth), (0, ridge, face+depth)],
+                       (0, .12, 0), "4e6253", "Kraft", "34463c", "405347")
+            hall.beam((0, ridge+.04, face-.27), (side*13.62, eave-.12, face-.27),
+                      .12, "d6c4a1", "Kraft", .11)
+        hall.slab((0, ridge+.025, face+depth*.5), (.2, .16, depth+.54),
+                  "3d5147", "Kraft", "d4c09b")
+        book.block((0, (eave+ridge)*.5, face+.25), 26, depth, ridge-eave, parent=hall)
+
+        # The low pale stone sits on the centre of the approach, like the
+        # bilingual campus-name marker in the reference photograph.
+        x, z = 0.0, -4.65
+        width = 17.6
+        p.slab((x,.12,z),(width+.50,.24,.94),"b8ab92","Kraft","81755f")
+        p.slab((x,.67,z),(width,.90,.76),"e7e1d4","Kraft","bcb29f")
+        p.slab((x,1.13,z),(width+.22,.12,.84),"f1ede4","Kraft","c7bdab")
+        plaque(book,s,p,(x,.85,z-.392),width-.42,"e7e1d4",.34)
+        canopy_tag(book,p,"GzicSouth",(x,.43,z-.394),width-.42,.28,"e7e1d4")
+        return
+
+    # Secondary entrances keep their marker beside the route, never across it.
+    h = 2.75
+    x = -s.w*.34
+    width = s.w*.30
+    p.slab((x, h*.5, 0), (width, h, .62), "8b4c3d", "Kraft", "67382f")
+    p.slab((x, h+.11, 0), (width+.18, .22, .83), "c4a778", "Kraft", "806943")
+    plaque(book, s, p, (x, 1.56, -.35), min(width*.82, 3.2), "554b3e", .54)
+    book.block((x, 0, 0), width+.18, .83, h+.22, parent=p)
 
 
 def clock(book: Book, s: Plot) -> None:
@@ -97,93 +144,138 @@ def fins(p: Part, s: Plot, top: float, ink: Stock) -> None:
 
 
 def library(book: Book, s: Plot, p: Part, top: float) -> None:
-    """Four creased roof leaves around a skylight form E3's academic cap."""
-    x, z = s.w*.5, s.d*.5
-    p.slab((0, top+.21, 0), (s.w+.38, .42, s.d+.35), SHADOW, "Kraft", CORE)
-    p.slab((0, top+.82, 0), (s.w-2, 1.13, s.d-1.7), BLUE, "Window", TILE)
-    for i in range(4):
-        p.local((0, 0, 0), (0, i*90, 0))
-        w, d = (x, z) if i%2==0 else (z, x)
-        a, b, c = w+1.78, d+1.78, 3.85
-        outer, inner = top+1.39, top+3.35
-        p.panel([(-a, outer, -b), (a, outer, -b), (c, inner, -c), (-c, inner, -c)],
-                (0, -.281, 0), ("2a655d","489781","438673","347767")[i], "Origami", FOAM)
-        p.beam((-a, outer+.043, -b), (-c, inner+.046, -c), .128, FOAM)
-        p.slab((0, outer-.298, -b+.04), (a*2, .113, .156), CLAY, "Kraft", GOLD)
-        # A thin copper seam follows each folded panel from eave to skylight.
-        for j in range(1, 28):
-            t = j/14-1
-            p.beam((a*t, outer+.029, -b), (c*t, inner+.029, -c), .047, "8bbea1", "Washi")
-        for j in range(-5, 6):
-            p.beam((j*.67, inner+.042, -c), (0, top+3.9, 0), .036, FOAM)
-        p.panel([(-c, inner, -c), (c, inner, -c), (0, top+3.87, 0)], (0, -.092, 0),
-                "77bdc6", "Window", FOAM)
-        for side in (-1, 1):
-            for n in range(5):
-                u = side*(w-(n+.5)*w*.121)
-                p.slab((u, (top+3.67)/2, -d-.299), (.24, top-3.67, .601), CLAY, "Kraft", CORE)
-            p.slab((side*(w-.55), top+.64, -d+.34), (.71, 1.016, .84), BRICK)
-        if i%2 == 0:
-            # A recessed, broad blue lantern between the two book stacks.
-            for j in range(-4, 5):
-                u = j*1.117
-                wall(p, u, (top+3.82)*.5, -d-.247, 1.103, top-3.82, .071,
-                     "387589" if j%2 else "458c9c", "Window", NAVY)
-                p.slab((u-.537, (top+3.81)*.5, -d-.304), (.072, top-3.79, .149), FOAM)
-            for n in range(4):
-                p.slab((0, 3.87+n*(top-4.03)/3, -d-.37), (10.19, .131, .222), FOAM, edge=KRAFT)
-            for side in (-1, 1):
-                p.slab((side*5.286, (top+3.71)*.5, -d-.365), (.411, top-3.63, .741), BRICK)
-                p.panel([(0,4,-d-.876),(side*4.95,5.06,-d-.641),
-                         (side*4.95,4.88,-d-2.019),(0,3.82,-d-2.254)],
-                        (0,-.099,0), FOAM, "Origami", GOLD)
-    p.local()
-    book.block((0, top, 0), 2*x+3.6, 2*z+3.6, 3.98, parent=p)
+    """E3's real form is a wide book shaped volume with a glass valley.
+
+    The previous asset used a four sided green roof.  E3 is built as two
+    outward leaning brick wings over a planted plinth.  The centre is a tall
+    glazed atrium with a projecting horizontal reading box.
+    """
+    half_w, half_d = s.w*.5, s.d*.5
+    base = 3.35
+    upper = top-.18
+    front = -half_d-.54
+    brick, brick_light = "a94c3a", "c86a4d"
+    cream, dark, glass = "f0e2c7", "253d4b", "426a78"
+
+    # The planted archive plinth rises from the lake side and hides the generic
+    # lower shell while keeping the original walkable footprint.
     for side in (-1, 1):
-        book.block((0, 3.72, side*(z+1.1)), 10.92, 2.28, top-3.72, parent=p)
+        inner, outer = side*4.45, side*(half_w-.55)
+        p.panel([(inner, base, front+.06), (outer, base, front+.06),
+                 (side*(half_w+.72), base+.08, front-.08),
+                 (side*5.25, upper-.08, front-.08)],
+                (0, 0, .38), brick, "Kraft", "74372f")
+        p.panel([(side*5.25, base+.06, front-.04),
+                 (side*(half_w+.72), base+.06, front-.04),
+                 (side*(half_w+.72), base+.28, front+.95),
+                 (side*5.25, base+.28, front+.95)],
+                (0, 0, .16), "6c944b", "Leaf", "4c713c")
+        # Window ribbons sit between the brick ribs.
+        for row in range(4):
+            y = base+.43+row*2.23
+            p.slab((side*9.75, y, front-.13), (9.55, .78, .075), glass, "Window", dark)
+            p.slab((side*9.75, y+.47, front-.17), (9.55, .07, .09), brick_light)
+        # The diagonal red fins are the feature that reads from across the lake.
+        for j in range(19):
+            t = j/18
+            xb = side*(5.02 + 8.95*t)
+            xt = side*(5.58 + 10.02*t)
+            p.beam((xb, base+.28, front-.28), (xt, upper-.18, front-.28),
+                   .19, brick_light, "Kraft", .28)
+
+    # The north and south ends turn the fins around the corners and make the
+    # building read as a single folded object from the approach paths.
+    for facing in (-1, 1):
+        z = facing*half_d
+        p.slab((0, upper+.04, z*.12), (s.w+1.25, .16, s.d+.32), "c9c4b8", "Kraft", brick)
+        for side in (-1, 1):
+            x = side*(half_w+.42)
+            p.beam((x, base+.25, z), (side*(half_w+1.05), upper-.18, z), .2,
+                   brick_light, "Kraft", .25)
+
+    # Close the two visible ends with the same outward lean.  This covers the
+    # old rectangular shell on the approach corner and makes the roof silhouette
+    # match the aerial photographs.
+    for side in (-1, 1):
+        xb = side*(half_w+.05)
+        xt = side*(half_w+1.28)
+        p.panel([(xb, base, -half_d-.08), (xb, base, half_d+.08),
+                 (xt, upper, half_d-.28), (xt, upper, -half_d-.28)],
+                (side*.32, 0, 0), brick, "Kraft", "74372f")
+        for row in range(4):
+            y0 = base+.5+row*2.17
+            y1 = y0+1.16
+            x0 = side*(half_w+.05+1.28*(y0-base)/(upper-base))
+            x1 = side*(half_w+.05+1.28*(y1-base)/(upper-base))
+            p.panel([(x0, y0, -half_d+.72), (x0, y0, half_d-1.04),
+                     (x1, y1, half_d-1.04), (x1, y1, -half_d+.72)],
+                    (side*.08, 0, 0), glass, "Window", dark)
+        for j in range(10):
+            z = -half_d+.95+j*(s.d-2.0)/9
+            p.beam((side*(half_w+.12), base+.28, z),
+                   (side*(half_w+1.2), upper-.18, z), .13, brick_light, "Kraft", .20)
+
+    # A deep glass atrium remains visible between the two book stacks.
+    wall(p, 0, (base+upper)/2, front-.30, 9.1, upper-base-.35, .08, glass, "Window", dark)
+    for j in range(13):
+        x = (j/12-.5)*8.92
+        p.slab((x, (base+upper)/2, front-.38), (.055, upper-base-.4, .08), dark)
+    for y in (5.1, 7.4, 9.7, 12.0):
+        p.slab((0, y, front-.39), (8.95, .06, .09), dark)
+
+    # The projecting horizontal box and the recessed entrance are visible in
+    # the official south elevation.
+    wall(p, 0, 6.78, front-1.00, 13.2, 1.72, 1.1, cream, "Kraft", "d1c29d")
+    wall(p, 0, 6.78, front-1.58, 11.55, .92, .06, "8db8c0", "Cellophane", dark)
+    for x in (-5.25, -2.63, 0, 2.63, 5.25):
+        p.slab((x, 6.78, front-1.63), (.045, .88, .07), dark)
+    wall(p, 0, 4.18, front-.74, 10.7, 1.55, .08, dark, "Window", dark)
+    p.slab((0, 5.08, front-1.24), (12.2, .22, 2.05), cream, "Kraft", "b8a980")
+    # Two sloped paper banks lead up to the entrance, matching the grass berm.
+    for side in (-1, 1):
+        p.panel([(side*5.35, 3.38, front-.06), (side*1.78, 3.38, front-.06),
+                 (side*4.72, 5.0, front-1.02), (side*6.32, 5.0, front-1.02)],
+                (0, 0, .38), "92ad58", "Leaf", "6e8845")
+    for x in (-5.65, 5.65):
+        p.slab((x, 4.05, front-.55), (.16, 1.45, .12), cream)
+
+    # A flat roof and two shallow service courts complete the aerial silhouette.
+    p.slab((0, upper+.18, 0), (s.w+1.1, .28, s.d+.45), "c9c4b8", "Kraft", brick)
+    p.slab((0, upper+.34, 0), (9.8, .09, s.d-2.2), "b6d5d5", "Window", dark)
+    book.block((0, base, 0), s.w+1.1, s.d+.45, upper-base+.35, parent=p)
 
 
 def core(book: Book, s: Plot, p: Part, top: float) -> None:
-    """Offset frames, balcony railings and a sunlit ribbon on the lake side."""
+    """Layered brick and deep windows for the Zhihe service centre."""
     w, d = s.w, s.d
+    front = -d/2-.66
+    brick, glass, frame = "9f4939", "31586b", "243b49"
+    base = 3.45
+    wall(p, 0, (base+top)/2, front+.14, w+1.02, top-base, .35, brick, "Kraft", SHADOW)
     for n in range(3):
-        y = 3.74 + n*(top-3.83)/3
-        h = (top-3.83)/3
-        x = (-1 if n%2 else 1)*.79
-        z = -d/2-.58-.22*n
-        span = w+1.62
-        bay = span/18
-        for j in range(18):
-            u = x + bay*(j-8.5)
-            dye = ("24556a", "2c6776", "33697a", "417f8e")[(n*5+j*7)%4]
-            wall(p,u,y+h*.5,z+.225,bay-.016,h-.39,.14,dye,"Window",NAVY)
-            p.slab((u-bay*.5, y+h*.5, z+.16), (.064, h-.38, .127), NAVY)
-            if (n*7+j)%7 in (0,1,2):
-                wall(p,u,y+h*.73,z+.191,bay-.086,h*.093,.022,LIGHT,"Lamplight",GOLD)
-            if (n*5+j)%6 == 1:
-                p.cut([(u-.35,y+.52),(u-.21,y+.52),(u+.25,y+h*.66),(u+.09,y+h*.66)],
-                      z+.204,.013,tint(dye,.25),"Window")
-        p.slab((x,y+h*.657,z+.138),(span,.058,.109),NAVY)
-        for lift in (.211, h-.189):
-            wall(p,x,y+lift,z-.385,span+.614,.382,.77,"a6412f","Kraft",SHADOW)
-        if n==2:
-            wall(p,x,y+h-.35,z-.53,span+.694,.71,.49,BRICK,"Kraft",SHADOW)
-            p.slab((x,y+h-.731,z-.23),(span-.39,.056,.097),LIGHT,"Lamplight")
-        for side in (-1, 1):
-            wall(p,x+side*(span/2+.087),y+h/2,z-.395,.436,h,.77,BRICK,"Kraft",SHADOW)
-            p.slab((side*(w/2+.142), y+.199, .171), (.47, .39, d+.53), BRICK, edge=BRICK)
-        if n==0:
-            # An open balcony with thin posts in front of the first long ribbon.
-            p.slab((x,y+.215,z-.71),(span,.24,1.02),CLAY,"Kraft",SHADOW)
-            p.slab((x,y+1.248,z-1.108),(span,.073,.105),NAVY)
-            for i in range(33):
-                p.slab((x+span*(i/32-.5),y+.789,z-1.108),(.039,.937,.053),BLUE)
-    p.slab((0, top+.114, 0), (w+.71, .203, d+.67), BRICK, "Kraft", CORE)
-    for n in range(2):
-        p.slab((0, top+.26+n*.649, d/2), (w, .064, .066), NAVY)
-    for j in range(22):
-        p.slab(((j/21-.5)*w, top+.596, d/2), (.034,.681,.05), BLUE)
-    book.block((0, 3.72, -d/2-.917), w+3.9, 1.84, top-3.42, parent=p)
+        y = base+n*2.82
+        shift = (-.74, .64, -.48)[n]
+        span = w+1.55
+        height = 1.65
+        wall(p, shift, y+.86, front-.10, span, height, .16, glass, "Window", frame)
+        p.slab((shift, y+.06, front-.22), (span+.28, .22, .22), brick, "Kraft", SHADOW)
+        p.slab((shift, y+1.72, front-.22), (span+.28, .22, .22), brick, "Kraft", SHADOW)
+        for j in range(19):
+            x = shift+(j/18-.5)*span
+            p.slab((x, y+.86, front-.30), (.065, 1.65, .12), frame)
+        # Narrow balcony rails make the three layers visibly offset.
+        p.slab((shift, y+.02, front-1.02), (span, .08, 1.08), brick, "Kraft", SHADOW)
+        p.slab((shift, y+.98, front-1.55), (span, .06, .08), frame)
+        for j in range(25):
+            p.slab((shift+(j/24-.5)*span, y+.49, front-1.55), (.035, .92, .05), frame)
+    # A taller glass stair bay breaks the horizontal ribbons at one end.
+    wall(p, -3.62, 8.0, front-.41, 3.55, 8.2, .09, "6d9ba1", "Cellophane", frame)
+    for j in range(6):
+        p.slab((-5.34+j*.69, 8.0, front-.48), (.06, 8.1, .11), frame)
+    for y in (4.2, 6.0, 7.8, 9.6, 11.4):
+        p.slab((-3.62, y, front-.50), (3.45, .06, .12), frame)
+    p.slab((0, top+.15, 0), (w+1.05, .25, d+.8), "3d684e", "Kraft", brick)
+    book.block((0, base, front+.05), w+1.05, d+.8, top-base+.25, parent=p)
 
 
 def laboratories(s: Plot, p: Part, top: float) -> None:
@@ -208,8 +300,6 @@ def laboratories(s: Plot, p: Part, top: float) -> None:
         h = top+2.14-abs(x)*.54
         p.slab((x, (h+3.79)*.5, z-.34), (.219, h-3.79, .698), CLAY, "Kraft", SHADOW)
     p.stroke([(-3.72,top+.16,z-.51),(0,top+2.18,z-.51),(3.72,top+.16,z-.51)],.23,BRICK)
-
-
 def seminar(room: Room) -> None:
     """Separate modules for the screens, then print two topic-specific boards."""
     room.classroom()
@@ -300,9 +390,12 @@ def make() -> None:
         for s in site.blocks:
             root = book.part(s.id,(s.x,0,s.z),(0,s.angle,0))
             upper = book.part("Upper_"+s.id,parent=root)
-            paper = {"highrise":"e6ab76","house":"c86542","shop":"ea9658","gym":"ad483b",
-                     "library":"ca6744","health":"eab783","lab":"bc5941","core":"9f392d"}.get(s.form,BRICK)
-            ink = Stock(paper, FOAM if s.form!="core" else CLAY, BLUE, TILE, tint(paper,-.31))
+            # GZIC uses a restrained brick, cream, glass and dark green palette.
+            # Keep the paper materials bright enough for the game while removing
+            # the blue apartment look of the first pass.
+            paper = {"highrise":"a75545","house":"b45a45","shop":"c46b4e","gym":"a64b3d",
+                     "library":"a94c3a","health":"b56a47","lab":"a95142","core":"9f4939"}.get(s.form,BRICK)
+            ink = Stock(paper, "f0e2c7", "2b4852", "3d6b50", tint(paper,-.31))
             top = shell(book,s,root,upper,ink,False)
             if s.id=="Stacks":
                 library(book,s,upper,top)

@@ -4,7 +4,7 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 ![广州国际校区纸景全貌，南门在前，书院在湖对岸](../../assets/scut-campus.jpg)
 
-从南门沿两排棕榈向北走，先看见图书馆的「博士帽」。走进阅览室，在书架之间找一张靠窗的桌子。出门往西，沿智核的错层长窗走到钟楼。天快黑时，廊桥檐下的一排灯会把路引到北岸。
+从南门连成一体的红砖三拱门楼下穿过，沿两排棕榈向北走，先看见 E3 图书馆宽阔外挑的砖红书山和中央玻璃中庭。走进阅览室，在书架之间找一张靠窗的桌子。出门往西，沿智核的错层长窗走到钟楼。天快黑时，廊桥檐下的一排灯会把路引到北岸。
 
 ## 在 Unity 里探索
 
@@ -18,7 +18,7 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 按 **M** 展开[地图](../Assets/Campuses/Resources/ScutGzicInk.png)，选中地点步行前往。全图有 63 个地点，16 处可进入的室内和 20 枚[纸印](../Assets/Campuses/Resources/ScutGzicSeals.png)。在地图里按 **P** 翻阅纸印簿。已到访的地点可以乘纸鹤、纸飞机或御剑回访，屋檐下的最后几步需要步行。
 
-![图书馆的折面屋顶、棕榈道和湖岸](../../assets/scut-library.jpg)
+![图书馆的砖红外挑体量、棕榈道和湖岸](../../assets/scut-library.jpg)
 
 ![图书馆阅览室的窗、书架和长桌](../../assets/scut-reading.jpg)
 
@@ -35,7 +35,7 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 - [校区平面](../Assets/Campuses/Resources/ScutGzicPlan.json)记录道路、桥面、湖岸、入口和纸印。[服务包](../Assets/Community/Resources/Services/Packs-v3/scut-gzic.json)按相同地点 ID 和顺序提供文字。调整湖边小径时，让步道从桥头接入，给两侧的护栏和立柱留出通行空间。
 - [高校目录](../Assets/Community/Resources/ServiceCatalogZh.json)中的学校是 `scut`，服务是 `scut-gzic`，维护分支是 `campus/scut`。目录第 4 次修订将华工加入已有的 v3 服务列表。已有自定义目录在读取时合并，玩家的校区进度单独保存在 `Maps/Explore/scut/scut-gzic/Foldbook.ScutGzic.1.json`。
 - [建筑](scut_halls.py)、[景观](scut_gardens.py)和[纸印](scut_seals.py)可单独修改。纸印按平面里带有小记的地点顺序排列。可编辑模型和裁片分别位于 `Atelier/Models/ScutGzic*.blend` 与 `Atelier/Exports/ScutGzic*.folio`。
-- 南门前留出看清两侧题字的视线。行道树按枝展共享网格，入口的棕榈、北区的木棉单独建模。更改 `Palm_`、`RainGallery` 等部件名时，同步检查 [CampusCamera.BindPaper](../Assets/Campuses/CampusCamera.cs) 的镜头碰撞范围。
+- 南门是一体式红砖三拱门楼，前置中英文校名石。D3 面向湖区的立面以双圆窗翼楼、中央玻璃山墙和独立湖畔钟楼形成主要识别点。入口棕榈与北区木棉单独建模。更改 `Palm_`、`RainGallery` 等部件名时，同步检查 [CampusCamera.BindPaper](../Assets/Campuses/CampusCamera.cs) 的镜头碰撞范围。
 
 ### 重新生成
 

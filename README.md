@@ -87,7 +87,7 @@ Modes may change later. Scenes are artistic paper models. Characters, sets, and 
 | Tonglu, Hangzhou College of Commerce | Library, youth square, Keming Lake, teaching clusters, sports halls, and academy housing. |
 | GDUT, University Town | Follow Innovation Avenue to Tuanjie Lake, visit the Magic Cube library, then head west to the cricket oval and the student dining halls. |
 | YNU, Chenggong | Climb the Longmen steps, spot black swans on Zehu Lake and walk through the flowers on Yunshan to the bell tower and observatory. |
-| SCUT, Guangzhou International Campus | Follow the palms to the library with its mortarboard roof, pass Zhihe and the clock tower, then cross the covered bridge to the residences. |
+| SCUT, Guangzhou International Campus | Follow the palms to the brick red E3 library with its projecting wings and glazed atrium, pass Zhihe and the clock tower, then cross the covered bridge to the residences. |
 
 [GDUT University Town](unity/Atelier/GdutDxc.md) has 60 map locations and 14 interiors. [YNU Chenggong](unity/Atelier/YnuChenggong.md) has 83 locations and 22 interiors. [SCUT Guangzhou International Campus](unity/Atelier/ScutGzic.md) has 63 locations and 16 interiors. Each of these three campuses has 20 collectible stamps. Use **M** for the map, **F** to enter or leave a building, **E** to collect a stamp and **P** to open the album from the map. At the SCUT landing, press **T** to choose a paper boat.
 

@@ -98,6 +98,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                 print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 print.receiveShadows=false;
             }
+            var signInk=board.name is "Plate_SouthGate" or "Inscription_GzicSouth" ? "51483e" : Cream;
             if (size.y>size.x)
             {
                 // Set tall stone inscriptions from top to bottom. Keep the
@@ -107,7 +108,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                     Print(text[i].ToString(),size.y*.276f-(i+.5f)*step,step*.9f,"932c23");
                 return;
             }
-            Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),Cream);
+            Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),signInk);
         }
         foreach (var site in sheet.sites)
         {
