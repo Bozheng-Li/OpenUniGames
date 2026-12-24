@@ -475,6 +475,130 @@
     {
       "name": "WestMuseum",
       "text": "教工路校区 · 西区"
+    },
+    {
+      "name": "BoardJGym",
+      "text": "东区联赛"
+    },
+    {
+      "name": "FoyerEastHall2",
+      "text": "东二 · 自习角"
+    },
+    {
+      "name": "FoyerJForum",
+      "text": "湖畔座谈"
+    },
+    {
+      "name": "FoyerJyAdmin",
+      "text": "新生报到"
+    },
+    {
+      "name": "FoyerWestHall2",
+      "text": "西二 · 共享书架"
+    },
+    {
+      "name": "GongfuTea",
+      "text": "工夫茶席"
+    },
+    {
+      "name": "JieyangReading",
+      "text": "环形阅览区"
+    },
+    {
+      "name": "JyPing",
+      "text": "乒乓球室"
+    },
+    {
+      "name": "LabJLab1",
+      "text": "机械臂工作台"
+    },
+    {
+      "name": "LabJLab2",
+      "text": "材料样品展"
+    },
+    {
+      "name": "LabWorkshop",
+      "text": "纸车工坊"
+    },
+    {
+      "name": "LessonJLab3",
+      "text": "结构与控制"
+    },
+    {
+      "name": "LessonSharedLab",
+      "text": "信号实验"
+    },
+    {
+      "name": "LessonTeachOne",
+      "text": "山海写生"
+    },
+    {
+      "name": "LessonTeachTwo",
+      "text": "数据可视化"
+    },
+    {
+      "name": "SeminarJLab3",
+      "text": "机电"
+    },
+    {
+      "name": "SeminarSharedLab",
+      "text": "电路"
+    },
+    {
+      "name": "SeminarTeachOne",
+      "text": "设计"
+    },
+    {
+      "name": "SeminarTeachTwo",
+      "text": "数商"
+    },
+    {
+      "name": "StageAotou",
+      "text": "鳌头讲堂"
+    },
+    {
+      "name": "StageJTheatre",
+      "text": "迎新晚会"
+    },
+    {
+      "name": "StallEastMeal0",
+      "text": "蚝烙"
+    },
+    {
+      "name": "StallEastMeal1",
+      "text": "牛肉丸"
+    },
+    {
+      "name": "StallEastMeal2",
+      "text": "咸水粿"
+    },
+    {
+      "name": "StallEastMeal3",
+      "text": "海鲜粥"
+    },
+    {
+      "name": "StallEastMeal4",
+      "text": "豆花"
+    },
+    {
+      "name": "StallWestMeal0",
+      "text": "粿条汤"
+    },
+    {
+      "name": "StallWestMeal1",
+      "text": "猪脚饭"
+    },
+    {
+      "name": "StallWestMeal2",
+      "text": "潮汕肠粉"
+    },
+    {
+      "name": "StallWestMeal3",
+      "text": "鱼饭"
+    },
+    {
+      "name": "StallWestMeal4",
+      "text": "绿豆爽"
     }
   ],
   "heading": "高校服务",
@@ -485,14 +609,16 @@
     "教工路校区",
     "桐庐校区",
     "大学城校区",
-    "呈贡校区"
+    "呈贡校区",
+    "揭阳校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
     "从广工南门沿团结湖走到工大魔方。",
-    "去泽湖看天鹅，再登云山找星星。"
+    "去泽湖看天鹅，再登云山找星星。",
+    "从北门望向环形图书馆，去湖畔放纸船。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",

@@ -105,6 +105,7 @@ public partial class Letter
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
+            CheckJieyang(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -238,6 +239,61 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
             "respect a removed Chenggong pack");
+    }
+
+    static void CheckJieyang(string root,string catalog,Action<bool,string> check)
+    {
+        // A second GDUT page must survive an upgrade even if the player
+        // removed the first pack or customised its entry in the old catalog.
+        var prior=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int index=Array.FindIndex(prior.services,s=>s.scene==CampusDoor.GdutJieyang);
+        var campus=prior.services[index];
+        var town=Array.Find(prior.services,s=>s.scene==CampusDoor.GdutDxc);
+        check(campus.schoolId==town.schoolId && campus.school==town.school && campus.Scope=="gdut/gdut-jieyang" &&
+            campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
+            !campus.Allows(CampusMode.Story),"Jieyang under GDUT, exploration only");
+        prior.revision=campus.since-1;
+        prior.services=Array.FindAll(prior.services,s=>s.since<=prior.revision);
+        town.maintenance="My own notes";
+        string original=JsonUtility.ToJson(prior);
+        string pack=Path.Combine(root,"Services",campus.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),prior.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(Array.IndexOf(prior.services,town)).maintenance==town.maintenance &&
+            !File.Exists(Path.Combine(root,"Services",town.path)) &&
+            CampusServices.At(index).scene==campus.scene && CampusServices.Select(index),"add Jieyang once");
+
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(campus.scene);
+        var sheet=CampusServices.Take(campus.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="RoundLibrary");
+        check(archive.Count==0 && sheet.total==20 && library?.Open==true && library.Collectible &&
+            library.plinth>2 && sheet.Room(library.Foyer)==library,"Jieyang reading room");
+        archive.Data.stamps.Add(library.id);
+        archive.Data.seen.Add(library.id);
+        check(archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-jieyang","Foldbook.GdutJieyang.1.json")),
+            "Jieyang stamp archive");
+        CampusServices.Arrive(town.scene);
+        var other=new CampusArchive(CampusSheet.Read(town.scene),walk);
+        check(other.Count==20 && other.Has("Cube") && !other.Has(library.id) &&
+            new CampusArchive(sheet,walk).Count==0,"university town stamps are independent");
+        CampusServices.Arrive(campus.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(library.id) && resumed.Visited(library.id) &&
+            sheet.Room(resumed.Data.position)==library,"direct Jieyang scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Jieyang pack");
     }
 }
 #endif

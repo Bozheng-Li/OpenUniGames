@@ -149,6 +149,26 @@ public static class CampusAudit
                 Walk(new Vector3(0,0,73),"Longmen return");
             }
         }
+        if (sheet.name==CampusDoor.GdutJieyang)
+        {
+            // Both gate passages lead to the brook. The road to the library
+            // climbs a paper fold with a separate, stepped deck in the middle.
+            foreach (float x in new[]{-10f,10f})
+            {
+                Walk(new Vector3(x,0,82),"north gate passage");
+                Walk(new Vector3(x,0,50),"lawn");
+                Walk(sheet.Start,"north gate return");
+            }
+            Walk(new Vector3(-4,0,-49),"library bank");
+            var library=Array.Find(sheet.sites,s=>s.id=="RoundLibrary");
+            Require(library?.Open==true && library.Door.z>library.Centre.z,"library faces the water");
+            Walk(library.Door,"library landing");
+            Require(Mathf.Abs(trail.Position.y-2.189f)<.02f,"reading terrace");
+            Walk(library.Foyer,"reading room");
+            Walk(library.Door,"library exit");
+            Walk(new Vector3(-4,0,-49),"library descent");
+            Require(Mathf.Abs(trail.Position.y-.029f)<.02f,"back at the bank");
+        }
         int rooms=0;
         foreach (var site in sheet.sites)
         {
