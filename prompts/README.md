@@ -9,6 +9,7 @@ This folder holds the multi-agent production prompts for Origami Campus.
 | [`controller/`](controller) | Shared controller prompts. Start with [`00-controller.txt`](controller/00-controller.txt): game baseline and names, agent roles, parallel collaboration rules, conflict resolution, delivery format, and acceptance floor. Every agent reads it first. |
 | [`zgs/`](zgs) | Zhejiang Gongshang University prompts only. Each school keeps its own folder under `prompts/`. |
 | [`gdut/`](gdut) | Guangdong University of Technology, University Town Campus. |
+| [`ynu/`](ynu) | Yunnan University, Chenggong Campus. |
 
 ## Naming and order
 
@@ -45,5 +46,6 @@ This folder holds the multi-agent production prompts for Origami Campus.
 | --- | --- | --- |
 | [`zgs/`](zgs) | Zhejiang Gongshang University | [`zgs/README.zh.md`](zgs/README.zh.md) · [`zgs/README.md`](zgs/README.md) |
 | [`gdut/`](gdut) | Guangdong University of Technology | [`gdut/README.zh.md`](gdut/README.zh.md) · [`gdut/README.md`](gdut/README.md) |
+| [`ynu/`](ynu) | Yunnan University | [`ynu/README.zh.md`](ynu/README.zh.md) · [`ynu/README.md`](ynu/README.md) |
 
 Chinese notes: [README.zh.md](README.zh.md)

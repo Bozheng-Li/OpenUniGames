@@ -97,11 +97,14 @@ public partial class Letter
             Check(new ExploreArchive(prefix).Last==null && PlayerPrefs.HasKey(keys[2]) && PlayerPrefs.HasKey(keys[5]) &&
                 before==File.ReadAllText(card) && story.LoadTravel(true).stage==7,"map removal and legacy receipts");
             CampusServices.Refresh();
-            Check(CampusServices.Count==4 && CampusServices.Select(0) && CampusServices.Select(1) &&
-                CampusServices.Select(2) && CampusServices.Select(3) && CampusServices.At(0).Allows(CampusMode.Duo) &&
+            Check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(0).Allows(CampusMode.Duo) &&
                 !CampusServices.At(2).Allows(CampusMode.Story),"shipped services");
+            for (int i=0;i<CampusServices.Count;i++)
+                Check(CampusServices.At(i).scene==CampusDoor.Scenes[i] && CampusServices.Select(i),
+                    "load "+CampusDoor.Scenes[i]);
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             CheckGdut(root,catalog,Check);
+            CheckChenggong(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -152,7 +155,7 @@ public partial class Letter
         LocalRecords.Write(marker,"1");
         CampusServices.Refresh();
         CampusServices.Refresh();
-        check(CampusServices.Count==4 && CampusServices.At(1).maintenance=="Local notes" &&
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(1).maintenance=="Local notes" &&
             File.ReadAllText(catalog)==custom && CampusServices.Select(3),"add new service without rewriting local edits");
 
         CampusServices.Schedule(3);
@@ -185,6 +188,56 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(3) && CampusServices.Notice==Edition.Text.absent,
             "do not reinstall a removed campus on refresh");
+    }
+
+    static void CheckChenggong(string root,string catalog,Action<bool,string> check)
+    {
+        // A revision-two install may have removed GDUT or edited its entry.
+        // Add Chenggong once without repairing the removed pack or rewriting the catalog.
+        var ynu=CampusServices.At(4);
+        check(ynu.Scope=="ynu/ynu-chenggong" && ynu.scene==CampusDoor.YnuChenggong &&
+            ynu.Allows(CampusMode.Explore) && !ynu.Allows(CampusMode.Duo) &&
+            !ynu.Allows(CampusMode.Story),"Chenggong exploration only");
+        var previous=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        Array.Resize(ref previous.services,4);
+        previous.revision=2;
+        previous.services[3].maintenance="Local notes";
+        string original=JsonUtility.ToJson(previous);
+        string pack=Path.Combine(root,"Services",ynu.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),"2");
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(3).maintenance=="Local notes" &&
+            File.ReadAllText(catalog)==original && !CampusServices.Select(3) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(4),"revision two to Chenggong");
+
+        CampusServices.Schedule(4);
+        CampusServices.Arrive(ynu.scene);
+        var sheet=CampusServices.Take(ynu.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var summit=Array.Find(sheet.sites,s=>s.id=="Observatory");
+        check(archive.Count==0 && sheet.total==20 && summit?.Open==true && summit.plinth>6 &&
+            sheet.Room(summit.Foyer)==summit,"fresh Chenggong page and raised observatory");
+        archive.Data.stamps.Add(summit.id);
+        check(archive.Store(summit.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","ynu","ynu-chenggong","Foldbook.YnuChenggong.1.json")),
+            "Chenggong stamp archive");
+        CampusServices.Arrive(CampusDoor.GdutDxc);
+        check(new CampusArchive(CampusSheet.Read(CampusDoor.GdutDxc),walk).Count==20 &&
+            new CampusArchive(sheet,walk).Count==0,"preserve GDUT progress separately");
+        CampusServices.Arrive(ynu.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(summit.id) && sheet.Room(resumed.Data.position)==summit,
+            "direct Chenggong scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Chenggong pack");
     }
 }
 #endif

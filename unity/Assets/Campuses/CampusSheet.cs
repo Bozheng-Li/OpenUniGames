@@ -16,23 +16,36 @@ internal sealed class CampusSheet
         public float[] front;
         [NonSerialized] internal Quaternion rotation;
         [NonSerialized] internal Vector3 signTop;
+        [NonSerialized] internal float plinth, approach;
         internal bool Open => !string.IsNullOrEmpty(room);
         internal bool Collectible => !string.IsNullOrEmpty(note);
-        internal Vector3 Centre => new(x, 0, z);
-        internal Vector3 Door => new(front[0], 0, front[1]);
+        internal Vector3 Centre => new(x, plinth, z);
+        internal Vector3 Door => new(front[0], approach, front[1]);
         // Aim inside the free strip between the door leaves and the first furnishing.
         internal Vector3 Foyer => Centre + rotation * (Vector3.back * Max(.1f, d*.5f - 1.84f));
         internal string Label => string.IsNullOrEmpty(caption) ? title : caption;
         internal Vector3 Local(Vector3 at) => Quaternion.Inverse(rotation) * (at - Centre);
         internal bool Inside(Vector3 at, float pad = 0)
         {
-            if (!Open || at.y > 2.5f) return false;
+            if (!Open || at.y > plinth+2.5f) return false;
             var p = Local(at);
             return Abs(p.x) < w * .5f + pad && Abs(p.z) < d * .5f + pad;
         }
     }
 
     [Serializable] internal sealed class Road { public string kind; public float width; public float[] line; }
+    // Each crease joins corresponding corners of two chamfered rectangles.
+    // The diagonal moves in both axes, so its inset is half the sum.
+    [Serializable] internal sealed class Terrace
+    {
+        public float x, z, w, d, corner, run, height;
+        internal float Lift(Vector3 at)
+        {
+            float dx=w*.5f-Abs(at.x-x), dz=d*.5f-Abs(at.z-z);
+            float inset=Min(Min(dx,dz),(dx+dz-corner)*.5f);
+            return height*Clamp01(inset/run);
+        }
+    }
     [Serializable] internal sealed class Crossing { public float x, z, width, depth, angle; }
     [Serializable] internal sealed class Water
     {
@@ -100,6 +113,7 @@ internal sealed class CampusSheet
     public float[] entry, edge, relief, overpass;
     public Site[] sites;
     public Road[] roads;
+    public Terrace[] terraces;
     public Water[] waters;
     public Crossing[] crossings;
     [NonSerialized] internal Outline border;
@@ -118,6 +132,13 @@ internal sealed class CampusSheet
             scene == CampusDoor.Tonglu && sheet.relief?.Length != 6)
             throw new FormatException("Incomplete campus plan for "+scene);
         sheet.border = new Outline(sheet.edge);
+        if (sheet.terraces is { Length: >0 })
+        {
+            if (sheet.relief?.Length>0 || !Array.TrueForAll(sheet.terraces, t => t!=null &&
+                t.run>0 && t.corner>0 && t.height>0 && Min(t.w,t.d)>2*(t.run+t.corner) &&
+                float.IsFinite(t.x+t.z+t.w+t.d+t.height)))
+                throw new FormatException("Invalid folded terrain in "+scene);
+        }
         var ids = new HashSet<string>();
         foreach (var s in sheet.sites)
         {
@@ -126,6 +147,11 @@ internal sealed class CampusSheet
                 !sheet.border.Contains(s.Door))
                 throw new FormatException("Invalid site "+s.id);
             s.rotation = Quaternion.Euler(0,s.angle,0);
+            if (sheet.terraces is { Length: >0 })
+            {
+                s.plinth=sheet.Elevation(s.Centre)-Ground;
+                s.approach=sheet.Elevation(s.Door)-Ground;
+            }
             if (s.Collectible) sheet.total++;
             if (s.form=="bridge") sheet.bridge = s;
         }
@@ -159,11 +185,19 @@ internal sealed class CampusSheet
         return board.IntersectRay(local,out distance);
     }
 
+    const float Ground=.029f;
+
     internal float Elevation(Vector3 at)
     {
-        if (relief == null || relief.Length == 0) return .029f;
+        if (terraces is { Length: >0 })
+        {
+            float y=Ground;
+            foreach (var t in terraces) y+=t.Lift(at);
+            return y;
+        }
+        if (relief == null || relief.Length == 0) return Ground;
         float distance = Min(-at.x-relief[0], -at.z-relief[1]);
-        return .029f + (Clamp(distance,0,relief[2]) +
+        return Ground + (Clamp(distance,0,relief[2]) +
             Clamp(distance-relief[3],0,relief[4]-relief[3])) * relief[5];
     }
 

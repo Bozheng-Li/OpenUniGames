@@ -24,6 +24,10 @@ BINDING = {
     "WestThree": "9a4032", "EastOne": "296372", "EastTwo": "277960",
     "Eng1": "336494", "Eng3": "984135", "Lab2": "257753",
     "Teach1": "29664b", "Teach6": "397959", "Research": "385d81",
+    "Wenhui": "305969", "Lixing": "8a3f2b", "Information": "256067",
+    "Yuwei": "903b37", "Zhiwei": "356456", "Observatory": "24426b",
+    "Auditorium": "a03535", "Mingyuan": "974039", "MockCourt": "89352e",
+    "Stacks": "336591", "Ziyuan": "794671", "Nan": "3d775d",
 }
 
 
@@ -152,6 +156,7 @@ def truss(p: Part) -> None:
 PAIRS.update({
     "Eng1": (signals, columns), "Eng3": (truss, scales), "Lab2": (truss, streets),
     "Teach1": (pages, signals), "Teach6": (streets, pages), "Research": (signals, truss),
+    "Wenhui": (pages, valley), "Lixing": (truss, columns), "Information": (signals, ledger),
 })
 
 

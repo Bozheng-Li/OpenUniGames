@@ -329,6 +329,142 @@
         "text": "双皮奶"
       },
     {
+      "name": "YunMotto",
+      "text": "会泽百家    至公天下"
+    },
+    {
+      "name": "YunMingyuan",
+      "text": "云大建筑小展"
+    },
+    {
+      "name": "YunArchives",
+      "text": "校史陈列"
+    },
+    {
+      "name": "YunHealth",
+      "text": "健康咨询"
+    },
+    {
+      "name": "YunObservatory",
+      "text": "云山观星夜"
+    },
+    {
+      "name": "YunFossils",
+      "text": "寒武纪  ·  生命印迹"
+    },
+    {
+      "name": "YunWancui",
+      "text": "枇杷茶席"
+    },
+    {
+      "name": "YunAuditorium",
+      "text": "云山剧场"
+    },
+    {
+      "name": "YunZhongbang",
+      "text": "生涯展廊"
+    },
+    {
+      "name": "YunMockCourt",
+      "text": "模拟法庭"
+    },
+    {
+      "name": "YunStacks",
+      "text": "仰止楼  ·  阅览区"
+    },
+    {
+      "name": "YunScreen",
+      "text": "校园放映室"
+    },
+    {
+      "name": "YunCafe",
+      "text": "读者咖啡"
+    },
+    {
+      "name": "YunZiyuan",
+      "text": "梓苑  ·  自习室"
+    },
+    {
+      "name": "YunNan",
+      "text": "楠苑  ·  自习室"
+    },
+    {
+      "name": "YunGewu",
+      "text": "光的色散"
+    },
+    {
+      "name": "YunClinicEast",
+      "text": "校医院  ·  门诊"
+    },
+    {
+      "name": "SeminarWenhui",
+      "text": "文汇楼"
+    },
+    {
+      "name": "LessonWenhui",
+      "text": "山水诗选"
+    },
+    {
+      "name": "SeminarLixing",
+      "text": "力行楼"
+    },
+    {
+      "name": "LessonLixing",
+      "text": "结构力学"
+    },
+    {
+      "name": "SeminarInformation",
+      "text": "信息学院"
+    },
+    {
+      "name": "LessonInformation",
+      "text": "数字信号"
+    },
+    {
+      "name": "BoardGymWest",
+      "text": "风雨操场"
+    },
+    {
+      "name": "StallYuwei0",
+      "text": "玫瑰冰稀饭"
+    },
+    {
+      "name": "StallYuwei1",
+      "text": "破酥包"
+    },
+    {
+      "name": "StallYuwei2",
+      "text": "饵丝"
+    },
+    {
+      "name": "StallYuwei3",
+      "text": "鲜花饼"
+    },
+    {
+      "name": "StallYuwei4",
+      "text": "豆花米线"
+    },
+    {
+      "name": "StallZhiwei0",
+      "text": "小锅米线"
+    },
+    {
+      "name": "StallZhiwei1",
+      "text": "烧饵块"
+    },
+    {
+      "name": "StallZhiwei2",
+      "text": "汽锅鸡"
+    },
+    {
+      "name": "StallZhiwei3",
+      "text": "炒洋芋"
+    },
+    {
+      "name": "StallZhiwei4",
+      "text": "木瓜水"
+    },
+    {
       "name": "WestAddress",
       "text": "教工路校区西门"
     },
@@ -348,13 +484,15 @@
     "下沙校区",
     "教工路校区",
     "桐庐校区",
-    "大学城校区"
+    "大学城校区",
+    "呈贡校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
-    "从广工南门沿团结湖走到工大魔方。"
+    "从广工南门沿团结湖走到工大魔方。",
+    "去泽湖看天鹅，再登云山找星星。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",

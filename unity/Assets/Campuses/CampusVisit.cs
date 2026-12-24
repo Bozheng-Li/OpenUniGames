@@ -73,7 +73,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         sound=new VisitSound(gameObject,audio,Data.audio,Data.audio,Data.audio);
         var flight=ExploreFlightPlan.Read();
         pass=ExplorePass.Read(sheet);
-        if (sheet.name==CampusDoor.Tonglu) flock=new KemingFlock(gardens,Data.passage);
+        flock=KemingFlock.Bind(gardens,Data.passage);
         var sky=new ExploreAirspace(sheet,trail,flight,new[]{gardens,halls},flock);
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);

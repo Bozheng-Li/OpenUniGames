@@ -54,9 +54,8 @@ internal sealed class KemingFlock
                 float hurry=afloat ? SmoothStep(0,1,InverseLerp(6,3,Sqrt(gap))) : 0;
                 float delta=pace*(1+1.38f*hurry)*dt;
                 float ahead=heading+(retreat?-delta:delta);
-                // A white goose turns away from an approaching bow, rather
-                // than waiting across it. In close quarters it first sculls
-                // backwards, so its beak never sweeps through the bow.
+                // A bird turns away from an approaching bow. In close
+                // quarters it first sculls backwards to keep its beak clear.
                 if (afloat && gap<24 && Distance(At(ahead),player)<gap)
                 {
                     retreat=!retreat;
@@ -92,7 +91,10 @@ internal sealed class KemingFlock
 
     readonly Bird[] birds;
 
-    internal KemingFlock(PaperModel gardens, ExploreVoyage.Entry saved)
+    internal static KemingFlock Bind(PaperModel gardens, ExploreVoyage.Entry saved) =>
+        gardens.Find("PoolOrbit0",out _) ? new KemingFlock(gardens,saved) : null;
+
+    KemingFlock(PaperModel gardens, ExploreVoyage.Entry saved)
     {
         birds=new[]{new Bird(gardens,0), new Bird(gardens,1)};
         if (saved?.ride==(int)ExploreRide.Skiff)
