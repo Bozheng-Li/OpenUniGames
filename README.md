@@ -11,13 +11,13 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="License: PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
-  <img src="https://img.shields.io/badge/campuses-3-e53c2a" alt="Three campuses">
+  <img src="https://img.shields.io/badge/campuses-4-e53c2a" alt="Four campuses">
   <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="WebGL build included">
 </p>
 
 <p align="center"><b>Fold a university onto paper, then walk into the pop-up book.</b></p>
 
-**Origami Campus** is an open-source paper university game. The first model is Zhejiang Gongshang University, folded as three campuses: Xiasha, Jiaogong Road, and Tonglu. Wander with a paper lantern, fold a broken road into a bridge with a friend on the local network, or carry a letter through the four seasons.
+**Origami Campus** is an open-source paper university game. The Unity project includes Xiasha, Jiaogong Road and Tonglu at Zhejiang Gongshang University, plus the University Town campus of Guangdong University of Technology (GDUT). Wander with a paper lantern, join a friend on the local network at Xiasha to fold a broken road into a bridge, or carry a letter through the four seasons.
 
 This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames). The official site lives in a separate repository. The Unity project and the Unity WebGL export are both included here.
 
@@ -28,7 +28,7 @@ This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://githu
 | [`unity/`](unity) | Unity 6000.7.1f1 project: `Assets/`, `Packages/`, `ProjectSettings/`, and the `Atelier/` art and sound source pipeline. |
 | [`web/`](web) | Unity WebGL static export. Open `web/index.html` or serve the folder over HTTP. |
 | [`prompts/`](prompts) | Multi-agent production prompts: shared controller prompt in [`prompts/controller/`](prompts/controller), then one folder per school. The first set is [`prompts/zgs/`](prompts/zgs) for Zhejiang Gongshang University. |
-| [`assets/`](assets) | Logo used by this README. |
+| [`assets/`](assets) | Project logo and campus previews. |
 
 ### Run the web build
 
@@ -46,7 +46,9 @@ You can also open `web/index.html` directly in desktop Chrome. Keep `Build/`, `S
 
 ### Open the Unity project
 
-Open [`unity/`](unity) with Unity **6000.7.1f1**. Saved scenes live in `unity/Assets/Scenes/` (`Xiasha`, `Jiaogong`, `Tonglu`). Build commands are available under the `Foldbook` menu in the Unity Editor. `Library/`, `Logs/`, `UserSettings/`, and local `Build/` output are not tracked.
+Open [`unity/`](unity) with Unity **6000.7.1f1**. Saved scenes live in `unity/Assets/Scenes/` (`Xiasha`, `Jiaogong`, `Tonglu`, `GdutDxc`). Build commands are available under the `Foldbook` menu in the Unity Editor. `Library/`, `Logs/`, `UserSettings/`, and local `Build/` output are not tracked.
+
+Start from `Xiasha` and choose **Explore → Domestic universities → Guangdong University of Technology → University Town Campus**. Confirm the campus and choose your settings. You can also open [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) directly to start at the South Gate. The bundled `web/` preview still covers the original three campuses.
 
 ## Watch
 
@@ -63,17 +65,20 @@ The campus is a sheet of paper that opens like a book. Walking, bridge-folding, 
 - **One library card.** Choose a paper cat or a paper figure. A scarf, a lantern, and a letter bag travel with you. Footprints stay on the campus where you left them.
 - **Paper travel.** Walk with a lantern, ride a paper sword, glide under a paper canopy, fly on a paper crane, sit in a paper plane, or row a paper boat.
 
-The default paper campus and Xiasha currently offer all three modes. Jiaogong Road and Tonglu currently offer exploration. An overseas campus slot is reserved. Saves stay on the machine. Duo play needs two game instances.
+The default paper campus and Xiasha offer all three modes. Jiaogong Road, Tonglu and GDUT University Town offer exploration. An overseas campus slot is reserved. Saves stay on the machine. Duo play needs two game instances.
 
 Modes may change later. Scenes are artistic paper models. Characters, sets, and music were made for this project. School names appear as text. Official emblems are not used.
 
-## Three campuses
+## Four campuses
 
 | Campus | What this sheet holds |
 | --- | --- |
 | Xiasha | The main stage: the flying gate, glass pyramid, ink lake, flower clock, library, and the seasonal mail route. |
 | Jiaogong Road | West library and museum, gardens, gymnasium, the bridge toward the middle campus, then the east campus. |
 | Tonglu, Hangzhou College of Commerce | Library, youth square, Keming Lake, teaching clusters, sports halls, and academy housing. |
+| GDUT, University Town | Follow Innovation Avenue to Tuanjie Lake, visit the Magic Cube library, then head west to the cricket oval and the student dining halls. |
+
+GDUT has 60 map locations, 14 interiors and 20 collectible stamps. Use **M** for the map, **F** to enter or leave a building, **E** to collect a stamp and **P** to open the album from the map. See the [model previews and build notes](unity/Atelier/GdutDxc.md).
 
 Zhejiang Gongshang University is the first university model. Other schools can fold their own campuses into the same game.
 
