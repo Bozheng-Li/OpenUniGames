@@ -27,6 +27,7 @@
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 工程：`Assets/`、`Packages/`、`ProjectSettings/`，以及美术与配乐源管线 `Atelier/`。 |
 | [`web/`](web) | Unity WebGL 静态导出。可直接打开 `web/index.html`，或用静态服务器托管。 |
+| [`prompts/`](prompts) | 多 Agent 协作提示词：通用总控提示词在 [`prompts/controller/`](prompts/controller)，下面每所学校一个文件夹。第一套是浙江工商大学的 [`prompts/zgs/`](prompts/zgs)。 |
 | [`assets/`](assets) | README 使用的标志图片。 |
 
 ### 试玩网页版
@@ -96,7 +97,7 @@ python3 -m http.server 8000
 
 新校区、修问题、文档和翻译都欢迎。也可以先提一个小 PR，试试整个流程。
 
-后续会放出制作时用过的提示词，方便别人按同样的路径，把自己的校园折进游戏。
+制作时用过的多 Agent 提示词放在 [`prompts/`](prompts)，方便别人按同样的路径，把自己的校园折进游戏。
 
 ## 制作经过
 

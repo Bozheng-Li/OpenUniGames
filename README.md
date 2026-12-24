@@ -27,6 +27,7 @@ This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://githu
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 project: `Assets/`, `Packages/`, `ProjectSettings/`, and the `Atelier/` art and sound source pipeline. |
 | [`web/`](web) | Unity WebGL static export. Open `web/index.html` or serve the folder over HTTP. |
+| [`prompts/`](prompts) | Multi-agent production prompts: shared controller prompt in [`prompts/controller/`](prompts/controller), then one folder per school. The first set is [`prompts/zgs/`](prompts/zgs) for Zhejiang Gongshang University. |
 | [`assets/`](assets) | Logo used by this README. |
 
 ### Run the web build
@@ -96,7 +97,7 @@ Pull requests are welcome, and opening one is the easiest way to try contributin
 
 New campuses, bug fixes, documentation, and translations are all welcome. You can also open a small PR first just to try the workflow.
 
-The prompts used to make this game will be published later, so other teams can follow the same path and fold their own campus into the game.
+The multi-agent prompts used to make this game are in [`prompts/`](prompts), so other teams can follow the same path and fold their own campus into the game.
 
 ## How it was made
 
