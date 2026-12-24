@@ -28,6 +28,8 @@ BINDING = {
     "Yuwei": "903b37", "Zhiwei": "356456", "Observatory": "24426b",
     "Auditorium": "a03535", "Mingyuan": "974039", "MockCourt": "89352e",
     "Stacks": "336591", "Ziyuan": "794671", "Nan": "3d775d",
+    "RoundLibrary": "efb63d", "EastMeal": "257777", "WestMeal": "b84a2f",
+    "JLab3": "2d5377", "TeachOne": "386157", "TeachTwo": "356497", "SharedLab": "ad4a39",
 }
 
 
@@ -157,6 +159,8 @@ PAIRS.update({
     "Eng1": (signals, columns), "Eng3": (truss, scales), "Lab2": (truss, streets),
     "Teach1": (pages, signals), "Teach6": (streets, pages), "Research": (signals, truss),
     "Wenhui": (pages, valley), "Lixing": (truss, columns), "Information": (signals, ledger),
+    "JLab3": (truss, signals), "TeachOne": (valley, pages),
+    "TeachTwo": (columns, ledger), "SharedLab": (signals, columns),
 })
 
 

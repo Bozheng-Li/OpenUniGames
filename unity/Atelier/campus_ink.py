@@ -47,7 +47,7 @@ def crowns(path: Path) -> Iterator[tuple[float, float, float]]:
             raise ValueError(f"Unexpected trailing mesh buffers in {path}")
 
 
-def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
+def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float, *, blue: bool = False) -> None:
     angle = radians(s["angle"])
     w, d = s["w"], s["d"]
     ink = max(2, round(.165 * density))
@@ -79,7 +79,8 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
         vertical = w < d
         # Use the same long axis as campus_sport.field, including the
         # oblique 74° turn of the Tonglu athletics grounds.
-        for fraction, color in ((0, "#c1533c"), (.05, "#ffcb97"), (.066, "#d26a41"), (.12, "#64956a")):
+        lanes = ("#2465aa", CREAM, "#4788ce") if blue else ("#c1533c", "#ffcb97", "#d26a41")
+        for fraction, color in zip((0, .05, .066, .12), (*lanes, "#64956a"), strict=True):
             radius = cross*(.5-fraction)
             turns = []
             for sign in (-1, 1):
@@ -112,10 +113,10 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
     count = 2 if s["id"] == "Ball" else 1
     tennis = s["id"] in {"Racquets", "TeachingCourt"}
     a, b = w/count*.43, d*.397
-    box(0, 0, w/2, d/2, "#cb7653")
+    box(0, 0, w/2, d/2, "#2465aa" if blue else "#cb7653")
     for j in range(count):
         x = (j-(count-1)*.5)*w/count
-        box(x, 0, a, b, "#5a9ba7" if tennis else "#438275")
+        box(x, 0, a, b, "#7ad7cf" if blue else "#5a9ba7" if tennis else "#438275")
         if tennis:
             box(x, 0, a*.79, b, None)
             box(x, 0, a*.79, b*.61, None)

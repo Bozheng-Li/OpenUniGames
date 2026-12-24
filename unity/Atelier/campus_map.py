@@ -121,6 +121,9 @@ def atlas(name: str) -> None:
         draw.line(poly+poly[:1],"#489e9b",5)
     for bridge in data.get("crossings", []):
         floor(bridge,"#e2a264",outline=NAVY)
+    if name=="GdutJieyang":
+        from jieyang_paper import landscape, rooftop
+        landscape(data,pixel,line,floor)
     if name=="YnuChenggong":
         for x,w,n,z,step in ((0,7,11,71,1.2),(-10.5,4.32,6,55,1.33),(10.5,4.32,6,55,1.33)):
             for j in range(n):
@@ -154,7 +157,7 @@ def atlas(name: str) -> None:
                 disk(pixel(x,z),density*.7,CREAM)
             continue
         if form in {"court", "field", "cricket"}:
-            sport(s,draw,pixel,density)
+            sport(s,draw,pixel,density,blue=name=="GdutJieyang")
             continue
         if form=="bridge":
             floor(s,"#c45835",outline=NAVY)
@@ -171,6 +174,9 @@ def atlas(name: str) -> None:
         if name=="GdutDxc":
             ink={"cube": "#364758", "engineering": "#5180a3" if s["id"] in ("Eng1","Eng2") else "#c1614e",
                  "lab": "#4c9987", "teaching": "#89ad71", "dining": "#e68747"}.get(form,ink)
+        if name=="GdutJieyang":
+            ink={"house":"#7b90a0","dining":"#e58a46","teaching":"#56a19b","lab":"#67aaa5",
+                 "exchange":"#468697","admin":"#42858b","gate":"#c37948"}.get(form,"#cc664e")
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
@@ -178,6 +184,8 @@ def atlas(name: str) -> None:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
                 floor(slab,None,inset=.39,outline=CREAM)
+        if name=="GdutJieyang":
+            rooftop(s,draw,pixel,density,disk,floor)
         if name=="YnuChenggong" and form in ("tower","library","observatory"):
             r=min(s["w"],s["d"])*.41*density
             for q,c in ((1.11,CREAM),(1,"#27556c"),(.78,"#5cabba"),(.58,CREAM)):
@@ -201,6 +209,9 @@ def atlas(name: str) -> None:
     if name=="GdutDxc":
         from gdut_seals import GdutDie
         print_seals(marks,PAPER/f"{name}Seals.png",GdutDie)
+    elif name=="GdutJieyang":
+        from jieyang_seals import JieyangDie
+        print_seals(marks,PAPER/f"{name}Seals.png",JieyangDie)
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
@@ -209,5 +220,5 @@ def atlas(name: str) -> None:
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong","GdutJieyang"):
         atlas(campus)
