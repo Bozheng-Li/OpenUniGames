@@ -74,6 +74,8 @@ def atlas(name: str) -> None:
         disk(pixel(x-.21,z+.17),radius*1.02,top)
     for s in data["sites"]:
         if s["form"] in {"green", "park", "yard", "circle"}:
+            if name=="GdutLongdong" and s["form"]=="circle":
+                continue
             if s["id"]=="Lavender":
                 for i in range(13):
                     z=2.6+i*1.78
@@ -121,6 +123,25 @@ def atlas(name: str) -> None:
         draw.line(poly+poly[:1],"#489e9b",5)
     for bridge in data.get("crossings", []):
         floor(bridge,"#e2a264",outline=NAVY)
+    if name=="GdutLongdong":
+        sites={s["id"]:s for s in data["sites"]}
+        court=sites["Plaza"]
+        x,z=court["x"],court["z"]
+        for r,c in ((13.6,"#bd6d49"),(12.9,CREAM),(11.9,"#8baf67"),(10.2,"#e5b570"),
+                    (8.9,"#bd6d49"),(8.5,"#f1c78d"),(5.3,CREAM),(4.5,"#bd6d49")):
+            disk(pixel(x,z),r*density,c)
+        for j in range(16):
+            a=radians(j*22.5)
+            disk(pixel(x+7*cos(a),z+7*sin(a)),density,CREAM)
+        for sign in (-1,1):
+            line([pixel(x+sign*9,z),pixel(x+sign*13.6,z)],4.2,CREAM)
+            line([pixel(x,z+sign*9),pixel(x,z+sign*13.6)],3.1,CREAM)
+        stair=sites["Steps"]
+        for j in range(8):
+            x=stair["x"]+stair["w"]*((j+.5)/8-.5)
+            ends=[pixel(x,stair["z"]+sign*stair["d"]/2) for sign in (-1,1)]
+            line(ends,1,CREAM)
+            line(ends,.28,"#b5744d")
     if name=="YnuChenggong":
         for x,w,n,z,step in ((0,7,11,71,1.2),(-10.5,4.32,6,55,1.33),(10.5,4.32,6,55,1.33)):
             for j in range(n):
@@ -147,7 +168,7 @@ def atlas(name: str) -> None:
                 z=s["z"]+s["d"]*(j/8-.5)
                 line([pixel(s["x"]+sign*s["w"]*.47,z) for sign in (-1,1)],.17,CREAM)
         if form in SKIP or form=="pavilion":
-            if s["id"] in ("Chulan","Pavilion","Clouds"):
+            if s["id"] in ("Chulan","Pavilion","Clouds","HillRest"):
                 x,z=s["front"]
                 disk(pixel(x,z),density*3.5,"#903d33")
                 disk(pixel(x,z),density*2.6,"#de8151")
@@ -171,6 +192,10 @@ def atlas(name: str) -> None:
         if name=="GdutDxc":
             ink={"cube": "#364758", "engineering": "#5180a3" if s["id"] in ("Eng1","Eng2") else "#c1614e",
                  "lab": "#4c9987", "teaching": "#89ad71", "dining": "#e68747"}.get(form,ink)
+        if name=="GdutLongdong":
+            ink={"teaching":"#376677","library":"#44858f","lab":"#408d81","management":"#408d81",
+                 "admin":"#ba6041","dining":"#e77535","house":"#db9661","gym":"#588ba1",
+                 "gate":"#376677"}.get(form,ink)
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
@@ -178,6 +203,9 @@ def atlas(name: str) -> None:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
                 floor(slab,None,inset=.39,outline=CREAM)
+        if name=="GdutLongdong" and form=="gate":
+            # Leave all four through routes visible, including the teaching arch.
+            floor({**s,"w":5.8 if s["id"]=="Teaching" else 7.6,"d":s["d"]+1.5},CREAM)
         if name=="YnuChenggong" and form in ("tower","library","observatory"):
             r=min(s["w"],s["d"])*.41*density
             for q,c in ((1.11,CREAM),(1,"#27556c"),(.78,"#5cabba"),(.58,CREAM)):
@@ -201,6 +229,9 @@ def atlas(name: str) -> None:
     if name=="GdutDxc":
         from gdut_seals import GdutDie
         print_seals(marks,PAPER/f"{name}Seals.png",GdutDie)
+    elif name=="GdutLongdong":
+        from longdong_seals import LongdongDie
+        print_seals(marks,PAPER/f"{name}Seals.png",LongdongDie)
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
@@ -209,5 +240,5 @@ def atlas(name: str) -> None:
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong","GdutLongdong"):
         atlas(campus)
