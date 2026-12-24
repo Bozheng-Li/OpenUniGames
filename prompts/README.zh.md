@@ -10,6 +10,7 @@
 | [`zgs/`](zgs) | 只放浙江工商大学自己的提示词。以后每所学校在 `prompts/` 下建自己的文件夹。 |
 | [`gdut/`](gdut) | 广东工业大学大学城校区的地图维护与验收。 |
 | [`ynu/`](ynu) | 云南大学呈贡校区的地图维护与验收。 |
+| [`scut/`](scut) | 华南理工大学广州国际校区的地图维护与验收。 |
 
 ## 命名和顺序
 
@@ -47,5 +48,6 @@
 | [`zgs/`](zgs) | 浙江工商大学 | [`zgs/README.zh.md`](zgs/README.zh.md) · [`zgs/README.md`](zgs/README.md) |
 | [`gdut/`](gdut) | 广东工业大学 | [`gdut/README.zh.md`](gdut/README.zh.md) · [`gdut/README.md`](gdut/README.md) |
 | [`ynu/`](ynu) | 云南大学 | [`ynu/README.zh.md`](ynu/README.zh.md) · [`ynu/README.md`](ynu/README.md) |
+| [`scut/`](scut) | 华南理工大学 | [`scut/README.zh.md`](scut/README.zh.md) · [`scut/README.md`](scut/README.md) |
 
 English notes: [README.md](README.md)

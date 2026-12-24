@@ -11,13 +11,13 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="许可证：PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
-  <img src="https://img.shields.io/badge/campuses-5-e53c2a" alt="五个校区">
+  <img src="https://img.shields.io/badge/campuses-6-e53c2a" alt="六个校区">
   <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="含 WebGL 网页试玩">
 </p>
 
 <p align="center"><b>把一所高校折到纸上，再走进这本立体书。</b></p>
 
-《折纸高校》是一款开源的纸艺高校游戏。Unity 工程里有浙江工商大学的下沙、教工路、桐庐校区，广东工业大学的大学城校区和云南大学的呈贡校区。你可以独自提灯逛校园，也可以在下沙和局域网里的同伴一起，把断掉的路折成桥，给四季写一封信。
+《折纸高校》是一款开源的纸艺高校游戏。Unity 工程里有浙江工商大学的下沙、教工路、桐庐校区，广东工业大学的大学城校区、云南大学的呈贡校区和华南理工大学的广州国际校区。你可以独自提灯逛校园，也可以在下沙和局域网里的同伴一起，把断掉的路折成桥，给四季写一封信。
 
 这个文件夹是单独的 GitHub 仓库：[sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames)。官网在另一个仓库。Unity 工程和 Unity 导出的网页端都已放进本仓库。
 
@@ -55,9 +55,9 @@ python3 -m http.server 8000
 
 ### 打开 Unity 工程
 
-用 Unity **6000.7.1f1** 打开 [`unity/`](unity)。场景在 `unity/Assets/Scenes/`（`Xiasha`、`Jiaogong`、`Tonglu`、`GdutDxc`、`YnuChenggong`）。构建命令在 Unity 编辑器的 `Foldbook` 菜单里。`Library/`、`Logs/`、`UserSettings/` 和本地 `Build/` 输出不纳入版本管理。
+用 Unity **6000.7.1f1** 打开 [`unity/`](unity)。场景在 `unity/Assets/Scenes/`（`Xiasha`、`Jiaogong`、`Tonglu`、`GdutDxc`、`YnuChenggong`、`ScutGzic`）。构建命令在 Unity 编辑器的 `Foldbook` 菜单里。`Library/`、`Logs/`、`UserSettings/` 和本地 `Build/` 输出不纳入版本管理。
 
-从 `Xiasha` 启动，进入 **探索模式 → 国内高校**，选学校和校区，点「选择校区」。也可以直接打开 [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) 从广工南门出发，或打开 [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity) 从云大北门出发。当前仓库里的 `web/` 试玩包仍是三个校区的版本。
+从 `Xiasha` 启动，进入 **探索模式 → 国内高校**，选学校和校区，点「选择校区」。也可以直接打开 [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) 从广工南门出发，打开 [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity) 从云大北门出发，或打开 [`ScutGzic.unity`](unity/Assets/Scenes/ScutGzic.unity) 从华工广州国际校区南门出发。当前仓库里的 `web/` 试玩包仍是三个校区的版本。
 
 ## 观看
 
@@ -74,11 +74,11 @@ python3 -m http.server 8000
 - **同一张借阅证。** 可选纸猫或纸偶。围巾、提灯和信封跟着你走，足迹留在原来的校区。
 - **纸上出行。** 提灯步行、御剑、跳伞、纸鹤、纸飞机和纸船。
 
-目前默认纸高校和下沙校区提供三种模式。教工路、桐庐、广工大学城和云大呈贡校区开放探索。海外校区留了位置。进度保存在本机。双人需要两个游戏实例。
+目前默认纸高校和下沙校区提供三种模式。教工路、桐庐、广工大学城、云大呈贡和华工广州国际校区开放探索。海外校区留了位置。进度保存在本机。双人需要两个游戏实例。
 
 后续模式可能会调整。场景经过艺术化处理。角色、纸景和配乐由项目自制。校名只作文字标注，不使用学校图形标志。
 
-## 五座校园
+## 六座校园
 
 | 校区 | 这张纸页上能走到哪里 |
 | --- | --- |
@@ -87,8 +87,9 @@ python3 -m http.server 8000
 | 桐庐 · 杭州商学院 | 图书馆、青春广场、可名湖、教学组团、文体场所和书院宿舍。 |
 | 广东工业大学 · 大学城 | 从南门沿创新大道走到团结湖，进「工大魔方」读书，去板球场看球，再到生活区吃肠粉。 |
 | 云南大学 · 呈贡 | 从北门登龙门道，去泽湖找黑天鹅，穿过云山花田到钟楼，再进天文台看星图。 |
+| 华南理工大学 · 广州国际 | 沿棕榈道走到「博士帽」图书馆，经过智核和钟楼，穿过亮灯的廊桥去北岸书院。 |
 
-[广工大学城](unity/Atelier/GdutDxc.md)有 60 个地点和 14 处室内，[云大呈贡](unity/Atelier/YnuChenggong.md)有 83 个地点和 22 处室内。两个校区各有 20 枚纸印。按 **M** 展开地图，**F** 进出建筑，**E** 收集纸印，在地图里按 **P** 翻阅纸印簿。
+[广工大学城](unity/Atelier/GdutDxc.md)有 60 个地点和 14 处室内，[云大呈贡](unity/Atelier/YnuChenggong.md)有 83 个地点和 22 处室内，[华工广州国际校区](unity/Atelier/ScutGzic.md)有 63 个地点和 16 处室内。三个校区各有 20 枚纸印。按 **M** 展开地图，**F** 进出建筑，**E** 收集纸印，在地图里按 **P** 翻阅纸印簿。在华工的湖畔纸船埠按 **T** 选纸船。
 
 浙江工商大学是第一所高校模型。后面每一所学校都可以按同样的办法，折成自己的纸页。
 

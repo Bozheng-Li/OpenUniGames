@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
-  "revision": 3,
+  "revision": 4,
   "services": [
     {
       "id": "xiasha",
@@ -75,6 +75,22 @@
       "path": "Packs-v3/ynu-chenggong.json",
       "maintenance": "从北门登明远楼，泛舟泽湖，去云山花田找钟楼。",
       "since": 3,
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "scut-gzic",
+      "school": "华南理工大学",
+      "schoolId": "scut",
+      "region": 0,
+      "campus": "广州国际校区",
+      "scene": "ScutGzic",
+      "repository": "https://github.com/Bozheng-Li/OpenUniGames",
+      "branch": "campus/scut",
+      "path": "Packs-v3/scut-gzic.json",
+      "maintenance": "从南门走到博士帽下的图书馆，经智核和钟楼过湖上廊桥。",
+      "since": 4,
       "modes": [
         "Explore"
       ]

@@ -149,6 +149,23 @@ public static class CampusAudit
                 Walk(new Vector3(0,0,73),"Longmen return");
             }
         }
+        if (sheet.name==CampusDoor.ScutGzic)
+        {
+            // Check both banks as well as the covered section. A rail across an
+            // approach can leave the map pin reachable by a detour.
+            var bridge=sheet.sites.Single(s=>s.id=="CoreBridge");
+            var end=bridge.rotation*Vector3.right*(bridge.w*.5f+1);
+            Walk(bridge.Centre+end,"south approach");
+            foreach (var offset in new[]{Vector3.zero,-end})
+            {
+                trail.Step(-end.normalized,end.magnitude);
+                var drift=trail.Position-bridge.Centre-offset;
+                drift.y=0;
+                Require(drift.sqrMagnitude<.001f,"obstruction on the gallery centreline");
+                if (offset==Vector3.zero)
+                    Require(!sky.OpenSky(trail.Position,.25f),"missing gallery roof");
+            }
+        }
         int rooms=0;
         foreach (var site in sheet.sites)
         {
@@ -158,6 +175,7 @@ public static class CampusAudit
             {
                 var bank=trail.Position;
                 Require(sky.Board(bank,out var seat,out float yaw),site.id+" cannot board");
+                Require(sky.OpenSky(bank,.25f),site.id+" no room to unfold the boat");
                 Require(sky.Water(seat,yaw),site.id+" hull blocked");
                 Require(sky.Disembark(seat,bank,out var exit),site.id+" cannot return to shore");
                 trail.Land(exit);

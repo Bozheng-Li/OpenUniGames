@@ -475,6 +475,102 @@
     {
       "name": "WestMuseum",
       "text": "教工路校区 · 西区"
+    },
+    {
+      "name": "GzicSouth",
+      "text": "广州国际校区"
+    },
+    {
+      "name": "GzicArena",
+      "text": "最后一投"
+    },
+    {
+      "name": "GzicB1c",
+      "text": "未来课堂"
+    },
+    {
+      "name": "GzicC1",
+      "text": "生命的尺度"
+    },
+    {
+      "name": "GzicCafe",
+      "text": "湖边小店"
+    },
+    {
+      "name": "GzicCheng",
+      "text": "铭诚书房"
+    },
+    {
+      "name": "GzicCore",
+      "text": "师生服务中心"
+    },
+    {
+      "name": "GzicCreate",
+      "text": "试飞工坊"
+    },
+    {
+      "name": "GzicD1",
+      "text": "明真阁"
+    },
+    {
+      "name": "GzicD3",
+      "text": "实验记录"
+    },
+    {
+      "name": "GzicDe",
+      "text": "峻德书房"
+    },
+    {
+      "name": "GzicF3",
+      "text": "课间十分钟"
+    },
+    {
+      "name": "GzicF3Study",
+      "text": "研讨教室"
+    },
+    {
+      "name": "GzicF5c",
+      "text": "共享自习室"
+    },
+    {
+      "name": "GzicForum",
+      "text": "学术交流厅"
+    },
+    {
+      "name": "GzicStacks",
+      "text": "广州国际校区图书馆"
+    },
+    {
+      "name": "StallD5Dining0",
+      "text": "广式早茶"
+    },
+    {
+      "name": "StallD5Dining1",
+      "text": "烧味"
+    },
+    {
+      "name": "StallD5Dining2",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallD5Dining3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallD5Dining4",
+      "text": "糖水"
+    },
+    {
+      "name": "GzicBus",
+      "text": "D5 · 校园巴士"
+    },
+    {
+      "name": "GzicRain0",
+      "text": "智核 · 钟楼"
+    },
+    {
+      "name": "GzicRain1",
+      "text": "书院 · 食堂"
     }
   ],
   "heading": "高校服务",
@@ -485,14 +581,16 @@
     "教工路校区",
     "桐庐校区",
     "大学城校区",
-    "呈贡校区"
+    "呈贡校区",
+    "广州国际校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
     "从广工南门沿团结湖走到工大魔方。",
-    "去泽湖看天鹅，再登云山找星星。"
+    "去泽湖看天鹅，再登云山找星星。",
+    "穿过华工红砖门，循着钟声走上湖中长廊。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",

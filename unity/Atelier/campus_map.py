@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from math import cos, radians, sin
+from math import cos, radians, sin, tau
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -83,8 +83,19 @@ def atlas(name: str) -> None:
                 x,z=s["front"]
                 disk(pixel(x,z),density*4.7,"#618970")
                 disk(pixel(x,z),density*3,"#b1cc89")
+            elif name=="ScutGzic" and s["form"]=="green":
+                floor(s,"#acce79")
             else:
                 floor(s,"#eeb482" if s["id"] in ("Plaza","Youth") else "#f7eacc")
+    if name=="ScutGzic":
+        # The palms are folded separately from the stock trees.
+        for side in (-1,1):
+            for z in (-105,-96,-88,-79,-70,-61):
+                for i in range(7):
+                    a=i*tau/7
+                    x=7.5*side
+                    line([pixel(x,z),pixel(x+1.38*cos(a),z+1.38*sin(a))],.63,"#41856a")
+                disk(pixel(x,z),density*.56,"#97b94d")
     for add, ink in ((.55,"#c2b595"),(0,CREAM)):
         for road in data["roads"]:
             tone=ink
@@ -132,6 +143,17 @@ def atlas(name: str) -> None:
         for x,z,r in ((41,9.7,2.4),(-44,99,2.76),(-105,0,4.97)):
             for f,c in ((1,"#b75b38"),(.79,CREAM),(.58,"#568781")):
                 disk(pixel(x,z),density*r*f,c)
+    if name=="ScutGzic":
+        arcade=next(s for s in data["sites"] if s["id"]=="CoreBridge")
+        bank=next(s for s in data["sites"] if s["id"]=="Bank")
+        x,z=bank["front"]
+        draw.rectangle([pixel(x-2.53,z+1.38),pixel(x+2.53,z-.96)],"#c98246",NAVY,width=3)
+        floor(arcade,"#28695c",outline=NAVY)
+        for i in range(11):
+            x,z=arcade["x"],arcade["z"]+arcade["w"]*(i/10-.5)
+            line([pixel(x-2.6,z),pixel(x+2.6,z)],.2,"#92bda2")
+            if i%2:
+                disk(pixel(x,z),density*.78,"#ffdc83")
     for s in data["sites"]:
         form=s["form"]
         if s["id"]=="YunGate":
@@ -174,6 +196,10 @@ def atlas(name: str) -> None:
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
+        if name=="ScutGzic":
+            ink={"library":"#257464","core":"#a33a30","experiment":"#b4523b","lab":"#b96245",
+                 "dining":"#e89341","house":"#d88963","highrise":"#ebbe86","gate":"#8d422e",
+                 "teaching":"#b5573c"}.get(form,"#c36347")
         for slab in slabs:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
@@ -182,6 +208,22 @@ def atlas(name: str) -> None:
             r=min(s["w"],s["d"])*.41*density
             for q,c in ((1.11,CREAM),(1,"#27556c"),(.78,"#5cabba"),(.58,CREAM)):
                 disk(pixel(s["x"],s["z"]),r*q,c)
+        if name=="ScutGzic":
+            x,z=s["x"],s["z"]
+            if s["id"]=="Stacks":
+                for side in (-1,1):
+                    for end in (-1,1):
+                        line([pixel(x+side*s["w"]/2,z+end*s["d"]/2),pixel(x,z)],.25,CREAM)
+                draw.rectangle([pixel(x-3.85,z+3.85),pixel(x+3.85,z-3.85)],"#75c5cc",CREAM,width=4)
+            if s["id"]=="Core":
+                for i in range(3):
+                    u,row=x+(-1)**i*.79,z+3.52*(i-1)
+                    line([pixel(u-5,row),pixel(u+5,row)],1.95,"#264961")
+                    line([pixel(u-5,row+.98),pixel(u+5,row+.98)],.23,CREAM)
+            if s["id"]=="Chime":
+                disk(pixel(x,z),2.11*density,NAVY)
+                disk(pixel(x,z),1.82*density,"#ffc14e")
+                line([pixel(x-1,z+.76),pixel(x,z),pixel(x+1,z+.76)],.35,NAVY)
         if s["id"]=="Courtyard":
             floor(s,"#99b677",inset=4.32,outline=CREAM)
         if form=="cube":
@@ -195,7 +237,8 @@ def atlas(name: str) -> None:
     ImageDraw.Draw(mask).polygon(rim(edge),255)
     draw.line(rim(edge)+rim(edge)[:1],"#996048",max(4,round(density*.56)))
     page.putalpha(mask)
-    page=page.resize((2048,size[1]//2),Image.Resampling.LANCZOS)
+    target=(round(size[0]*2048/size[1]),2048) if size[1]>size[0] else (2048,size[1]//2)
+    page=page.resize(target,Image.Resampling.LANCZOS)
     page.save(PAPER/f"{name}Ink.png")
     marks=[s["id"] for s in data["sites"] if s.get("note")]
     if name=="GdutDxc":
@@ -204,10 +247,13 @@ def atlas(name: str) -> None:
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
+    elif name=="ScutGzic":
+        from scut_seals import ScutDie
+        print_seals(marks,PAPER/f"{name}Seals.png",ScutDie)
     else:
         print_seals(marks,PAPER/f"{name}Seals.png")
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong","ScutGzic"):
         atlas(campus)

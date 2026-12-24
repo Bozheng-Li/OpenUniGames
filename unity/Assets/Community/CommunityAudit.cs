@@ -103,6 +103,7 @@ public partial class Letter
                 Check(CampusServices.At(i).scene==CampusDoor.Scenes[i] && CampusServices.Select(i),
                     "load "+CampusDoor.Scenes[i]);
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
+            CheckScut(root,catalog,Check);
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
@@ -123,6 +124,66 @@ public partial class Letter
             UnityEngine.Object.DestroyImmediate(host);
             foreach(string key in keys)PlayerPrefs.DeleteKey(key);
         }
+    }
+
+    static void CheckScut(string root,string catalog,Action<bool,string> check)
+    {
+        var shipped=File.ReadAllText(catalog);
+        var old=JsonUtility.FromJson<CampusServices.Catalog>(shipped);
+        int index=Array.FindIndex(old.services,s=>s.scene==CampusDoor.ScutGzic);
+        check(index>0 && old.revision>=4,"SCUT catalog revision");
+        var scut=CampusServices.At(index);
+        check(scut.since==4 && scut.Scope=="scut/scut-gzic" && scut.Allows(CampusMode.Explore) &&
+            !scut.Allows(CampusMode.Duo) && !scut.Allows(CampusMode.Story),"SCUT exploration only");
+
+        // Simulate a locally edited catalog from the Chenggong release.
+        string marker=Path.Combine(root,"Services","installed-v3");
+        string pack=Path.Combine(root,"Services",scut.path);
+        string revision=File.ReadAllText(marker);
+        Array.Resize(ref old.services,index);
+        old.revision=3;
+        old.services[1].maintenance="Keep this local edit";
+        string edited=JsonUtility.ToJson(old);
+        LocalRecords.Write(catalog,edited);
+        LocalRecords.Write(marker,old.revision.ToString());
+        File.Move(pack,pack+".first");
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(1).maintenance==old.services[1].maintenance &&
+            File.ReadAllText(catalog)==edited && CampusServices.Select(index),"add SCUT to a revision-three catalog once");
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(scut.scene);
+        var sheet=CampusServices.Take(scut.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="Stacks");
+        check(archive.Count==0 && library?.Open==true && sheet.Room(library.Foyer)==library,
+            "fresh SCUT page and library entrance");
+        foreach(var site in sheet.sites)
+            if(site.Collectible) archive.Data.stamps.Add(site.id);
+        archive.Data.seen.Add(library.id);
+        archive.Record(library.Foyer);
+        check(sheet.total==20 && archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","scut","scut-gzic","Foldbook.ScutGzic.1.json")),
+            "Guangzhou International Campus archive");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        check(new CampusArchive(sheet,walk).Count==0,"SCUT receipts do not travel to Xiasha");
+        CampusServices.Arrive(scut.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==sheet.total && resumed.Has("Stacks") && resumed.Has("Core") &&
+            resumed.Has("CoreBridge") && resumed.Visited(library.id) && resumed.Data.trail.Count==1 &&
+            sheet.Room(resumed.Data.position)==library,"SCUT library, trail and stamps on resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "do not reinstall the SCUT pack after removal");
+        File.Move(pack+".first",pack);
+        LocalRecords.Write(catalog,shipped);
+        LocalRecords.Write(marker,revision);
+        CampusServices.Refresh();
     }
 
     static void CheckGdut(string root,string catalog,Action<bool,string> check)
