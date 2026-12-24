@@ -86,19 +86,24 @@ Zhejiang Gongshang University is the first university model. Other schools can f
 
 The full source is open so the game can be shared, played, and kept alive.
 
-Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Create a branch for your university in your fork (for example `campus/your-university`), keep your campus sheet and edits there, and send a pull request to `main` when it is ready. The `main` branch keeps the playable stable build.
+Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Keep campus work on that branch. The maintainer reviews the pull request, then merges it into `main`. `main` keeps the playable stable build.
 
 - `main` maintains the default paper campus and stable play
-- Each university or campus maintainer keeps their own branch for their own school; no branch names are reserved in advance
+- Each university or campus stays on its own branch until review is finished
+- Do not commit or push to `main`
+- Campus maps should stay as separate sheets where possible, so campus selection can later load a campus as a plug-in
 
 ### Send a pull request
 
-Pull requests are welcome, and opening one is the easiest way to try contributing. Create a branch, make a change, and send a PR:
+Pull requests are welcome. Work on a branch, then wait for review:
 
 1. Fork this repository and clone your fork.
-2. Create your own branch for your work, for example `campus/your-university` for a campus or `fix/topic` for a bug fix. Any branch name works.
-3. Edit places, signs, seals, notes, docs, or code, and test the change locally with the web build or the Unity project.
-4. Push your branch to your fork and open a pull request against `main` here.
+2. Pull the latest `main` from this repository into your fork before you start, and again before you open the pull request.
+3. Create your own branch, for example `campus/your-university` for a campus or `fix/topic` for a bug fix.
+4. Keep new campus art in the same paper style as the existing campuses: cream paper, folded edges, visible paper thickness, paper trees, and paper buildings.
+5. Test the change locally with the Unity project.
+6. Push the branch to your fork and open a pull request against `main` here.
+7. Wait for review. The maintainer merges after checking the branch.
 
 New campuses, bug fixes, documentation, and translations are all welcome. You can also open a small PR first just to try the workflow.
 
@@ -108,7 +113,7 @@ The multi-agent prompts used to make this game are in [`prompts/`](prompts), so 
 
 The idea comes from origami, and from GPT Astra 6.3.
 
-A playable origami university game was made in one day, from zero, with GPT Prox 20 and five agents working in parallel. The engine is Unity. The first model university is Zhejiang Gongshang University, with three campuses.
+A playable origami university game was made in one day, from zero, with GPT Prox 20 and five agents working in parallel. The engine is Unity. The first model university is Zhejiang Gongshang University, with three campuses. Later campuses can arrive on their own branches and join `main` after review.
 
 ## Collaboration, sponsorship, and custom campuses
 
