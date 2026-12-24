@@ -20,6 +20,7 @@ public sealed partial class CampusVisit : MonoBehaviour
     CampusCamera rig;
     KemingFlock flock;
     CampusSprigs sprigs;
+    DesignWheel wheel;
     CampusTrail trail;
     CampusMap map;
     ExploreJournal ui;
@@ -69,6 +70,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         rig=new CampusCamera(eye,sun,spec,sheet,Data);
         walker=new ExploreWalker(transform,eye,floors,settings.footfall,settings.walk,sheet);
         sprigs=new CampusSprigs(gardens);
+        wheel=DesignWheel.Bind(halls);
         var audio=JsonUtility.FromJson<VisitAudio>(Resources.Load<TextAsset>("VisitAudio").text);
         sound=new VisitSound(gameObject,audio,Data.audio,Data.audio,Data.audio);
         var flight=ExploreFlightPlan.Read();
@@ -328,6 +330,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         rig.Frame(Here,jump,room,nearest,voyage,dt);
         voyage.Draw(walker,jump,delta,Data.night,dt);
         sprigs.Brush(Here+Vector3.up*jump,dt);
+        wheel?.Step(Here,dt);
         rig.LightWalker(walker);
         if (!voyage.Riding && walker.FootDown) sound.Step(room!=null);
     }

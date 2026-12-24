@@ -7,7 +7,7 @@ using static ExploreJournal;
 [Serializable]
 internal sealed class CampusWords
 {
-    public string heading, cover, tab, footer, returning, here, choice, trip, button, map, overview, underpass,
+    public string heading, cover, tab, footer, returning, here, choice, trip, button, map, overview, underpass, huanshi,
         north, mark, enter, inside, outside, stamp, reread, found, read, controls, help, pause, resume,
         change, home, error, blocked, toward, marking, nav, fly, unknown, visited, notYet, legend,
         keys, cancel, mapSheet, unfold, collect, silence, morning, night, recovered, pauseTab,
@@ -31,11 +31,12 @@ internal sealed class CampusWords
 // A scene switch is committed after both the content and the launch options are known.
 public static class CampusDoor
 {
-    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong";
+    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong",
+        GdutDongfeng="GdutDongfeng";
     // The startup scene is first. The service validator, player builds and recovery
     // menu must agree on the set and order of authored scenes.
     public static readonly System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes =
-        Array.AsReadOnly(new[] { "Xiasha", Jiaogong, Tonglu, GdutDxc, YnuChenggong });
+        Array.AsReadOnly(new[] { "Xiasha", Jiaogong, Tonglu, GdutDxc, YnuChenggong, GdutDongfeng });
     internal const int Cancel=-2, Wait=-1;
     internal static CampusMode Mode {get;private set;}
     internal static ExploreDay Day {get;private set;}

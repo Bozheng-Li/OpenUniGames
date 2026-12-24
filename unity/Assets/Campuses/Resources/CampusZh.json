@@ -475,6 +475,118 @@
     {
       "name": "WestMuseum",
       "text": "教工路校区 · 西区"
+    },
+    {
+      "name": "DfAddress",
+      "text": "东风东路 729 号"
+    },
+    {
+      "name": "DfArt",
+      "text": "毕业作品展"
+    },
+    {
+      "name": "DfAtrium",
+      "text": "中庭 · 七号楼"
+    },
+    {
+      "name": "DfBridge",
+      "text": "环市东路"
+    },
+    {
+      "name": "DfBus",
+      "text": "广东工大站"
+    },
+    {
+      "name": "DfCameras",
+      "text": "摄影机 · 一格光影"
+    },
+    {
+      "name": "DfCrit",
+      "text": "廊下评图"
+    },
+    {
+      "name": "DfExhibition",
+      "text": "风从纸上来"
+    },
+    {
+      "name": "DfLetters",
+      "text": "G D U T"
+    },
+    {
+      "name": "DfPress",
+      "text": "版画工坊"
+    },
+    {
+      "name": "DfStacks",
+      "text": "艺术与建筑阅览室"
+    },
+    {
+      "name": "DfStage",
+      "text": "青春报告厅"
+    },
+    {
+      "name": "DfStudio",
+      "text": "建筑模型工作室"
+    },
+    {
+      "name": "StallCanteenOne0",
+      "text": "艇仔粥"
+    },
+    {
+      "name": "StallCanteenOne1",
+      "text": "虾饺"
+    },
+    {
+      "name": "StallCanteenOne2",
+      "text": "肠粉"
+    },
+    {
+      "name": "StallCanteenOne3",
+      "text": "蒸包"
+    },
+    {
+      "name": "StallCanteenOne4",
+      "text": "凤爪"
+    },
+    {
+      "name": "StallCanteenThree0",
+      "text": "云吞面"
+    },
+    {
+      "name": "StallCanteenThree1",
+      "text": "炒河粉"
+    },
+    {
+      "name": "StallCanteenThree2",
+      "text": "白切鸡"
+    },
+    {
+      "name": "StallCanteenThree3",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallCanteenThree4",
+      "text": "老火汤"
+    },
+    {
+      "name": "StallCanteenTwo0",
+      "text": "烧腊"
+    },
+    {
+      "name": "StallCanteenTwo1",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallCanteenTwo2",
+      "text": "煲仔饭"
+    },
+    {
+      "name": "StallCanteenTwo3",
+      "text": "双皮奶"
+    },
+    {
+      "name": "StallCanteenTwo4",
+      "text": "绿豆沙"
     }
   ],
   "heading": "高校服务",
@@ -485,14 +597,16 @@
     "教工路校区",
     "桐庐校区",
     "大学城校区",
-    "呈贡校区"
+    "呈贡校区",
+    "东风路校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
     "从广工南门沿团结湖走到工大魔方。",
-    "去泽湖看天鹅，再登云山找星星。"
+    "去泽湖看天鹅，再登云山找星星。",
+    "看完设计展，沿花桥去北苑吃糖水。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",
@@ -552,5 +666,6 @@
   "volume": [
     "关",
     "开"
-  ]
+  ],
+  "huanshi": "环市东路 · 天桥下"
 }

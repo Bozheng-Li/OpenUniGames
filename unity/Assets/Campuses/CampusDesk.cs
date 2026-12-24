@@ -88,7 +88,7 @@ public sealed partial class CampusVisit
         if (ui.Scenic && !voyage.Calling && Notice==null) return;
         Color stock=Alpha(PaperWhite,.96f);
         string title=room!=null ? room.title+"   ·   "+W.inside : nearest.title;
-        if (sheet.UnderDeck(Here)) title=W.underpass;
+        if (sheet.UnderDeck(Here)) title=sheet.name==CampusDoor.GdutDongfeng ? W.huanshi : W.underpass;
         else if (room==null && AtDoor) title+="   ·   "+W.enter;
         string campus=sheet.title;
         var box=new Rect(24,22,Min(430,145+title.Length*18),44);

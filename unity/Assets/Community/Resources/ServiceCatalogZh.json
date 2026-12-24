@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
-  "revision": 3,
+  "revision": 4,
   "services": [
     {
       "id": "xiasha",
@@ -75,6 +75,22 @@
       "path": "Packs-v3/ynu-chenggong.json",
       "maintenance": "从北门登明远楼，泛舟泽湖，去云山花田找钟楼。",
       "since": 3,
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "gdut-dongfeng",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "东风路校区",
+      "scene": "GdutDongfeng",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut-dongfeng",
+      "path": "Packs-v3/gdut-dongfeng.json",
+      "maintenance": "从七号楼去看设计展，走过开满勒杜鹃的天桥到北苑吃饭。",
+      "since": 4,
       "modes": [
         "Explore"
       ]

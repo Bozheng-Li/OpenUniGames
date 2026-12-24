@@ -63,9 +63,17 @@ internal sealed partial class CampusTrail
         int anchor=-1;
         // At street level project to either exposed lip of the underpass.
         // The regular top grid also contains the full length of the upper walk.
-        int span=sheet.UnderDeck(p)?CeilToInt(sheet.bridge.d/spec.lattice)+2:2;
-        for (int x=Max(0,col-2);x<=Min(width-1,col+2);x++)
-        for (int z=Max(0,row-span);z<=Min(depth-1,row+span);z++)
+        int dx=2,dz=2;
+        if (sheet.UnderDeck(p))
+        {
+            // The street runs east-west at Dongfeng and north-south at Jiaogong.
+            var across=sheet.bridge.rotation*Vector3.forward;
+            float span=sheet.bridge.d/spec.lattice;
+            dx+=CeilToInt(Abs(across.x)*span);
+            dz+=CeilToInt(Abs(across.z)*span);
+        }
+        for (int x=Max(0,col-dx);x<=Min(width-1,col+dx);x++)
+        for (int z=Max(0,row-dz);z<=Min(depth-1,row+dz);z++)
         {
             int id=x+z*width;
             if (!Valid(id)) continue;

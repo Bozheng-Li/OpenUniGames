@@ -105,6 +105,7 @@ public partial class Letter
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
+            CheckDongfeng(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -238,6 +239,61 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
             "respect a removed Chenggong pack");
+    }
+
+    static void CheckDongfeng(string root,string catalog,Action<bool,string> check)
+    {
+        // The two GDUT pages share a school row, never a pack or a save slot.
+        var stock=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int index=Array.FindIndex(stock.services,s=>s.scene==CampusDoor.GdutDongfeng);
+        var east=stock.services[index];
+        var town=CampusServices.At(3);
+        check(east.Scope=="gdut/gdut-dongfeng" && east.schoolId==town.schoolId && east.school==town.school &&
+            east.Allows(CampusMode.Explore) && !east.Allows(CampusMode.Duo) && !east.Allows(CampusMode.Story),
+            "Dongfeng Road shares GDUT in exploration only");
+
+        stock.revision=east.since-1;
+        stock.services=Array.FindAll(stock.services,s=>s.since<=stock.revision);
+        stock.services[3].maintenance="My university town notes";
+        string original=JsonUtility.ToJson(stock);
+        string pack=Path.Combine(root,"Services",east.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),stock.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(3).maintenance==stock.services[3].maintenance && !CampusServices.Select(3) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(index),
+            "add Dongfeng Road once without restoring a removed University Town pack");
+
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(east.scene);
+        var sheet=CampusServices.Take(east.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var gallery=Array.Find(sheet.sites,s=>s.id=="Exhibit");
+        check(archive.Count==0 && sheet.total==20 && gallery?.Open==true && gallery.Collectible &&
+            sheet.Room(gallery.Foyer)==gallery,"new Dongfeng Road exhibition hall");
+        archive.Data.stamps.Add(gallery.id);
+        check(archive.Store(gallery.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-dongfeng","Foldbook.GdutDongfeng.1.json")),
+            "Dongfeng Road archive");
+        CampusServices.Arrive(town.scene);
+        var old=new CampusArchive(CampusSheet.Read(town.scene),walk);
+        check(old.Count==20 && old.Has("Cube") && !old.Has(gallery.id) && new CampusArchive(sheet,walk).Count==0,
+            "preserve University Town and isolate the GDUT campuses");
+        CampusServices.Arrive(east.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(gallery.id) && sheet.Room(resumed.Data.position)==gallery,
+            "resume in the exhibition hall from a direct scene launch");
+
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Dongfeng Road pack");
     }
 }
 #endif
