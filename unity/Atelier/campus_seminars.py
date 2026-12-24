@@ -28,6 +28,8 @@ BINDING = {
     "Yuwei": "903b37", "Zhiwei": "356456", "Observatory": "24426b",
     "Auditorium": "a03535", "Mingyuan": "974039", "MockCourt": "89352e",
     "Stacks": "336591", "Ziyuan": "794671", "Nan": "3d775d",
+    "Dining": "984932", "Halal": "21695e", "Huize": "9f3926",
+    "Zhigong": "86402d", "Yingqiu": "32596b", "Huaizhou": "475c76",
 }
 
 

@@ -91,6 +91,7 @@ class Plan:
         self.sites = {s["id"]: Plot(**s) for s in data["sites"]}
         self.edge = sh.Polygon(pairs(data["edge"]))
         self.pools = {w["id"]: sh.Polygon(pairs(w["bank"])) for w in data["waters"]}
+        self.channels = {w["id"] for w in data["waters"] if w["navigable"]}
         self.wet = merge(self.pools.values())
         self.land = self.edge - self.wet
         self.overpass = data.get("overpass")
@@ -166,12 +167,18 @@ class Plan:
             for t in self.terraces:
                 base, top = t.contour(0), t.contour(t.run)
                 footprint = sh.Polygon(base)
-                if not remaining.contains(footprint) or footprint.intersects(self.wet):
-                    raise ValueError("Nest each dry terrace on the previous landing")
+                if not remaining.contains(footprint):
+                    raise ValueError("Nest each terrace on the previous landing")
+                # A fountain may sit on a flat landing. Boats still require the
+                # base waterline, and a bank must never straddle a fold.
+                landing = sh.Polygon(top)
+                for key, pool in self.pools.items():
+                    if footprint.intersects(pool) and (key in self.channels or not landing.contains(pool)):
+                        raise ValueError(f"Cannot fold through the water at {key}")
                 yield remaining - footprint
                 for i in range(len(base)):
                     yield sh.Polygon([base[i-1],base[i],top[i],top[i-1]])
-                remaining = sh.Polygon(top)
+                remaining = landing
             yield remaining
             return
         if not self.relief:

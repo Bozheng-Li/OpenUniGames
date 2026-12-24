@@ -71,6 +71,11 @@ def atlas(name: str) -> None:
         top=("#92b574","#9fb876","#7bad8b","#bcca8c")[j%4]
         if name=="YnuChenggong" and z>93 and abs(x)<42:
             top=("#ec8e99","#ffb2b8","#f098a5")[j%3]
+        if name=="YnuDonglu":
+            if -104<x<2 and abs(abs(z-50)-4.4)<.01:
+                top=("#eda336","#f7c73d","#ffe16b")[j%3]
+            elif (-96<x<-73 and 23<z<43) or (abs(x)<31 and -101<z<-30):
+                top=("#f68b89","#ffb7b3","#f19da3")[j%3]
         disk(pixel(x-.21,z+.17),radius*1.02,top)
     for s in data["sites"]:
         if s["form"] in {"green", "park", "yard", "circle"}:
@@ -121,6 +126,19 @@ def atlas(name: str) -> None:
         draw.line(poly+poly[:1],"#489e9b",5)
     for bridge in data.get("crossings", []):
         floor(bridge,"#e2a264",outline=NAVY)
+    if name=="YnuDonglu":
+        for index,row in enumerate(data["terraces"]):
+            start=row["z"]-row["d"]/2
+            steps=round(row["height"]*10)
+            tread=row["run"]/steps
+            half=6.25 if index<2 else 6.76
+            for j in range(steps):
+                z=start+j*tread
+                line([pixel(-half,z),pixel(half,z)],tread,CREAM)
+                line([pixel(-half,z),pixel(half,z)],.116,"#b58f6a")
+        for x,z,r in ((0,-64,1.23),(0,0,1.93),(-29,-64,1.54),(32,-23,3.35)):
+            for f,c in ((1,"#ab4533" if z>-64 else NAVY),(.74,CREAM),(.45,"#58acaf")):
+                disk(pixel(x,z),density*r*f,c)
     if name=="YnuChenggong":
         for x,w,n,z,step in ((0,7,11,71,1.2),(-10.5,4.32,6,55,1.33),(10.5,4.32,6,55,1.33)):
             for j in range(n):
@@ -174,6 +192,10 @@ def atlas(name: str) -> None:
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
+        if name=="YnuDonglu":
+            ink={"huize":"#c55337","cells":"#3b6c7a","hall":"#306e7c","tower":"#3b5169",
+                 "courtHouse":"#488883","science":"#bb6448","gate":"#b05d43",
+                 "residence":"#e7a332","dining":"#d97437"}.get(form,ink)
         for slab in slabs:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
@@ -204,10 +226,13 @@ def atlas(name: str) -> None:
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
+    elif name=="YnuDonglu":
+        from donglu_seals import DongluDie
+        print_seals(marks,PAPER/f"{name}Seals.png",DongluDie)
     else:
         print_seals(marks,PAPER/f"{name}Seals.png")
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong","YnuDonglu"):
         atlas(campus)
