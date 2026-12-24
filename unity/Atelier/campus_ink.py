@@ -64,6 +64,15 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
         ring = [local(x + radius*cos(t*tau/32), z + radius*sin(t*tau/32)) for t in range(32)]
         draw.polygon(ring, None, CREAM, width=ink)
 
+    if s["form"] == "cricket":
+        for inset,dye in ((0,"#609157"),(.66,"#85ad5c"),(3,"#76a354")):
+            oval=[local((w*.5-inset)*cos(i*tau/64),(d*.5-inset)*sin(i*tau/64)) for i in range(64)]
+            draw.polygon(oval,dye,CREAM if inset==.66 else None,width=ink)
+        box(0,0,5,.97,"#f1bb74")
+        for x in (-4.18,4.18):
+            draw.line([local(x,-1.1),local(x,1.1)],CREAM,width=ink)
+        return
+
     if s["form"] == "field" or s["id"] == "OldCourt":
         cross, along = min(w, d), max(w, d)
         span = (along-cross)*.5

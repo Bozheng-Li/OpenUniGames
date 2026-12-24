@@ -393,11 +393,11 @@ class _Die:
         return self.page
 
 
-def print_seals(keys: list[str], path: Path) -> None:
+def print_seals(keys: list[str], path: Path, die: type[_Die]=_Die) -> None:
     """Five impressions per row. Atlas order always follows the printed plan."""
     alpha=Image.new("L",(CELL*SCALE*5,CELL*SCALE*((len(keys)+4)//5)))
     for i,key in enumerate(keys):
-        alpha.paste(_Die().engrave(key),(i%5*CELL*SCALE,i//5*CELL*SCALE))
+        alpha.paste(die().engrave(key),(i%5*CELL*SCALE,i//5*CELL*SCALE))
     rng=Random(1517)
     pen=ImageDraw.Draw(alpha)
     for _ in range(len(keys)*473):

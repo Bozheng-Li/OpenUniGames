@@ -21,6 +21,9 @@ BINDING = {
     "WangjiangHall": "2b607d", "SouthDining": "954536", "NorthDining": "33785c",
     "EastFood": "285c72", "WestCanteen": "ad582c", "Museum": "bb6351",
     "Library": "2b5782",
+    "WestThree": "9a4032", "EastOne": "296372", "EastTwo": "277960",
+    "Eng1": "336494", "Eng3": "984135", "Lab2": "257753",
+    "Teach1": "29664b", "Teach6": "397959", "Research": "385d81",
 }
 
 
@@ -133,6 +136,23 @@ PAIRS = {
     "Public": (signals, pages), "Law": (scales, pages),
     "Management": (ledger, None), "Language": (chatter, valley),
 }
+
+
+def truss(p: Part) -> None:
+    for y in (-.28,.28):
+        line(p,(-1,y),(1,y),CUT)
+    for n in range(6):
+        x=n/3-1
+        y=.28 if n%2 else -.28
+        line(p,(x,y),(x+1/3,-y),MINT)
+        dot(p,x,y,.042,GOLD,2)
+    dot(p,1,-.28,.042,GOLD,2)
+
+
+PAIRS.update({
+    "Eng1": (signals, columns), "Eng3": (truss, scales), "Lab2": (truss, streets),
+    "Teach1": (pages, signals), "Teach6": (streets, pages), "Research": (signals, truss),
+})
 
 
 def chalk(room: Room, centre: float, width: float, side: int) -> None:

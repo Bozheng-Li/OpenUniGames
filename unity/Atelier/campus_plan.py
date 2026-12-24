@@ -17,7 +17,7 @@ from shapely import affinity
 RESOURCES = Path(__file__).resolve().parents[1] / "Assets" / "Campuses" / "Resources"
 GROUND = .029
 FLAT = {"green", "park", "road", "yard", "dock", "pool", "trail", "circle"}
-SPORT = {"field", "court"}
+SPORT = {"field", "court", "cricket"}
 OPEN = FLAT | SPORT | {"gate", "stands", "bridge", "pavilion"}
 XY = tuple[float, float]
 
@@ -83,7 +83,7 @@ class Plan:
     """Read only original coordinates and linework. No survey images are needed."""
 
     def __init__(self, name: str) -> None:
-        data = json.loads((RESOURCES / f"{name}Plan.json").read_text())
+        data = json.loads((RESOURCES / f"{name}Plan.json").read_text(encoding="utf-8"))
         self.name = data["name"]
         self.old = name == "Jiaogong"
         self.entry = sh.Point(*data["entry"][:2])

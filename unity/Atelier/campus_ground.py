@@ -109,7 +109,9 @@ def street_lines(p: Part, path, width: float, plan: Plan) -> None:
     for side in (-1,1):
         line = path.offset_curve(side*(width/2-.29),quad_segs=2)
         stock(p,line.buffer(.045)&plan.land,lambda *_:.044,"fef2bf")
-    for x,z,angle in ([(0,18,0),(217,12,0)] if plan.old else [(10.8,25.14,107.5),(-119,28,43)]):
+    stripes = {"Jiaogong": [(0,18,0),(217,12,0)], "Tonglu": [(10.8,25.14,107.5),(-119,28,43)],
+               "GdutDxc": [(-122,123,90),(-100,127.45,90),(-55,133.21,90),(0,139.88,90)]}
+    for x,z,angle in stripes.get(plan.name, ()):
         if path.distance(sh.Point(x,z))>width:
             continue
         p.local((x,0,z),(0,angle,0))
