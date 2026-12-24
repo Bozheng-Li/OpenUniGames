@@ -149,6 +149,36 @@ public static class CampusAudit
                 Walk(new Vector3(0,0,73),"Longmen return");
             }
         }
+        if (sheet.name==CampusDoor.YnuDonglu)
+        {
+            var stairs=visit.gardens.Part("Stone_Longmen");
+            Require(volumes.Count(v=>v.transform.parent==stairs && v.purpose==PaperVolume.Use.Deck)==95,
+                "missing step on the south axis");
+            var centre=new Vector3(0,0,-64);
+            Require(sheet.Wet(centre,0) && !sky.Afloat(centre) && !trail.Top(centre,out _),
+                "the landing fountain must be closed to feet and boats");
+            foreach (float x in new[]{-5.2f,5.2f})
+            {
+                Walk(new Vector3(x,0,-89),"foot of the steps");
+                foreach (var (z,height) in new[]{(-79f,2f),(-64f,4f),(-46f,6.8f),(-32f,9.5f)})
+                {
+                    Walk(new Vector3(x,0,z),"south steps");
+                    Require(Mathf.Abs(trail.Position.y-height-.029f)<.02f,"landing at "+z);
+                }
+                Walk(new Vector3(x,0,-89),"return past the fountain");
+            }
+            var squirrels=new DongluSquirrels(visit.gardens);
+            for (int i=0;i<3;i++)
+            {
+                var body=visit.gardens.Part("Squirrel"+i);
+                var initial=body.position;
+                var ground=initial-Vector3.up*body.localPosition.y;
+                for (int j=0;j<60;j++) squirrels.Step(ground,1f/60);
+                Require((body.position-initial).magnitude>.9f,"squirrel retreat "+i);
+                for (int j=0;j<150;j++) squirrels.Step(sheet.Start,1f/60);
+                Require((body.position-initial).magnitude<.01f,"squirrel return "+i);
+            }
+        }
         int rooms=0;
         foreach (var site in sheet.sites)
         {
@@ -234,6 +264,7 @@ public static class CampusAudit
             }
         }
         Require(water>0,"no water samples");
+        if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");
         Debug.Log($"CAMPUS {sheet.name} sites={sheet.sites.Length} rooms={rooms} stamps={sheet.total} roadSamples={samples} arrivals={arrivals} water={water} crossings={bridges}");
     }
 }

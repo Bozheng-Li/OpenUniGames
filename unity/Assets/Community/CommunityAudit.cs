@@ -105,6 +105,7 @@ public partial class Letter
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
+            CheckDonglu(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -238,6 +239,56 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
             "respect a removed Chenggong pack");
+    }
+
+    static void CheckDonglu(string root,string catalog,Action<bool,string> check)
+    {
+        var campus=CampusServices.At(5);
+        check(campus.Scope=="ynu/ynu-donglu" && campus.scene==CampusDoor.YnuDonglu &&
+            campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
+            !campus.Allows(CampusMode.Story),"Donglu exploration only");
+
+        // Keep the previous campus even when its local pack has been removed.
+        var old=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        Array.Resize(ref old.services,5);
+        old.revision=3;
+        old.services[4].maintenance="Local notes";
+        string original=JsonUtility.ToJson(old);
+        string pack=Path.Combine(root,"Services",campus.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),"3");
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(4).maintenance=="Local notes" &&
+            File.ReadAllText(catalog)==original && !CampusServices.Select(4) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(5),"revision three to Donglu");
+
+        CampusServices.Schedule(5);
+        CampusServices.Arrive(campus.scene);
+        var sheet=CampusServices.Take(campus.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var hall=Array.Find(sheet.sites,s=>s.id=="Huize");
+        check(archive.Count==0 && sheet.total==20 && hall?.Open==true && hall.plinth>9 &&
+            sheet.Room(hall.Foyer)==hall,"fresh Donglu page and Huize entrance");
+        archive.Data.stamps.Add(hall.id);
+        check(archive.Store(hall.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","ynu","ynu-donglu","Foldbook.YnuDonglu.1.json")),
+            "Donglu stamp archive");
+        CampusServices.Arrive(CampusDoor.YnuChenggong);
+        var first=new CampusArchive(CampusSheet.Read(CampusDoor.YnuChenggong),walk);
+        check(first.Count==1 && first.Has("Observatory") && new CampusArchive(sheet,walk).Count==0,
+            "independent albums within one school");
+        CampusServices.Arrive(campus.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(hall.id) && sheet.Room(resumed.Data.position)==hall,
+            "direct Donglu scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(5) && CampusServices.Notice==Edition.Text.absent,"respect a removed Donglu pack");
     }
 }
 #endif

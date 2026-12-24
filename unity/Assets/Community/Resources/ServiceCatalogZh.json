@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
-  "revision": 3,
+  "revision": 4,
   "services": [
     {
       "id": "xiasha",
@@ -75,6 +75,22 @@
       "path": "Packs-v3/ynu-chenggong.json",
       "maintenance": "从北门登明远楼，泛舟泽湖，去云山花田找钟楼。",
       "since": 3,
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "ynu-donglu",
+      "school": "云南大学",
+      "schoolId": "ynu",
+      "region": 0,
+      "campus": "东陆校区",
+      "scene": "YnuDonglu",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/ynu-donglu",
+      "path": "Packs-v3/ynu-donglu.json",
+      "maintenance": "从翠湖北路登九五台阶，穿过贡院，到银杏道寻纸松鼠。",
+      "since": 4,
       "modes": [
         "Explore"
       ]

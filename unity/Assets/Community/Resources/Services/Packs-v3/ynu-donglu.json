@@ -1,0 +1,435 @@
+{
+  "schema": 1,
+  "service": "ynu-donglu",
+  "scene": "YnuDonglu",
+  "branch": "campus/ynu-donglu",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "DongluGate",
+      "title": "南门 · 翠湖北路",
+      "note": "一片银杏叶贴在门柱上，叶柄朝里。拿它当箭头，从翠湖北路拐进了春天。",
+      "caption": "云南大学"
+    },
+    {
+      "id": "Tengjiao",
+      "title": "腾蛟坊",
+      "note": "",
+      "caption": "腾蛟"
+    },
+    {
+      "id": "Qifeng",
+      "title": "起凤坊",
+      "note": "",
+      "caption": "起凤"
+    },
+    {
+      "id": "Longmen",
+      "title": "九五台阶 · 龙门道",
+      "note": "数到四十，水声打了岔。回头一看，后面那位也在数，正好接上我的四十一。",
+      "caption": "九五台阶"
+    },
+    {
+      "id": "Fountain",
+      "title": "西式喷水池",
+      "note": "一圈涟漪追着另一圈，跑到池边又折回来。伸出去接水的那只手，袖口全湿了。",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "会泽院前坪",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Huize",
+      "title": "会泽院",
+      "note": "四根白柱把日光分成几页。走进大厅，木楼梯在正午的静里轻轻响了一格。",
+      "caption": ""
+    },
+    {
+      "id": "Monument",
+      "title": "革命烈士纪念碑",
+      "note": "",
+      "caption": "纪念碑"
+    },
+    {
+      "id": "Zhigong",
+      "title": "至公堂",
+      "note": "讲台边留了一杯水。我把椅子轻轻推回原位，窗格投下的影子还在一排排往前走。",
+      "caption": ""
+    },
+    {
+      "id": "EastCells",
+      "title": "贡院东号舍",
+      "note": "一块窄板架高是书桌，放低便成了床。隔着一堵薄墙，听见邻座在磨墨。",
+      "caption": "东号舍"
+    },
+    {
+      "id": "Bamboo",
+      "title": "至公堂竹径",
+      "note": "",
+      "caption": "竹径"
+    },
+    {
+      "id": "Huaizhou",
+      "title": "怀周楼",
+      "note": "旧借书卡的格子写满了日期。翻到背面，还有人给下一位读者画了一张找书的小地图。",
+      "caption": ""
+    },
+    {
+      "id": "Residence",
+      "title": "熊庆来、李广田故居",
+      "note": "黄墙边的书桌，一头是没算完的式子，一头压着一朵干花。窗外的枝条把它们连在一起。",
+      "caption": "老校长故居"
+    },
+    {
+      "id": "Fengjie",
+      "title": "风节亭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Zeqing",
+      "title": "泽清堂",
+      "note": "檐角把一场阵雨筛成了细线。等茶凉到刚好入口，石板上又亮起了一小块天。",
+      "caption": ""
+    },
+    {
+      "id": "Yingqiu",
+      "title": "映秋院",
+      "note": "天井里掉下一粒雨，杯里多了一圈秋天。邻桌把伞靠在廊柱边，腾出位置让我画完这张速写。",
+      "caption": ""
+    },
+    {
+      "id": "YingWest",
+      "title": "映秋院西廊",
+      "note": "",
+      "caption": "映秋院"
+    },
+    {
+      "id": "Patio",
+      "title": "映秋院天井",
+      "note": "",
+      "caption": "天井"
+    },
+    {
+      "id": "Bell",
+      "title": "钟楼",
+      "note": "红窗一格一格往上数，数到塔顶，几只鸟从钢架中间飞了出去。草坪上的橘猫只动了动耳朵。",
+      "caption": ""
+    },
+    {
+      "id": "Lawn",
+      "title": "钟楼草坪",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WenjinB",
+      "title": "文津楼 B 座",
+      "note": "报告厅最后一排的折板弹了起来。讲台上的老师停了一下，等那支笔一路滚回第一排。",
+      "caption": "文津楼"
+    },
+    {
+      "id": "WenjinA",
+      "title": "文津楼 A 座",
+      "note": "",
+      "caption": "文津楼"
+    },
+    {
+      "id": "SkyPoint",
+      "title": "云南第一天文点",
+      "note": "石碑旁，我把灯举到眼前。对准北边的一颗星，手账上那条歪线终于有了方向。",
+      "caption": "第一天文点"
+    },
+    {
+      "id": "Grove",
+      "title": "贡院坡",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastSlope",
+      "title": "东坡小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Cuihu",
+      "title": "翠湖楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "View",
+      "title": "眺翠湖",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Gutong",
+      "title": "古桐道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ginkgo",
+      "title": "银杏道",
+      "note": "头顶窸窣一声。一只松鼠把果子藏进树杈里，转身又来翻找我刚扫成一堆的叶子。",
+      "caption": ""
+    },
+    {
+      "id": "Crabapple",
+      "title": "海棠圃",
+      "note": "有人把花瓣夹进借来的书里。我在还书前取出一片，给春天留了张借条。",
+      "caption": ""
+    },
+    {
+      "id": "SunCircle",
+      "title": "树影广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DongluLibrary",
+      "title": "东陆图书馆",
+      "note": "临窗的书架少了一本书，空隙里露出一小截银杏道。我把书抽出来，又看见一棵树。",
+      "caption": "图书馆"
+    },
+    {
+      "id": "LibrarySteps",
+      "title": "馆前书阶",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Wenyuan",
+      "title": "文渊楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WenyuanWest",
+      "title": "文渊楼西翼",
+      "note": "",
+      "caption": "文渊楼"
+    },
+    {
+      "id": "NorthGate",
+      "title": "北门 · 一二一大街",
+      "note": "",
+      "caption": "北门"
+    },
+    {
+      "id": "Eleven",
+      "title": "学生宿舍十一幢",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "ChemLab",
+      "title": "化学实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Continuing",
+      "title": "成教楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "校医院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Economics",
+      "title": "经济楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Anthro",
+      "title": "人类学博物馆",
+      "note": "展柜里有一架小小的织机。两种颜色的线轮流穿过窄缝，走出一座接一座山。",
+      "caption": "博物馆"
+    },
+    {
+      "id": "EastGate",
+      "title": "东门 · 园西路",
+      "note": "",
+      "caption": "东门"
+    },
+    {
+      "id": "Archives",
+      "title": "档案馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Power",
+      "title": "动力中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Slope",
+      "title": "东门坡道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "RightGrove",
+      "title": "竹林小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthPath",
+      "title": "杜鹃坡",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Reading",
+      "title": "林下读书处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Physics",
+      "title": "物理馆",
+      "note": "一束白光穿过棱镜，在纸墙上摊开七种颜色。把手放上去，整条虹跑到了掌心。",
+      "caption": ""
+    },
+    {
+      "id": "Biology",
+      "title": "生物馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Chemistry",
+      "title": "化学馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "ScienceYard",
+      "title": "理科三馆前坪",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthStudy",
+      "title": "南学楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "KeyLab",
+      "title": "重点实验室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Chengnong",
+      "title": "澄农馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Science",
+      "title": "科学馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Sports",
+      "title": "科学馆篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "北区篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Assembly",
+      "title": "大礼堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Info",
+      "title": "信息楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestPath",
+      "title": "凌云道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestGate",
+      "title": "西门 · 文化巷",
+      "note": "隔着门听见巷子里锅铲一响，肚子也跟着响。回去时，手里多了一包热乎乎的烤饵块。",
+      "caption": "西门"
+    },
+    {
+      "id": "Dorm",
+      "title": "东陆园学生宿舍",
+      "note": "",
+      "caption": "学生宿舍"
+    },
+    {
+      "id": "Graduate",
+      "title": "研究生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dining",
+      "title": "东陆一食堂",
+      "note": "窗口递出一碗米线。薄荷叶刚碰到热汤，坐在对面的同学就问我，这个窗口排得快不快。",
+      "caption": "一食堂"
+    },
+    {
+      "id": "Halal",
+      "title": "清真食堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Guest",
+      "title": "云大宾馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Market",
+      "title": "校园超市",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Cards",
+      "title": "一卡通中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestYard",
+      "title": "宿舍小院",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}

@@ -31,11 +31,12 @@ internal sealed class CampusWords
 // A scene switch is committed after both the content and the launch options are known.
 public static class CampusDoor
 {
-    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong";
+    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc",
+        YnuChenggong="YnuChenggong", YnuDonglu="YnuDonglu";
     // The startup scene is first. The service validator, player builds and recovery
     // menu must agree on the set and order of authored scenes.
     public static readonly System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes =
-        Array.AsReadOnly(new[] { "Xiasha", Jiaogong, Tonglu, GdutDxc, YnuChenggong });
+        Array.AsReadOnly(new[] { "Xiasha", Jiaogong, Tonglu, GdutDxc, YnuChenggong, YnuDonglu });
     internal const int Cancel=-2, Wait=-1;
     internal static CampusMode Mode {get;private set;}
     internal static ExploreDay Day {get;private set;}
