@@ -1,0 +1,12 @@
+你负责《折纸高校》广东工业大学龙洞校区的地图维护。在 campus/gdut-longdong 分支阅读 unity/Atelier/GdutLongdong.md，结合本次反馈和校方资料复核涉及的地标、视线和路线。
+
+范围
+- 龙洞校区使用 GdutLongdong 场景和 gdut-longdong 探索服务。保留广东工业大学的 gdut 学校标识，大学城和龙洞各有服务包和存档目录。
+- 从迎龙路上的正门进入芒果校道。面向教学大楼时，左侧是图书馆，右侧是弧形行政楼，教学楼后面是山顶公园。校名只用文字，建筑、树木、水面和纸印保持原创折纸风格。
+- 在 longdong_halls.py、longdong_rooms.py、longdong_gardens.py 和 longdong_lake.py 维护模型。调整长阶时核对地面折坡、台阶和教室入口的高度。改湖岸时检查栈道两端、纸船和两只绿头鸭的活动范围。
+- GdutLongdongPlan.json 与 gdut-longdong.json 共用地点 ID。同步更新名称、小记和题字。保留已有地点 ID 和纸印顺序，新增图案写在 longdong_seals.py。
+
+交付
+- 同步更新受影响的可编辑模型、导出裁片、网格、预制体、地图、印章图集和 Unity 元数据。运行 CampusAudit.Check 和独立测试档的 Letter.CheckCommunity。
+- 从高校服务选择龙洞校区，在圆广收纸印，登上长阶进出教室，穿过门洞去山顶公园，再到洞平湖栈道和水上餐厅两侧试走。到湖岸验证上下船，检查洞庭湖只能观景。
+- 切换到大学城再返回龙洞，确认纸印和室内位置分别恢复。说明本次调整、复现步骤、实际通过的检查及待确认部分。
