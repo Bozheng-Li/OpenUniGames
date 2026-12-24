@@ -125,3 +125,34 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
             for sign in (-1, 1):
                 box(x, b*sign*.844, .36*a, b*.15, "#dfa852")
         draw.line([local(x-a, 0), local(x+a, 0)], CREAM, width=ink)
+
+
+def huanshi(data: dict, s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
+    """Keep the four flights and the two street lanes distinct at pocket scale."""
+    x,z=s["x"],s["z"]
+    half=s["d"]/2
+    span=data["overpass"][0]
+    approach=next(p for p in data["sites"] if p["id"]=="SouthSteps")
+    reach=x-approach["x"]-1
+    rail="#175856"
+    pink="#ce3567"
+
+    def box(left, bottom, right, top, ink, edge=None):
+        draw.rectangle([pixel(left,top),pixel(right,bottom)],ink,edge,width=round(.15*density))
+
+    box(min(data["edge"][::2]),z-.4,max(data["edge"][::2]),z+.4,"#538153")
+    box(x-half,z-span,x+half,z+span,rail)
+    box(x-half+.4,z-span+.4,x+half-.4,z+span-.4,"#ffdb67")
+    for sign in (-1,1):
+        landing=z+sign*(span-half)
+        box(x-reach,landing-half,x+reach,landing+half,rail)
+        box(x-reach,landing-half+.4,x+reach,landing+half-.4,"#ffdb67")
+        box(x-half+.4,landing-.6*sign-half+.4,x+half-.4,landing-.6*sign+half-.4,"#ffdb67")
+        for side in (-1,1):
+            for i in range(9):
+                u=x+side*(half+(reach-half)*(i+.5)/9)
+                box(u-.109,landing-half+.46,u+.109,landing+half-.46,"#996147")
+        u=x+sign*half
+        for j in range(12):
+            v=z+(j-5.5)*(span-s["d"])/6
+            draw.ellipse([pixel(u-.51,v+.51),pixel(u+.51,v-.51)],pink)

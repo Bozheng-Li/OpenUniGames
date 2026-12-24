@@ -22,6 +22,7 @@ BINDING = {
     "EastFood": "285c72", "WestCanteen": "ad582c", "Museum": "bb6351",
     "Library": "2b5782",
     "WestThree": "9a4032", "EastOne": "296372", "EastTwo": "277960",
+    "CanteenOne": "a64a36", "CanteenTwo": "267975", "CanteenThree": "365c7c",
     "Eng1": "336494", "Eng3": "984135", "Lab2": "257753",
     "Teach1": "29664b", "Teach6": "397959", "Research": "385d81",
     "Wenhui": "305969", "Lixing": "8a3f2b", "Information": "256067",

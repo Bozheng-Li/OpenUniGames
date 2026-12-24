@@ -8,7 +8,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 from campus_folds import Terrace
-from campus_ink import crowns, sport
+from campus_ink import crowns, huanshi, sport
 from campus_seals import print_seals
 
 PAPER = Path(__file__).resolve().parents[1] / "Assets" / "Campuses" / "Resources"
@@ -71,6 +71,8 @@ def atlas(name: str) -> None:
         top=("#92b574","#9fb876","#7bad8b","#bcca8c")[j%4]
         if name=="YnuChenggong" and z>93 and abs(x)<42:
             top=("#ec8e99","#ffb2b8","#f098a5")[j%3]
+        if name=="GdutDongfeng" and (abs(z-17.6)<.01 or x==-60 and z<0):
+            top=("#f59f99","#efa5be","#e979a6")[j%3]
         disk(pixel(x-.21,z+.17),radius*1.02,top)
     for s in data["sites"]:
         if s["form"] in {"green", "park", "yard", "circle"}:
@@ -79,6 +81,9 @@ def atlas(name: str) -> None:
                     z=2.6+i*1.78
                     line([pixel(-36,z),pixel(-24,z+.7),pixel(-10,z+1.69)],1.41,
                          ("#aa79c7","#9773b0","#bd91ce")[i%3])
+            elif name=="GdutDongfeng" and s["id"]=="WestCourt":
+                floor(s,"#608d56",inset=1)
+                floor(s,None,inset=2.18,outline=CREAM)
             elif s["form"]=="park":
                 x,z=s["front"]
                 disk(pixel(x,z),density*4.7,"#618970")
@@ -134,6 +139,17 @@ def atlas(name: str) -> None:
                 disk(pixel(x,z),density*r*f,c)
     for s in data["sites"]:
         form=s["form"]
+        if name=="GdutDongfeng" and s["id"]=="TableTennis":
+            for j in range(-1,2):
+                table=dict(s,x=s["x"]+j*5.7,w=3.1,d=1.77)
+                floor(table,"#318588",outline=CREAM)
+                floor(dict(table,w=.14,d=2),CREAM)
+        if name=="GdutDongfeng" and s["id"]=="Plaza":
+            for inset,dye in ((0,"#537849"),(.72,"#9bb949"),(1.63,CREAM)):
+                floor(dict(s,w=6.2,d=6.4),dye,inset=inset)
+            x,z=s["x"],s["z"]
+            line([pixel(x,z),pixel(x,z+3.3)],.19,NAVY)
+            draw.polygon([pixel(x,z+3.4),pixel(x+2.32,z+2.8),pixel(x,z+2)],"#df4039")
         if s["id"]=="YunGate":
             for side in (-1,1):
                 pts=[pixel(side*(5.58+13*j/7),98.88+5.04*(j/7)**2) for j in range(8)]
@@ -156,6 +172,9 @@ def atlas(name: str) -> None:
         if form in {"court", "field", "cricket"}:
             sport(s,draw,pixel,density)
             continue
+        if form=="bridge" and name=="GdutDongfeng":
+            huanshi(data,s,draw,pixel,density)
+            continue
         if form=="bridge":
             floor(s,"#c45835",outline=NAVY)
             floor(s,"#ffd246",inset=.46)
@@ -171,6 +190,10 @@ def atlas(name: str) -> None:
         if name=="GdutDxc":
             ink={"cube": "#364758", "engineering": "#5180a3" if s["id"] in ("Eng1","Eng2") else "#c1614e",
                  "lab": "#4c9987", "teaching": "#89ad71", "dining": "#e68747"}.get(form,ink)
+        if name=="GdutDongfeng":
+            ink={"house":"#d68155","seven":"#e28368","five":"#398d85","exhibit":"#315979",
+                 "brick":"#bb5c3e","reindl":"#995046","dining":"#e6a349","gate":"#a0473e","clinic":"#67a487",
+                 "library":"#d79050","stage":"#b74339"}.get(form,ink)
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
@@ -182,6 +205,14 @@ def atlas(name: str) -> None:
             r=min(s["w"],s["d"])*.41*density
             for q,c in ((1.11,CREAM),(1,"#27556c"),(.78,"#5cabba"),(.58,CREAM)):
                 disk(pixel(s["x"],s["z"]),r*q,c)
+        if form=="seven":
+            floor(dict(s,w=12,d=8),"#acddcf",outline=CREAM)
+            for side in (-1,1):
+                p=pixel(s["x"]+side*7.07,s["z"]-s["d"]/2-.43)
+                for r,c in ((1.58,"#793534"),(1.25,CREAM),(.92,"#f69e7a")):
+                    disk(p,density*r,c)
+        if name=="GdutDongfeng" and form=="five":
+            floor(dict(s,x=s["x"]-.35*s["w"],w=.3*s["w"]),"#6eb0a2",inset=.44,outline=CREAM)
         if s["id"]=="Courtyard":
             floor(s,"#99b677",inset=4.32,outline=CREAM)
         if form=="cube":
@@ -201,6 +232,9 @@ def atlas(name: str) -> None:
     if name=="GdutDxc":
         from gdut_seals import GdutDie
         print_seals(marks,PAPER/f"{name}Seals.png",GdutDie)
+    elif name=="GdutDongfeng":
+        from dongfeng_seals import DongfengDie
+        print_seals(marks,PAPER/f"{name}Seals.png",DongfengDie)
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
@@ -209,5 +243,5 @@ def atlas(name: str) -> None:
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong","GdutDongfeng"):
         atlas(campus)

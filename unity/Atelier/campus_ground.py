@@ -98,7 +98,8 @@ def substrate(book: Book, plan: Plan) -> None:
     for n,kind in enumerate(plan.kinds):
         if kind == "street":
             street_lines(page, plan.sidewalks[n], plan.widths[n], plan)
-    water(book, plan)
+    if plan.pools:
+        water(book, plan)
 
 
 def street_lines(p: Part, path, width: float, plan: Plan) -> None:
