@@ -8,6 +8,7 @@
 | --- | --- |
 | [`controller/`](controller) | 通用总控提示词文件夹。先读 [`00-controller.txt`](controller/00-controller.txt)：当前游戏基线、统一名称、Agent 分工、并行协作规则、冲突裁决、交付格式和验收底线。所有 Agent 开工前先读。 |
 | [`zgs/`](zgs) | 只放浙江工商大学自己的提示词。以后每所学校在 `prompts/` 下建自己的文件夹。 |
+| [`gdut/`](gdut) | 广东工业大学大学城校区的地图维护与验收。 |
 
 ## 命名和顺序
 
@@ -43,5 +44,6 @@
 | 文件夹 | 学校 | 索引 |
 | --- | --- | --- |
 | [`zgs/`](zgs) | 浙江工商大学 | [`zgs/README.zh.md`](zgs/README.zh.md) · [`zgs/README.md`](zgs/README.md) |
+| [`gdut/`](gdut) | 广东工业大学 | [`gdut/README.zh.md`](gdut/README.zh.md) · [`gdut/README.md`](gdut/README.md) |
 
 English notes: [README.md](README.md)

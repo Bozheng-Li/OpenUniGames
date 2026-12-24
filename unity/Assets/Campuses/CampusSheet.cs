@@ -114,7 +114,8 @@ internal sealed class CampusSheet
         if (sheet == null || sheet.name != scene || sheet.edition <= 0 ||
             sheet.regions?.Length != 3 || sheet.entry?.Length != 3 ||
             !(sheet.sites?.Length > 0) || !(sheet.waters?.Length > 0) ||
-            !(sheet.roads?.Length > 0) || !sheet.Old && sheet.relief?.Length != 6)
+            !(sheet.roads?.Length > 0) || sheet.relief is { Length: not (0 or 6) } ||
+            scene == CampusDoor.Tonglu && sheet.relief?.Length != 6)
             throw new FormatException("Incomplete campus plan for "+scene);
         sheet.border = new Outline(sheet.edge);
         var ids = new HashSet<string>();

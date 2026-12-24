@@ -73,7 +73,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         sound=new VisitSound(gameObject,audio,Data.audio,Data.audio,Data.audio);
         var flight=ExploreFlightPlan.Read();
         pass=ExplorePass.Read(sheet);
-        if (!sheet.Old) flock=new KemingFlock(gardens,Data.passage);
+        if (sheet.name==CampusDoor.Tonglu) flock=new KemingFlock(gardens,Data.passage);
         var sky=new ExploreAirspace(sheet,trail,flight,new[]{gardens,halls},flock);
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);
@@ -91,11 +91,23 @@ public sealed partial class CampusVisit : MonoBehaviour
         void Write(Transform board,string text)
         {
             var size=board.GetComponent<MeshFilter>().sharedMesh.bounds.size;
-            float height=Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length));
-            var ink=Label(board,text,0,.007f,-.047f,height,Cream);
-            var print=ink.GetComponent<MeshRenderer>();
-            print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
-            print.receiveShadows=false;
+            void Print(string word,float y,float height,string color)
+            {
+                var ink=Label(board,word,0,y,-.047f,height,color);
+                var print=ink.GetComponent<MeshRenderer>();
+                print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+                print.receiveShadows=false;
+            }
+            if (size.y>size.x)
+            {
+                // Set tall stone inscriptions from top to bottom. Keep the
+                // first character below the tapered tip of the rock.
+                float step=size.y*.73f/Max(1,text.Length);
+                for (int i=0;i<text.Length;i++)
+                    Print(text[i].ToString(),size.y*.276f-(i+.5f)*step,step*.9f,"932c23");
+                return;
+            }
+            Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),Cream);
         }
         foreach (var site in sheet.sites)
         {

@@ -17,7 +17,7 @@ SKIP = {"green", "park", "road", "yard", "dock", "pool", "trail", "circle"}
 
 
 def atlas(name: str) -> None:
-    data = json.loads((PAPER / f"{name}Plan.json").read_text())
+    data = json.loads((PAPER / f"{name}Plan.json").read_text(encoding="utf-8"))
     edge = data["edge"]
     x0, x1 = min(edge[::2]), max(edge[::2])
     z0, z1 = min(edge[1::2]), max(edge[1::2])
@@ -84,7 +84,7 @@ def atlas(name: str) -> None:
         if road["kind"]=="street":
             line(rim(road["line"]),.18,CREAM)
     for s in data["sites"]:
-        if s["form"] in SKIP or s["form"] in ("bridge","court","field"):
+        if s["form"] in SKIP or s["form"] in ("bridge","court","field","cricket"):
             continue
         x,z=s["x"],s["z"]
         line([pixel(x,z),pixel(*s["front"])],min(2.7,s["w"]*.5),CREAM)
@@ -110,6 +110,10 @@ def atlas(name: str) -> None:
         floor(bridge,"#e2a264",outline=NAVY)
     for s in data["sites"]:
         form=s["form"]
+        if form=="pool" and s["id"]=="Swimming":
+            for j in range(1,8):
+                z=s["z"]+s["d"]*(j/8-.5)
+                line([pixel(s["x"]+sign*s["w"]*.47,z) for sign in (-1,1)],.17,CREAM)
         if form in SKIP or form=="pavilion":
             if s["id"] in ("Chulan","Pavilion","Clouds"):
                 x,z=s["front"]
@@ -117,7 +121,7 @@ def atlas(name: str) -> None:
                 disk(pixel(x,z),density*2.6,"#de8151")
                 disk(pixel(x,z),density*.7,CREAM)
             continue
-        if form in {"court", "field"}:
+        if form in {"court", "field", "cricket"}:
             sport(s,draw,pixel,density)
             continue
         if form=="bridge":
@@ -132,12 +136,20 @@ def atlas(name: str) -> None:
             floor(slab,"#998a72",(.41,-.62))
         ink=("#e96742" if s["id"] in ("Museum","Library","WestLibrary","Culture")
              else "#698497" if s.get("room") else "#dd9568" if name=="Jiaogong" else "#e5b36f")
+        if name=="GdutDxc":
+            ink={"cube": "#364758", "engineering": "#5180a3" if s["id"] in ("Eng1","Eng2") else "#c1614e",
+                 "lab": "#4c9987", "teaching": "#89ad71", "dining": "#e68747"}.get(form,ink)
         for slab in slabs:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
                 floor(slab,None,inset=.39,outline=CREAM)
         if s["id"]=="Courtyard":
             floor(s,"#99b677",inset=4.32,outline=CREAM)
+        if form=="cube":
+            floor(s,"#a1bfc5",inset=6.5,outline=CREAM)
+            for col,row,dye in ((1,-1,"#399855"),(-1,-1,"#4791cf"),(1,1,"#f7be51"),(-1,1,"#e87c41")):
+                x,z=s["x"]+col*6,s["z"]+row*6
+                draw.rectangle([pixel(x-1.6,z+1.6),pixel(x+1.6,z-1.6)],dye)
         if s.get("room"):
             disk(pixel(*s["front"]),density*.91,NAVY)
     mask=Image.new("L",size)
@@ -147,9 +159,13 @@ def atlas(name: str) -> None:
     page=page.resize((2048,size[1]//2),Image.Resampling.LANCZOS)
     page.save(PAPER/f"{name}Ink.png")
     marks=[s["id"] for s in data["sites"] if s.get("note")]
-    print_seals(marks,PAPER/f"{name}Seals.png")
+    if name=="GdutDxc":
+        from gdut_seals import GdutDie
+        print_seals(marks,PAPER/f"{name}Seals.png",GdutDie)
+    else:
+        print_seals(marks,PAPER/f"{name}Seals.png")
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu"):
+    for campus in ("Jiaogong","Tonglu","GdutDxc"):
         atlas(campus)

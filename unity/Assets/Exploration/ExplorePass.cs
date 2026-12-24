@@ -10,7 +10,7 @@ internal sealed class ExplorePass
     public string heading, caption, call, back, guide, quick, rise, jump, nearWater, sheltered, indoors, meet,
         stowed, lastSteps, rim, bounce, detour, recover, skip, air, glide, water, ground, feet, landing,
         height, wait, track, disconnected, current,
-        outside, oldPool, lake, paddle, geese;
+        outside, oldPool, lake, tuanjie, paddle, geese;
     public string[] places, prompts, boarding;
 
     internal static ExplorePass Read(CampusSheet sheet = null)
@@ -22,7 +22,12 @@ internal sealed class ExplorePass
         if (sheet != null)
         {
             t.prompts[(int)ExploreRide.Sword] = t.outside;
-            t.nearWater = t.prompts[(int)ExploreRide.Skiff] = sheet.Old ? t.oldPool : t.lake;
+            t.nearWater = t.prompts[(int)ExploreRide.Skiff] = sheet.name switch
+            {
+                CampusDoor.Jiaogong => t.oldPool,
+                CampusDoor.GdutDxc => t.tuanjie,
+                _ => t.lake
+            };
         }
         return t;
     }

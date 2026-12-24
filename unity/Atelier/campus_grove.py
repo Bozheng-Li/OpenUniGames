@@ -207,7 +207,7 @@ def dress(book: Book, plan: Plan, furniture: sh.Geometry) -> None:
         # museum sign, and the central aisle through the college library.
         if plan.old and -55 < x < -12 and abs(z-18) < 2.18:
             return
-        if not plan.old and -34 < z < 20 and abs(x-z*.344) < 2.28:
+        if plan.name=="Tonglu" and -34 < z < 20 and abs(x-z*.344) < 2.28:
             return
         index = forced if forced is not None else rng.choice((0,0,1,1,2,3,4,5) if plan.old else (0,1,2,3,3,4,5))
         scale=rng.uniform(.86,1.36 if plan.old else 1.25)
@@ -217,7 +217,7 @@ def dress(book: Book, plan: Plan, furniture: sh.Geometry) -> None:
         if obstacles.distance(sh.Point(x,z))<scale*1.92 or plan.edge.boundary.distance(sh.Point(x,z))<scale*1.09:
             used.pop()
             return
-        shore = not plan.old and plan.pools["Keming"].distance(sh.Point(x,z))<5.48
+        shore = "Keming" in plan.pools and plan.pools["Keming"].distance(sh.Point(x,z))<5.48
         # Keep the original rooted trunk and collision volume. Prune only the
         # crown above its fork, according to the wall and doorway clearances.
         # Group widths by quarters so adjacent trees can share a mesh.

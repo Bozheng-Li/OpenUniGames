@@ -1,4 +1,4 @@
-"""Trim coplanar inlays on the two new paper campuses.
+"""Trim coplanar inlays on the visiting paper campuses.
 
 Run from the Unity project after making the paper parts in Blender.
     blender -b --factory-startup --python-exit-code 1 -P Atelier/campus_finish.py -- JiaogongHalls TongluHalls
@@ -39,7 +39,8 @@ def fixed_parts() -> tuple[int, float]:
 
 
 def finish(name: str) -> None:
-    if name not in {"JiaogongHalls", "TongluHalls", "JiaogongGardens", "TongluGardens"}:
+    if name not in {"JiaogongHalls", "TongluHalls", "JiaogongGardens", "TongluGardens",
+                    "GdutDxcHalls", "GdutDxcGardens"}:
         raise ValueError(name)
     model = HERE / "Models" / (name + ".blend")
     bpy.ops.wm.open_mainfile(filepath=str(model), load_ui=False)

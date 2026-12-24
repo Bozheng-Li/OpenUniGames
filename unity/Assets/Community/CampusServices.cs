@@ -14,14 +14,14 @@ internal static class CampusServices
     {
         public string id, schoolId, school, campus, scene, repository, branch, path, maintenance;
         public string[] modes;
-        public int region;
+        public int region, since;
         internal string Name => school+" · "+campus;
         internal string Scope => schoolId+"/"+id;
         internal bool Allows(CampusMode mode) => !string.IsNullOrEmpty(scene) && Array.IndexOf(modes,mode.ToString())>=0;
     }
-    [Serializable] sealed class Catalog
+    [Serializable] internal sealed class Catalog
     {
-        public int schema;
+        public int schema, revision;
         public string repository, defaultBranch;
         public Service[] services;
     }
@@ -78,6 +78,13 @@ internal static class CampusServices
     {
         if(scheduled!=null && scheduled.scene!=scene) throw new InvalidDataException("Mismatched map");
         Active=scheduled;
+        // Opening a visiting scene directly in the editor bypasses the picker.
+        // Its autosave still belongs to that school's own map directory.
+        if(Active==null && scene!="Xiasha")
+        {
+            if(stock==null) Refresh();
+            Active=Array.Find(stock.services,s=>s.scene==scene);
+        }
         scheduled=null;
         Landmarks=scene=="Xiasha" && Active!=null ? pendingNames : null;
         pendingNames=null;
@@ -86,7 +93,6 @@ internal static class CampusServices
 
     internal static void ClearNotice() => Notice=null;
     static CampusSheet pending;
-    static readonly string[] Templates={"Xiasha",CampusDoor.Jiaogong,CampusDoor.Tonglu};
     static string Folder => Path.Combine(LocalRecords.Root,"Services");
     internal static string Notice { get; private set; }
     internal static Service At(int slot)
@@ -122,7 +128,7 @@ internal static class CampusServices
             var s=c.services[i];
             if (s==null || s.region is <0 or >1 || s.modes==null ||
                 !Regex.IsMatch(s.schoolId??"",@"\A[a-z0-9-]{1,24}\z") ||
-                (!string.IsNullOrEmpty(s.scene) && Array.IndexOf(Templates,s.scene)<0) ||
+                (!string.IsNullOrEmpty(s.scene) && !CampusDoor.Scenes.Contains(s.scene)) ||
                 (s.scene!="Xiasha" && Array.Exists(s.modes,m=>m!="Explore")) ||
                 (i==0 && (s.id!="xiasha" || s.schoolId!="zjs" || s.region!=0 || s.scene!="Xiasha" ||
                     !s.Allows(CampusMode.Explore) || !s.Allows(CampusMode.Story) || !s.Allows(CampusMode.Duo))) || !ids.Add(s.id) || !Regex.IsMatch(s.id??"",@"\A[a-z0-9-]{1,24}\z") ||
@@ -151,21 +157,36 @@ internal static class CampusServices
             Directory.CreateDirectory(Path.Combine(Folder,"Staging"));
             var marker=Path.Combine(Folder,"installed-v3");
             var file=Path.Combine(Folder,"catalog-v3.json");
-            if (!File.Exists(marker))
+            if (!File.Exists(file) && !File.Exists(marker)) LocalRecords.Write(file,template);
+            var local=Parse(Read(file));
+            // Older v3 catalogs predate the revision field. Overlay only newly
+            // shipped campuses, preserving the user's file, order and overrides.
+            var entries=new List<Service>(local.services);
+            foreach (var s in stock.services)
             {
-                foreach (var s in catalog.services)
-                {
-                    if (string.IsNullOrEmpty(s.path)) continue;
-                    var target=Path.Combine(Folder,s.path);
-                    if (!File.Exists(target))
-                    {
-                        LocalRecords.Write(target,Bundled(s));
-                    }
-                }
-                if (!File.Exists(file)) LocalRecords.Write(file,template);
-                LocalRecords.Write(marker,"1");
+                if (s.since<=local.revision || entries.Count==32 || entries.Exists(e=>
+                    e.id==s.id || string.Equals(e.path,s.path,StringComparison.OrdinalIgnoreCase) ||
+                    e.schoolId==s.schoolId && (e.school!=s.school || e.region!=s.region))) continue;
+                entries.Add(s);
             }
-            catalog=Parse(Read(file));
+            local.services=entries.ToArray();
+            // The old installed-v3 marker contained "1". Install each new pack
+            // once. Removing an installed pack must still surface a missing file.
+            int installed=-1;
+            if (File.Exists(marker) && (!int.TryParse(Read(marker),out installed) || installed<1))
+                installed=1;
+            if (installed<stock.revision)
+            {
+                foreach (var s in stock.services)
+                {
+                    if (s.since<=installed || !entries.Exists(e=>e.Scope==s.Scope && e.scene==s.scene &&
+                        e.path==s.path && e.branch==s.branch && e.repository==s.repository)) continue;
+                    var target=Path.Combine(Folder,s.path);
+                    if (!File.Exists(target)) LocalRecords.Write(target,Bundled(s));
+                }
+                LocalRecords.Write(marker,stock.revision.ToString());
+            }
+            catalog=local;
         }
         catch(Exception error) when (ContentError(error))
         {

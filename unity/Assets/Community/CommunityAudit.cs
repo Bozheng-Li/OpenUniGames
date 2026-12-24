@@ -97,7 +97,11 @@ public partial class Letter
             Check(new ExploreArchive(prefix).Last==null && PlayerPrefs.HasKey(keys[2]) && PlayerPrefs.HasKey(keys[5]) &&
                 before==File.ReadAllText(card) && story.LoadTravel(true).stage==7,"map removal and legacy receipts");
             CampusServices.Refresh();
-            Check(CampusServices.Select(0) && CampusServices.Select(1) && CampusServices.Select(2) && CampusServices.Count==3 && CampusServices.At(0).Allows(CampusMode.Duo) && !CampusServices.At(2).Allows(CampusMode.Story),"shipped services");
+            Check(CampusServices.Count==4 && CampusServices.Select(0) && CampusServices.Select(1) &&
+                CampusServices.Select(2) && CampusServices.Select(3) && CampusServices.At(0).Allows(CampusMode.Duo) &&
+                !CampusServices.At(2).Allows(CampusMode.Story),"shipped services");
+            var catalog=Path.Combine(root,"Services","catalog-v3.json");
+            CheckGdut(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -107,7 +111,6 @@ public partial class Letter
             LocalRecords.Write(path,pack.Replace(CampusServices.At(0).branch,"unrelated"));
             Check(!CampusServices.Select(0) && CampusServices.Notice==Edition.Text.mismatch && CampusServices.Select(0,true),"wrong branch and fallback");
             LocalRecords.Write(path,pack);
-            var catalog=Path.Combine(root,"Services","catalog-v3.json");
             LocalRecords.Write(catalog,"{}");
             CampusServices.Refresh();
             Check(CampusServices.Notice==Edition.Text.badCatalog && CampusServices.Select(0,true),"catalog recovery");
@@ -117,6 +120,71 @@ public partial class Letter
             UnityEngine.Object.DestroyImmediate(host);
             foreach(string key in keys)PlayerPrefs.DeleteKey(key);
         }
+    }
+
+    static void CheckGdut(string root,string catalog,Action<bool,string> check)
+    {
+        var gdut=CampusServices.At(3);
+        check(gdut.Scope=="gdut/gdut-dxc" && gdut.scene==CampusDoor.GdutDxc &&
+            gdut.Allows(CampusMode.Explore) && !gdut.Allows(CampusMode.Duo) &&
+            !gdut.Allows(CampusMode.Story),"university town exploration only");
+
+        var old=JsonUtility.FromJson<CampusServices.Catalog>(File.ReadAllText(catalog));
+        var marker=Path.Combine(root,"Services","installed-v3");
+        var pack=Path.Combine(root,"Services",gdut.path);
+        File.Move(pack,pack+".first");
+        old.services[3].branch="local/gdut";
+        LocalRecords.Write(catalog,JsonUtility.ToJson(old));
+        LocalRecords.Write(marker,"1");
+        CampusServices.Refresh();
+        check(CampusServices.At(3).branch=="local/gdut" && !File.Exists(pack),
+            "respect a local source using the same pack path");
+        Array.Resize(ref old.services,3);
+        LocalRecords.Write(catalog,JsonUtility.ToJson(old));
+        CampusServices.Refresh();
+        check(CampusServices.Count==3,"respect removal from a current catalog");
+
+        // Simulate the original three-campus install with a locally edited catalog.
+        old.revision=0;
+        old.services[1].maintenance="Local notes";
+        var custom=JsonUtility.ToJson(old);
+        LocalRecords.Write(catalog,custom);
+        LocalRecords.Write(marker,"1");
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==4 && CampusServices.At(1).maintenance=="Local notes" &&
+            File.ReadAllText(catalog)==custom && CampusServices.Select(3),"add new service without rewriting local edits");
+
+        CampusServices.Schedule(3);
+        CampusServices.Arrive(gdut.scene);
+        var sheet=CampusServices.Take(gdut.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        foreach (var site in sheet.sites)
+            if (site.Collectible) archive.Data.stamps.Add(site.id);
+        archive.Data.night=true;
+        archive.Data.lens=2;
+        archive.Data.audio=false;
+        check(sheet.total==20 && archive.Store(sheet.Start,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-dxc","Foldbook.GdutDxc.1.json")),
+            "university town stamp archive");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        var day=default(ExploreDay);
+        int lens=0;
+        bool sound=true;
+        LocalRecords.RestoreOptions(gdut,ref day,ref lens,ref sound);
+        check(day.night && lens==2 && !sound && new CampusArchive(sheet,walk).Count==0,
+            "preview launch settings without crossing save scopes");
+        CampusServices.Arrive(gdut.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==20 && resumed.Has("SouthGate") && resumed.Has("Cube"),"direct scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(3) && CampusServices.Notice==Edition.Text.absent,
+            "do not reinstall a removed campus on refresh");
     }
 }
 #endif
