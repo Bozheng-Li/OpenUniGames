@@ -1,6 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
+  "revision": 2,
   "services": [
     {
       "id": "xiasha",
@@ -42,6 +43,22 @@
       "branch": "maps/valley",
       "path": "Packs-v3/valley.json",
       "maintenance": "维护沿溪步道、山间书院与湖畔纸印。",
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "gdut-dxc",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "大学城校区",
+      "scene": "GdutDxc",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut",
+      "path": "Packs-v3/gdut-dxc.json",
+      "maintenance": "从南门出发，沿团结湖寻找工大魔方和两区纸印。",
+      "since": 2,
       "modes": [
         "Explore"
       ]

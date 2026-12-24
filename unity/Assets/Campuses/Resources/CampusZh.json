@@ -200,6 +200,134 @@
       "name": "StallSouthDining4",
       "text": "面点"
     },
+      {
+        "name": "BoardArena",
+        "text": "体育馆"
+      },
+      {
+        "name": "HallCulture",
+        "text": "文化活动中心"
+      },
+      {
+        "name": "HallWestHall",
+        "text": "西七  ·  公共自习室"
+      },
+      {
+        "name": "HallEastEight",
+        "text": "东八  ·  公共自习室"
+      },
+      {
+        "name": "ReadingBar",
+        "text": "24 小时书吧"
+      },
+      {
+        "name": "LessonEng1",
+        "text": "程序设计"
+      },
+      {
+        "name": "LessonEng3",
+        "text": "机械设计"
+      },
+      {
+        "name": "LessonLab2",
+        "text": "结构实验"
+      },
+      {
+        "name": "LessonResearch",
+        "text": "机器人控制"
+      },
+      {
+        "name": "LessonTeach1",
+        "text": "电路分析"
+      },
+      {
+        "name": "LessonTeach6",
+        "text": "工程制图"
+      },
+      {
+        "name": "SeminarEng1",
+        "text": "工学一号馆"
+      },
+      {
+        "name": "SeminarEng3",
+        "text": "工学三号馆"
+      },
+      {
+        "name": "SeminarLab2",
+        "text": "实验二号楼"
+      },
+      {
+        "name": "SeminarResearch",
+        "text": "创新科技楼"
+      },
+      {
+        "name": "SeminarTeach1",
+        "text": "教学一号楼"
+      },
+      {
+        "name": "SeminarTeach6",
+        "text": "教学六号楼"
+      },
+      {
+        "name": "StallWestThree0",
+        "text": "肠粉"
+      },
+      {
+        "name": "StallWestThree1",
+        "text": "云吞"
+      },
+      {
+        "name": "StallWestThree2",
+        "text": "蒸点"
+      },
+      {
+        "name": "StallWestThree3",
+        "text": "粥品"
+      },
+      {
+        "name": "StallWestThree4",
+        "text": "糖水"
+      },
+      {
+        "name": "StallEastTwo0",
+        "text": "烧味"
+      },
+      {
+        "name": "StallEastTwo1",
+        "text": "煲仔饭"
+      },
+      {
+        "name": "StallEastTwo2",
+        "text": "时蔬"
+      },
+      {
+        "name": "StallEastTwo3",
+        "text": "小炒"
+      },
+      {
+        "name": "StallEastTwo4",
+        "text": "凉茶"
+      },
+      {
+        "name": "StallEastOne0",
+        "text": "炖汤"
+      },
+      {
+        "name": "StallEastOne1",
+        "text": "汤粉"
+      },
+      {
+        "name": "StallEastOne2",
+        "text": "蒸饭"
+      },
+      {
+        "name": "StallEastOne3",
+        "text": "煎饺"
+      },
+      {
+        "name": "StallEastOne4",
+        "text": "双皮奶"
+      },
     {
       "name": "WestAddress",
       "text": "教工路校区西门"
@@ -219,12 +347,14 @@
   "names": [
     "下沙校区",
     "教工路校区",
-    "桐庐校区"
+    "桐庐校区",
+    "大学城校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
-    "沿溪穿过山谷宿舍和书院。"
+    "沿溪穿过山谷宿舍和书院。",
+    "从广工南门沿团结湖走到工大魔方。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",

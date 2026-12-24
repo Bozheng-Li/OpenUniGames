@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "service": "gdut-dxc",
+  "scene": "GdutDxc",
+  "branch": "campus/gdut",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "SouthGate",
+      "title": "南门",
+      "note": "网架把广州的阳光筛成一格一格。把手伸进最亮的那格，接住来广工的第一枚纸印。",
+      "caption": "广东工业大学"
+    },
+    {
+      "id": "Plaza",
+      "title": "工大广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Innovation",
+      "title": "创新大道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Office",
+      "title": "行政楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "General",
+      "title": "综合楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Conference",
+      "title": "会议中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Tuanjie",
+      "title": "团结湖",
+      "note": "从图书馆落进湖里的那扇橙窗，被船桨轻轻一碰，碎成一群往岸边游的小鱼。",
+      "caption": ""
+    },
+    {
+      "id": "LakeBridge",
+      "title": "团结湖小桥",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Cube",
+      "title": "图书馆 · 工大魔方",
+      "note": "湖边看去，魔方缺了几格。坐进其中一格，刚好够放下一本书、一盏灯和窗外的整座湖。",
+      "caption": "图书馆"
+    },
+    {
+      "id": "Diligence",
+      "title": "勤奋广场",
+      "note": "坐在弧形台阶上等下课。第一辆单车拐过路口，转眼间，满眼都是随风鼓起来的白衬衫。",
+      "caption": ""
+    },
+    {
+      "id": "Zhixing",
+      "title": "知行大道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Eng1",
+      "title": "工学一号馆",
+      "note": "工一的屏幕还亮着。把程序里那个小点往右挪一格，窗外的纸猫也跟着往右走了一步。",
+      "caption": ""
+    },
+    {
+      "id": "Eng2",
+      "title": "工学二号馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Eng3",
+      "title": "工学三号馆",
+      "note": "桌上有一把纸做的游标卡尺。合拢量爪，一张纸的厚度，正好是今天要改的误差。",
+      "caption": ""
+    },
+    {
+      "id": "Eng4",
+      "title": "工学四号馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lab1",
+      "title": "实验一号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lab2",
+      "title": "实验二号楼",
+      "note": "把一张薄纸折成几道波纹，搭在两本书之间。刚才还会塌的小桥，现在托住了一整盒铅笔。",
+      "caption": ""
+    },
+    {
+      "id": "Lab3",
+      "title": "实验三号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lab4",
+      "title": "实验四号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Science",
+      "title": "理学馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lide",
+      "title": "立德科技楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Structure",
+      "title": "结构实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastGate",
+      "title": "东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Teach1",
+      "title": "教学一号楼",
+      "note": "教一的走廊很长。刚从东头听见上课铃，西头的同学已经扶着门，朝你招手了。",
+      "caption": ""
+    },
+    {
+      "id": "Teach2",
+      "title": "教学二号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Teach3",
+      "title": "教学三号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Teach4",
+      "title": "教学四号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Teach5",
+      "title": "教学五号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Teach6",
+      "title": "教学六号楼",
+      "note": "教六靠窗的座位，能看见挑战路上的树梢。风翻过一页讲义，露出背面画的自行车。",
+      "caption": ""
+    },
+    {
+      "id": "Qiushi",
+      "title": "求是科技楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Research",
+      "title": "创新科技楼",
+      "note": "小车第三次越过终点，轮子掉了一只。组员趴在地上找螺母，笑声从桌子底下冒出来。",
+      "caption": ""
+    },
+    {
+      "id": "Challenge",
+      "title": "挑战路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthField",
+      "title": "南侧田径场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Culture",
+      "title": "文化活动中心",
+      "note": "排练结束，大家把谱架一收，才发现最后一排还坐着个纸偶。它举起两只手，慢慢地鼓掌。",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "中心田径场",
+      "note": "最后一个弯道，内圈的同学放慢了一点。两双跑鞋踩着同一个拍子越过白线。",
+      "caption": ""
+    },
+    {
+      "id": "Grandstand",
+      "title": "田径场看台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Arena",
+      "title": "体育馆",
+      "note": "记分牌上，两边都只差一分。球在篮圈上兜了两圈，整座馆的人都跟着踮起脚尖。",
+      "caption": ""
+    },
+    {
+      "id": "Swimming",
+      "title": "游泳池",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Racquets",
+      "title": "网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Cricket",
+      "title": "板球场",
+      "note": "球从三根小柱旁边擦过去，贴着草面滚到白色边线。原来广工的球场还有这样一种圆。",
+      "caption": ""
+    },
+    {
+      "id": "Northwest",
+      "title": "教学区西北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "MiddleRing",
+      "title": "中环西路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestThree",
+      "title": "西三食堂",
+      "note": "在西三排队时，隔壁窗口的蒸汽把眼镜蒙白了。等看清楚，室友已经端着两碗肠粉在挥手。",
+      "caption": ""
+    },
+    {
+      "id": "WestFour",
+      "title": "西四食堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestHall",
+      "title": "西七宿舍",
+      "note": "晚风把走廊尽头的衣架吹得叮当响。桌边多了一张凳子，给上来一起画图的人坐。",
+      "caption": ""
+    },
+    {
+      "id": "WestHomes",
+      "title": "西区学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestCourt",
+      "title": "西区宿舍小院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Doctoral",
+      "title": "博士生公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestGateDxc",
+      "title": "西区西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Canal",
+      "title": "两区之间 · 水岸",
+      "note": "把东区和西区折近一点，架一座纸桥。桥上的两盏车灯，在水里碰了个面。",
+      "caption": "水岸小桥"
+    },
+    {
+      "id": "EastTwo",
+      "title": "东二食堂",
+      "note": "刚下课就冲去东二，发现小锅里还有最后一份煲仔饭。把锅底那圈金黄的饭焦也刮干净。",
+      "caption": ""
+    },
+    {
+      "id": "EastWestGate",
+      "title": "东区西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastHome",
+      "title": "东区学生宿舍",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastEight",
+      "title": "东八宿舍",
+      "note": "宿舍楼下的车铃响了三下。探出头，室友把落在教室的水杯高高举过了头顶。",
+      "caption": ""
+    },
+    {
+      "id": "EastCourt",
+      "title": "东区宿舍小院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Service",
+      "title": "东区服务中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "校医院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastOne",
+      "title": "东一食堂",
+      "note": "走到东一时，天已经暗了。门口留着一排湿漉漉的脚印，一直通到热汤冒白气的地方。",
+      "caption": ""
+    },
+    {
+      "id": "EastEastGate",
+      "title": "东区东门",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}

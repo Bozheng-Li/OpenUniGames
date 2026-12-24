@@ -16,7 +16,7 @@ public static class CampusAudit
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Run the check outside Play mode.");
-        var expected = new[] { "Xiasha", CampusDoor.Jiaogong, CampusDoor.Tonglu };
+        var expected = CampusDoor.Scenes;
         var active = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path);
         if (!active.SequenceEqual(expected.Select(id => $"Assets/Scenes/{id}.unity")))
             throw new InvalidDataException("Check the saved scene order and disabled entries.");
@@ -122,6 +122,16 @@ public static class CampusAudit
         foreach (var site in sheet.sites)
         {
             Walk(site.Door,site.id);
+            if (site.form=="pool") Require(!sky.Afloat(site.Centre),site.id+" is not a boating lake");
+            if (site.form=="dock")
+            {
+                var bank=trail.Position;
+                Require(sky.Board(bank,out var seat,out float yaw),site.id+" cannot board");
+                Require(sky.Water(seat,yaw),site.id+" hull blocked");
+                Require(sky.Disembark(seat,bank,out var exit),site.id+" cannot return to shore");
+                trail.Land(exit);
+                Walk(site.Door,site.id+" after rowing");
+            }
             if (site==sheet.bridge)
             {
                 Require(Mathf.Abs(trail.Position.y-sheet.DeckTop)<.04f,"overpass deck");

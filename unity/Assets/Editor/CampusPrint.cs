@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -17,7 +18,7 @@ public static class CampusPrint
             string.IsNullOrEmpty(current.path) && SceneManager.sceneCount == 1)
             EditorSceneManager.OpenScene(Bind.CampusPath,OpenSceneMode.Single);
         var list = new List<EditorBuildSettingsScene>(EditorBuildSettings.scenes);
-        foreach (var campus in new[] { "Jiaogong", "Tonglu" })
+        foreach (var campus in CampusDoor.Scenes.Skip(1))
         {
             string path = "Assets/Scenes/"+campus+".unity";
             if (!File.Exists(path) && !AssetDatabase.LoadAssetAtPath<SceneAsset>(path)) Make(campus,path);

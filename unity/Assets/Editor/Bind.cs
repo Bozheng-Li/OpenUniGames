@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
@@ -37,8 +38,7 @@ public static partial class Bind
     static string[] SavedScenes()
     {
         // Read saved authored scenes only. Never initialize or save during a build.
-        var scenes = new[] { CampusPath,
-            "Assets/Scenes/Jiaogong.unity", "Assets/Scenes/Tonglu.unity" };
+        var scenes = CampusDoor.Scenes.Select(name => $"Assets/Scenes/{name}.unity").ToArray();
         foreach (string path in scenes)
         {
             if (!File.Exists(path) || !AssetDatabase.LoadAssetAtPath<SceneAsset>(path))
