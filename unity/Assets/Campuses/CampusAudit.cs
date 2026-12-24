@@ -72,7 +72,7 @@ public static class CampusAudit
         var plan = ExploreFlightPlan.Read();
         var flock = KemingFlock.Bind(visit.gardens,null);
         var sky = new ExploreAirspace(sheet,trail,plan,models,flock);
-        if (sheet.name is CampusDoor.Tonglu or CampusDoor.YnuChenggong)
+        if (sheet.name is CampusDoor.Tonglu or CampusDoor.YnuChenggong or CampusDoor.GdutLongdong)
             Require(flock!=null,"missing lake birds");
         if (flock!=null)
         {
@@ -148,6 +148,18 @@ public static class CampusAudit
                 Require(Mathf.Abs(trail.Position.y-4.829f)<.02f,"second terrace");
                 Walk(new Vector3(0,0,73),"Longmen return");
             }
+        }
+        if (sheet.name==CampusDoor.GdutLongdong)
+        {
+            Walk(new Vector3(50,0,-37),"round plaza");
+            Walk(new Vector3(39,0,-37),"teaching steps");
+            Require(Mathf.Abs(trail.Position.y-2.429f)<.02f,"teaching terrace");
+            Walk(new Vector3(22,0,-37),"teaching arch");
+            Walk(new Vector3(-9,0,-32),"hilltop");
+            Require(Mathf.Abs(trail.Position.y-4.529f)<.02f,"hilltop park");
+            Walk(new Vector3(-20,0,-67),"Dongping boardwalk");
+            Require(sheet.Wet(trail.Position,0,true) && trail.Position.y>.123f,"boardwalk above lake");
+            Walk(new Vector3(6,0,-67),"lakeside restaurant approach");
         }
         int rooms=0;
         foreach (var site in sheet.sites)

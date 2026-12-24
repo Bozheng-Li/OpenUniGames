@@ -475,6 +475,110 @@
     {
       "name": "WestMuseum",
       "text": "教工路校区 · 西区"
+    },
+    {
+      "name": "LdGate",
+      "text": "龙洞校区"
+    },
+    {
+      "name": "LdLecture",
+      "text": "教学大楼"
+    },
+    {
+      "name": "LdReading",
+      "text": "图书馆"
+    },
+    {
+      "name": "LdOffice",
+      "text": "行政楼"
+    },
+    {
+      "name": "LdLetter",
+      "text": "来信自取"
+    },
+    {
+      "name": "LdBook",
+      "text": "信息共享空间"
+    },
+    {
+      "name": "LdSchool",
+      "text": "校园手账"
+    },
+    {
+      "name": "LdMath",
+      "text": "概率与统计"
+    },
+    {
+      "name": "LdLaw",
+      "text": "模拟法庭"
+    },
+    {
+      "name": "LdSand",
+      "text": "企业沙盘"
+    },
+    {
+      "name": "LdArt",
+      "text": "社团招新"
+    },
+    {
+      "name": "LdGallery",
+      "text": "爱国馆"
+    },
+    {
+      "name": "LdStage",
+      "text": "阶梯教室"
+    },
+    {
+      "name": "LdLab",
+      "text": "数据分析"
+    },
+    {
+      "name": "LdClass",
+      "text": "小组研讨"
+    },
+    {
+      "name": "LdScore",
+      "text": "风雨球场"
+    },
+    {
+      "name": "StallInside0",
+      "text": "蒸点"
+    },
+    {
+      "name": "StallInside1",
+      "text": "白粥"
+    },
+    {
+      "name": "StallInside2",
+      "text": "煲淋菜"
+    },
+    {
+      "name": "StallInside3",
+      "text": "香锅"
+    },
+    {
+      "name": "StallInside4",
+      "text": "石锅饭"
+    },
+    {
+      "name": "StallWaterside0",
+      "text": "云吞"
+    },
+    {
+      "name": "StallWaterside1",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallWaterside2",
+      "text": "烧味"
+    },
+    {
+      "name": "StallWaterside3",
+      "text": "糖水"
+    },
+    {
+      "name": "StallWaterside4",
+      "text": "鲜果"
     }
   ],
   "heading": "高校服务",
@@ -485,14 +589,16 @@
     "教工路校区",
     "桐庐校区",
     "大学城校区",
-    "呈贡校区"
+    "呈贡校区",
+    "龙洞校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
     "从广工南门沿团结湖走到工大魔方。",
-    "去泽湖看天鹅，再登云山找星星。"
+    "去泽湖看天鹅，再登云山找星星。",
+    "在圆广碰头，穿过教学楼去洞平湖划船。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",

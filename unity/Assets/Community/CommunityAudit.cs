@@ -105,6 +105,7 @@ public partial class Letter
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
+            CheckLongdong(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -238,6 +239,60 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
             "respect a removed Chenggong pack");
+    }
+
+    static void CheckLongdong(string root,string catalog,Action<bool,string> check)
+    {
+        var previous=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int slot=Array.FindIndex(previous.services,s=>s.scene==CampusDoor.GdutLongdong);
+        int townSlot=Array.FindIndex(previous.services,s=>s.scene==CampusDoor.GdutDxc);
+        check(slot>0 && townSlot>0,"both GDUT campuses are registered");
+        var service=CampusServices.At(slot);
+        check(service.Scope=="gdut/gdut-longdong" && service.schoolId==CampusServices.At(townSlot).schoolId &&
+            service.Allows(CampusMode.Explore) && !service.Allows(CampusMode.Duo) &&
+            !service.Allows(CampusMode.Story),"Longdong under GDUT, exploration only");
+
+        // Upgrade a catalog with an existing GDUT source and the older packs removed.
+        previous.revision=service.since-1;
+        previous.services=Array.FindAll(previous.services,s=>s.since<=previous.revision);
+        previous.services[townSlot].branch="local/university-town";
+        string original=JsonUtility.ToJson(previous);
+        string pack=Path.Combine(root,"Services",service.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),previous.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(townSlot).branch=="local/university-town" && !CampusServices.Select(townSlot) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(slot),"upgrade to Longdong once");
+
+        CampusServices.Schedule(slot);
+        CampusServices.Arrive(service.scene);
+        var sheet=CampusServices.Take(service.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="Reading");
+        check(archive.Count==0 && sheet.total==20 && library?.Open==true && library.Collectible &&
+            sheet.Room(library.Foyer)==library,"Longdong reading room");
+        archive.Data.stamps.Add(library.id);
+        check(archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-longdong","Foldbook.GdutLongdong.1.json")),
+            "Longdong stamp archive");
+        CampusServices.Arrive(CampusDoor.GdutDxc);
+        var town=new CampusArchive(CampusSheet.Read(CampusDoor.GdutDxc),walk);
+        check(town.Count==20 && town.Has("Cube") && new CampusArchive(sheet,walk).Count==0,
+            "isolate the two GDUT campuses");
+        CampusServices.Arrive(service.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(library.id) && sheet.Room(resumed.Data.position)==library,
+            "direct Longdong scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(slot) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Longdong pack");
     }
 }
 #endif

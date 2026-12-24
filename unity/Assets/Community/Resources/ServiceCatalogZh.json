@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
-  "revision": 3,
+  "revision": 4,
   "services": [
     {
       "id": "xiasha",
@@ -75,6 +75,22 @@
       "path": "Packs-v3/ynu-chenggong.json",
       "maintenance": "从北门登明远楼，泛舟泽湖，去云山花田找钟楼。",
       "since": 3,
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "gdut-longdong",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "龙洞校区",
+      "scene": "GdutLongdong",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut-longdong",
+      "path": "Packs-v3/gdut-longdong.json",
+      "maintenance": "沿芒果校道到圆广，穿过教学楼，去洞平湖栈道收纸印。",
+      "since": 4,
       "modes": [
         "Explore"
       ]
