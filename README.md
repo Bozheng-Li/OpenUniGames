@@ -30,6 +30,15 @@ This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://githu
 | [`prompts/`](prompts) | Multi-agent production prompts: shared controller prompt in [`prompts/controller/`](prompts/controller), then one folder per school. The first set is [`prompts/zgs/`](prompts/zgs) for Zhejiang Gongshang University. |
 | [`assets/`](assets) | Project logo and campus previews. |
 
+## Branches
+
+| Branch | What it holds |
+| --- | --- |
+| `main` | Playable stable build. |
+| `dev` | Playable pull requests land here. After review, merging into `dev` is enough. |
+| `ideas` | Ideas and gameplay notes only. These notes are kept for later maintenance and optimization. This branch is not the playable game. |
+| `web` | GitHub Pages web preview. |
+
 ### Run the web build
 
 Play in the browser: <https://sangcodex.github.io/OpenUniGames/> (published from the `web` branch with GitHub Pages).
@@ -88,9 +97,11 @@ Zhejiang Gongshang University is the first university model. Other schools can f
 
 The full source is open so the game can be shared, played, and kept alive.
 
-Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Keep campus work on that branch. The maintainer reviews the pull request, then merges it into `main`. `main` keeps the playable stable build.
+Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Keep campus work on that branch. Open the pull request against `dev`. After review, merging into `dev` is enough. Do not submit to `main`.
 
-- `main` maintains the default paper campus and stable play
+- `main` keeps the playable stable build and does not receive new submissions
+- `dev` receives playable pull requests; after review, that merge is enough
+- `ideas` maintains ideas and gameplay notes for later maintenance and optimization; do not put playable campus code there
 - Each university or campus stays on its own branch until review is finished
 - Do not commit or push to `main`
 - Campus maps should stay as separate sheets where possible, so campus selection can later load a campus as a plug-in
@@ -100,14 +111,16 @@ Students, clubs, and developers in China and overseas are welcome to claim a uni
 Pull requests are welcome. Work on a branch, then wait for review:
 
 1. Fork this repository and clone your fork.
-2. Pull the latest `main` from this repository into your fork before you start, and again before you open the pull request.
+2. Pull the latest `dev` from this repository into your fork before you start, and again before you open the pull request.
 3. Create your own branch, for example `campus/your-university` for a campus or `fix/topic` for a bug fix.
 4. Keep new campus art in the same paper style as the existing campuses: cream paper, folded edges, visible paper thickness, paper trees, and paper buildings.
 5. Test the change locally with the Unity project.
-6. Push the branch to your fork and open a pull request against `main` here.
-7. Wait for review. The maintainer merges after checking the branch.
+6. Push the branch to your fork and open a pull request against `dev` here.
+7. Wait for review. After the pull request passes, the maintainer merges it into `dev`. That is enough. Do not submit to `main`.
 
 New campuses, bug fixes, documentation, and translations are all welcome. You can also open a small PR first just to try the workflow.
+
+The `ideas` branch keeps the working notes for later maintenance and optimization: how the current modes play, campus selection, paper style, review, and later gameplay thinking. Read those notes before changing a mode or adding a school. After a playable change lands on `dev`, return to the same notes and update what is still unfinished.
 
 The multi-agent prompts used to make this game are in [`prompts/`](prompts), so other teams can follow the same path and fold their own campus into the game.
 
@@ -115,7 +128,7 @@ The multi-agent prompts used to make this game are in [`prompts/`](prompts), so 
 
 The idea comes from origami, and from GPT Astra 6.3.
 
-A playable origami university game was made in one day, from zero, with GPT Prox 20 and five agents working in parallel. The engine is Unity. The first model university is Zhejiang Gongshang University, with three campuses. Later campuses can arrive on their own branches and join `main` after review.
+A playable origami university game was made in one day, from zero, with GPT Prox 20 and five agents working in parallel. The engine is Unity. The first model university is Zhejiang Gongshang University, with three campuses. Later campuses can arrive on their own branches and join `dev` after review. A merge into `dev` is enough; do not submit to `main`. Gameplay ideas stay on the `ideas` branch, so later maintenance can start from the same notes.
 
 ## Collaboration, sponsorship, and custom campuses
 
