@@ -8,6 +8,7 @@ from pathlib import Path
 import json
 import os
 import sys
+from campus_folds import Terrace
 
 if os.getenv("FOLDBOOK_DIECUT"):
     sys.path.insert(0, os.environ["FOLDBOOK_DIECUT"])
@@ -94,6 +95,7 @@ class Plan:
         self.land = self.edge - self.wet
         self.overpass = data.get("overpass")
         self.relief = data.get("relief")
+        self.terraces = [Terrace(**t) for t in data.get("terraces", [])]
         self.bridges = data.get("crossings", [])
         self.beds = merge(p.outline for p in self.sites.values() if p.form not in OPEN)
         self.sport = merge(p.outline for p in self.sites.values() if p.form in SPORT or p.id == "OldCourt")
@@ -147,6 +149,8 @@ class Plan:
                 raise ValueError(f"{self.name} road {index} runs off the page")
 
     def floor(self, x: float, z: float) -> float:
+        if self.terraces:
+            return GROUND + sum(t.lift(x,z) for t in self.terraces)
         if not self.relief:
             return GROUND
         a,b,c,d,e,slope = self.relief
@@ -155,6 +159,21 @@ class Plan:
 
     def facets(self):
         """Intersect the pavement with planar folds before triangulation."""
+        if self.terraces:
+            remaining = self.edge
+            if self.relief:
+                raise ValueError("Use only one terrain profile per sheet")
+            for t in self.terraces:
+                base, top = t.contour(0), t.contour(t.run)
+                footprint = sh.Polygon(base)
+                if not remaining.contains(footprint) or footprint.intersects(self.wet):
+                    raise ValueError("Nest each dry terrace on the previous landing")
+                yield remaining - footprint
+                for i in range(len(base)):
+                    yield sh.Polygon([base[i-1],base[i],top[i],top[i-1]])
+                remaining = sh.Polygon(top)
+            yield remaining
+            return
         if not self.relief:
             yield self.edge
             return
