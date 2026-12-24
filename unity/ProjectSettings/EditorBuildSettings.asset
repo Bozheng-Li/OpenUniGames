@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GdutDxc.unity
     guid: d46c5bf32faa544ead0a2dc3d27d298d
+  - enabled: 1
+    path: Assets/Scenes/YnuChenggong.unity
+    guid: ea57d5d48b0850fd80c9bac0787936cc
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}

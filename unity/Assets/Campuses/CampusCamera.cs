@@ -263,7 +263,7 @@ internal sealed class CampusCamera : System.IDisposable
         ridden=ride.Riding;
         yaw=LerpAngle(yaw,desiredYaw,t);
         reach=Lerp(reach,desiredReach*page.zoom,t);
-        float ceiling=room==null ? spec.sky : room.room=="basket"?5.75f:3.32f;
+        float ceiling=room==null ? spec.sky : room.plinth+(room.room=="basket"?5.75f:3.32f);
         var pivot=p+Vector3.up*(altitude+jump*.71f);
         chest=p+Vector3.up*(jump+ride.Size*.59f);
         float attention=0;

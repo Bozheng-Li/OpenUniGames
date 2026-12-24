@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/origami-game",
   "defaultBranch": "merged-game",
-  "revision": 2,
+  "revision": 3,
   "services": [
     {
       "id": "xiasha",
@@ -59,6 +59,22 @@
       "path": "Packs-v3/gdut-dxc.json",
       "maintenance": "从南门出发，沿团结湖寻找工大魔方和两区纸印。",
       "since": 2,
+      "modes": [
+        "Explore"
+      ]
+    },
+    {
+      "id": "ynu-chenggong",
+      "school": "云南大学",
+      "schoolId": "ynu",
+      "region": 0,
+      "campus": "呈贡校区",
+      "scene": "YnuChenggong",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/ynu-chenggong",
+      "path": "Packs-v3/ynu-chenggong.json",
+      "maintenance": "从北门登明远楼，泛舟泽湖，去云山花田找钟楼。",
+      "since": 3,
       "modes": [
         "Explore"
       ]

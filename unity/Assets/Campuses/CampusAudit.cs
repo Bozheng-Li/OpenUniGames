@@ -70,7 +70,24 @@ public static class CampusAudit
         var volumes = models.SelectMany(m => m.GetComponentsInChildren<PaperVolume>());
         var trail = new CampusTrail(sheet,spec,new Footprints(spec.RouteRadius,volumes),sheet.Start);
         var plan = ExploreFlightPlan.Read();
-        var sky = new ExploreAirspace(sheet,trail,plan,models);
+        var flock = KemingFlock.Bind(visit.gardens,null);
+        var sky = new ExploreAirspace(sheet,trail,plan,models,flock);
+        if (sheet.name is CampusDoor.Tonglu or CampusDoor.YnuChenggong)
+            Require(flock!=null,"missing lake birds");
+        if (flock!=null)
+        {
+            for (int i=0;i<2;i++)
+            {
+                var orbit=visit.gardens.Part("PoolOrbit"+i);
+                var bird=visit.gardens.Part("Goose"+i);
+                Require(bird.localPosition.z>0 && !flock.Clear(bird.position,.3f),"waterbird "+i);
+                for (int angle=0;angle<360;angle+=5)
+                {
+                    var at=orbit.position+Quaternion.Euler(0,angle,0)*bird.localPosition;
+                    Require(sheet.Wet(at,1,true),"waterbird orbit crosses a bank at "+at);
+                }
+            }
+        }
         void Walk(Vector3 end, string id)
         {
             Require(trail.Top(end,out var target),id+" obstructed");
@@ -118,6 +135,20 @@ public static class CampusAudit
             }
         }
 
+        if (sheet.name==CampusDoor.YnuChenggong)
+        {
+            // Go up and down both sides of the motto wall. Check the connecting
+            // landing as well as the level approaches to rooms on the summit.
+            Walk(new Vector3(0,0,73),"Longmen foot");
+            foreach (float x in new[]{-10.5f,10.5f})
+            {
+                Walk(new Vector3(x,0,56.4f),"Longmen landing");
+                Require(Mathf.Abs(trail.Position.y-2.669f)<.02f,"first terrace");
+                Walk(new Vector3(x,0,45),"Mingyuan steps");
+                Require(Mathf.Abs(trail.Position.y-4.829f)<.02f,"second terrace");
+                Walk(new Vector3(0,0,73),"Longmen return");
+            }
+        }
         int rooms=0;
         foreach (var site in sheet.sites)
         {
@@ -141,6 +172,8 @@ public static class CampusAudit
             Require(visit.halls.Find("Interior_"+site.id,out _),site.id+" missing room");
             Walk(site.Foyer,site.id+" entrance");
             Require(sheet.Room(trail.Position)==site,site.id+" wrong interior");
+            if (sheet.terraces is { Length: >0 })
+                Require(Mathf.Abs(trail.Position.y-site.plinth-.116f)<.05f,site.id+" raised floor");
             Require(!sky.OpenSky(trail.Position,1.13f),site.id+" open roof");
             // A manually reachable point between two chairs can be off the
             // route lattice. The visitor must still be able to ask for the exit.
