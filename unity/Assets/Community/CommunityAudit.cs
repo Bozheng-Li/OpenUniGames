@@ -315,6 +315,9 @@ public partial class Letter
         check(service.Scope=="gdut/gdut-longdong" && service.schoolId==CampusServices.At(townSlot).schoolId &&
             service.Allows(CampusMode.Explore) && !service.Allows(CampusMode.Duo) &&
             !service.Allows(CampusMode.Story),"Longdong under GDUT, exploration only");
+        check(service.download && Array.IndexOf(CampusDelivery.OptionalScenes(),service.scene)>=0 &&
+            !string.IsNullOrEmpty(service.art) && Resources.Load<Texture2D>("Stationery/Places/"+service.scene),
+            "Longdong campus pack and portrait");
 
         // Upgrade a catalog with an existing GDUT source and the older packs removed.
         previous.revision=service.since-1;

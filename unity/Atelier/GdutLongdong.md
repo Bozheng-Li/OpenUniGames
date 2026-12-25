@@ -8,14 +8,17 @@ Guangdong University of Technology, Longdong Campus · `GdutLongdong` · [打开
 
 ## 走进校园
 
-用 Unity **6000.7.1f1** 打开 `unity/`。从 `Xiasha` 启动，选 **探索模式 → 国内高校 → 广东工业大学 → 龙洞校区 → 选择校区**。也可直接打开 `GdutLongdong` 场景，或在桌面版用 `-service gdut-longdong` 预选。仓库的 `web/` 试玩包仍只含原来的三个校区。
+用 Unity **6000.7.1f1** 打开 `unity/`。从 [`Cover`](../Assets/Scenes/Cover.unity) 启动，选 **探索模式 → 国内高校 → 广东工业大学 → 龙洞校区 → 选择校区 → 直接出发**。编辑器也可以直接打开 `GdutLongdong` 场景。
+
+桌面版可用 `-service gdut-longdong` 预选。首次进入请从应用旁的 `CampusPacks/` 或已配置的下载地址[安装校区包](Delivery.md)。移除包会保留本地足迹、纸印和回信。仓库的 `web/` 试玩包仍只含原来的三个校区。
 
 | 想做什么 | 玩法 |
 | --- | --- |
 | 找路 | **M** 展开[地图](../Assets/Campuses/Prints/GdutLongdongInk.png)，可选 69 个地点步行前往。走过的地点可以从空中回访。 |
 | 进楼 | 在门前按 **F** 进出 17 处室内。实验楼 D 区有概率钉板，C1 区有模拟法庭，A 区有企业沙盘。 |
-| 集印 | **E** 读小记、收纸印。20 枚[图案](longdong_seals.py)各不相同，可重读。在地图里按 **P** 打开纸印簿。 |
+| 集印 | **E** 读小记、收纸印。20 枚[图案](../Assets/Campuses/Prints/GdutLongdongSeals.png)各不相同，可重读。在地图里按 **P** 打开纸印簿。 |
 | 划船 | 在洞平湖或水上餐厅一侧的开阔岸边按 **T** 选纸船。遇到绿头鸭时收桨等一等。洞庭湖和内区小湖只供观赏。 |
+| 赴约 | 步行时按 **B** 打开晚饭约定，跟墨点去水上餐厅。选鲜虾云吞或蜜汁叉烧饭，盖好饭盒收回信。 |
 
 | 迎龙路正门 | 从芒果树下望向圆广 |
 | --- | --- |
@@ -33,7 +36,7 @@ Guangdong University of Technology, Longdong Campus · `GdutLongdong` · [打开
 
 ## 维护这一页
 
-- [校区平面](../Assets/Campuses/Prints/GdutLongdongPlan.json)和[服务包](../Assets/Community/Resources/Services/Packs-v3/gdut-longdong.json)共用地点 ID。名称、题字和小记在两处同步更新。印章按平面中有小记的地点顺序排版。
+- [校区平面](../Assets/Campuses/Resources/GdutLongdongPlan.json)和[服务包](../Assets/Community/Resources/Services/Packs-v3/gdut-longdong.json)共用地点 ID。名称、题字和小记在两处同步更新。[印章](longdong_seals.py)按平面中有小记的地点顺序排版。地图和纸印图集保存在 `Assets/Campuses/Prints`，由场景里的 `CampusVisit` 引用。
 - [高校目录](../Assets/Community/Resources/ServiceCatalogZh.json)在同一所 `gdut` 学校下登记 `gdut-dxc` 和 `gdut-longdong`。龙洞的维护分支是 `campus/gdut-longdong`，玩家进度位于 `Maps/Explore/gdut/gdut-longdong/Foldbook.GdutLongdong.1.json`。旧版 v3 目录在读取时补入新校区，保留用户的目录文件和自定义来源。
 - [建筑](longdong_halls.py)、[室内](longdong_rooms.py)、[景观](longdong_gardens.py)和[湖面](longdong_lake.py)分别制作。模型在 `Atelier/Models/GdutLongdong*.blend`，裁片在 `Atelier/Exports/GdutLongdong*.folio`，Unity 网格、预制体和场景已随工程提供。
 - 教学平台和山顶公园共用平面里的两层 `terraces`。改动后核对台阶、教室门口与地板。调整洞平湖时检查栈道两端和栏杆，保留 `PoolOrbit0`、`PoolOrbit1` 的水面净空。
@@ -48,7 +51,7 @@ blender -b --factory-startup --python-exit-code 1 -P Atelier/campus_finish.py --
 python -c "import sys; sys.path.insert(0, 'Atelier'); from campus_map import atlas; atlas('GdutLongdong')"
 ```
 
-改动裁片后，用已激活的 Unity 重建两组网格和预制体。若场景文件缺失，可用编辑器菜单 `Foldbook/Recovery/Bind missing visiting campuses` 恢复。
+改动裁片后，用已激活的 Unity 重建两组网格和预制体，通过 `CampusPortraits.Trips` 从教学大楼生成[校区缩略图](../Assets/Studio/Resources/Stationery/Places/GdutLongdong.png)。若场景文件缺失，可用编辑器菜单 `Foldbook/Recovery/Bind missing visiting campuses` 恢复。
 
 ```sh
 Unity -batchmode -nographics -projectPath . -executeMethod Press.Import -cuts GdutLongdongHalls,GdutLongdongGardens -meshesOnly -replaceCuts -quit
