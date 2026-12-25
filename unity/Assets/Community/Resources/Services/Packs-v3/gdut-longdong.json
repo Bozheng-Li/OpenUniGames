@@ -1,0 +1,423 @@
+{
+  "schema": 1,
+  "service": "gdut-longdong",
+  "scene": "GdutLongdong",
+  "branch": "campus/gdut-longdong",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "LongdongGate",
+      "title": "正门",
+      "note": "迎龙路的车声停在纸边。门里漏出来一条绿荫，刚好够两个人推着车并排走。",
+      "caption": "广东工业大学"
+    },
+    {
+      "id": "Yinglong",
+      "title": "迎龙路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Mango",
+      "title": "芒果校道",
+      "note": "树梢挂着一串串青芒果。风一吹，我和前面那辆单车同时拐了一个小弯。",
+      "caption": ""
+    },
+    {
+      "id": "Post",
+      "title": "收发室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Service",
+      "title": "校区服务点",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "圆形广场",
+      "note": "晚自习散场，有人抱着吉他坐在圆广。朋友发来一句「老地方」，连第几级台阶也不用问。",
+      "caption": ""
+    },
+    {
+      "id": "Flag",
+      "title": "圆广旗台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Steps",
+      "title": "教学楼长阶",
+      "note": "走到一半回头，圆广的方格正好拼成一张棋盘。两辆单车在路口碰头，谁也没先走。",
+      "caption": ""
+    },
+    {
+      "id": "Teaching",
+      "title": "教学大楼",
+      "note": "早八的铃声从门洞这边进去，从山那边出来。两边同时响起一阵急促的脚步声。",
+      "caption": ""
+    },
+    {
+      "id": "Lecture",
+      "title": "阶梯教室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Seminar",
+      "title": "研讨教室",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Reading",
+      "title": "图书馆",
+      "note": "窗外的圆广亮了一圈灯。书签夹在上一位读者留下的折角里，刚巧也是我想停下来的那一页。",
+      "caption": ""
+    },
+    {
+      "id": "Copy",
+      "title": "复印店",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Office",
+      "title": "行政楼",
+      "note": "沿弧形的长窗往前走，棕榈的倒影一格格翻过来。最后一格里，是跑去上课的我。",
+      "caption": ""
+    },
+    {
+      "id": "Council",
+      "title": "会议厅",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Science",
+      "title": "实验楼D区",
+      "note": "窗边摆着好几排小木钉。一颗纸珠从最上面落下去，和前面那些叠成了一座小山。",
+      "caption": ""
+    },
+    {
+      "id": "LabC2",
+      "title": "实验楼C2区",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LabC1",
+      "title": "实验楼C1区",
+      "note": "把纸折一下，桌子就成了法庭。刚才还在据理力争的两位同学，收好案卷又相约去吃饭。",
+      "caption": ""
+    },
+    {
+      "id": "Management",
+      "title": "实验楼A区",
+      "note": "沙盘上只剩一块空地。我们把最后一张厂房卡翻了个面，背面画着一座公园。",
+      "caption": "管理学院"
+    },
+    {
+      "id": "LabB",
+      "title": "实验楼B区",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LabCourt",
+      "title": "实验楼中庭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthGate",
+      "title": "北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "北区篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "北田径场",
+      "note": "第一圈看台上还有夕阳，第四圈只剩一条金边。跑完才发现，一直追着我跑的是自己的影子。",
+      "caption": ""
+    },
+    {
+      "id": "Grandstand",
+      "title": "田径场看台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Racquets",
+      "title": "网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SportsWalk",
+      "title": "球场林荫道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "RainHall",
+      "title": "风雨球场",
+      "note": "球拍在地上，雨拍在弧顶。等到最后一球落进网里，屋檐下的水也滴完了。",
+      "caption": ""
+    },
+    {
+      "id": "NorthCourt",
+      "title": "北区小广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hill",
+      "title": "山顶公园",
+      "note": "从教学楼背面拾级上山。刚才还遮住半边天的那排教室，现在只露出几块方方的屋顶。",
+      "caption": ""
+    },
+    {
+      "id": "HillRest",
+      "title": "山顶凉亭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Switchback",
+      "title": "林间小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Kapok",
+      "title": "木棉坡",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Terrace",
+      "title": "教学楼后庭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dongping",
+      "title": "洞平湖",
+      "note": "纸船借了一截白云，在洞平湖上慢慢走。船桨一翻，水里又多出两只绿头小鸭。",
+      "caption": ""
+    },
+    {
+      "id": "Landing",
+      "title": "湖畔平台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Planks",
+      "title": "洞平湖栈道",
+      "note": "一二，三四。木板和鞋底一应一答。等第二串脚步声赶上来，节拍忽然变得好听了。",
+      "caption": ""
+    },
+    {
+      "id": "Reeds",
+      "title": "芦苇湾",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lotus",
+      "title": "睡莲湾",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Waterside",
+      "title": "水上餐厅",
+      "note": "临窗那张桌子一半在树荫里，一半在水光里。饭吃完了，朋友还拿着两根筷子比划下午的球路。",
+      "caption": ""
+    },
+    {
+      "id": "Cove",
+      "title": "餐厅湖岸",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Willow",
+      "title": "湖畔小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Grove",
+      "title": "坡下花园",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LakeCourt",
+      "title": "湖边篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Orchard",
+      "title": "荔枝林",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BlueWalk",
+      "title": "广工四街",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormA",
+      "title": "内区A区",
+      "note": "晾衣绳上，球衣、床单和一只落单的袜子把风留了下来。楼下喊了一声吃饭，两扇窗一起打开了。",
+      "caption": ""
+    },
+    {
+      "id": "DormB",
+      "title": "内区B区",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormC",
+      "title": "内区C区",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormCourt",
+      "title": "宿舍中庭",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Inside",
+      "title": "内区食堂",
+      "note": "一楼的蒸笼还冒着热气，二楼已飘下香锅的味道。说好各吃各的，最后还是拼了一桌。",
+      "caption": ""
+    },
+    {
+      "id": "Student",
+      "title": "学生活动中心",
+      "note": "社团招新剩下的彩纸没舍得扔。剪成一排小旗，挂起来正好从活动室这头飘到那头。",
+      "caption": ""
+    },
+    {
+      "id": "Shop",
+      "title": "内区小卖部",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Avenue",
+      "title": "宿舍林荫道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Laundry",
+      "title": "晾衣场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestPond",
+      "title": "内区小湖",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Garden",
+      "title": "湖畔休闲区",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormD",
+      "title": "D栋公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormE",
+      "title": "E栋公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Patriot",
+      "title": "爱国馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthField",
+      "title": "南运动场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthGate",
+      "title": "南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bike",
+      "title": "南门单车棚",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthCourt",
+      "title": "南区篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormG",
+      "title": "G区公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "校医院门诊部",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Dongting",
+      "title": "洞庭湖",
+      "note": "纸船收进了背包。坐在洞庭湖边，看对岸一盏一盏亮起来的灯，像给今天这页缝上一道金边。",
+      "caption": ""
+    },
+    {
+      "id": "WestWalk",
+      "title": "湖边长椅",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Faculty",
+      "title": "教师公寓",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}
