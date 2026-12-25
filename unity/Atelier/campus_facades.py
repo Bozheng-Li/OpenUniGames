@@ -156,7 +156,7 @@ def sides(s: Plot):
     return [(0,-z,0,s.w),(-x,0,90,s.d-2*WALL),(0,z,180,s.w),(x,0,-90,s.d-2*WALL)]
 
 
-def shell(book: Book,s: Plot,root: Part,upper: Part,ink: Stock,old: bool) -> float:
+def shell(book: Book,s: Plot,root: Part,upper: Part,ink: Stock,old: bool, *, canopy: bool=True) -> float:
     """A site floor and each collision band share a common local frame."""
     height = (6 if s.room=="basket" else LOBBY) if s.room else 2.94
     count = 1 if s.room=="basket" else s.floors
@@ -201,7 +201,8 @@ def shell(book: Book,s: Plot,root: Part,upper: Part,ink: Stock,old: bool) -> flo
                 upper.slab((dx,(base+top)/2,-.069),(.136,top-base,.141),ink.reveal,"Kraft",CORE)
     root.local()
     upper.local()
-    casing(book,s,root,ink,door=door)
+    if canopy:
+        casing(book,s,root,ink,door=door)
     if count>1 and s.room:
         upper.slab((0,BASE+height+.045,0),(s.w-.36,.09,s.d-.36),PALE,"Kraft",ink.shade)
     return top

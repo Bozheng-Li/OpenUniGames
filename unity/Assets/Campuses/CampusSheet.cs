@@ -136,7 +136,8 @@ internal sealed class CampusSheet
         var sheet = JsonUtility.FromJson<CampusSheet>(Resources.Load<TextAsset>(scene+"Plan").text);
         if (sheet == null || sheet.name != scene || sheet.edition <= 0 ||
             sheet.regions?.Length != 3 || sheet.entry?.Length != 3 ||
-            !(sheet.sites?.Length > 0) || !(sheet.waters?.Length > 0) ||
+            !(sheet.sites?.Length > 0) ||
+            sheet.waters == null || sheet.waters.Length == 0 && scene != CampusDoor.GdutDongfeng ||
             !(sheet.roads?.Length > 0) || sheet.relief is { Length: not (0 or 6) } ||
             scene == CampusDoor.Tonglu && sheet.relief?.Length != 6)
             throw new FormatException("Incomplete campus plan for "+scene);
@@ -162,14 +163,28 @@ internal sealed class CampusSheet
                 s.approach=sheet.Elevation(s.Door)-Ground;
             }
             if (s.Collectible) sheet.total++;
-            if (s.form=="bridge") sheet.bridge = s;
+            if (s.form=="bridge")
+            {
+                if (sheet.bridge!=null) throw new FormatException("Duplicate footbridge in "+scene);
+                sheet.bridge = s;
+            }
         }
         foreach (var w in sheet.waters) w.shore = new Outline(w.bank);
-        if (sheet.Old && (sheet.bridge == null || sheet.overpass?.Length!=3 ||
-            !(sheet.overpass[0]>0 && sheet.overpass[0]<sheet.bridge.w*.5f &&
-              sheet.overpass[1]>2 && sheet.overpass[2]>.05f)) || !sheet.border.Contains(sheet.Start))
+        if (!sheet.ValidBridge() || !sheet.border.Contains(sheet.Start))
             throw new FormatException("Missing crossing or entrance in "+scene);
         return sheet;
+    }
+
+    bool ValidBridge()
+    {
+        bool turns=name==CampusDoor.GdutDongfeng;
+        if (bridge==null) return !Old && !turns;
+        if (overpass?.Length!=3 || !Array.TrueForAll(overpass,float.IsFinite)) return false;
+        // A straight approach shares the footprint with its ramps. At Dongfeng
+        // the stairs turn at both ends, leaving the full length for the deck.
+        float half=overpass[0], rise=overpass[1], thickness=overpass[2];
+        return half>0 && rise>2 && thickness>.05f && thickness<rise &&
+            (turns ? half==bridge.w*.5f : half<bridge.w*.5f);
     }
 
     internal float DeckTop => bridge==null ? 0 : Elevation(bridge.Centre)+overpass[1];

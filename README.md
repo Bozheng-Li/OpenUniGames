@@ -8,7 +8,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
     <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
-    <img src="https://img.shields.io/badge/Campuses-3%20Universities%20%C2%B7%205%20Campuses-AF3326?style=flat-square" alt="3 Universities, 5 Campuses">
+    <img src="https://img.shields.io/badge/Campuses-4%20Universities%20%C2%B7%2010%20Campuses-AF3326?style=flat-square" alt="4 Universities, 10 Campuses">
     <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-Play%20Online-BC8936?style=flat-square" alt="Play WebGL Online"></a>
     <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
   </p>
@@ -32,7 +32,7 @@
   <p>
     <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="The book opens and the gate, lecture hall, lake and paper trees rise from the page. Select the animation for a tour of five campuses."></a>
   </p>
-  <p><em>Evening Letters · Unity development build</em><br>3 universities · 5 campuses · Solo and co-op</p>
+  <p><em>Evening Letters · Unity development build</em><br>4 universities · 10 campuses · Solo and co-op</p>
 </div>
 
 Remember the walk from class to the canteen? Someone called up from the courtyard. You told them to go on ahead. When you reached the gate, they were still waiting.
@@ -49,7 +49,7 @@ I started **Origami Campus** as a personal, unofficial open-source project so st
 | Play right away | [Open the Community Edition in your browser](https://sangcodex.github.io/OpenUniGames/). Explore Xiasha, Jiaogong Road and Tonglu (~174 MiB initial download, browser saves, single-player). |
 | Visit the official site | Browse [Origami Campus Site](https://sangcodex.github.io/OrigamiCampusSite/) for an overview, embedded web play and downloads. |
 | See the game in motion | Watch the [30-second tour of five campuses](assets/demo/campus-tour.mp4?raw=true) (silent Unity dev build, 720p, ~8.7 MiB). Bilibili and YouTube links above show the earlier Community Edition. |
-| Try the dev build or develop | Open [`unity/`](unity) in Unity **6000.7.1f1** and play [Cover.unity](unity/Assets/Scenes/Cover.unity) for all five campuses and co-op. See [Run and build locally](#run-and-build-locally). In-game UI is in Chinese. |
+| Try the dev build or develop | Open [`unity/`](unity) in Unity **6000.7.1f1** and play [Cover.unity](unity/Assets/Scenes/Cover.unity) for all ten campuses and co-op. See [Run and build locally](#run-and-build-locally). In-game UI is in Chinese. |
 
 ## Gameplay
 
@@ -108,10 +108,10 @@ Press **V** to change views and **Esc** to pause. At launch, the left player hol
 
 ## Campuses
 
-Currently includes **3 universities and 5 campuses**, with room reserved in the selector for more domestic and international schools.
+Currently includes **4 universities and 10 campuses**, with room reserved in the selector for more domestic and international schools.
 
 <details>
-<summary><strong>Show all 5 campuses and guides</strong></summary>
+<summary><strong>Show all 10 campuses and guides</strong></summary>
 
 | University and campus | Delivery | Highlights | Scale and modes | Notes |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,12 @@ Currently includes **3 universities and 5 campuses**, with room reserved in the 
 | Zhejiang Gongshang University · Jiaogong Road | Built-in | West library, museum, gardens, footbridge and east grounds | Explore | Built-in |
 | Zhejiang Gongshang University · Tonglu (Hangzhou College of Commerce) | Built-in | Keming Lake, Youth Square, academic blocks and residences | Explore | Built-in |
 | Guangdong University of Technology · University Town | Campus pack | Innovation Avenue, Tuanjie Lake, Cube library, cricket oval | 60 places / 14 interiors / 20 stamps · Explore | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| Guangdong University of Technology · Longdong | Campus pack | Mango avenue, round plaza, teaching arch, Dongping Lake boardwalk and mallards | 69 places / 17 interiors / 20 stamps · Explore | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
+| Guangdong University of Technology · Jieyang | Campus pack | North gate view, lakeside book steps, round library, blue running track | 67 places / 19 interiors / 20 stamps · Explore | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
+| Guangdong University of Technology · Dongfeng Road | Campus pack | Building No. 7, industrial design galleries, kinetic wheel, bougainvillea footbridge | 63 places / 18 interiors / 20 stamps · Explore | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | Yunnan University · Chenggong | Campus pack | Longmen steps, Zehu Lake black swans, flower fields, bell tower, observatory | 83 places / 22 interiors / 20 stamps · Explore | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+| Yunnan University · Donglu | Campus pack | 95 steps, Huize Hall, Zhigong Hall, bell tower, Ginkgo Avenue squirrels | 71 places / 23 interiors / 20 stamps · Explore | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
+| South China University of Technology · Guangzhou International | Campus pack | Palm avenue, brick-red E3 library, Zhihe, clock tower, covered lake bridge | 63 places / 16 interiors / 20 stamps · Explore | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 
@@ -172,7 +177,7 @@ Open <http://localhost:8000/>, or open [`web/index.html`](web/index.html) direct
 <summary><strong>Open Unity, install campus packs and build</strong></summary>
 
 - Open [`unity/`](unity) in Unity **6000.7.1f1** and launch [`Cover.unity`](unity/Assets/Scenes/Cover.unity), or open [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) / [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity) directly in the Editor.
-- Build from the **Foldbook** menu. Desktop builds include the three Zhejiang Gongshang campuses; install GDUT or YNU offline via a sibling `CampusPacks/` folder or set `CAMPUS_PACK_URL` to a matching HTTPS directory. Removing a pack keeps local trails, stamps and letters.
+- Build from the **Foldbook** menu. Desktop builds include the three Zhejiang Gongshang campuses; install GDUT, YNU or SCUT packs offline via a sibling `CampusPacks/` folder or set `CAMPUS_PACK_URL` to a matching HTTPS directory. Removing a pack keeps local trails, stamps and letters.
 - Batch checks and macOS build from `unity/` (on Windows switch to Windows x64 and run `Bind.PrintWindows`):
 
 ```sh
@@ -188,7 +193,7 @@ See [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) for packaging, Blen
 
 ## Roadmap
 
-- [x] Five playable papercraft campuses, solo exploration, dinner replies and the Xiasha four-season mail route
+- [x] Ten playable papercraft campuses across four universities, solo exploration, dinner replies and the Xiasha four-season mail route
 - [x] Split-screen and LAN co-op (*Before the Last Bus*, *Lantern Letters*, *Bridge Together*)
 - [x] Modular campus packs and editable Blender character/building masters
 - [ ] Official HTTPS hosting for multi-platform campus packs and an updated WebGL export
@@ -200,7 +205,7 @@ See [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) for packaging, Blen
 <details>
 <summary><strong>How does the web preview differ from the Unity dev build?</strong></summary>
 
-The current `web/` export and GitHub Pages site run the earlier Community Edition (three ZJSU campuses, solo only). GDUT, YNU and *Evening Letters* co-op live in the Unity project on `dev`; the web build will be updated later.
+The current `web/` export and GitHub Pages site run the earlier Community Edition (three ZJSU campuses, solo only). GDUT, YNU, SCUT and *Evening Letters* co-op live in the Unity project on `dev`; the web build will be updated later.
 
 </details>
 
@@ -222,7 +227,7 @@ This project uses **PolyForm Noncommercial 1.0.0** plus the **Claude Restriction
 
 - **License**: **PolyForm Noncommercial 1.0.0** with the Claude Restriction. See [`LICENSE`](LICENSE).
 - **Partnerships**: Contact [aixiasang@163.com](mailto:aixiasang@163.com) for campus exhibitions, anniversary editions, sponsorship or publishing.
-- **Credits**: Thanks to our [community contributors](https://github.com/sangcodex/OpenUniGames/graphs/contributors) for GDUT, YNU and repo upkeep, and to [`xikhar/papercraft`](https://github.com/xikhar/papercraft) for papercraft inspiration.
+- **Credits**: Thanks to our [community contributors](https://github.com/sangcodex/OpenUniGames/graphs/contributors) for GDUT, YNU, SCUT and repo upkeep, and to [`xikhar/papercraft`](https://github.com/xikhar/papercraft) for papercraft inspiration.
 
 ## A note from the creator
 

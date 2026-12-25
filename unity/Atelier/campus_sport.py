@@ -36,14 +36,15 @@ def goal(p: Part, w: float, h: float) -> None:
         p.beam((-w/2,y,z),(w/2,y,z),.011,"fff7de")
 
 
-def field(book: Book, p: Part, s: Plot) -> None:
+def field(book: Book, p: Part, s: Plot, *, blue: bool = False) -> None:
     vertical=s.w<s.d
     along,cross = max(s.w,s.d), min(s.w,s.d)
     count = 6 if s.id=="Track" else 4
     strip = min(.49,cross*.118/count)
+    lanes = ("2866b5","4087c6") if blue else ("c95840","d96549")
     for j in range(count):
-        track(p,s.w,s.d,j*strip,"fdd7a3",.039+j*.011)
-        track(p,s.w,s.d,j*strip+.025,("c95840","d96549")[j%2],.044+j*.011)
+        track(p,s.w,s.d,j*strip,CREAM if blue else "fdd7a3",.039+j*.011)
+        track(p,s.w,s.d,j*strip+.025,lanes[j%2],.044+j*.011)
     y=.039+count*.011
     track(p,s.w,s.d,strip*count,"fce2ad",y)
     track(p,s.w,s.d,strip*count+.038,"6ea86e",y+.004)
@@ -90,16 +91,16 @@ def basket(p: Part, height: float) -> None:
         p.beam((.22*cos(a),height,-.233+.22*sin(a)),(.115*cos(a+.47),height-.25,-.233+.115*sin(a+.47)),.014,CREAM)
 
 
-def courts(book: Book, p: Part, s: Plot) -> None:
+def courts(book: Book, p: Part, s: Plot, *, blue: bool = False) -> None:
     n=2 if s.id=="Ball" else 1
     tennis=s.id in ("Racquets","TeachingCourt")
     w=s.w/n
     a,b=w*.43,s.d*.397
-    p.slab((0,.037,0),(s.w,.015,s.d),"ce704f","Kraft",CUT)
+    p.slab((0,.037,0),(s.w,.015,s.d),"285ebb" if blue else "ce704f","Kraft",CUT)
     for j in range(n):
         x=(j-(n-1)*.5)*w
         p.local((x,0,0))
-        p.slab((0,.052,0),(a*2,.013,b*2),"68a7ae" if tennis else "508884","Card",CUT)
+        p.slab((0,.052,0),(a*2,.013,b*2),"7ad7cf" if blue else "68a7ae" if tennis else "508884","Card",CUT)
         y=.064
         for sign in (-1,1):
             p.beam((-a,y,sign*b),(a,y,sign*b),.058,CREAM,depth=.018)
@@ -128,12 +129,13 @@ def courts(book: Book, p: Part, s: Plot) -> None:
     book.block((0,0,0),s.w,s.d,.06,role="Deck",parent=p)
 
 
-def stands(book: Book, p: Part, s: Plot) -> None:
+def stands(book: Book, p: Part, s: Plot, *, blue: bool = False) -> None:
     # The risers remain low enough for a full-size walker to climb.
+    seats = ("3262ae","4c97d3") if blue else ("ebad74","dd9568")
     for n in range(6):
         rise = (n+1)*.196
         z=(n-2.5)*s.d/6
-        p.slab((0,GROUND+rise/2,z),(s.w,rise,s.d/6),"dd9568" if n%2 else "ebad74","Kraft",CORE)
+        p.slab((0,GROUND+rise/2,z),(s.w,rise,s.d/6),seats[n%2],"Kraft",CORE)
         book.block((0,GROUND,z),s.w,s.d/6,rise,role="Deck",parent=p)
     # Only the front edge forms a first step. On the two exposed returns
     # the paper balustrade follows every tread up to the rear canopy post.
@@ -166,14 +168,14 @@ def stands(book: Book, p: Part, s: Plot) -> None:
                     (0,-.089,0),CREAM if sign==1 else "efd7b4","Origami",KRAFT)
 
 
-def make_sports(book: Book, plan: Plan) -> None:
+def make_sports(book: Book, plan: Plan, *, blue: bool = False) -> None:
     for s in plan.sites.values():
         if s.form not in ("field","court","stands"):
             continue
         p=book.part(s.id,(s.x,0,s.z),(0,s.angle,0))
         if s.form=="field":
-            field(book,p,s)
+            field(book,p,s,blue=blue)
         elif s.form=="court":
-            courts(book,p,s)
+            courts(book,p,s,blue=blue)
         else:
-            stands(book,p,s)
+            stands(book,p,s,blue=blue)

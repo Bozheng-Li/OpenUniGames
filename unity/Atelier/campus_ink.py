@@ -47,7 +47,7 @@ def crowns(path: Path) -> Iterator[tuple[float, float, float]]:
             raise ValueError(f"Unexpected trailing mesh buffers in {path}")
 
 
-def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
+def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float, *, blue: bool = False) -> None:
     angle = radians(s["angle"])
     w, d = s["w"], s["d"]
     ink = max(2, round(.165 * density))
@@ -79,7 +79,8 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
         vertical = w < d
         # Use the same long axis as campus_sport.field, including the
         # oblique 74° turn of the Tonglu athletics grounds.
-        for fraction, color in ((0, "#c1533c"), (.05, "#ffcb97"), (.066, "#d26a41"), (.12, "#64956a")):
+        lanes = ("#2465aa", CREAM, "#4788ce") if blue else ("#c1533c", "#ffcb97", "#d26a41")
+        for fraction, color in zip((0, .05, .066, .12), (*lanes, "#64956a"), strict=True):
             radius = cross*(.5-fraction)
             turns = []
             for sign in (-1, 1):
@@ -112,10 +113,10 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
     count = 2 if s["id"] == "Ball" else 1
     tennis = s["id"] in {"Racquets", "TeachingCourt"}
     a, b = w/count*.43, d*.397
-    box(0, 0, w/2, d/2, "#cb7653")
+    box(0, 0, w/2, d/2, "#2465aa" if blue else "#cb7653")
     for j in range(count):
         x = (j-(count-1)*.5)*w/count
-        box(x, 0, a, b, "#5a9ba7" if tennis else "#438275")
+        box(x, 0, a, b, "#7ad7cf" if blue else "#5a9ba7" if tennis else "#438275")
         if tennis:
             box(x, 0, a*.79, b, None)
             box(x, 0, a*.79, b*.61, None)
@@ -125,3 +126,34 @@ def sport(s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
             for sign in (-1, 1):
                 box(x, b*sign*.844, .36*a, b*.15, "#dfa852")
         draw.line([local(x-a, 0), local(x+a, 0)], CREAM, width=ink)
+
+
+def huanshi(data: dict, s: dict, draw: ImageDraw, pixel: Pixel, density: float) -> None:
+    """Keep the four flights and the two street lanes distinct at pocket scale."""
+    x,z=s["x"],s["z"]
+    half=s["d"]/2
+    span=data["overpass"][0]
+    approach=next(p for p in data["sites"] if p["id"]=="SouthSteps")
+    reach=x-approach["x"]-1
+    rail="#175856"
+    pink="#ce3567"
+
+    def box(left, bottom, right, top, ink, edge=None):
+        draw.rectangle([pixel(left,top),pixel(right,bottom)],ink,edge,width=round(.15*density))
+
+    box(min(data["edge"][::2]),z-.4,max(data["edge"][::2]),z+.4,"#538153")
+    box(x-half,z-span,x+half,z+span,rail)
+    box(x-half+.4,z-span+.4,x+half-.4,z+span-.4,"#ffdb67")
+    for sign in (-1,1):
+        landing=z+sign*(span-half)
+        box(x-reach,landing-half,x+reach,landing+half,rail)
+        box(x-reach,landing-half+.4,x+reach,landing+half-.4,"#ffdb67")
+        box(x-half+.4,landing-.6*sign-half+.4,x+half-.4,landing-.6*sign+half-.4,"#ffdb67")
+        for side in (-1,1):
+            for i in range(9):
+                u=x+side*(half+(reach-half)*(i+.5)/9)
+                box(u-.109,landing-half+.46,u+.109,landing+half-.46,"#996147")
+        u=x+sign*half
+        for j in range(12):
+            v=z+(j-5.5)*(span-s["d"])/6
+            draw.ellipse([pixel(u-.51,v+.51),pixel(u+.51,v-.51)],pink)

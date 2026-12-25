@@ -143,7 +143,7 @@ def horizon(book: Book, plan: Plan) -> None:
         flock(book,plan)
 
 
-def dress(book: Book, plan: Plan, furniture: sh.Geometry) -> None:
+def dress(book: Book, plan: Plan, furniture: sh.Geometry, *, tree=grove_tree) -> None:
     rng=Random(1969 if plan.old else 2014)
     variants={}
     used=[]
@@ -228,7 +228,7 @@ def dress(book: Book, plan: Plan, furniture: sh.Geometry) -> None:
             if shore:
                 willow(p)
             else:
-                grove_tree(p,index)
+                tree(p,index)
             span=max(hypot(u,v) for u,v,_ in p.vertices)
             if span>width:
                 # Part stores Blender XYZ with +Z up. Below the fork all

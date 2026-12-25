@@ -26,5 +26,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/YnuChenggong.unity
     guid: ea57d5d48b0850fd80c9bac0787936cc
+  - enabled: 1
+    path: Assets/Scenes/ScutGzic.unity
+    guid: a59b89d7d76f46449934fc35180a49fb
+  - enabled: 1
+    path: Assets/Scenes/GdutLongdong.unity
+    guid: a7b8a5994bb557cd8e2c910878ae66e0
+  - enabled: 1
+    path: Assets/Scenes/GdutJieyang.unity
+    guid: a323501dc110540a9c83accbbee615ff
+  - enabled: 1
+    path: Assets/Scenes/GdutDongfeng.unity
+    guid: 624c0feab9315446a6f30f370fb37cc2
+  - enabled: 1
+    path: Assets/Scenes/YnuDonglu.unity
+    guid: 3f9a0d9234ac57a692970143badaa6f0
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}

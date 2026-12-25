@@ -73,7 +73,7 @@ public static class CampusAudit
         var plan = ExploreFlightPlan.Read();
         var flock = KemingFlock.Bind(visit.gardens,null);
         var sky = new ExploreAirspace(sheet,trail,plan,models,flock);
-        if (sheet.name is CampusDoor.Tonglu or CampusDoor.YnuChenggong)
+        if (sheet.name is CampusDoor.Tonglu or CampusDoor.YnuChenggong or CampusDoor.GdutLongdong)
             Require(flock!=null,"missing lake birds");
         if (flock!=null)
         {
@@ -89,19 +89,27 @@ public static class CampusAudit
                 }
             }
         }
-        void Walk(Vector3 end, string id)
+        float Follow(Vector3 target, string id)
         {
-            Require(trail.Top(end,out var target),id+" obstructed");
-            Require(trail.Aim(end),id+" unreachable from "+trail.Position);
+            float peak=trail.Position.y;
             for (int i=0; trail.Moving && i<16000; ++i)
             {
                 var start = trail.Position;
                 trail.Step(Vector3.zero,.239f);
+                peak=Mathf.Max(peak,trail.Position.y);
                 var step = trail.Position-start;
                 step.y=0;
                 Require(step.sqrMagnitude <= .242f*.242f,id+" non-continuous step");
             }
             Require(!trail.Moving && (trail.Position-target).sqrMagnitude<.04f*.04f,id+" stopped short");
+            return peak;
+        }
+
+        float Walk(Vector3 end, string id)
+        {
+            Require(trail.Top(end,out var target),id+" obstructed");
+            Require(trail.Aim(end),id+" unreachable from "+trail.Position);
+            return Follow(target,id);
         }
 
         // Streets can pass under an elevated footbridge. Paths use the top
@@ -150,6 +158,138 @@ public static class CampusAudit
                 Walk(new Vector3(0,0,73),"Longmen return");
             }
         }
+        if (sheet.name==CampusDoor.ScutGzic)
+        {
+            // Check both banks as well as the covered section. A rail across an
+            // approach can leave the map pin reachable by a detour.
+            var bridge=sheet.sites.Single(s=>s.id=="CoreBridge");
+            var end=bridge.rotation*Vector3.right*(bridge.w*.5f+1);
+            Walk(bridge.Centre+end,"south approach");
+            foreach (var offset in new[]{Vector3.zero,-end})
+            {
+                trail.Step(-end.normalized,end.magnitude);
+                var drift=trail.Position-bridge.Centre-offset;
+                drift.y=0;
+                Require(drift.sqrMagnitude<.001f,"obstruction on the gallery centreline");
+                if (offset==Vector3.zero)
+                    Require(!sky.OpenSky(trail.Position,.25f),"missing gallery roof");
+            }
+        }
+        if (sheet.name==CampusDoor.GdutLongdong)
+        {
+            Walk(new Vector3(50,0,-37),"round plaza");
+            Walk(new Vector3(39,0,-37),"teaching steps");
+            Require(Mathf.Abs(trail.Position.y-2.429f)<.02f,"teaching terrace");
+            Walk(new Vector3(22,0,-37),"teaching arch");
+            Walk(new Vector3(-9,0,-32),"hilltop");
+            Require(Mathf.Abs(trail.Position.y-4.529f)<.02f,"hilltop park");
+            Walk(new Vector3(-20,0,-67),"Dongping boardwalk");
+            Require(sheet.Wet(trail.Position,0,true) && trail.Position.y>.123f,"boardwalk above lake");
+            Walk(new Vector3(6,0,-67),"lakeside restaurant approach");
+        }
+        if (sheet.name==CampusDoor.GdutJieyang)
+        {
+            // Both gate passages lead to the brook. The road to the library
+            // climbs a paper fold with a separate, stepped deck in the middle.
+            foreach (float x in new[]{-10f,10f})
+            {
+                Walk(new Vector3(x,0,82),"north gate passage");
+                Walk(new Vector3(x,0,50),"lawn");
+                Walk(sheet.Start,"north gate return");
+            }
+            Walk(new Vector3(-4,0,-49),"library bank");
+            var library=Array.Find(sheet.sites,s=>s.id=="RoundLibrary");
+            Require(library?.Open==true && library.Door.z>library.Centre.z,"library faces the water");
+            Walk(library.Door,"library landing");
+            Require(Mathf.Abs(trail.Position.y-2.189f)<.02f,"reading terrace");
+            Walk(library.Foyer,"reading room");
+            Walk(library.Door,"library exit");
+            Walk(new Vector3(-4,0,-49),"library descent");
+            Require(Mathf.Abs(trail.Position.y-.029f)<.02f,"back at the bank");
+        }
+        if (sheet.name==CampusDoor.GdutDongfeng)
+        {
+            Require(sheet.waters.Length==0 && !sky.Board(sheet.Start,out _),"no skiff on an urban sheet");
+            var wheel=DesignWheel.Bind(visit.halls);
+            Require(wheel!=null,"design wheel");
+            var rotor=visit.halls.Part("DesignWheel");
+            var rest=rotor.localRotation;
+            var gallery=sheet.sites.Single(site=>site.id=="Exhibit");
+            Walk(gallery.Foyer,"gallery entrance");
+            Walk(rotor.position+gallery.rotation*Vector3.back*1.85f,"wheel stand");
+            Require(sheet.Room(trail.Position)==gallery,"wheel inside gallery");
+            for (int i=0;i<60;i++) wheel.Step(trail.Position,1f/60);
+            Require(((rest*Vector3.up)-(rotor.localRotation*Vector3.up)).sqrMagnitude>.01f,"wheel turning");
+            var turning=rotor.localRotation*Vector3.up;
+            wheel.Step(sheet.Start,.1f);
+            Require((turning-rotor.localRotation*Vector3.up).sqrMagnitude>.001f,"wheel coasting");
+            for (int i=0;i<240;i++) wheel.Step(sheet.Start,1f/60);
+            var stopped=rotor.localRotation*Vector3.up;
+            wheel.Step(sheet.Start,.1f);
+            Require((stopped-rotor.localRotation*Vector3.up).sqrMagnitude<.0001f,"wheel at rest");
+            rotor.localRotation=rest;
+
+            // Both stairheads turn onto the deck. A direct walk across the
+            // median below would bypass the bridge and its collectible.
+            var south=sheet.sites.Single(site=>site.id=="SouthSteps").Door;
+            var north=sheet.sites.Single(site=>site.id=="NorthSteps").Door;
+            foreach (float x in new[]{south.x,2*sheet.bridge.x-south.x})
+            {
+                south.x=north.x=x;
+                Walk(south,"south stairs");
+                Require(Mathf.Abs(Walk(north,"cross Huanshi")-sheet.DeckTop)<.04f,"use the bridge");
+                Walk(south,"return to south");
+                Walk(sheet.bridge.Door,"up from south");
+                Require(Mathf.Abs(trail.Position.y-sheet.DeckTop)<.04f,"south landing");
+                Walk(north,"down to north");
+                Walk(sheet.bridge.Door,"up from north");
+                Require(Mathf.Abs(trail.Position.y-sheet.DeckTop)<.04f,"north landing");
+                Walk(south,"back to south");
+            }
+            Require(!trail.Sample(sheet.bridge.Centre,out _),"street median");
+            // Project clicks above and below the deck at the same map pin.
+            // Leaving the lower level requires finding an exposed grid cell.
+            var road=sheet.bridge.Door;
+            road.y=sheet.Elevation(road);
+            Walk(road+Vector3.right*sheet.bridge.d,"street approach");
+            Require(trail.Click(new Ray(road+Vector3.up*2,Vector3.down)),"click street");
+            Follow(road,"street under bridge");
+            Require(sheet.UnderDeck(trail.Position),"under the flower railing");
+            var deck=road;
+            deck.y=sheet.DeckTop;
+            Require(trail.Click(new Ray(deck+Vector3.up*6,Vector3.down)),"click deck");
+            Follow(deck,"street to deck");
+        }
+        if (sheet.name==CampusDoor.YnuDonglu)
+        {
+            var stairs=visit.gardens.Part("Stone_Longmen");
+            Require(volumes.Count(v=>v.transform.parent==stairs && v.purpose==PaperVolume.Use.Deck)==95,
+                "missing step on the south axis");
+            var centre=new Vector3(0,0,-64);
+            Require(sheet.Wet(centre,0) && !sky.Afloat(centre) && !trail.Top(centre,out _),
+                "the landing fountain must be closed to feet and boats");
+            foreach (float x in new[]{-5.2f,5.2f})
+            {
+                Walk(new Vector3(x,0,-89),"foot of the steps");
+                foreach (var (z,height) in new[]{(-79f,2f),(-64f,4f),(-46f,6.8f),(-32f,9.5f)})
+                {
+                    Walk(new Vector3(x,0,z),"south steps");
+                    Require(Mathf.Abs(trail.Position.y-height-.029f)<.02f,"landing at "+z);
+                }
+                Walk(new Vector3(x,0,-89),"return past the fountain");
+            }
+            var squirrels=new DongluSquirrels(visit.gardens);
+            for (int i=0;i<3;i++)
+            {
+                var body=visit.gardens.Part("Squirrel"+i);
+                var initial=body.position;
+                var ground=initial-Vector3.up*body.localPosition.y;
+                for (int j=0;j<60;j++) squirrels.Step(ground,1f/60);
+                Require((body.position-initial).magnitude>.9f,"squirrel retreat "+i);
+                for (int j=0;j<150;j++) squirrels.Step(sheet.Start,1f/60);
+                Require((body.position-initial).magnitude<.01f,"squirrel return "+i);
+            }
+        }
         int rooms=0;
         foreach (var site in sheet.sites)
         {
@@ -159,6 +299,7 @@ public static class CampusAudit
             {
                 var bank=trail.Position;
                 Require(sky.Board(bank,out var seat,out float yaw),site.id+" cannot board");
+                Require(sky.OpenSky(bank,.25f),site.id+" no room to unfold the boat");
                 Require(sky.Water(seat,yaw),site.id+" hull blocked");
                 Require(sky.Disembark(seat,bank,out var exit),site.id+" cannot return to shore");
                 trail.Land(exit);
@@ -234,7 +375,8 @@ public static class CampusAudit
                 else ++water;
             }
         }
-        Require(water>0,"no water samples");
+        if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
+        if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");
         Debug.Log($"CAMPUS {sheet.name} sites={sheet.sites.Length} rooms={rooms} stamps={sheet.total} roadSamples={samples} arrivals={arrivals} water={water} crossings={bridges}");
     }
 }

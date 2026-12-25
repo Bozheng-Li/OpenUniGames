@@ -67,8 +67,10 @@ internal sealed class CampusCamera : System.IDisposable
             // A trunk volume ends at the fork. During a descent the boom
             // crosses the folded crown well above it. Use each tree's actual
             // pruned mesh and transform, without widening its walking volume.
-            if (name is "Overpass" or "CloudRoof" or "ChulanReading" or "Ridge" or "Grandstand" ||
+            if (name is "Overpass" or "CloudRoof" or "ChulanReading" or "Ridge" or "Grandstand" or
+                "RainGallery" or "PaperBusStop" or "LibrarySteps" or "PaperLanding" ||
                 name.StartsWith("Crown_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Palm_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Read_",System.StringComparison.Ordinal) ||
                 name.StartsWith("StreamBridge_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Stone_",System.StringComparison.Ordinal) ||

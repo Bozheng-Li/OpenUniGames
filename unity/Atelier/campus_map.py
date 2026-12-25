@@ -2,13 +2,13 @@
 from __future__ import annotations
 
 import json
-from math import cos, radians, sin
+from math import cos, radians, sin, tau
 from pathlib import Path
 
 from PIL import Image, ImageDraw
 
 from campus_folds import Terrace
-from campus_ink import crowns, sport
+from campus_ink import crowns, huanshi, sport
 from campus_seals import print_seals
 
 PAPER = Path(__file__).resolve().parents[1] / "Assets" / "Campuses" / "Resources"
@@ -72,20 +72,43 @@ def atlas(name: str) -> None:
         top=("#92b574","#9fb876","#7bad8b","#bcca8c")[j%4]
         if name=="YnuChenggong" and z>93 and abs(x)<42:
             top=("#ec8e99","#ffb2b8","#f098a5")[j%3]
+        if name=="GdutDongfeng" and (abs(z-17.6)<.01 or x==-60 and z<0):
+            top=("#f59f99","#efa5be","#e979a6")[j%3]
+        if name=="YnuDonglu":
+            if -104<x<2 and abs(abs(z-50)-4.4)<.01:
+                top=("#eda336","#f7c73d","#ffe16b")[j%3]
+            elif (-96<x<-73 and 23<z<43) or (abs(x)<31 and -101<z<-30):
+                top=("#f68b89","#ffb7b3","#f19da3")[j%3]
         disk(pixel(x-.21,z+.17),radius*1.02,top)
     for s in data["sites"]:
         if s["form"] in {"green", "park", "yard", "circle"}:
+            if name=="GdutLongdong" and s["form"]=="circle":
+                continue
             if s["id"]=="Lavender":
                 for i in range(13):
                     z=2.6+i*1.78
                     line([pixel(-36,z),pixel(-24,z+.7),pixel(-10,z+1.69)],1.41,
                          ("#aa79c7","#9773b0","#bd91ce")[i%3])
+            elif name=="GdutDongfeng" and s["id"]=="WestCourt":
+                floor(s,"#608d56",inset=1)
+                floor(s,None,inset=2.18,outline=CREAM)
             elif s["form"]=="park":
                 x,z=s["front"]
                 disk(pixel(x,z),density*4.7,"#618970")
                 disk(pixel(x,z),density*3,"#b1cc89")
+            elif name=="ScutGzic" and s["form"]=="green":
+                floor(s,"#acce79")
             else:
                 floor(s,"#eeb482" if s["id"] in ("Plaza","Youth") else "#f7eacc")
+    if name=="ScutGzic":
+        # The palms are folded separately from the stock trees.
+        for side in (-1,1):
+            for z in (-105,-96,-88,-79,-70,-61):
+                for i in range(7):
+                    a=i*tau/7
+                    x=7.5*side
+                    line([pixel(x,z),pixel(x+1.38*cos(a),z+1.38*sin(a))],.63,"#41856a")
+                disk(pixel(x,z),density*.56,"#97b94d")
     for add, ink in ((.55,"#c2b595"),(0,CREAM)):
         for road in data["roads"]:
             tone=ink
@@ -122,6 +145,41 @@ def atlas(name: str) -> None:
         draw.line(poly+poly[:1],"#489e9b",5)
     for bridge in data.get("crossings", []):
         floor(bridge,"#e2a264",outline=NAVY)
+    if name=="GdutLongdong":
+        sites={s["id"]:s for s in data["sites"]}
+        court=sites["Plaza"]
+        x,z=court["x"],court["z"]
+        for r,c in ((13.6,"#bd6d49"),(12.9,CREAM),(11.9,"#8baf67"),(10.2,"#e5b570"),
+                    (8.9,"#bd6d49"),(8.5,"#f1c78d"),(5.3,CREAM),(4.5,"#bd6d49")):
+            disk(pixel(x,z),r*density,c)
+        for j in range(16):
+            a=radians(j*22.5)
+            disk(pixel(x+7*cos(a),z+7*sin(a)),density,CREAM)
+        for sign in (-1,1):
+            line([pixel(x+sign*9,z),pixel(x+sign*13.6,z)],4.2,CREAM)
+            line([pixel(x,z+sign*9),pixel(x,z+sign*13.6)],3.1,CREAM)
+        stair=sites["Steps"]
+        for j in range(8):
+            x=stair["x"]+stair["w"]*((j+.5)/8-.5)
+            ends=[pixel(x,stair["z"]+sign*stair["d"]/2) for sign in (-1,1)]
+            line(ends,1,CREAM)
+            line(ends,.28,"#b5744d")
+    if name=="GdutJieyang":
+        from jieyang_paper import landscape, rooftop
+        landscape(data,pixel,line,floor)
+    if name=="YnuDonglu":
+        for index,row in enumerate(data["terraces"]):
+            start=row["z"]-row["d"]/2
+            steps=round(row["height"]*10)
+            tread=row["run"]/steps
+            half=6.25 if index<2 else 6.76
+            for j in range(steps):
+                z=start+j*tread
+                line([pixel(-half,z),pixel(half,z)],tread,CREAM)
+                line([pixel(-half,z),pixel(half,z)],.116,"#b58f6a")
+        for x,z,r in ((0,-64,1.23),(0,0,1.93),(-29,-64,1.54),(32,-23,3.35)):
+            for f,c in ((1,"#ab4533" if z>-64 else NAVY),(.74,CREAM),(.45,"#58acaf")):
+                disk(pixel(x,z),density*r*f,c)
     if name=="YnuChenggong":
         for x,w,n,z,step in ((0,7,11,71,1.2),(-10.5,4.32,6,55,1.33),(10.5,4.32,6,55,1.33)):
             for j in range(n):
@@ -133,8 +191,30 @@ def atlas(name: str) -> None:
         for x,z,r in ((41,9.7,2.4),(-44,99,2.76),(-105,0,4.97)):
             for f,c in ((1,"#b75b38"),(.79,CREAM),(.58,"#568781")):
                 disk(pixel(x,z),density*r*f,c)
+    if name=="ScutGzic":
+        arcade=next(s for s in data["sites"] if s["id"]=="CoreBridge")
+        bank=next(s for s in data["sites"] if s["id"]=="Bank")
+        x,z=bank["front"]
+        draw.rectangle([pixel(x-2.53,z+1.38),pixel(x+2.53,z-.96)],"#c98246",NAVY,width=3)
+        floor(arcade,"#28695c",outline=NAVY)
+        for i in range(11):
+            x,z=arcade["x"],arcade["z"]+arcade["w"]*(i/10-.5)
+            line([pixel(x-2.6,z),pixel(x+2.6,z)],.2,"#92bda2")
+            if i%2:
+                disk(pixel(x,z),density*.78,"#ffdc83")
     for s in data["sites"]:
         form=s["form"]
+        if name=="GdutDongfeng" and s["id"]=="TableTennis":
+            for j in range(-1,2):
+                table=dict(s,x=s["x"]+j*5.7,w=3.1,d=1.77)
+                floor(table,"#318588",outline=CREAM)
+                floor(dict(table,w=.14,d=2),CREAM)
+        if name=="GdutDongfeng" and s["id"]=="Plaza":
+            for inset,dye in ((0,"#537849"),(.72,"#9bb949"),(1.63,CREAM)):
+                floor(dict(s,w=6.2,d=6.4),dye,inset=inset)
+            x,z=s["x"],s["z"]
+            line([pixel(x,z),pixel(x,z+3.3)],.19,NAVY)
+            draw.polygon([pixel(x,z+3.4),pixel(x+2.32,z+2.8),pixel(x,z+2)],"#df4039")
         if s["id"]=="YunGate":
             for side in (-1,1):
                 pts=[pixel(side*(5.58+13*j/7),98.88+5.04*(j/7)**2) for j in range(8)]
@@ -148,14 +228,17 @@ def atlas(name: str) -> None:
                 z=s["z"]+s["d"]*(j/8-.5)
                 line([pixel(s["x"]+sign*s["w"]*.47,z) for sign in (-1,1)],.17,CREAM)
         if form in SKIP or form=="pavilion":
-            if s["id"] in ("Chulan","Pavilion","Clouds"):
+            if s["id"] in ("Chulan","Pavilion","Clouds","HillRest"):
                 x,z=s["front"]
                 disk(pixel(x,z),density*3.5,"#903d33")
                 disk(pixel(x,z),density*2.6,"#de8151")
                 disk(pixel(x,z),density*.7,CREAM)
             continue
         if form in {"court", "field", "cricket"}:
-            sport(s,draw,pixel,density)
+            sport(s,draw,pixel,density,blue=name=="GdutJieyang")
+            continue
+        if form=="bridge" and name=="GdutDongfeng":
+            huanshi(data,s,draw,pixel,density)
             continue
         if form=="bridge":
             floor(s,"#c45835",outline=NAVY)
@@ -172,17 +255,65 @@ def atlas(name: str) -> None:
         if name=="GdutDxc":
             ink={"cube": "#364758", "engineering": "#5180a3" if s["id"] in ("Eng1","Eng2") else "#c1614e",
                  "lab": "#4c9987", "teaching": "#89ad71", "dining": "#e68747"}.get(form,ink)
+        if name=="GdutLongdong":
+            ink={"teaching":"#376677","library":"#44858f","lab":"#408d81","management":"#408d81",
+                 "admin":"#ba6041","dining":"#e77535","house":"#db9661","gym":"#588ba1",
+                 "gate":"#376677"}.get(form,ink)
+        if name=="GdutJieyang":
+            ink={"house":"#7b90a0","dining":"#e58a46","teaching":"#56a19b","lab":"#67aaa5",
+                 "exchange":"#468697","admin":"#42858b","gate":"#c37948"}.get(form,"#cc664e")
+        if name=="GdutDongfeng":
+            ink={"house":"#d68155","seven":"#e28368","five":"#398d85","exhibit":"#315979",
+                 "brick":"#bb5c3e","reindl":"#995046","dining":"#e6a349","gate":"#a0473e","clinic":"#67a487",
+                 "library":"#d79050","stage":"#b74339"}.get(form,ink)
         if name=="YnuChenggong":
             ink={"house":"#d6855b","dining":"#daaa51","garden":"#4d8582","gym":"#568ca4",
                  "lab":"#bd6b50","school":"#d07757","gate":"#b9563f"}.get(form,"#bd573d")
+        if name=="YnuDonglu":
+            ink={"huize":"#c55337","cells":"#3b6c7a","hall":"#306e7c","tower":"#3b5169",
+                 "courtHouse":"#488883","science":"#bb6448","gate":"#b05d43",
+                 "residence":"#e7a332","dining":"#d97437"}.get(form,ink)
+        if name=="ScutGzic":
+            ink={"library":"#257464","core":"#a33a30","experiment":"#b4523b","lab":"#b96245",
+                 "dining":"#e89341","house":"#d88963","highrise":"#ebbe86","gate":"#8d422e",
+                 "teaching":"#b5573c"}.get(form,"#c36347")
         for slab in slabs:
             floor(slab,ink,outline="#735349")
             if min(slab["w"],slab["d"])>3.8:
                 floor(slab,None,inset=.39,outline=CREAM)
+        if name=="GdutLongdong" and form=="gate":
+            # Leave all four through routes visible, including the teaching arch.
+            floor({**s,"w":5.8 if s["id"]=="Teaching" else 7.6,"d":s["d"]+1.5},CREAM)
+        if name=="GdutJieyang":
+            rooftop(s,draw,pixel,density,disk,floor)
         if name=="YnuChenggong" and form in ("tower","library","observatory"):
             r=min(s["w"],s["d"])*.41*density
             for q,c in ((1.11,CREAM),(1,"#27556c"),(.78,"#5cabba"),(.58,CREAM)):
                 disk(pixel(s["x"],s["z"]),r*q,c)
+        if form=="seven":
+            floor(dict(s,w=12,d=8),"#acddcf",outline=CREAM)
+            for side in (-1,1):
+                p=pixel(s["x"]+side*7.07,s["z"]-s["d"]/2-.43)
+                for r,c in ((1.58,"#793534"),(1.25,CREAM),(.92,"#f69e7a")):
+                    disk(p,density*r,c)
+        if name=="GdutDongfeng" and form=="five":
+            floor(dict(s,x=s["x"]-.35*s["w"],w=.3*s["w"]),"#6eb0a2",inset=.44,outline=CREAM)
+        if name=="ScutGzic":
+            x,z=s["x"],s["z"]
+            if s["id"]=="Stacks":
+                for side in (-1,1):
+                    for end in (-1,1):
+                        line([pixel(x+side*s["w"]/2,z+end*s["d"]/2),pixel(x,z)],.25,CREAM)
+                draw.rectangle([pixel(x-3.85,z+3.85),pixel(x+3.85,z-3.85)],"#75c5cc",CREAM,width=4)
+            if s["id"]=="Core":
+                for i in range(3):
+                    u,row=x+(-1)**i*.79,z+3.52*(i-1)
+                    line([pixel(u-5,row),pixel(u+5,row)],1.95,"#264961")
+                    line([pixel(u-5,row+.98),pixel(u+5,row+.98)],.23,CREAM)
+            if s["id"]=="Chime":
+                disk(pixel(x,z),2.11*density,NAVY)
+                disk(pixel(x,z),1.82*density,"#ffc14e")
+                line([pixel(x-1,z+.76),pixel(x,z),pixel(x+1,z+.76)],.35,NAVY)
         if s["id"]=="Courtyard":
             floor(s,"#99b677",inset=4.32,outline=CREAM)
         if form=="cube":
@@ -196,15 +327,31 @@ def atlas(name: str) -> None:
     ImageDraw.Draw(mask).polygon(rim(edge),255)
     draw.line(rim(edge)+rim(edge)[:1],"#996048",max(4,round(density*.56)))
     page.putalpha(mask)
-    page=page.resize((2048,size[1]//2),Image.Resampling.LANCZOS)
+    target=(round(size[0]*2048/size[1]),2048) if size[1]>size[0] else (2048,size[1]//2)
+    page=page.resize(target,Image.Resampling.LANCZOS)
     page.save(PRINTS/f"{name}Ink.png")
     marks=[s["id"] for s in data["sites"] if s.get("note")]
     if name=="GdutDxc":
         from gdut_seals import GdutDie
         print_seals(marks,PRINTS/f"{name}Seals.png",GdutDie)
+    elif name=="GdutLongdong":
+        from longdong_seals import LongdongDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",LongdongDie)
+    elif name=="GdutJieyang":
+        from jieyang_seals import JieyangDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",JieyangDie)
+    elif name=="GdutDongfeng":
+        from dongfeng_seals import DongfengDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",DongfengDie)
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
         print_seals(marks,PRINTS/f"{name}Seals.png",YnuDie)
+    elif name=="YnuDonglu":
+        from donglu_seals import DongluDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",DongluDie)
+    elif name=="ScutGzic":
+        from scut_seals import ScutDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",ScutDie)
     else:
         print_seals(marks,PRINTS/f"{name}Seals.png")
 

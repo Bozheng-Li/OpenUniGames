@@ -98,7 +98,8 @@ def substrate(book: Book, plan: Plan) -> None:
     for n,kind in enumerate(plan.kinds):
         if kind == "street":
             street_lines(page, plan.sidewalks[n], plan.widths[n], plan)
-    water(book, plan)
+    if plan.pools:
+        water(book, plan)
 
 
 def street_lines(p: Part, path, width: float, plan: Plan) -> None:
@@ -133,8 +134,10 @@ def water(book: Book, plan: Plan) -> None:
     basins = partition(plan.wet, list(plan.pools.values()), [plan.wet])
     for k, name in enumerate(plan.pools):
         shape = sh.coverage_union_all(basins[k][0])
-        p = book.part("Basin_"+name)
-        surface = book.part("Surface_"+name)
+        anchor = shape.representative_point()
+        level = plan.floor(anchor.x, anchor.y)-GROUND if plan.terraces else 0
+        p = book.part("Basin_"+name,(0,level,0))
+        surface = book.part("Surface_"+name,(0,level,0))
         for i, dye in enumerate(("84ddd0","41b8bd","26869e","207284")):
             stock(p, shape & depth[i], lambda *_,n=i:-.11-.032*n, dye, "Card")
         stock(surface,shape,lambda *_:-.043,"64dcdf","Ripple")

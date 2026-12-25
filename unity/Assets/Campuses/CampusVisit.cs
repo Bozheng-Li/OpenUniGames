@@ -21,6 +21,8 @@ public sealed partial class CampusVisit : MonoBehaviour
     CampusArchive archive;
     CampusCamera rig;
     KemingFlock flock;
+    DongluSquirrels squirrels;
+    DesignWheel wheel;
     CampusSprigs sprigs;
     EntranceDetails trim;
     CampusTrail trail;
@@ -78,6 +80,8 @@ public sealed partial class CampusVisit : MonoBehaviour
         var flight=ExploreFlightPlan.Read();
         pass=ExplorePass.Read(sheet);
         flock=KemingFlock.Bind(gardens,Data.passage);
+        if (sheet.name==CampusDoor.YnuDonglu) squirrels=new DongluSquirrels(gardens);
+        wheel=DesignWheel.Bind(halls);
         var sky=new ExploreAirspace(sheet,trail,flight,new[]{gardens,halls},flock);
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);
@@ -104,16 +108,19 @@ public sealed partial class CampusVisit : MonoBehaviour
                 print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 print.receiveShadows=false;
             }
+            var signInk=(sheet.name==CampusDoor.ScutGzic && board.name=="Plate_SouthGate") ||
+                board.name=="Inscription_GzicSouth" ? "51483e" : Cream;
             if (size.y>size.x)
             {
-                // Set tall stone inscriptions from top to bottom. Keep the
-                // first character below the tapered tip of the rock.
+                // The Donglu pillars have rectangular tablets. Leave extra
+                // headroom for the tapered stone inscriptions elsewhere.
                 float step=size.y*.73f/Max(1,text.Length);
+                float top=sheet.name==CampusDoor.YnuDonglu ? .365f : .276f;
                 for (int i=0;i<text.Length;i++)
-                    Print(text[i].ToString(),size.y*.276f-(i+.5f)*step,step*.9f,"932c23");
+                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,step*.9f,"932c23");
                 return;
             }
-            Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),Cream);
+            Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),signInk);
         }
         foreach (var site in sheet.sites)
         {
@@ -273,6 +280,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         float dt=Min(settings.maxStep,Time.deltaTime);
         if (dt<=0) return;
         flock?.Step(Here,voyage,dt);
+        squirrels?.Step(Here,dt);
         var before=Here;
         if (voyage.Riding)
         {
@@ -348,6 +356,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         rig.Frame(Here,jump,room,nearest,voyage,dt);
         voyage.Draw(walker,jump,delta,Data.night,dt);
         sprigs.Brush(Here+Vector3.up*jump,dt);
+        wheel?.Step(Here,dt);
         trim.Step(Here,Here,dt);
         rig.LightWalker(walker);
         if (!voyage.Riding && walker.FootDown) sound.Step(room!=null);

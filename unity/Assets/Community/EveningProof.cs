@@ -92,9 +92,10 @@ internal sealed class EveningProof : MonoBehaviour
         {
             string scene=CampusDoor.Scenes[i];
             Check(PlayerProfile.Current.Save("CampusProof",PaperCast.Readers[(i+4)%5],Gear.Lantern|Gear.Scarf),"profile "+scene);
+            static Key SlotKey(int slot)=>slot<9?(Key)((int)Key.Digit1+slot):Key.Digit0;
             yield return Press(Key.Digit1);
             if(i==0)yield return Shot("catalog");
-            yield return Press((Key)((int)Key.Digit1+i));
+            yield return Press(SlotKey(i));
             yield return WaitFor(()=>!CampusPackages.Busy,"finished delivery "+scene);
             yield return Shot(scene+"-start");
             Check(CampusPackages.Ready(scene),"ready "+scene);
@@ -149,7 +150,7 @@ internal sealed class EveningProof : MonoBehaviour
                 CampusPackages.Remove(file);
                 Check(!CampusPackages.Installed(file),"uninstall "+scene);
                 yield return Press(Key.Digit1);
-                yield return Press((Key)((int)Key.Digit1+i));
+                yield return Press(SlotKey(i));
                 yield return WaitFor(()=>!CampusPackages.Busy,"reinstall "+scene);
                 yield return Press(Key.Enter);
                 yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit "+scene);

@@ -200,134 +200,134 @@
       "name": "StallSouthDining4",
       "text": "面点"
     },
-      {
-        "name": "BoardArena",
-        "text": "体育馆"
-      },
-      {
-        "name": "HallCulture",
-        "text": "文化活动中心"
-      },
-      {
-        "name": "HallWestHall",
-        "text": "西七  ·  公共自习室"
-      },
-      {
-        "name": "HallEastEight",
-        "text": "东八  ·  公共自习室"
-      },
-      {
-        "name": "ReadingBar",
-        "text": "24 小时书吧"
-      },
-      {
-        "name": "LessonEng1",
-        "text": "程序设计"
-      },
-      {
-        "name": "LessonEng3",
-        "text": "机械设计"
-      },
-      {
-        "name": "LessonLab2",
-        "text": "结构实验"
-      },
-      {
-        "name": "LessonResearch",
-        "text": "机器人控制"
-      },
-      {
-        "name": "LessonTeach1",
-        "text": "电路分析"
-      },
-      {
-        "name": "LessonTeach6",
-        "text": "工程制图"
-      },
-      {
-        "name": "SeminarEng1",
-        "text": "工学一号馆"
-      },
-      {
-        "name": "SeminarEng3",
-        "text": "工学三号馆"
-      },
-      {
-        "name": "SeminarLab2",
-        "text": "实验二号楼"
-      },
-      {
-        "name": "SeminarResearch",
-        "text": "创新科技楼"
-      },
-      {
-        "name": "SeminarTeach1",
-        "text": "教学一号楼"
-      },
-      {
-        "name": "SeminarTeach6",
-        "text": "教学六号楼"
-      },
-      {
-        "name": "StallWestThree0",
-        "text": "肠粉"
-      },
-      {
-        "name": "StallWestThree1",
-        "text": "云吞"
-      },
-      {
-        "name": "StallWestThree2",
-        "text": "蒸点"
-      },
-      {
-        "name": "StallWestThree3",
-        "text": "粥品"
-      },
-      {
-        "name": "StallWestThree4",
-        "text": "糖水"
-      },
-      {
-        "name": "StallEastTwo0",
-        "text": "烧味"
-      },
-      {
-        "name": "StallEastTwo1",
-        "text": "煲仔饭"
-      },
-      {
-        "name": "StallEastTwo2",
-        "text": "时蔬"
-      },
-      {
-        "name": "StallEastTwo3",
-        "text": "小炒"
-      },
-      {
-        "name": "StallEastTwo4",
-        "text": "凉茶"
-      },
-      {
-        "name": "StallEastOne0",
-        "text": "炖汤"
-      },
-      {
-        "name": "StallEastOne1",
-        "text": "汤粉"
-      },
-      {
-        "name": "StallEastOne2",
-        "text": "蒸饭"
-      },
-      {
-        "name": "StallEastOne3",
-        "text": "煎饺"
-      },
-      {
-        "name": "StallEastOne4",
-        "text": "双皮奶"
-      },
+    {
+      "name": "BoardArena",
+      "text": "体育馆"
+    },
+    {
+      "name": "HallCulture",
+      "text": "文化活动中心"
+    },
+    {
+      "name": "HallWestHall",
+      "text": "西七  ·  公共自习室"
+    },
+    {
+      "name": "HallEastEight",
+      "text": "东八  ·  公共自习室"
+    },
+    {
+      "name": "ReadingBar",
+      "text": "24 小时书吧"
+    },
+    {
+      "name": "LessonEng1",
+      "text": "程序设计"
+    },
+    {
+      "name": "LessonEng3",
+      "text": "机械设计"
+    },
+    {
+      "name": "LessonLab2",
+      "text": "结构实验"
+    },
+    {
+      "name": "LessonResearch",
+      "text": "机器人控制"
+    },
+    {
+      "name": "LessonTeach1",
+      "text": "电路分析"
+    },
+    {
+      "name": "LessonTeach6",
+      "text": "工程制图"
+    },
+    {
+      "name": "SeminarEng1",
+      "text": "工学一号馆"
+    },
+    {
+      "name": "SeminarEng3",
+      "text": "工学三号馆"
+    },
+    {
+      "name": "SeminarLab2",
+      "text": "实验二号楼"
+    },
+    {
+      "name": "SeminarResearch",
+      "text": "创新科技楼"
+    },
+    {
+      "name": "SeminarTeach1",
+      "text": "教学一号楼"
+    },
+    {
+      "name": "SeminarTeach6",
+      "text": "教学六号楼"
+    },
+    {
+      "name": "StallWestThree0",
+      "text": "肠粉"
+    },
+    {
+      "name": "StallWestThree1",
+      "text": "云吞"
+    },
+    {
+      "name": "StallWestThree2",
+      "text": "蒸点"
+    },
+    {
+      "name": "StallWestThree3",
+      "text": "粥品"
+    },
+    {
+      "name": "StallWestThree4",
+      "text": "糖水"
+    },
+    {
+      "name": "StallEastTwo0",
+      "text": "烧味"
+    },
+    {
+      "name": "StallEastTwo1",
+      "text": "煲仔饭"
+    },
+    {
+      "name": "StallEastTwo2",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallEastTwo3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallEastTwo4",
+      "text": "凉茶"
+    },
+    {
+      "name": "StallEastOne0",
+      "text": "炖汤"
+    },
+    {
+      "name": "StallEastOne1",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallEastOne2",
+      "text": "蒸饭"
+    },
+    {
+      "name": "StallEastOne3",
+      "text": "煎饺"
+    },
+    {
+      "name": "StallEastOne4",
+      "text": "双皮奶"
+    },
     {
       "name": "YunMotto",
       "text": "会泽百家    至公天下"
@@ -475,6 +475,590 @@
     {
       "name": "WestMuseum",
       "text": "教工路校区 · 西区"
+    },
+    {
+      "name": "GzicSouth",
+      "text": "GUANGZHOU INTERNATIONAL CAMPUS · SOUTH CHINA UNIVERSITY OF TECHNOLOGY"
+    },
+    {
+      "name": "GzicArena",
+      "text": "最后一投"
+    },
+    {
+      "name": "GzicB1c",
+      "text": "未来课堂"
+    },
+    {
+      "name": "GzicC1",
+      "text": "生命的尺度"
+    },
+    {
+      "name": "GzicCafe",
+      "text": "湖边小店"
+    },
+    {
+      "name": "GzicCheng",
+      "text": "铭诚书房"
+    },
+    {
+      "name": "GzicCore",
+      "text": "师生服务中心"
+    },
+    {
+      "name": "GzicCreate",
+      "text": "试飞工坊"
+    },
+    {
+      "name": "GzicD1",
+      "text": "明真阁"
+    },
+    {
+      "name": "GzicD3",
+      "text": "实验记录"
+    },
+    {
+      "name": "GzicDe",
+      "text": "峻德书房"
+    },
+    {
+      "name": "GzicF3",
+      "text": "课间十分钟"
+    },
+    {
+      "name": "GzicF3Study",
+      "text": "研讨教室"
+    },
+    {
+      "name": "GzicF5c",
+      "text": "共享自习室"
+    },
+    {
+      "name": "GzicForum",
+      "text": "学术交流厅"
+    },
+    {
+      "name": "GzicStacks",
+      "text": "广州国际校区图书馆"
+    },
+    {
+      "name": "StallD5Dining0",
+      "text": "广式早茶"
+    },
+    {
+      "name": "StallD5Dining1",
+      "text": "烧味"
+    },
+    {
+      "name": "StallD5Dining2",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallD5Dining3",
+      "text": "小炒"
+    },
+    {
+      "name": "StallD5Dining4",
+      "text": "糖水"
+    },
+    {
+      "name": "GzicBus",
+      "text": "D5 · 校园巴士"
+    },
+    {
+      "name": "GzicRain0",
+      "text": "智核 · 钟楼"
+    },
+    {
+      "name": "GzicRain1",
+      "text": "书院 · 食堂"
+    },
+    {
+      "name": "LdGate",
+      "text": "龙洞校区"
+    },
+    {
+      "name": "LdLecture",
+      "text": "教学大楼"
+    },
+    {
+      "name": "LdReading",
+      "text": "图书馆"
+    },
+    {
+      "name": "LdOffice",
+      "text": "行政楼"
+    },
+    {
+      "name": "LdLetter",
+      "text": "来信自取"
+    },
+    {
+      "name": "LdBook",
+      "text": "信息共享空间"
+    },
+    {
+      "name": "LdSchool",
+      "text": "校园手账"
+    },
+    {
+      "name": "LdMath",
+      "text": "概率与统计"
+    },
+    {
+      "name": "LdLaw",
+      "text": "模拟法庭"
+    },
+    {
+      "name": "LdSand",
+      "text": "企业沙盘"
+    },
+    {
+      "name": "LdArt",
+      "text": "社团招新"
+    },
+    {
+      "name": "LdGallery",
+      "text": "爱国馆"
+    },
+    {
+      "name": "LdStage",
+      "text": "阶梯教室"
+    },
+    {
+      "name": "LdLab",
+      "text": "数据分析"
+    },
+    {
+      "name": "LdClass",
+      "text": "小组研讨"
+    },
+    {
+      "name": "LdScore",
+      "text": "风雨球场"
+    },
+    {
+      "name": "StallInside0",
+      "text": "蒸点"
+    },
+    {
+      "name": "StallInside1",
+      "text": "白粥"
+    },
+    {
+      "name": "StallInside2",
+      "text": "煲淋菜"
+    },
+    {
+      "name": "StallInside3",
+      "text": "香锅"
+    },
+    {
+      "name": "StallInside4",
+      "text": "石锅饭"
+    },
+    {
+      "name": "StallWaterside0",
+      "text": "云吞"
+    },
+    {
+      "name": "StallWaterside1",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallWaterside2",
+      "text": "烧味"
+    },
+    {
+      "name": "StallWaterside3",
+      "text": "糖水"
+    },
+    {
+      "name": "StallWaterside4",
+      "text": "鲜果"
+    },
+    {
+      "name": "BoardJGym",
+      "text": "东区联赛"
+    },
+    {
+      "name": "FoyerEastHall2",
+      "text": "东二 · 自习角"
+    },
+    {
+      "name": "FoyerJForum",
+      "text": "湖畔座谈"
+    },
+    {
+      "name": "FoyerJyAdmin",
+      "text": "新生报到"
+    },
+    {
+      "name": "FoyerWestHall2",
+      "text": "西二 · 共享书架"
+    },
+    {
+      "name": "GongfuTea",
+      "text": "工夫茶席"
+    },
+    {
+      "name": "JieyangReading",
+      "text": "环形阅览区"
+    },
+    {
+      "name": "JyPing",
+      "text": "乒乓球室"
+    },
+    {
+      "name": "LabJLab1",
+      "text": "机械臂工作台"
+    },
+    {
+      "name": "LabJLab2",
+      "text": "材料样品展"
+    },
+    {
+      "name": "LabWorkshop",
+      "text": "纸车工坊"
+    },
+    {
+      "name": "LessonJLab3",
+      "text": "结构与控制"
+    },
+    {
+      "name": "LessonSharedLab",
+      "text": "信号实验"
+    },
+    {
+      "name": "LessonTeachOne",
+      "text": "山海写生"
+    },
+    {
+      "name": "LessonTeachTwo",
+      "text": "数据可视化"
+    },
+    {
+      "name": "SeminarJLab3",
+      "text": "机电"
+    },
+    {
+      "name": "SeminarSharedLab",
+      "text": "电路"
+    },
+    {
+      "name": "SeminarTeachOne",
+      "text": "设计"
+    },
+    {
+      "name": "SeminarTeachTwo",
+      "text": "数商"
+    },
+    {
+      "name": "StageAotou",
+      "text": "鳌头讲堂"
+    },
+    {
+      "name": "StageJTheatre",
+      "text": "迎新晚会"
+    },
+    {
+      "name": "StallEastMeal0",
+      "text": "蚝烙"
+    },
+    {
+      "name": "StallEastMeal1",
+      "text": "牛肉丸"
+    },
+    {
+      "name": "StallEastMeal2",
+      "text": "咸水粿"
+    },
+    {
+      "name": "StallEastMeal3",
+      "text": "海鲜粥"
+    },
+    {
+      "name": "StallEastMeal4",
+      "text": "豆花"
+    },
+    {
+      "name": "StallWestMeal0",
+      "text": "粿条汤"
+    },
+    {
+      "name": "StallWestMeal1",
+      "text": "猪脚饭"
+    },
+    {
+      "name": "StallWestMeal2",
+      "text": "潮汕肠粉"
+    },
+    {
+      "name": "StallWestMeal3",
+      "text": "鱼饭"
+    },
+    {
+      "name": "StallWestMeal4",
+      "text": "绿豆爽"
+    },
+    {
+      "name": "DfAddress",
+      "text": "东风东路 729 号"
+    },
+    {
+      "name": "DfArt",
+      "text": "毕业作品展"
+    },
+    {
+      "name": "DfAtrium",
+      "text": "中庭 · 七号楼"
+    },
+    {
+      "name": "DfBridge",
+      "text": "环市东路"
+    },
+    {
+      "name": "DfBus",
+      "text": "广东工大站"
+    },
+    {
+      "name": "DfCameras",
+      "text": "摄影机 · 一格光影"
+    },
+    {
+      "name": "DfCrit",
+      "text": "廊下评图"
+    },
+    {
+      "name": "DfExhibition",
+      "text": "风从纸上来"
+    },
+    {
+      "name": "DfLetters",
+      "text": "G D U T"
+    },
+    {
+      "name": "DfPress",
+      "text": "版画工坊"
+    },
+    {
+      "name": "DfStacks",
+      "text": "艺术与建筑阅览室"
+    },
+    {
+      "name": "DfStage",
+      "text": "青春报告厅"
+    },
+    {
+      "name": "DfStudio",
+      "text": "建筑模型工作室"
+    },
+    {
+      "name": "StallCanteenOne0",
+      "text": "艇仔粥"
+    },
+    {
+      "name": "StallCanteenOne1",
+      "text": "虾饺"
+    },
+    {
+      "name": "StallCanteenOne2",
+      "text": "肠粉"
+    },
+    {
+      "name": "StallCanteenOne3",
+      "text": "蒸包"
+    },
+    {
+      "name": "StallCanteenOne4",
+      "text": "凤爪"
+    },
+    {
+      "name": "StallCanteenThree0",
+      "text": "云吞面"
+    },
+    {
+      "name": "StallCanteenThree1",
+      "text": "炒河粉"
+    },
+    {
+      "name": "StallCanteenThree2",
+      "text": "白切鸡"
+    },
+    {
+      "name": "StallCanteenThree3",
+      "text": "时蔬"
+    },
+    {
+      "name": "StallCanteenThree4",
+      "text": "老火汤"
+    },
+    {
+      "name": "StallCanteenTwo0",
+      "text": "烧腊"
+    },
+    {
+      "name": "StallCanteenTwo1",
+      "text": "汤粉"
+    },
+    {
+      "name": "StallCanteenTwo2",
+      "text": "煲仔饭"
+    },
+    {
+      "name": "StallCanteenTwo3",
+      "text": "双皮奶"
+    },
+    {
+      "name": "StallCanteenTwo4",
+      "text": "绿豆沙"
+    },
+    {
+      "name": "DlGate",
+      "text": "东陆校区"
+    },
+    {
+      "name": "DlQifeng",
+      "text": "明经取士"
+    },
+    {
+      "name": "DlTengjiao",
+      "text": "为国求贤"
+    },
+    {
+      "name": "DlHuize",
+      "text": "会泽百家  ·  至公天下"
+    },
+    {
+      "name": "DlMemorial",
+      "text": "革命烈士纪念碑"
+    },
+    {
+      "name": "DlSurvey",
+      "text": "云南第一天文点"
+    },
+    {
+      "name": "DlRoomAnthro",
+      "text": "织机与经纬"
+    },
+    {
+      "name": "DlRoomArchives",
+      "text": "东陆旧影"
+    },
+    {
+      "name": "DlRoomBiology",
+      "text": "植 物 标 本"
+    },
+    {
+      "name": "DlRoomChemistry",
+      "text": "化学实验室"
+    },
+    {
+      "name": "DlRoomCuihu",
+      "text": "翠湖会客室"
+    },
+    {
+      "name": "DlRoomDongluLibrary",
+      "text": "地方文献阅览室"
+    },
+    {
+      "name": "DlRoomDorm",
+      "text": "自 习 室"
+    },
+    {
+      "name": "DlRoomEastCells",
+      "text": "贡院号舍"
+    },
+    {
+      "name": "DlRoomHuaizhou",
+      "text": "古籍阅览"
+    },
+    {
+      "name": "DlRoomHuize",
+      "text": "东陆大学创办记"
+    },
+    {
+      "name": "DlRoomResidence",
+      "text": "老校长的书桌"
+    },
+    {
+      "name": "DlRoomScience",
+      "text": "地球科学实验室"
+    },
+    {
+      "name": "DlRoomSouthStudy",
+      "text": "天文地理"
+    },
+    {
+      "name": "DlRoomWenjinB",
+      "text": "测绘讲堂"
+    },
+    {
+      "name": "DlRoomWenyuan",
+      "text": "山川与人文"
+    },
+    {
+      "name": "DlRoomZhigong",
+      "text": "至公讲坛"
+    },
+    {
+      "name": "YunAssembly",
+      "text": "东陆音乐会"
+    },
+    {
+      "name": "YunClinic",
+      "text": "校医院  ·  门诊"
+    },
+    {
+      "name": "YunPhysics",
+      "text": "光 学 实 验"
+    },
+    {
+      "name": "YunYingqiu",
+      "text": "映秋咖啡角"
+    },
+    {
+      "name": "YunZeqing",
+      "text": "泽清茶席"
+    },
+    {
+      "name": "StallDining0",
+      "text": "小锅米线"
+    },
+    {
+      "name": "StallDining1",
+      "text": "饵丝"
+    },
+    {
+      "name": "StallDining2",
+      "text": "烧饵块"
+    },
+    {
+      "name": "StallDining3",
+      "text": "汽锅鸡"
+    },
+    {
+      "name": "StallDining4",
+      "text": "木瓜水"
+    },
+    {
+      "name": "StallHalal0",
+      "text": "牛肉米线"
+    },
+    {
+      "name": "StallHalal1",
+      "text": "羊肉汤"
+    },
+    {
+      "name": "StallHalal2",
+      "text": "破酥包"
+    },
+    {
+      "name": "StallHalal3",
+      "text": "烤饼"
+    },
+    {
+      "name": "StallHalal4",
+      "text": "凉卷粉"
     }
   ],
   "heading": "高校服务",
@@ -485,14 +1069,24 @@
     "教工路校区",
     "桐庐校区",
     "大学城校区",
-    "呈贡校区"
+    "呈贡校区",
+    "广州国际校区",
+    "龙洞校区",
+    "揭阳校区",
+    "东风路校区",
+    "东陆校区"
   ],
   "lines": [
     "穿过南门，在湖边拾起四季纸片。",
     "从西院沿天桥去看纸艺展。",
     "沿溪穿过山谷宿舍和书院。",
     "从广工南门沿团结湖走到工大魔方。",
-    "去泽湖看天鹅，再登云山找星星。"
+    "去泽湖看天鹅，再登云山找星星。",
+    "穿过华工红砖门，循着钟声走上湖中长廊。",
+    "在圆广碰头，穿过教学楼去洞平湖划船。",
+    "从北门望向环形图书馆，去湖畔放纸船。",
+    "看完设计展，沿花桥去北苑吃糖水。",
+    "登九五台阶，沿银杏道去找小松鼠。"
   ],
   "footer": "每张地图单独保存进度，换图保留人物与装备。",
   "returning": "返回",
@@ -552,5 +1146,6 @@
   "volume": [
     "关",
     "开"
-  ]
+  ],
+  "huanshi": "环市东路 · 天桥下"
 }

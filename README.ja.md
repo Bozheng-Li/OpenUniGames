@@ -8,7 +8,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="ライセンス: PolyForm Noncommercial 1.0.0"></a>
     <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
-    <img src="https://img.shields.io/badge/Campuses-3%20Universities%20%C2%B7%205%20Campuses-AF3326?style=flat-square" alt="3 大学・5 キャンパス">
+    <img src="https://img.shields.io/badge/Campuses-4%20Universities%20%C2%B7%2010%20Campuses-AF3326?style=flat-square" alt="4 大学・10 キャンパス">
     <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-Play%20Online-BC8936?style=flat-square" alt="ブラウザで遊ぶ"></a>
     <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
   </p>
@@ -32,7 +32,7 @@
   <p>
     <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="本が開き、正門や講義棟、湖、紙の木々が折り目に沿って立ち上がる。クリックすると5キャンパスの実機動画を再生"></a>
   </p>
-  <p><em>夕風の手紙（Evening Letters） · Unity 開発ビルド</em><br>3 大学 · 5 キャンパス · ソロ探索＆2人協力プレイ</p>
+  <p><em>夕風の手紙（Evening Letters） · Unity 開発ビルド</em><br>4 大学 · 10 キャンパス · ソロ探索＆2人協力プレイ</p>
 </div>
 
 教室から食堂へ向かうあの道を、覚えていますか？チャイムが鳴ると中庭から呼ぶ声がして、「先に行ってて」と答えたのに、正門に着くと友達はまだ待っていた——。
@@ -49,7 +49,7 @@
 | すぐに遊ぶ | [コミュニティ版をブラウザでプレイ](https://sangcodex.github.io/OpenUniGames/)（浙江工商大学の下沙・教工路・桐廬の 3 キャンパスをソロ探索。初回読み込み約 174 MiB、セーブはブラウザ保存）。 |
 | 公式サイトを見る | [折り紙キャンパス公式サイト](https://sangcodex.github.io/OrigamiCampusSite/)で概要、埋め込み試遊、ダウンロード情報を確認できます。 |
 | 実機映像を見る | [5 キャンパスの 30 秒動画](assets/demo/campus-tour.mp4?raw=true)（Unity 開発ビルドの無音実機クリップ、720p、約 8.7 MiB）。上の Bilibili / YouTube 動画は初期コミュニティ版の映像です。 |
-| 開発版を遊ぶ・開発する | Unity **6000.7.1f1** で [`unity/`](unity) を開き、[`Cover.unity`](unity/Assets/Scenes/Cover.unity) を実行してください。5 キャンパスと 2 人協力プレイに対応しています（ゲーム内 UI は中国語）。手順は[ローカル実行とビルド](#ローカル実行とビルド)へ。 |
+| 開発版を遊ぶ・開発する | Unity **6000.7.1f1** で [`unity/`](unity) を開き、[`Cover.unity`](unity/Assets/Scenes/Cover.unity) を実行してください。10 キャンパスと 2 人協力プレイに対応しています（ゲーム内 UI は中国語）。手順は[ローカル実行とビルド](#ローカル実行とビルド)へ。 |
 
 ## 遊び方
 
@@ -108,10 +108,10 @@
 
 ## 収録キャンパス
 
-現在 **3 大学・5 キャンパス** を収録しており、学校選択画面には国内外の大学を追加できる枠を用意しています。
+現在 **4 大学・10 キャンパス** を収録しており、学校選択画面には国内外の大学を追加できる枠を用意しています。
 
 <details>
-<summary><strong>全 5 キャンパスとガイドを見る</strong></summary>
+<summary><strong>全 10 キャンパスとガイドを見る</strong></summary>
 
 | 大学・キャンパス | 収録形態 | 見どころ | 規模・モード | ガイド |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,12 @@
 | 浙江工商大学 · 教工路 | 同梱 | 西区図書館、博物館、庭園、歩道橋と東区 | 探索 | 同梱 |
 | 浙江工商大学 · 桐廬（杭州商学院） | 同梱 | 可名湖、青春広場、講義棟群と学生寮 | 探索 | 同梱 |
 | 広東工業大学 · 大学城 | キャンパスパック | 創新大道、団結湖、「工大魔方」図書館、クリケット場 | 60 地点 / 14 屋内 / 20 紙印 · 探索 | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| 広東工業大学 · 龍洞 | キャンパスパック | マンゴー並木、円形広場、講義棟アーチ、洞平湖遊歩道とマガモ | 69 地点 / 17 屋内 / 20 紙印 · 探索 | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
+| 広東工業大学 · 掲陽 | キャンパスパック | 北門からの眺望、湖畔の書階、円形図書館、青い陸上トラック | 67 地点 / 19 屋内 / 20 紙印 · 探索 | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
+| 広東工業大学 · 東風路 | キャンパスパック | 7 号館、工業デザイン展示館と紙風車、ブーゲンビリアの歩道橋 | 63 地点 / 18 屋内 / 20 紙印 · 探索 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 雲南大学 · 呈貢 | キャンパスパック | 龍門道、沢湖のコクチョウ、雲山花畑、鐘楼、天文台 | 83 地点 / 22 屋内 / 20 紙印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+| 雲南大学 · 東陸 | キャンパスパック | 九五階段、会沢院、至公堂、鐘楼、イチョウ並木の紙リス | 71 地点 / 23 屋内 / 20 紙印 · 探索 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
+| 華南理工大学 · 広州国際 | キャンパスパック | ヤシ並木、E3 赤レンガ図書館、智核、時計塔、湖上の屋根付き回廊橋 | 63 地点 / 16 屋内 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 
@@ -188,7 +193,7 @@ python3 -m http.server 8000
 
 ## ロードマップ
 
-- [x] 5 つの探索可能な紙細工キャンパス、ソロ探索、夕食の返事、下沙・四季の郵路
+- [x] 10 の探索可能な紙細工キャンパス、ソロ探索、夕食の返事、下沙・四季の郵路
 - [x] 画面分割＆LAN 2人協力プレイ（《末班车前》《灯火来信》《折桥同行》）
 - [x] 着脱可能なキャンパスパックと編集可能な Blender キャラクター／建物マスター
 - [ ] マルチプラットフォーム向け公式 HTTPS 配信と WebGL 試遊版のアップデート

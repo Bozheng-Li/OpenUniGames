@@ -103,8 +103,13 @@ public partial class Letter
                 Check(CampusServices.At(i).scene==CampusDoor.Scenes[i] && CampusServices.Select(i),
                     "load "+CampusDoor.Scenes[i]);
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
+            CheckScut(root,catalog,Check);
             CheckGdut(root,catalog,Check);
             CheckChenggong(root,catalog,Check);
+            CheckLongdong(root,catalog,Check);
+            CheckJieyang(root,catalog,Check);
+            CheckDongfeng(root,catalog,Check);
+            CheckDonglu(root,catalog,Check);
             string path=Path.Combine(root,"Services",CampusServices.At(0).path);
             string pack=File.ReadAllText(path);
             File.Move(path,path+".held");
@@ -123,6 +128,66 @@ public partial class Letter
             UnityEngine.Object.DestroyImmediate(host);
             foreach(string key in keys)PlayerPrefs.DeleteKey(key);
         }
+    }
+
+    static void CheckScut(string root,string catalog,Action<bool,string> check)
+    {
+        var shipped=File.ReadAllText(catalog);
+        var old=JsonUtility.FromJson<CampusServices.Catalog>(shipped);
+        int index=Array.FindIndex(old.services,s=>s.scene==CampusDoor.ScutGzic);
+        check(index>0 && old.revision>=4,"SCUT catalog revision");
+        var scut=CampusServices.At(index);
+        check(scut.since==4 && scut.Scope=="scut/scut-gzic" && scut.Allows(CampusMode.Explore) &&
+            !scut.Allows(CampusMode.Duo) && !scut.Allows(CampusMode.Story),"SCUT exploration only");
+
+        // Simulate a locally edited catalog from the Chenggong release.
+        string marker=Path.Combine(root,"Services","installed-v3");
+        string pack=Path.Combine(root,"Services",scut.path);
+        string revision=File.ReadAllText(marker);
+        Array.Resize(ref old.services,index);
+        old.revision=3;
+        old.services[1].maintenance="Keep this local edit";
+        string edited=JsonUtility.ToJson(old);
+        LocalRecords.Write(catalog,edited);
+        LocalRecords.Write(marker,old.revision.ToString());
+        File.Move(pack,pack+".first");
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(1).maintenance==old.services[1].maintenance &&
+            File.ReadAllText(catalog)==edited && CampusServices.Select(index),"add SCUT to a revision-three catalog once");
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(scut.scene);
+        var sheet=CampusServices.Take(scut.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="Stacks");
+        check(archive.Count==0 && library?.Open==true && sheet.Room(library.Foyer)==library,
+            "fresh SCUT page and library entrance");
+        foreach(var site in sheet.sites)
+            if(site.Collectible) archive.Data.stamps.Add(site.id);
+        archive.Data.seen.Add(library.id);
+        archive.Record(library.Foyer);
+        check(sheet.total==20 && archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","scut","scut-gzic","Foldbook.ScutGzic.1.json")),
+            "Guangzhou International Campus archive");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        check(new CampusArchive(sheet,walk).Count==0,"SCUT receipts do not travel to Xiasha");
+        CampusServices.Arrive(scut.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==sheet.total && resumed.Has("Stacks") && resumed.Has("Core") &&
+            resumed.Has("CoreBridge") && resumed.Visited(library.id) && resumed.Data.trail.Count==1 &&
+            sheet.Room(resumed.Data.position)==library,"SCUT library, trail and stamps on resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "do not reinstall the SCUT pack after removal");
+        File.Move(pack+".first",pack);
+        LocalRecords.Write(catalog,shipped);
+        LocalRecords.Write(marker,revision);
+        CampusServices.Refresh();
     }
 
     static void CheckGdut(string root,string catalog,Action<bool,string> check)
@@ -238,6 +303,218 @@ public partial class Letter
         CampusServices.Refresh();
         check(!CampusServices.Select(4) && CampusServices.Notice==Edition.Text.absent,
             "respect a removed Chenggong pack");
+    }
+
+    static void CheckLongdong(string root,string catalog,Action<bool,string> check)
+    {
+        var previous=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int slot=Array.FindIndex(previous.services,s=>s.scene==CampusDoor.GdutLongdong);
+        int townSlot=Array.FindIndex(previous.services,s=>s.scene==CampusDoor.GdutDxc);
+        check(slot>0 && townSlot>0,"both GDUT campuses are registered");
+        var service=CampusServices.At(slot);
+        check(service.Scope=="gdut/gdut-longdong" && service.schoolId==CampusServices.At(townSlot).schoolId &&
+            service.Allows(CampusMode.Explore) && !service.Allows(CampusMode.Duo) &&
+            !service.Allows(CampusMode.Story),"Longdong under GDUT, exploration only");
+
+        // Upgrade a catalog with an existing GDUT source and the older packs removed.
+        previous.revision=service.since-1;
+        previous.services=Array.FindAll(previous.services,s=>s.since<=previous.revision);
+        previous.services[townSlot].branch="local/university-town";
+        string original=JsonUtility.ToJson(previous);
+        string pack=Path.Combine(root,"Services",service.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),previous.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(townSlot).branch=="local/university-town" && !CampusServices.Select(townSlot) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(slot),"upgrade to Longdong once");
+
+        CampusServices.Schedule(slot);
+        CampusServices.Arrive(service.scene);
+        var sheet=CampusServices.Take(service.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="Reading");
+        check(archive.Count==0 && sheet.total==20 && library?.Open==true && library.Collectible &&
+            sheet.Room(library.Foyer)==library,"Longdong reading room");
+        archive.Data.stamps.Add(library.id);
+        check(archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-longdong","Foldbook.GdutLongdong.1.json")),
+            "Longdong stamp archive");
+        CampusServices.Arrive(CampusDoor.GdutDxc);
+        var town=new CampusArchive(CampusSheet.Read(CampusDoor.GdutDxc),walk);
+        check(town.Count==20 && town.Has("Cube") && new CampusArchive(sheet,walk).Count==0,
+            "isolate the two GDUT campuses");
+        CampusServices.Arrive(service.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(library.id) && sheet.Room(resumed.Data.position)==library,
+            "direct Longdong scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(slot) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Longdong pack");
+    }
+
+    static void CheckJieyang(string root,string catalog,Action<bool,string> check)
+    {
+        var prior=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int index=Array.FindIndex(prior.services,s=>s.scene==CampusDoor.GdutJieyang);
+        var campus=prior.services[index];
+        var town=Array.Find(prior.services,s=>s.scene==CampusDoor.GdutDxc);
+        check(campus.schoolId==town.schoolId && campus.school==town.school && campus.Scope=="gdut/gdut-jieyang" &&
+            campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
+            !campus.Allows(CampusMode.Story),"Jieyang under GDUT, exploration only");
+        prior.revision=campus.since-1;
+        prior.services=Array.FindAll(prior.services,s=>s.since<=prior.revision);
+        town.maintenance="My own notes";
+        string original=JsonUtility.ToJson(prior);
+        string pack=Path.Combine(root,"Services",campus.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),prior.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(Array.IndexOf(prior.services,town)).maintenance==town.maintenance &&
+            !File.Exists(Path.Combine(root,"Services",town.path)) &&
+            CampusServices.At(index).scene==campus.scene && CampusServices.Select(index),"add Jieyang once");
+
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(campus.scene);
+        var sheet=CampusServices.Take(campus.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var library=Array.Find(sheet.sites,s=>s.id=="RoundLibrary");
+        check(archive.Count==0 && sheet.total==20 && library?.Open==true && library.Collectible &&
+            library.plinth>2 && sheet.Room(library.Foyer)==library,"Jieyang reading room");
+        archive.Data.stamps.Add(library.id);
+        archive.Data.seen.Add(library.id);
+        check(archive.Store(library.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-jieyang","Foldbook.GdutJieyang.1.json")),
+            "Jieyang stamp archive");
+        CampusServices.Arrive(town.scene);
+        var other=new CampusArchive(CampusSheet.Read(town.scene),walk);
+        check(other.Count==20 && other.Has("Cube") && !other.Has(library.id) &&
+            new CampusArchive(sheet,walk).Count==0,"university town stamps are independent");
+        CampusServices.Arrive(campus.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(library.id) && resumed.Visited(library.id) &&
+            sheet.Room(resumed.Data.position)==library,"direct Jieyang scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Jieyang pack");
+    }
+
+    static void CheckDongfeng(string root,string catalog,Action<bool,string> check)
+    {
+        var stock=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int index=Array.FindIndex(stock.services,s=>s.scene==CampusDoor.GdutDongfeng);
+        var east=stock.services[index];
+        var town=CampusServices.At(3);
+        check(east.Scope=="gdut/gdut-dongfeng" && east.schoolId==town.schoolId && east.school==town.school &&
+            east.Allows(CampusMode.Explore) && !east.Allows(CampusMode.Duo) && !east.Allows(CampusMode.Story),
+            "Dongfeng Road shares GDUT in exploration only");
+
+        stock.revision=east.since-1;
+        stock.services=Array.FindAll(stock.services,s=>s.since<=stock.revision);
+        stock.services[3].maintenance="My university town notes";
+        string original=JsonUtility.ToJson(stock);
+        string pack=Path.Combine(root,"Services",east.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),stock.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && File.ReadAllText(catalog)==original &&
+            CampusServices.At(3).maintenance==stock.services[3].maintenance && !CampusServices.Select(3) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(index),
+            "add Dongfeng Road once without restoring a removed University Town pack");
+
+        CampusServices.Schedule(index);
+        CampusServices.Arrive(east.scene);
+        var sheet=CampusServices.Take(east.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var gallery=Array.Find(sheet.sites,s=>s.id=="Exhibit");
+        check(archive.Count==0 && sheet.total==20 && gallery?.Open==true && gallery.Collectible &&
+            sheet.Room(gallery.Foyer)==gallery,"new Dongfeng Road exhibition hall");
+        archive.Data.stamps.Add(gallery.id);
+        check(archive.Store(gallery.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","gdut","gdut-dongfeng","Foldbook.GdutDongfeng.1.json")),
+            "Dongfeng Road archive");
+        CampusServices.Arrive(town.scene);
+        var old=new CampusArchive(CampusSheet.Read(town.scene),walk);
+        check(old.Count==20 && old.Has("Cube") && !old.Has(gallery.id) && new CampusArchive(sheet,walk).Count==0,
+            "preserve University Town and isolate the GDUT campuses");
+        CampusServices.Arrive(east.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(gallery.id) && sheet.Room(resumed.Data.position)==gallery,
+            "resume in the exhibition hall from a direct scene launch");
+
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(index) && CampusServices.Notice==Edition.Text.absent,
+            "respect a removed Dongfeng Road pack");
+    }
+
+    static void CheckDonglu(string root,string catalog,Action<bool,string> check)
+    {
+        var old=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        int slot=Array.FindIndex(old.services,s=>s.scene==CampusDoor.YnuDonglu);
+        var campus=CampusServices.At(slot);
+        check(campus.Scope=="ynu/ynu-donglu" && campus.scene==CampusDoor.YnuDonglu &&
+            campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
+            !campus.Allows(CampusMode.Story),"Donglu exploration only");
+
+        // Keep the previous campus even when its local pack has been removed.
+        old.revision=campus.since-1;
+        old.services=Array.FindAll(old.services,s=>s.since<=old.revision);
+        old.services[4].maintenance="Local notes";
+        string original=JsonUtility.ToJson(old);
+        string pack=Path.Combine(root,"Services",campus.path);
+        File.Move(pack,pack+".first");
+        LocalRecords.Write(catalog,original);
+        LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),old.revision.ToString());
+        CampusServices.Refresh();
+        CampusServices.Refresh();
+        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(4).maintenance=="Local notes" &&
+            File.ReadAllText(catalog)==original && !CampusServices.Select(4) &&
+            CampusServices.Notice==Edition.Text.absent && CampusServices.Select(slot),"upgrade catalog to Donglu");
+
+        CampusServices.Schedule(slot);
+        CampusServices.Arrive(campus.scene);
+        var sheet=CampusServices.Take(campus.scene);
+        var walk=CampusWalk.Read();
+        var archive=new CampusArchive(sheet,walk);
+        var hall=Array.Find(sheet.sites,s=>s.id=="Huize");
+        check(archive.Count==0 && sheet.total==20 && hall?.Open==true && hall.plinth>9 &&
+            sheet.Room(hall.Foyer)==hall,"fresh Donglu page and Huize entrance");
+        archive.Data.stamps.Add(hall.id);
+        check(archive.Store(hall.Foyer,null) &&
+            File.Exists(Path.Combine(root,"Maps","Explore","ynu","ynu-donglu","Foldbook.YnuDonglu.1.json")),
+            "Donglu stamp archive");
+        CampusServices.Arrive(CampusDoor.YnuChenggong);
+        var first=new CampusArchive(CampusSheet.Read(CampusDoor.YnuChenggong),walk);
+        check(first.Count==1 && first.Has("Observatory") && new CampusArchive(sheet,walk).Count==0,
+            "independent albums within one school");
+        CampusServices.Arrive(campus.scene);
+        var resumed=new CampusArchive(sheet,walk);
+        check(resumed.Count==1 && resumed.Has(hall.id) && sheet.Room(resumed.Data.position)==hall,
+            "direct Donglu scene resume");
+        CampusServices.Schedule(0);
+        CampusServices.Arrive("Xiasha");
+        File.Move(pack,pack+".removed");
+        CampusServices.Refresh();
+        check(!CampusServices.Select(slot) && CampusServices.Notice==Edition.Text.absent,"respect a removed Donglu pack");
     }
 }
 #endif

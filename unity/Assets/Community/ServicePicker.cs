@@ -166,8 +166,8 @@ internal sealed class ServicePicker
                 if(ui.Hit(Campus(i-b))){Focus(campuses[i]);return Wait;}
             if((blocked || catalogError!=null || CampusServices.Notice!=null || CampusPackages.Error!=null || !Selected.Allows(mode)) && ui.Hit(Default))
             { Focus(0);return OpenSelected(true); }
-            if(k!=null)for(int i=0;i<Math.Min(9,CampusServices.Count);i++)
-                if(k[(Key)((int)Key.Digit1+i)].wasPressedThisFrame){Focus(i);return OpenSelected();}
+            if(k!=null)for(int i=0;i<Math.Min(10,CampusServices.Count);i++)
+                if(k[i<9?(Key)((int)Key.Digit1+i):Key.Digit0].wasPressedThisFrame){Focus(i);return OpenSelected();}
             return accept||ui.Hit(Confirm)?OpenSelected():Wait;
         }
         if(page==Page.Begin)

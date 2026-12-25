@@ -7,7 +7,7 @@ using static ExploreJournal;
 [Serializable]
 internal sealed class CampusWords
 {
-    public string heading, cover, tab, footer, returning, here, choice, trip, button, map, overview, underpass,
+    public string heading, cover, tab, footer, returning, here, choice, trip, button, map, overview, underpass, huanshi,
         north, mark, enter, inside, outside, stamp, reread, found, read, controls, help, pause, resume,
         change, home, error, blocked, toward, marking, nav, fly, unknown, visited, notYet, legend,
         keys, cancel, mapSheet, unfold, collect, silence, morning, night, recovered, pauseTab,
@@ -31,7 +31,9 @@ internal sealed class CampusWords
 // A scene switch is committed after both the content and the launch options are known.
 public static class CampusDoor
 {
-    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong";
+    internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong",
+        ScutGzic="ScutGzic", GdutLongdong="GdutLongdong", GdutJieyang="GdutJieyang",
+        GdutDongfeng="GdutDongfeng", YnuDonglu="YnuDonglu";
     public const string Cover="Cover";
     public static System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes => CampusCatalog.Scenes;
     internal static bool Entering => entering;

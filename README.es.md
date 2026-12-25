@@ -8,7 +8,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="Licencia: PolyForm Noncommercial 1.0.0"></a>
     <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
-    <img src="https://img.shields.io/badge/Campuses-3%20Universities%20%C2%B7%205%20Campuses-AF3326?style=flat-square" alt="3 universidades, 5 campus">
+    <img src="https://img.shields.io/badge/Campuses-4%20Universities%20%C2%B7%2010%20Campuses-AF3326?style=flat-square" alt="4 universidades, 10 campus">
     <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-Play%20Online-BC8936?style=flat-square" alt="Jugar en línea"></a>
     <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
   </p>
@@ -32,7 +32,7 @@
   <p>
     <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="El libro se abre y la puerta, los edificios, el lago y los árboles de papel se levantan de la página. Haz clic para ver el recorrido de cinco campus."></a>
   </p>
-  <p><em>Cartas al Atardecer (Evening Letters) · Compilación de desarrollo en Unity</em><br>3 universidades · 5 campus · Individual y cooperativo</p>
+  <p><em>Cartas al Atardecer (Evening Letters) · Compilación de desarrollo en Unity</em><br>4 universidades · 10 campus · Individual y cooperativo</p>
 </div>
 
 ¿Recuerdas el camino de clase al comedor? Alguien te llamó desde el patio. Le dijiste que se adelantara y, al llegar a la puerta, seguía esperándote.
@@ -49,7 +49,7 @@ Empecé **Origami Campus** como un proyecto personal, independiente y de código
 | Jugar al instante | [Abre la Community Edition en el navegador](https://sangcodex.github.io/OpenUniGames/). Explora Xiasha, Jiaogong Road y Tonglu (~174 MiB de descarga inicial, guardado en el navegador, solo un jugador). |
 | Visitar el sitio oficial | Entra en el [sitio web de Origami Campus](https://sangcodex.github.io/OrigamiCampusSite/) para ver la presentación, el juego embebido y descargas. |
 | Ver el juego en acción | Mira el [recorrido de 30 segundos por los cinco campus](assets/demo/campus-tour.mp4?raw=true) (video mudo en Unity, 720p, ~8.7 MiB). Los enlaces de Bilibili y YouTube muestran la Community Edition anterior. |
-| Probar la versión en desarrollo | Abre [`unity/`](unity) en Unity **6000.7.1f1** y ejecuta [`Cover.unity`](unity/Assets/Scenes/Cover.unity) para explorar los cinco campus y jugar en cooperativo (la interfaz del juego está en chino). Ver [Ejecutar y compilar en local](#ejecutar-y-compilar-en-local). |
+| Probar la versión en desarrollo | Abre [`unity/`](unity) en Unity **6000.7.1f1** y ejecuta [`Cover.unity`](unity/Assets/Scenes/Cover.unity) para explorar los diez campus y jugar en cooperativo (la interfaz del juego está en chino). Ver [Ejecutar y compilar en local](#ejecutar-y-compilar-en-local). |
 
 ## Jugabilidad
 
@@ -108,10 +108,10 @@ Pulsa **V** para cambiar de vista y **Esc** para pausar. Al despegar, la izquier
 
 ## Campus
 
-Actualmente incluye **3 universidades y 5 campus**, con espacio reservado en el selector para sumar más universidades nacionales e internacionales.
+Actualmente incluye **4 universidades y 10 campus**, con espacio reservado en el selector para sumar más universidades nacionales e internacionales.
 
 <details>
-<summary><strong>Ver los 5 campus y sus guías</strong></summary>
+<summary><strong>Ver los 10 campus y sus guías</strong></summary>
 
 | Universidad y campus | Formato | Lugares destacados | Escala y modos | Guía |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,12 @@ Actualmente incluye **3 universidades y 5 campus**, con espacio reservado en el 
 | Zhejiang Gongshang · Jiaogong Road | Integrado | Biblioteca oeste, museo, jardines, pasarela y zona este | Explorar | Integrado |
 | Zhejiang Gongshang · Tonglu (Hangzhou College of Commerce) | Integrado | Lago Keming, Plaza de la Juventud, aulas y residencias | Explorar | Integrado |
 | Guangdong University of Technology · University Town | Paquete de campus | Avenida de la Innovación, Lago Tuanjie, biblioteca Cube, campo de críquet | 60 lugares / 14 interiores / 20 sellos · Explorar | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| Guangdong University of Technology · Longdong | Paquete de campus | Avenida de mangos, plaza circular, arco docente, pasarela del lago Dongping y ánades | 69 lugares / 17 interiores / 20 sellos · Explorar | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
+| Guangdong University of Technology · Jieyang | Paquete de campus | Puerta norte, escalinata junto al lago, biblioteca circular, pista azul | 67 lugares / 19 interiores / 20 sellos · Explorar | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
+| Guangdong University of Technology · Dongfeng Road | Paquete de campus | Edificio n.º 7, galerías de diseño industrial, rueda cinética, pasarela con buganvillas | 63 lugares / 18 interiores / 20 sellos · Explorar | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | Universidad de Yunnan · Chenggong | Paquete de campus | Escalinata Longmen, cisnes negros del lago Zehu, campos de flores, campanario, observatorio | 83 lugares / 22 interiores / 20 sellos · Explorar | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+| Universidad de Yunnan · Donglu | Paquete de campus | 95 escalones, Huize Hall, Zhigong Hall, campanario, ardillas de la avenida de ginkgos | 71 lugares / 23 interiores / 20 sellos · Explorar | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
+| South China University of Technology · Guangzhou International | Paquete de campus | Avenida de palmeras, biblioteca roja E3, Zhihe, torre del reloj, puente cubierto | 63 lugares / 16 interiores / 20 sellos · Explorar | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 
@@ -188,7 +193,7 @@ Consulta [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) para empaqueta
 
 ## Hoja de ruta
 
-- [x] Cinco campus de papel explorables, modo individual, cartas de cena y ruta de las cuatro estaciones en Xiasha
+- [x] Diez campus de papel explorables, modo individual, cartas de cena y ruta de las cuatro estaciones en Xiasha
 - [x] Cooperativo en pantalla dividida y LAN (*Before the Last Bus*, *Lantern Letters*, *Bridge Together*)
 - [x] Paquetes modulares de campus y modelos maestros editables en Blender
 - [ ] Alojamiento HTTPS oficial para paquetes multiplataforma y actualización de la versión WebGL

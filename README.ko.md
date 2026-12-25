@@ -8,7 +8,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="라이선스: PolyForm Noncommercial 1.0.0"></a>
     <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
-    <img src="https://img.shields.io/badge/Campuses-3%20Universities%20%C2%B7%205%20Campuses-AF3326?style=flat-square" alt="3개 대학 · 5개 캠퍼스">
+    <img src="https://img.shields.io/badge/Campuses-4%20Universities%20%C2%B7%2010%20Campuses-AF3326?style=flat-square" alt="4개 대학 · 10개 캠퍼스">
     <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-Play%20Online-BC8936?style=flat-square" alt="브라우저 플레이"></a>
     <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
   </p>
@@ -32,7 +32,7 @@
   <p>
     <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="책이 펼쳐지며 정문, 강의동, 호수, 종이 나무들이 접힌 선을 따라 일어서는 모습. 클릭하면 5개 캠퍼스 투어 영상 재생"></a>
   </p>
-  <p><em>저녁바람 편지(Evening Letters) · Unity 개발 빌드</em><br>3개 대학 · 5개 캠퍼스 · 싱글 탐험 및 2인 협동</p>
+  <p><em>저녁바람 편지(Evening Letters) · Unity 개발 빌드</em><br>4개 대학 · 10개 캠퍼스 · 싱글 탐험 및 2인 협동</p>
 </div>
 
 강의실에서 학생식당으로 걸어가던 그 길을 기억하시나요? 수업 종이 울리자 안뜰에서 누군가 이름을 부릅니다. "먼저 가"라고 했는데, 정문에 도착해 보니 친구는 여전히 기다리고 있었습니다.
@@ -49,7 +49,7 @@
 | 바로 플레이하기 | [브라우저에서 커뮤니티 에디션 열기](https://sangcodex.github.io/OpenUniGames/) (저장공상대 샤샤·자오궁루·퉁루 3개 캠퍼스 싱글 탐험. 초기 다운로드 약 174 MiB, 브라우저 로컬 저장). |
 | 공식 사이트 방문 | [종이접기 캠퍼스 공식 사이트](https://sangcodex.github.io/OrigamiCampusSite/)에서 소개, 웹 플레이 및 다운로드 정보를 확인할 수 있습니다. |
 | 플레이 영상 보기 | [5개 캠퍼스 30초 투어 영상](assets/demo/campus-tour.mp4?raw=true) (Unity 개발 빌드 무음 녹화, 720p, 약 8.7 MiB). 상단 Bilibili·YouTube 링크는 초기 커뮤니티 에디션 영상입니다. |
-| 개발 빌드 체험·개발 | Unity **6000.7.1f1** 로 [`unity/`](unity) 를 열고 [`Cover.unity`](unity/Assets/Scenes/Cover.unity) 를 실행하면 5개 캠퍼스와 2인 협동을 즐길 수 있습니다(게임 내 UI는 중국어). [로컬 실행 및 빌드](#로컬-실행-및-빌드) 참고. |
+| 개발 빌드 체험·개발 | Unity **6000.7.1f1** 로 [`unity/`](unity) 를 열고 [`Cover.unity`](unity/Assets/Scenes/Cover.unity) 를 실행하면 10개 캠퍼스와 2인 협동을 즐길 수 있습니다(게임 내 UI는 중국어). [로컬 실행 및 빌드](#로컬-실행-및-빌드) 참고. |
 
 ## 게임플레이
 
@@ -108,10 +108,10 @@
 
 ## 수록 캠퍼스
 
-현재 **3개 대학, 5개 캠퍼스** 가 수록되어 있으며, 선택 화면에는 국내외 여러 대학을 추가할 자리가 마련되어 있습니다.
+현재 **4개 대학, 10개 캠퍼스** 가 수록되어 있으며, 선택 화면에는 국내외 여러 대학을 추가할 자리가 마련되어 있습니다.
 
 <details>
-<summary><strong>전체 5개 캠퍼스 및 안내 보기</strong></summary>
+<summary><strong>전체 10개 캠퍼스 및 안내 보기</strong></summary>
 
 | 대학 및 캠퍼스 | 제공 방식 | 주요 명소 | 규모 및 모드 | 안내서 |
 | --- | --- | --- | --- | --- |
@@ -119,7 +119,12 @@
 | 저장공상대 · 자오궁루 | 기본 내장 | 서구 도서관, 박물관, 정원, 육교와 동구 | 탐험 | 기본 내장 |
 | 저장공상대 · 퉁루(항저우상학원) | 기본 내장 | 커밍호, 청춘광장, 강의동과 기숙사 | 탐험 | 기본 내장 |
 | 광둥공업대 · 대학성 | 캠퍼스 팩 | 혁신대로, 단결호, 큐브 도서관, 크리켓장 | 60개 장소 / 14개 실내 / 20개 스탬프 · 탐험 | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| 광둥공업대 · 룽둥 | 캠퍼스 팩 | 망고 가로수길, 원형광장, 강의동 아치, 둥핑호 산책로와 청둥오리 | 69개 장소 / 17개 실내 / 20개 스탬프 · 탐험 | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
+| 광둥공업대 · 제양 | 캠퍼스 팩 | 북문 전망, 호숫가 책 계단, 원형 도서관, 파란 육상 트랙 | 67개 장소 / 19개 실내 / 20개 스탬프 · 탐험 | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
+| 광둥공업대 · 둥펑루 | 캠퍼스 팩 | 7호관, 산업디자인 전시관과 종이 풍차, 부겐빌레아 육교 | 63개 장소 / 18개 실내 / 20개 스탬프 · 탐험 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 윈난대 · 청궁 | 캠퍼스 팩 | 룽먼 계단, 저호 흑고니, 꽃밭, 종루, 천문대 | 83개 장소 / 22개 실내 / 20개 스탬프 · 탐험 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+| 윈난대 · 둥루 | 캠퍼스 팩 | 95계단, 회택원, 지공당, 종루, 은행나무길 다람쥐 | 71개 장소 / 23개 실내 / 20개 스탬프 · 탐험 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
+| 화남이공대 · 광저우국제 | 캠퍼스 팩 | 야자수 중앙축, E3 붉은 벽돌 도서관, 지핵, 시계탑, 호수 회랑교 | 63개 장소 / 16개 실내 / 20개 스탬프 · 탐험 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 
@@ -188,7 +193,7 @@ python3 -m http.server 8000
 
 ## 로드맵
 
-- [x] 5개 종이접기 캠퍼스, 싱글 탐험, 저녁 답장 및 샤샤 사계절 우편길
+- [x] 10개 종이접기 캠퍼스, 싱글 탐험, 저녁 답장 및 샤샤 사계절 우편길
 - [x] 화면 분할 및 LAN 2인 협동(《末班车前》《灯火来信》《折桥同行》)
 - [x] 착탈식 캠퍼스 팩 및 편집 가능한 Blender 캐릭터·건물 원본
 - [ ] 멀티플랫폼 캠퍼스 팩 공식 HTTPS 배포 및 WebGL 프리뷰 갱신

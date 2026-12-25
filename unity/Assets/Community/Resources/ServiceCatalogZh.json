@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/OpenUniGames",
   "defaultBranch": "dev",
-  "revision": 3,
+  "revision": 8,
   "services": [
     {
       "id": "xiasha",
@@ -98,6 +98,106 @@
       "description": "从北门登龙门道，到泽湖找黑天鹅，夜访天文台。",
       "highlights": "泽湖   /   云山花田   /   天文台",
       "art": "YunGate"
+    },
+    {
+      "id": "scut-gzic",
+      "school": "华南理工大学",
+      "schoolId": "scut",
+      "region": 0,
+      "campus": "广州国际校区",
+      "scene": "ScutGzic",
+      "repository": "https://github.com/Bozheng-Li/OpenUniGames",
+      "branch": "campus/scut",
+      "path": "Packs-v3/scut-gzic.json",
+      "maintenance": "从南门沿棕榈道到 E3 图书馆，经智核和钟楼过湖上廊桥。",
+      "since": 4,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从南门沿棕榈道进图书馆，经钟楼夜过长廊桥。",
+      "highlights": "E3 图书馆   /   智核   /   长廊桥",
+      "art": "SouthGate"
+    },
+    {
+      "id": "gdut-longdong",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "龙洞校区",
+      "scene": "GdutLongdong",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut-longdong",
+      "path": "Packs-v3/gdut-longdong.json",
+      "maintenance": "沿芒果校道到圆广，穿过教学楼，去洞平湖栈道收纸印。",
+      "since": 5,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从正门沿芒果校道到圆广，穿过教学楼去洞平湖。",
+      "highlights": "圆形广场   /   教学大楼   /   洞平湖栈道",
+      "art": "Teaching"
+    },
+    {
+      "id": "gdut-jieyang",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "揭阳校区",
+      "scene": "GdutJieyang",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut-jieyang",
+      "path": "Packs-v3/gdut-jieyang.json",
+      "maintenance": "从北门出发，绕湖读书，去东区跑一圈蓝色跑道。",
+      "since": 6,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从北门沿溪划船登临湖书阶，去东区跑蓝色跑道。",
+      "highlights": "临湖书阶   /   图书馆   /   蓝色跑道",
+      "art": "JieyangGate"
+    },
+    {
+      "id": "gdut-dongfeng",
+      "school": "广东工业大学",
+      "schoolId": "gdut",
+      "region": 0,
+      "campus": "东风路校区",
+      "scene": "GdutDongfeng",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/gdut-dongfeng",
+      "path": "Packs-v3/gdut-dongfeng.json",
+      "maintenance": "从七号楼去看设计展，走过开满勒杜鹃的天桥到北苑吃饭。",
+      "since": 7,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从七号楼走进设计展馆，穿过花桥去北苑吃晚饭。",
+      "highlights": "七号楼   /   设计展馆   /   人行天桥",
+      "art": "Seven"
+    },
+    {
+      "id": "ynu-donglu",
+      "school": "云南大学",
+      "schoolId": "ynu",
+      "region": 0,
+      "campus": "东陆校区",
+      "scene": "YnuDonglu",
+      "repository": "https://github.com/ZedingZhang/OpenUniGames",
+      "branch": "campus/ynu-donglu",
+      "path": "Packs-v3/ynu-donglu.json",
+      "maintenance": "从翠湖北路登九五台阶，穿过贡院，到银杏道寻纸松鼠。",
+      "since": 8,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从翠湖北路登九五台阶，进会泽院，到银杏道寻纸松鼠。",
+      "highlights": "九五台阶   /   会泽院   /   银杏道",
+      "art": "Huize"
     }
   ],
   "schema": 3,
