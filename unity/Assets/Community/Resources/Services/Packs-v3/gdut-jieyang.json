@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "service": "gdut-jieyang",
+  "scene": "GdutJieyang",
+  "branch": "campus/gdut-jieyang",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "JieyangGate",
+      "title": "北门",
+      "note": "白色门梁上开了一扇椭圆的天窗。往后退几步，门梁和校名石正好框住湖对岸的圆屋顶。",
+      "caption": "广东工业大学"
+    },
+    {
+      "id": "DaxueRoad",
+      "title": "大学路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lawn",
+      "title": "迎宾草坪",
+      "note": "开学那天，两只行李箱从草坪两边同时出发。到路口时，我已经知道了室友的小名。",
+      "caption": ""
+    },
+    {
+      "id": "JyAdmin",
+      "title": "行政综合楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "中轴广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Brook",
+      "title": "溪边步道",
+      "note": "水把小路推向左边，又把它牵回来。把手账折两下，就有了一条可以夹住花瓣的溪谷。",
+      "caption": ""
+    },
+    {
+      "id": "ArcBridge",
+      "title": "湖口小桥",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WhiteTower",
+      "title": "湖畔白塔",
+      "note": "白塔的影子横在水上。船头划过时，影子散成四支细长的白粉笔。",
+      "caption": ""
+    },
+    {
+      "id": "NorthLanding",
+      "title": "北岸埠头",
+      "note": "把船放到水上，朝着图书馆两翼之间那道亮缝划。桨一抬起来，整座楼都在水里晃。",
+      "caption": ""
+    },
+    {
+      "id": "EastLanding",
+      "title": "东湾浅滩",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestLanding",
+      "title": "西湾小埠",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthLanding",
+      "title": "图书馆湖岸",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BookSteps",
+      "title": "临湖书阶",
+      "note": "从湖边数到最后一级，喘了一口气。回头一看，白塔、溪流和北门已经排成一行。",
+      "caption": ""
+    },
+    {
+      "id": "RoundLibrary",
+      "title": "图书馆",
+      "note": "桌沿弯向窗边。顺着一排黄椅子走了一圈，手里还捏着那张写有起点的借书条。",
+      "caption": "图书馆"
+    },
+    {
+      "id": "SeaView",
+      "title": "望海台",
+      "note": "从一页书里抬头，远处是两道蓝。上面那道没有船，下面那道有。",
+      "caption": ""
+    },
+    {
+      "id": "StacksEast",
+      "title": "图书馆东平台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Blossoms",
+      "title": "环湖花径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JLab1",
+      "title": "实验1号楼",
+      "note": "桌上的机械臂练习把纸杯叠高。轮到最后一只，它把杯口轻轻扣在了我的指尖。",
+      "caption": "实验1号楼"
+    },
+    {
+      "id": "JLab2",
+      "title": "实验2号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JLab3",
+      "title": "实验3号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JForum",
+      "title": "会议中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LabGarden",
+      "title": "实验楼间小园",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestStone",
+      "title": "西门",
+      "note": "石头被晒成了茶汤的颜色。手掌贴上去，像是捧住了从家里带来的那只粗陶杯。",
+      "caption": "广东工业大学"
+    },
+    {
+      "id": "Kejiao",
+      "title": "科教西路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Exchange",
+      "title": "学术交流中心",
+      "note": "三只小杯摆成一个品字。主人先把茶斟匀，才问我们是从哪一站下的车。",
+      "caption": "学术交流中心"
+    },
+    {
+      "id": "Boardwalk",
+      "title": "西门曲栈",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Reeds",
+      "title": "芦苇湾",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "PondWalk",
+      "title": "双塘小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Causeway",
+      "title": "西堤",
+      "note": "堤这边，几片荷叶兜着小雨。堤那边，整片湖面被风揉成了细细的瓦楞。",
+      "caption": ""
+    },
+    {
+      "id": "Workshop",
+      "title": "创新中心",
+      "note": "卡纸要先压痕再折。第一架小车的车轮有点偏，出发以后，它自己画了一个圆。",
+      "caption": "创新中心"
+    },
+    {
+      "id": "WestMeal",
+      "title": "西区食堂",
+      "note": "热粿条端上桌，我把芹菜末拨成一片小岛。汤匙刚靠岸，岛就顺着汤转起圈来。",
+      "caption": "西区食堂"
+    },
+    {
+      "id": "WestBasket",
+      "title": "西区篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Racquets",
+      "title": "西区网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hillside",
+      "title": "山林小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lychee",
+      "title": "荔枝林",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TwinPines",
+      "title": "坡顶歇脚处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestLane",
+      "title": "宿舍林荫道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestHall1",
+      "title": "西1学生宿舍",
+      "note": "",
+      "caption": "西1舍"
+    },
+    {
+      "id": "WestHall2",
+      "title": "西2学生宿舍",
+      "note": "窗边的衣架叮当响。收好最后一件球衣，楼下那盏车灯刚好闪了两下。",
+      "caption": "西2舍"
+    },
+    {
+      "id": "WestHall3",
+      "title": "西3学生宿舍",
+      "note": "",
+      "caption": "西3舍"
+    },
+    {
+      "id": "WestHall4",
+      "title": "西4学生宿舍",
+      "note": "",
+      "caption": "西4舍"
+    },
+    {
+      "id": "WestHall5",
+      "title": "西5学生宿舍",
+      "note": "",
+      "caption": "西5舍"
+    },
+    {
+      "id": "PetalLane",
+      "title": "西区花廊",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JTheatre",
+      "title": "礼堂",
+      "note": "幕布下摆还在轻轻抖。我把节目单卷成望远镜，正好看见朋友在台侧朝我招手。",
+      "caption": "礼堂"
+    },
+    {
+      "id": "JGym",
+      "title": "体育馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Training",
+      "title": "训练馆",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "东区田径场",
+      "note": "蓝色跑道拐弯时，远处的图书馆也跟着转过来。我在集章卡上，给最后一圈留了个角。",
+      "caption": ""
+    },
+    {
+      "id": "Grandstand",
+      "title": "东区看台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "东区篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TeachingCourt",
+      "title": "东区网球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "GymLane",
+      "title": "场馆连廊",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TeachOne",
+      "title": "教学1号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TeachTwo",
+      "title": "教学2号楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Aotou",
+      "title": "鳌头讲堂",
+      "note": "讲到海风，老师把窗推开了。靠窗那排笔记本哗啦啦地翻过一页，连坐在最后一排的我都听见了。",
+      "caption": "鳌头讲堂"
+    },
+    {
+      "id": "SharedLab",
+      "title": "公共实验楼",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastBlossoms",
+      "title": "东区花径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastMeal",
+      "title": "东区食堂",
+      "note": "最后一块蚝烙该归谁？筷子在盘子上方碰了两下，一人夹走了半边。",
+      "caption": "东区食堂"
+    },
+    {
+      "id": "EastHall2",
+      "title": "东2学生宿舍",
+      "note": "",
+      "caption": "东2舍"
+    },
+    {
+      "id": "EastHall1",
+      "title": "东1学生宿舍",
+      "note": "",
+      "caption": "东1舍"
+    },
+    {
+      "id": "Teachers1",
+      "title": "教师公寓1号楼",
+      "note": "",
+      "caption": "教师公寓1"
+    },
+    {
+      "id": "Teachers2",
+      "title": "教师公寓2号楼",
+      "note": "",
+      "caption": "教师公寓2"
+    },
+    {
+      "id": "EastPond",
+      "title": "田边小塘",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Rice",
+      "title": "生态农田",
+      "note": "风从海上跑来，田里先倒下一道金线，又慢慢站了起来。我的手账也跟着翻了一页。",
+      "caption": ""
+    },
+    {
+      "id": "EastPath",
+      "title": "田埂步道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Zigzag",
+      "title": "东湖栈桥",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lookout",
+      "title": "山海小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lakeside",
+      "title": "看台下的树荫",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}
