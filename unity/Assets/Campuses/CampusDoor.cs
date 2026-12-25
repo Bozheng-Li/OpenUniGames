@@ -32,7 +32,7 @@ internal sealed class CampusWords
 public static class CampusDoor
 {
     internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong",
-        ScutGzic="ScutGzic", GdutLongdong="GdutLongdong", GdutJieyang="GdutJieyang",
+        ScutGzic="ScutGzic", ScutDxc="ScutDxc", GdutLongdong="GdutLongdong", GdutJieyang="GdutJieyang",
         GdutDongfeng="GdutDongfeng", YnuDonglu="YnuDonglu";
     public const string Cover="Cover";
     public static System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes => CampusCatalog.Scenes;

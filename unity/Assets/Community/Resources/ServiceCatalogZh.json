@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/OpenUniGames",
   "defaultBranch": "dev",
-  "revision": 8,
+  "revision": 9,
   "services": [
     {
       "id": "xiasha",
@@ -198,6 +198,26 @@
       "description": "从南门登九五台阶，穿过会泽院，沿银杏道找松鼠。",
       "highlights": "会泽院   /   至公堂   /   银杏道",
       "art": "Huize"
+    },
+    {
+      "id": "scut-dxc",
+      "school": "华南理工大学",
+      "schoolId": "scut",
+      "region": 0,
+      "campus": "大学城校区",
+      "scene": "ScutDxc",
+      "repository": "https://github.com/Bozheng-Li/OpenUniGames",
+      "branch": "campus/scut-town",
+      "path": "Packs-v3/scut-dxc.json",
+      "maintenance": "从南门去文雅广场读书，过博学桥，到琴湖北岸的研究生宿舍看晚霞。",
+      "since": 9,
+      "modes": [
+        "Explore"
+      ],
+      "description": "在文雅广场看喷泉，登上图书馆八楼，再到琴湖边寻访仁厚里。",
+      "highlights": "文雅广场   /   图书馆   /   仁厚里",
+      "download": true,
+      "art": "Library"
     }
   ],
   "schema": 3,

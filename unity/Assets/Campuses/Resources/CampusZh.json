@@ -1,5 +1,18 @@
 {
   "signs": [
+    {"name": "StallMeal10", "text": "肠粉"},
+    {"name": "StallMeal11", "text": "云吞面"},
+    {"name": "StallMeal12", "text": "小炒"},
+    {"name": "StallMeal13", "text": "靓汤"},
+    {"name": "StallMeal14", "text": "糖水"},
+    {"name": "StallMeal20", "text": "烧味"},
+    {"name": "StallMeal21", "text": "汤粉"},
+    {"name": "StallMeal22", "text": "煲仔饭"},
+    {"name": "StallMeal23", "text": "点心"},
+    {"name": "StallMeal24", "text": "凉茶"},
+    {"name": "DxcSouth", "text": "大学城校区"},
+    {"name": "DxcReading", "text": "华南理工大学图书馆"},
+    {"name": "DxcTower", "text": "图书馆"},
     {
       "name": "LessonAssembly",
       "text": "纸上工坊"

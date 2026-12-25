@@ -245,7 +245,7 @@ def atlas(name: str) -> None:
             floor(s,"#ffd246",inset=.46)
             for a in range(-16,17,2):
                 if abs(a)>7:
-                    line([pixel(a,-1.12),pixel(a,1.12)],.24,"#8b4a38")
+                    line([pixel(s["x"]+a,s["z"]-1.12),pixel(s["x"]+a,s["z"]+1.12)],.24,"#8b4a38")
             continue
         slabs=[s,*s.get("wings",[])]
         for slab in slabs:
@@ -327,6 +327,9 @@ def atlas(name: str) -> None:
                 draw.rectangle([pixel(x-1.6,z+1.6),pixel(x+1.6,z-1.6)],dye)
         if s.get("room"):
             disk(pixel(*s["front"]),density*.91,NAVY)
+    if data.get("storeys"):
+        from scut_atlas import details
+        details(data, PAPER, draw, density, line, disk, pixel, floor)
     mask=Image.new("L",size)
     ImageDraw.Draw(mask).polygon(rim(edge),255)
     draw.line(rim(edge)+rim(edge)[:1],"#996048",max(4,round(density*.56)))
@@ -353,6 +356,9 @@ def atlas(name: str) -> None:
     elif name=="YnuDonglu":
         from donglu_seals import DongluDie
         print_seals(marks,PRINTS/f"{name}Seals.png",DongluDie)
+    elif name=="ScutDxc":
+        from scut_dxc_seals import TownDie
+        print_seals(marks,PRINTS/f"{name}Seals.png",TownDie)
     elif name=="ScutGzic":
         from scut_seals import ScutDie
         print_seals(marks,PRINTS/f"{name}Seals.png",ScutDie)

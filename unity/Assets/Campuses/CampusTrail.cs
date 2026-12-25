@@ -80,7 +80,9 @@ internal sealed partial class CampusTrail : ITravelTrail
     internal bool Top(Vector3 at, out Vector3 target, bool route=false)
     {
         target=at;
-        at.y=spec.sky;
+        // A map pin projects to the public entrance. A stacked reading room
+        // must never become a shortcut over the building on the street grid.
+        at.y=sheet.guide?.UnderFloor(at)==true ? sheet.Elevation(at) : spec.sky;
         float width=route?spec.RouteRadius:spec.radius;
         if (!Fit(at,width,out float height)) return false;
         target.y=height;
@@ -146,9 +148,20 @@ internal sealed partial class CampusTrail : ITravelTrail
 
     internal bool Click(Ray ray)
     {
-        var flat=new Plane(Vector3.up,Position);
+        var floor=Position;
+        if (sheet.Room(Position)?.house is { } house)
+        {
+            // Pick only the visible slab or tread. Walls and furnishings are
+            // not destinations. Near furniture, fall back to the current plane.
+            if (Physics.Raycast(ray,out var hit,60,1<<2,QueryTriggerInteraction.Ignore) &&
+                (hit.collider.name.StartsWith("Plateau_") || hit.collider.name.StartsWith("Stair_")) &&
+                hit.normal.y>.54f && house.site.Inside(hit.point)) return Aim(hit.point);
+            floor=house.Aim(house.Floor(Position));
+        }
+        var flat=new Plane(Vector3.up,floor);
         if (!flat.Raycast(ray,out var depth)) return false;
         var p=ray.GetPoint(depth);
+        if (sheet.guide!=null && sheet.Room(p)?.house!=null) return Aim(p);
         if (sheet.bridge!=null)
         {
             var street=new Plane(Vector3.up,sheet.Start);
@@ -161,7 +174,7 @@ internal sealed partial class CampusTrail : ITravelTrail
                 {
                     Cancel();
                     road.y=y;
-                    return Route(road);
+                    return sheet.guide==null ? Route(road) : AimRoad(road);
                 }
             }
         }

@@ -80,6 +80,10 @@ internal sealed class CampusCamera : System.IDisposable
                 name.StartsWith("Stone_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Inscription_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Trellis_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Street_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Fit_Street_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Avenue_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Wenya",System.StringComparison.Ordinal) ||
                 name.StartsWith("Post_",System.StringComparison.Ordinal))
                 Register(part);
         }
@@ -271,7 +275,7 @@ internal sealed class CampusCamera : System.IDisposable
         ridden=ride.Riding;
         yaw=LerpAngle(yaw,desiredYaw,t);
         reach=Lerp(reach,desiredReach*page.zoom,t);
-        float ceiling=room==null ? spec.sky : room.plinth+(room.room=="basket"?5.75f:3.32f);
+        float ceiling=room==null ? spec.sky : room.house?.Ceiling(p) ?? room.plinth+(room.room=="basket"?5.75f:3.32f);
         var pivot=p+Vector3.up*(altitude+jump*.71f);
         chest=p+Vector3.up*(jump+ride.Size*.59f);
         float attention=0;

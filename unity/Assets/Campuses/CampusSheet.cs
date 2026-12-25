@@ -17,6 +17,7 @@ internal sealed class CampusSheet
         [NonSerialized] internal Quaternion rotation;
         [NonSerialized] internal Vector3 signTop;
         [NonSerialized] internal float plinth, approach;
+        [NonSerialized] internal ScutGuide.House house;
         internal bool Open => !string.IsNullOrEmpty(room);
         internal bool Collectible => !string.IsNullOrEmpty(note);
         internal Vector3 Centre => new(x, plinth, z);
@@ -27,7 +28,7 @@ internal sealed class CampusSheet
         internal Vector3 Local(Vector3 at) => Quaternion.Inverse(rotation) * (at - Centre);
         internal bool Inside(Vector3 at, float pad = 0)
         {
-            if (!Open || at.y > plinth+2.5f) return false;
+            if (!Open || at.y > plinth+(house?.Roof ?? 2.5f)) return false;
             var p = Local(at);
             return Abs(p.x) < w * .5f + pad && Abs(p.z) < d * .5f + pad;
         }
@@ -108,6 +109,8 @@ internal sealed class CampusSheet
     }
 
     public int edition;
+    public bool storeys;
+    [NonSerialized] internal ScutGuide guide;
     public string name, title;
     public string[] regions;
     public float[] entry, edge, relief, overpass;
@@ -172,6 +175,7 @@ internal sealed class CampusSheet
         foreach (var w in sheet.waters) w.shore = new Outline(w.bank);
         if (!sheet.ValidBridge() || !sheet.border.Contains(sheet.Start))
             throw new FormatException("Missing crossing or entrance in "+scene);
+        sheet.guide=ScutGuide.Read(sheet);
         return sheet;
     }
 

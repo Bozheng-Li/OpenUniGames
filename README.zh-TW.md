@@ -8,7 +8,7 @@
   <p>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="授權條款：PolyForm Noncommercial 1.0.0"></a>
     <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
-    <img src="https://img.shields.io/badge/%E6%A0%A1%E5%8D%80-4%20%E6%89%80%E5%A4%A7%E5%AD%B8%20%C2%B7%2010%20%E5%80%8B%E6%A0%A1%E5%8D%80-AF3326?style=flat-square" alt="4 所大學 · 10 個校區">
+    <img src="https://img.shields.io/badge/%E6%A0%A1%E5%8D%80-4%20%E6%89%80%E5%A4%A7%E5%AD%B8%20%C2%B7%2011%20%E5%80%8B%E6%A0%A1%E5%8D%80-AF3326?style=flat-square" alt="4 所大學 · 11 個校區">
     <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-%E7%B7%9A%E4%B8%8A%E8%A9%A6%E7%8E%A9-BC8936?style=flat-square" alt="WebGL 線上試玩"></a>
     <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
   </p>
@@ -32,7 +32,7 @@
   <p>
     <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="紙頁攤開，飛翔門、教學樓、湖面與樹木沿摺痕立起。點擊觀看五校區實機短片"></a>
   </p>
-  <p><em>晚風來信 · Unity 開發版實錄</em><br>4 所大學 · 10 個校區 · 單人探索與雙人合作</p>
+  <p><em>晚風來信 · Unity 開發版實錄</em><br>4 所大學 · 11 個校區 · 單人探索與雙人合作</p>
 </div>
 
 還記得從教室走到餐廳的那條路嗎？下課鐘一響，樓下就有人喊你。你說「先去吧」，走到校門口才發現，朋友還在等。
@@ -49,7 +49,7 @@
 | 直接試玩 | [瀏覽器試玩眾創版](https://sangcodex.github.io/OpenUniGames/)，可探索浙工商大下沙、教工路與桐廬。首次載入約 174 MiB，進度儲存在本地瀏覽器，不含雙人模式。 |
 | 造訪官網 | 開啟[摺紙高校官網](https://sangcodex.github.io/OrigamiCampusSite/)，查看專案介紹、線上試玩與版本下載。 |
 | 先看實機 | [30 秒五校區短片](assets/demo/campus-tour.mp4?raw=true)為 Unity 開發版無聲實錄（720p，約 8.7 MiB）。頂部的 Bilibili 與 YouTube 連結展示早期眾創版。 |
-| 玩開發版或參與開發 | 用 Unity **6000.7.1f1** 開啟 [`unity/`](unity)，執行 [`Cover` 場景](unity/Assets/Scenes/Cover.unity)，體驗完整十校區與雙人合作。見[本地執行與建置](#本地執行與建置)。 |
+| 玩開發版或參與開發 | 用 Unity **6000.7.1f1** 開啟 [`unity/`](unity)，執行 [`Cover` 場景](unity/Assets/Scenes/Cover.unity)，體驗完整十一校區與雙人合作。見[本地執行與建置](#本地執行與建置)。 |
 
 ## 玩法亮點
 
@@ -108,10 +108,10 @@
 
 ## 已收錄校園
 
-目前已收錄 **4 所大學、10 個校區**，選校介面也為更多海內外大學留好了位置。
+目前已收錄 **4 所大學、11 個校區**，選校介面也為更多海內外大學留好了位置。
 
 <details>
-<summary><strong>展開查看全部 10 個校區與手冊</strong></summary>
+<summary><strong>展開查看全部 11 個校區與手冊</strong></summary>
 
 | 大學與校區 | 交付方式 | 特色場景 | 規模與模式 | 手冊 |
 | --- | --- | --- | --- | --- |
@@ -122,6 +122,7 @@
 | 廣東工業大學 · 龍洞 | 校區包 | 芒果校道、圓廣、教學大樓門洞、洞平湖棧道與綠頭鴨 | 69 地點 / 17 室內 / 20 紙印 · 探索 | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
 | 廣東工業大學 · 揭陽 | 校區包 | 北門框景、臨湖書階、環形圖書館、藍色跑道 | 67 地點 / 19 室內 / 20 紙印 · 探索 | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
 | 廣東工業大學 · 東風路 | 校區包 | 七號樓、工業設計展館與紙風輪、環市東路花橋 | 63 地點 / 18 室內 / 20 紙印 · 探索 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
+| 華南理工大學 · 大學城 | 校區包 | 文雅廣場、八層圖書館、音樂廳、仁厚里、琴湖 | 70 地點 / 23 室內 / 20 紙印 · 探索 | [ScutDxc.md](unity/Atelier/ScutDxc.md) |
 | 雲南大學 · 呈貢 | 校區包 | 龍門道、澤湖黑天鵝、雲山花田、鐘樓、天文台 | 83 地點 / 22 室內 / 20 紙印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | 雲南大學 · 東陸 | 校區包 | 九五台階、會澤院、至公堂、鐘樓、銀杏道紙松鼠 | 71 地點 / 23 室內 / 20 紙印 · 探索 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
 | 華南理工大學 · 廣州國際 | 校區包 | 棕櫚中軸、E3 磚紅圖書館、智核、鐘樓、湖上長廊橋 | 63 地點 / 16 室內 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
