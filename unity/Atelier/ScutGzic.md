@@ -8,13 +8,14 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 ## 在 Unity 里探索
 
-用 Unity 6000.7.1f1 打开 `unity/`，在 Project 窗口双击 `Assets/Scenes/ScutGzic.unity`，按 Play。也可以从 `Xiasha` 进入 **探索模式 → 国内高校 → 华南理工大学 → 广州国际校区 → 选择校区**。桌面版可用 `-service scut-gzic` 预选。仓库中的 `web/` 试玩包仍只含浙工商三个校区。
+用 Unity 6000.7.1f1 打开 `unity/`，在 Project 窗口双击 `Assets/Scenes/ScutGzic.unity`，按 Play。也可以从 [Cover](../Assets/Scenes/Cover.unity) 进入 **探索模式 → 国内高校 → 华南理工大学 → 广州国际校区 → 选择校区**。桌面版可用 `-service scut-gzic` 预选；首次到访可从程序旁的 `CampusPacks/` 或发布源[安装校区包](Delivery.md)，移除后仍保留足迹、纸印与回信。仓库中的 `web/` 试玩包仍只含浙工商三个校区。
 
 | 路线 | 沿途可以做的事 |
 | --- | --- |
 | 中轴 · 湖桥 | 从南门步行至 E3 图书馆，按 **F** 进出。经过智核、D3 圆窗和钟楼，在湖上长廊桥按 **E** 收纸印。到南岸纸船埠按 **T** 选纸船，靠岸后收船。 |
 | 学院 · 运动场 | 从 D1 向西南走，经过学院楼和球场。去北区 D6 体育馆看看球场，出门就是田径场。 |
 | 书院 · 生活区 | 逛铭诚和峻德书院图书室，到 D5 食堂吃一碗热饭，穿过双创中心去东边的木棉树下。 |
+| 晚饭约定 | 步行时按 **B** 跟着青苔过长廊桥去 D5 食堂，点一碗鲜虾云吞面或杨枝甘露，盖上饭盒收好回信。 |
 
 按 **M** 展开[地图](../Assets/Campuses/Prints/ScutGzicInk.png)，选中地点步行前往。全图有 63 个地点，16 处可进入的室内和 20 枚[纸印](../Assets/Campuses/Prints/ScutGzicSeals.png)。在地图里按 **P** 翻阅纸印簿。已到访的地点可以乘纸鹤、纸飞机或御剑回访，屋檐下的最后几步需要步行。
 
@@ -32,7 +33,7 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 ## 维护校区
 
-- [校区平面](../Assets/Campuses/Prints/ScutGzicPlan.json)记录道路、桥面、湖岸、入口和纸印。[服务包](../Assets/Community/Resources/Services/Packs-v3/scut-gzic.json)按相同地点 ID 和顺序提供文字。调整湖边小径时，让步道从桥头接入，给两侧的护栏和立柱留出通行空间。
+- [校区平面](../Assets/Campuses/Resources/ScutGzicPlan.json)记录道路、桥面、湖岸、入口和纸印。[服务包](../Assets/Community/Resources/Services/Packs-v3/scut-gzic.json)按相同地点 ID 和顺序提供文字。地图与纸印图集保存在 `Assets/Campuses/Prints/`，由场景里的 `CampusVisit` 直接引用。[选校图](../Assets/Studio/Resources/Stationery/Places/ScutGzic.png)取自南门 `SouthGate`，[晚饭约定](../Assets/Community/Resources/SupperZh.json)指向 `D5Dining`。调整湖边小径时，让步道从桥头接入，给两侧的护栏和立柱留出通行空间。
 - [高校目录](../Assets/Community/Resources/ServiceCatalogZh.json)中的学校是 `scut`，服务是 `scut-gzic`，维护分支是 `campus/scut`。目录第 4 次修订将华工加入已有的 v3 服务列表。已有自定义目录在读取时合并，玩家的校区进度单独保存在 `Maps/Explore/scut/scut-gzic/Foldbook.ScutGzic.1.json`。
 - [建筑](scut_halls.py)、[景观](scut_gardens.py)和[纸印](scut_seals.py)可单独修改。纸印按平面里带有小记的地点顺序排列。可编辑模型和裁片分别位于 `Atelier/Models/ScutGzic*.blend` 与 `Atelier/Exports/ScutGzic*.folio`。
 - 南门是一体式红砖三拱门楼，前置中英文校名石。D3 面向湖区的立面以双圆窗翼楼、中央玻璃山墙和独立湖畔钟楼形成主要识别点。入口棕榈与北区木棉单独建模。更改 `Palm_`、`RainGallery` 等部件名时，同步检查 [CampusCamera.BindPaper](../Assets/Campuses/CampusCamera.cs) 的镜头碰撞范围。
@@ -51,6 +52,7 @@ python -c "import sys; sys.path.insert(0, 'Atelier'); from campus_map import atl
 
 ```sh
 Unity -batchmode -nographics -projectPath . -executeMethod Press.Import -cuts ScutGzicHalls,ScutGzicGardens -meshesOnly -replaceCuts -quit
+Unity -batchmode -nographics -projectPath . -executeMethod CampusPortraits.Trips -quit
 ```
 
 ### 验证
