@@ -55,6 +55,7 @@ internal sealed class ExploreCamera
 
     internal void Frame(Vector3 at, Vector3 light, Vector3 travelled, int lens, float dt, ExploreVoyage voyage)
     {
+        camera.orthographic=lens==1&&!voyage.Riding;
         var shot = settings.views[lens];
         float manual = 1 - Exp(-dt * 10.2f);
         zoom = Lerp(zoom, wheel[lens], manual);
@@ -129,6 +130,13 @@ internal sealed class ExploreCamera
         Vector3 seat = aim + offset;
         Vector3 centre = aim;
         arm.Resolve(campus, ref seat, pivot, ref centre, dt, inspection);
+        if(camera.orthographic)
+        {
+            float altitude=Max(7,range);
+            seat=at+Quaternion.Euler(79,azimuth,0)*Vector3.back*altitude;
+            centre=at;
+            camera.orthographicSize=Lerp(8.5f,3.6f,room)*zoom;
+        }
         float reach = (seat - pivot).magnitude;
         centre = pivot + Vector3.ClampMagnitude(centre - pivot, reach * .195f);
         Vector3 line = (centre - seat).normalized;
@@ -145,7 +153,7 @@ internal sealed class ExploreCamera
         float pavement = (camera.transform.position.y - at.y) / Max(.05f, bottom);
         float clear = Clamp(Min(eye - 2.38f, pavement * .78f), .09f, .42f);
         camera.nearClipPlane = SmoothStep(.09f, clear, InverseLerp(10.5f, 7.5f, eye));
-        focus.SetPlane(eye, settings.aperture * (1 - .41f * room));
+        focus.SetPlane(eye, camera.orthographic?0:settings.aperture * (1 - .41f * room));
     }
 
     void Fly(ExploreVoyage ride, int lens, float dt)

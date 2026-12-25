@@ -4,7 +4,7 @@ using static ExploreJournal;
 
 internal sealed class Wardrobe
 {
-    static readonly Rect Tab = new(464,22,126,44);
+    static readonly Rect Tab = new(445,22,145,44);
     int focus;
     bool failed;
     static Rect Row(int i) => new(790,236+i*69,360,51);
@@ -15,8 +15,7 @@ internal sealed class Wardrobe
 
     internal static void Badge(ExploreJournal ui)
     {
-        ui.Tab(Tab,ui.Over(Tab)?Wheat:PaperWhite);
-        ui.Text(Edition.Text.closet,Tab,17,Navy);
+        ui.Supplies(Tab);
     }
 
     internal bool Input(ExploreJournal ui,Keyboard k,ExploreWalker walker)

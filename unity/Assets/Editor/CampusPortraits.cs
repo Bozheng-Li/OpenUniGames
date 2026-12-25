@@ -76,10 +76,46 @@ public static class CampusPortraits
         }
     }
 
-    static void Print(Transform root)
+    [MenuItem("Foldbook/Print cat portraits")]
+    public static void Cats()
     {
-        var pitch=root.name is "FieldTwo" or "SouthSports" or "NorthSports"?21f:7f;
-        var view=Matrix4x4.Rotate(Quaternion.Euler(-pitch,root.name=="FlightGate"?-3:5,0))*root.worldToLocalMatrix;
+        var pair=Load("PaperCats");
+        Print(pair.Part("Orange"));
+        Print(pair.Part("Teal"));
+        var evening=Load("EveningCats");
+        Print(evening.Part("Snow"));
+        Print(evening.Part("Inkwell"));
+        AssetDatabase.Refresh();
+    }
+
+    [MenuItem("Foldbook/Print trip portraits")]
+    public static void Trips()
+    {
+        var entries=JsonUtility.FromJson<PreviewBook>(File.ReadAllText("Assets/Community/Resources/ServiceCatalogZh.json"));
+        foreach(var entry in entries.services)
+        {
+            if(string.IsNullOrEmpty(entry.art))continue;
+            var model=Load(entry.scene+"Halls");
+            var root=model.Part(entry.art);
+            Print(root,entry.scene);
+        }
+        var student=Letter.PrintStudent();
+        try { Print(student.transform,"Student"); }
+        finally
+        {
+            foreach(var part in student.GetComponentsInChildren<MeshFilter>(true))
+                if(!AssetDatabase.Contains(part.sharedMesh))Object.DestroyImmediate(part.sharedMesh);
+            Object.DestroyImmediate(student);
+        }
+        AssetDatabase.Refresh();
+    }
+    [Serializable] sealed class PreviewBook { public Preview[] services; }
+    [Serializable] sealed class Preview { public string scene, art; }
+
+    static void Print(Transform root,string portrait=null)
+    {
+        var pitch=portrait!=null&&portrait!="Student"?22f:root.name is "FieldTwo" or "SouthSports" or "NorthSports"?21f:7f;
+        var view=Matrix4x4.Rotate(Quaternion.Euler(-pitch,portrait!=null&&portrait!="Student"?-27:root.name=="FlightGate"?-3:5,0))*root.worldToLocalMatrix;
         var pieces=root.GetComponentsInChildren<MeshFilter>().Select(p=>new Part(p,view)).ToArray();
         var frame=new Bounds(pieces[0].v[0],Vector3.zero);
         foreach(var part in pieces)foreach(var v in part.v)frame.Encapsulate(v);
@@ -95,7 +131,7 @@ public static class CampusPortraits
             output.Apply();
             var directory=StationeryImport.Root+"Places";
             Directory.CreateDirectory(directory);
-            File.WriteAllBytes(directory+"/"+root.name+".png",output.EncodeToPNG());
+            File.WriteAllBytes(directory+"/"+(portrait??root.name)+".png",output.EncodeToPNG());
         }
         finally {Object.DestroyImmediate(output);}
     }

@@ -40,21 +40,31 @@ public partial class Letter
     {
         menuFocus=index;
         PaperAction(turnLeaf);
-        if(index<3)OpenServices((CampusMode)index);
-        else if(index==3)OpenIdentity();
-        else if(index==4)FrontAction(CoverKey.Options);
+        var profile=PlayerProfile.Current;
+        if(index<2 && !PlayerProfile.Valid(profile.id) && !profile.Save(MenuText.Text.guest,profile.model,profile.equipped))
+        {OpenIdentity();formError=Copy.writeError;return;}
+        if(index==0)OpenServices(CampusMode.Explore);
+        else if(index==1)
+        {
+            CampusDoor.Open(CampusMode.Duo);
+            if(!CampusServices.Select(0) && !CampusServices.Select(0,true)){OpenServices(CampusMode.Duo);return;}
+            changingPage=true;
+            CampusDoor.Enter(0);
+        }
+        else if(index==2)OpenIdentity();
+        else if(index==3)FrontAction(CoverKey.Options);
         else OpenColophon();
     }
 
     void SelectRoute(int index)
     {
         bool dual=coverPage==CoverPage.Duo;
-        if(index==2){OpenServices(dual?CampusMode.Duo:CampusMode.Story);return;}
+        if(index==(dual?3:2)){UnityEngine.SceneManagement.SceneManager.LoadScene(CampusDoor.Home);return;}
         PaperAction(turnLeaf);
         if(dual)
         {
-            if(index==0)panel=true;
-            else OpenTandem();
+            if(index==2)panel=true;
+            else OpenTandem(index==0);
         }
         else if(index==0)StartTrip();
         else FrontAction(CoverKey.Files);
@@ -82,8 +92,9 @@ public partial class Letter
         if(key.leftArrowKey.wasPressedThisFrame||key.aKey.wasPressedThisFrame)delta=-1;
         if(coverPage is CoverPage.Duo or CoverPage.Plot)
         {
-            if(back){SelectRoute(2);return;}
-            optionFocus=(optionFocus+3+delta)%3;
+            int routes=coverPage==CoverPage.Duo?4:3;
+            if(back){SelectRoute(routes-1);return;}
+            optionFocus=(optionFocus+routes+delta)%routes;
             if(enter)SelectRoute(optionFocus);
             return;
         }
@@ -102,16 +113,18 @@ public partial class Letter
         }
         if(key.uKey.wasPressedThisFrame){OpenIdentity();return;}
         if(key.iKey.wasPressedThisFrame){OpenColophon();return;}
-        for(int i=0;i<3;i++)
+        for(int i=0;i<2;i++)
             if(key[(Key)((int)Key.Digit1+i)].wasPressedThisFrame){SelectMode(i);return;}
-        menuFocus=(menuFocus+6+delta)%6;
+        menuFocus=(menuFocus+5+delta)%5;
         if(back)menuFocus=0;
         if(enter)SelectMode(menuFocus);
     }
 
     void TitleScreen()
     {
+        if(changingPage){LoadingPage();return;}
         if(campusBook!=null){FlyleafInk();return;}
+        if(coverPage==CoverPage.Start && coverOnly){OpenBookMenu();return;}
         if(coverPage==CoverPage.Identity){IdentityPage();return;}
         if(coverPage==CoverPage.Welcome){WelcomePage();return;}
         if(coverPage==CoverPage.About){Colophon();return;}
@@ -122,6 +135,7 @@ public partial class Letter
         var card=PlayerProfile.Current;
         bool modes=coverPage==CoverPage.Start;
         bool dual=coverPage==CoverPage.Duo;
+        if(dual){PairRoutes();return;}
         string heading=modes?t.modeHeading:t.Mode(dual?CampusMode.Duo:CampusMode.Story);
         Dim(.45f);
         Picture("Flyleaf",83,45,1114,627);
@@ -130,12 +144,12 @@ public partial class Letter
         Face(card.id+"   /   "+Copy.models[(int)card.model],new Rect(693,120,390,51),20,Petrol,TextAnchor.MiddleRight);
         Fill(190,184,897,2,BrassInk);
         Face(modes?Copy.title:CampusServices.Active?.Name,new Rect(190,192,897,40),19,Buckram);
-        int count=modes?3:2;
+        int count=2;
         for(int i=0;i<count;i++)
         {
             string label=modes?t.modes[i]:dual?t.dual[i]:t.plot[i];
             string note=modes?t.modeLines[i]:dual?t.dualNotes[i]:t.storyNotes[i];
-            string mark=modes?(i==0?"Map":i==1?"Duo":"Pen"):dual?(i==0?"Duo":"Water"):(i==0?"Reread":"Archive");
+            string mark=modes?(i==0?"Map":i==1?"Duo":"Pen"):dual?(i==0?"Water":"Duo"):(i==0?"Reread":"Archive");
             float step=916f/count;
             var row=new Rect(190+i*step,244,step-18,207);
             bool hover=row.Contains(Event.current.mousePosition);
@@ -153,8 +167,8 @@ public partial class Letter
         if(modes)
         {
             for(int i=0;i<3;i++)
-                if(Flag(new Rect(213+296*i,526,259,48),i==0?t.profile:i==1?t.settings:t.about,menuFocus==3+i,18))
-                {SelectMode(3+i);return;}
+                if(Flag(new Rect(213+296*i,526,259,48),i==0?t.profile:i==1?t.settings:t.about,menuFocus==2+i,18))
+                {SelectMode(2+i);return;}
         }
         else if(Flag(new Rect(475,526,330,48),t.backSchool,optionFocus==2,18))SelectRoute(2);
     }

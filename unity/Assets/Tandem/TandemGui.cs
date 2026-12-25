@@ -13,7 +13,8 @@ public partial class Letter
         scale=PaperViewport.Scale;
         ox=PaperViewport.Offset.x;oy=PaperViewport.Offset.y;
         GUI.matrix=Matrix4x4.TRS(V(ox,oy),Quaternion.identity,V(scale,scale,1));
-        if(!room.Active)TandemLobby(room);
+        if(room.Adventure&&room.Active)JourneyHud(room);
+        else if(!room.Active)TandemLobby(room);
         else if(room.Frozen)
         {
             Dim(.24f);
@@ -31,9 +32,9 @@ public partial class Letter
         Picture("Flyleaf",28,34,617,650);
         Picture("TapeStrip",425,47,145,28);
         Picture("Marks/Duo",105,98,58,58);
-        Face(book.title,new Rect(178,89,182,65),36,Blue);
+        Face(room.Adventure?room.Story.title:book.title,new Rect(178,89,182,65),36,Blue);
         Face(book.subtitle,new Rect(367,100,213,45),17,Buckram);
-        Face(book.lobby,new Rect(100,167,500,40),18,Petrol);
+        Face(room.Adventure?room.Story.tagline:book.lobby,new Rect(100,167,500,40),17,Petrol);
         Fill(103,218,451,1,"d7be92");
         if(!room.Connected)
         {
@@ -43,8 +44,9 @@ public partial class Letter
                 if(Flag(new Rect(505,236,50,44),"›"))room.Select(1);
                 Face(book.refresh,new Rect(338,207,168,26),14,Dull,TextAnchor.MiddleRight);
             }
-            Write(book.chapters[room.Chapter].title,158,236,344,44,22,Blue);
-            if(Flag(new Rect(100,289,455,52),book.host,true,19,book.ink[0]))room.Seat(true);
+            Write(room.Adventure?room.Story.stops[room.Chapter*2].title:book.chapters[room.Chapter].title,158,236,344,44,22,Blue);
+            if(!TouchDeck.Enabled&&Flag(new Rect(100,289,211,52),book.shared,true,18,Blue)){room.SitTogether();return;}
+            if(Flag(TouchDeck.Enabled?new Rect(100,289,455,52):new Rect(320,289,235,52),book.host,true,17,book.ink[0]))room.Seat(true);
             Face(book.joinHint,new Rect(105,351,448,36),16,Buckram);
             InvitationField(room,false,new Rect(102,390,356,45));
             if(Flag(new Rect(461,390,94,45),book.paste,false,16))room.Paste();
@@ -59,7 +61,7 @@ public partial class Letter
         }
         else Write(book.connecting,90,259,478,112,22,Petrol);
         bool warning=room.Warning.Length>0;
-        Face(warning?room.Warning:book.saved,new Rect(102,508,453,52),16,warning?Berry:Buckram,TextAnchor.MiddleCenter,true);
+        Face(warning?room.Warning:room.Adventure?room.Story.lan:book.saved,new Rect(102,508,453,52),16,warning?Berry:Buckram,TextAnchor.MiddleCenter,true);
         if(Flag(new Rect(189,568,284,48),room.Connected&&!room.Returning?book.close:book.withdraw))room.Back();
         Card(723,492,445,118);
         Write(PlayerProfile.Current.id+"   /   "+book.identity,731,499,427,37,17,Buckram);
@@ -92,9 +94,10 @@ public partial class Letter
         Card(337,170,606,379);
         Picture("Marks/Duo",614,197,52,52);
         Write(end?book.title:book.pause,354,259,572,55,26,Blue);
-        Write(end?book.end:room.Pad?book.padControls:book.hints,355,313,570,40,end?18:14,Buckram);
+        Write(end?book.end:room.Local?book.deskTogether:room.Pad?book.padControls:book.hints,355,313,570,40,end?18:14,Buckram);
+        if(end)Face(room.SaveFault?book.saveFault:book.endings[room.State.ending],new Rect(358,353,564,58),17,Petrol,TextAnchor.MiddleCenter,true);
         if(!end&&Flag(new Rect(467,363,346,49),book.resume,true))room.SwitchPause=true;
-        if(end&&room.State.leafTaken)Write(book.treasured,467,358,346,49,19,Petrol);
+        if(end&&room.State.leafTaken)Picture("Marks/Leaf",707,200,44,44);
         if(Flag(new Rect(467,428,346,49),end&&!room.Pad?book.withdraw:book.goHome,end))room.Back();
     }
     void TandemReady(TandemDriver room)
@@ -108,6 +111,14 @@ public partial class Letter
             room.Pad?book.keyboardHint:book.padHint,true,16,Petrol))room.PadToggle();
         Badge(room,true);
         Badge(room,false);
+        if(room.Local)
+        {
+            Card(142,549,996,131);
+            Write(book.deskReady,173,559,934,49,20,Blue);
+            Write(book.deskFire,159,609,463,43,17,Berry);
+            Write(book.deskWater,623,609,491,43,17,Petrol);
+            return;
+        }
         Card(242,577,796,112);
         bool mine=room.OwnReady;
         if(mine)Write(book.wait,277,626,338,46,21,Blue);
@@ -124,7 +135,9 @@ public partial class Letter
         Vector2 mark=Project(theatre.position+p+V(0,(ember?s.fireAir:s.waterAir)+1.83f));
         bool me=room.Hosting==ember;
         int look=ember?s.fireSkin:s.waterSkin;
-        string name=me?book.thisPlayer:book.looks[look];
+        string name=room.Local?(ember?book.flame:book.water):me?book.thisPlayer:book.looks[look];
+        int vote=ember?s.fireVote:s.waterVote;
+        if(s.clear&&vote>=0)name=book.meals[vote];
         if(s.waiting)name=book.looks[look]+"  ·  "+((ember?s.fireReady:s.waterReady)?book.agreement:book.begin);
         float w=s.waiting?155:me?56:76;
         float x=mark.x-w/2,y=mark.y-27;
@@ -140,29 +153,35 @@ public partial class Letter
         string pen=book.ink[mine?0:1];
         Card(26,26,263,86);
         Face(page.title,new Rect(47,33,227,37),20,Blue);
-        Face(mine?book.fireName:book.waterName,new Rect(47,69,222,32),17,pen);
+        Face(room.Local?book.deskTogether:mine?book.fireName:book.waterName,new Rect(47,69,222,32),17,pen);
         float progress=s.progress;
         string instruction;
         if(s.clear)
         {
-            instruction=page.change;
+            instruction=s.chapter==book.chapters.Length-1&&s.exit>=1?book.choose:page.change;
             progress=s.exit;
         }
         else if(hurt)
         {
             bool me=(s.fireHurt>0)==mine;
             string care=Max(s.fireHurt,s.waterHurt) switch{1=>book.wave,2=>book.dry,_=>book.fall};
-            instruction=(me?book.injured:book.rescue+" "+care)+"    "+CeilToInt(s.remaining);
+            instruction=(room.Local?(s.fireHurt>0?book.water:book.flame)+" · "+book.rescue:me?book.injured:book.rescue+" "+care)+"    "+CeilToInt(s.remaining);
             progress=s.rescue;
             pen=Berry;
         }
         else
         {
             var beat=page.beats[s.beat];
-            instruction=beat.heading+"    /    "+(mine?beat.ember:beat.bowl);
+            string left=beat.ember,right=beat.bowl;
+            if(s.handed)
+            {
+                left=s.chapter==2?book.received:book.anchor;
+                right=s.chapter==2?book.anchor:book.received;
+            }
+            instruction=room.Local ? book.flame+" · "+left+"     /     "+book.water+" · "+right : beat.heading+"    /    "+(mine?left:right);
         }
         Card(331,25,618,79);
-        Write(instruction,347,31,586,45,19,Blue);
+        Write(instruction,347,31,586,45,instruction.Length>30?16:19,Blue);
         Fill(367,79,546,6,"dfc5a2");
         if(progress>0)Fill(367,79,546*progress,6,pen);
         if(s.primed>0&&s.primed<1)Fill(367,89,546*s.primed,3,Gold);
@@ -193,12 +212,27 @@ public partial class Letter
                 Write(collect?book.leaf:book.treasured,341,646,279,50,17,Blue);
             }
             string next=room.OwnReady?book.wait:s.chapter==book.chapters.Length-1?book.after:book.complete;
-            if(Flag(new Rect(s.chapter==2?634:483,645,314,53),next,true,18,Petrol))room.MarkReady=true;
+            if(room.Local)
+            {
+                float x=s.chapter==2?634:442;
+                Card(x,645,397,53);
+                Write(book.deskTurn,x,646,397,50,17,Blue);
+            }
+            else if(Flag(new Rect(s.chapter==2?634:483,645,314,53),next,true,18,Petrol))room.MarkReady=true;
         }
         else if(showControls)
         {
-            Card(257,646,766,52);
-            Write(room.Pad?book.padControls:book.hints,263,649,754,46,16,Blue);
+            if(room.Local)
+            {
+                Card(136,646,1008,52);
+                Write(book.deskFire,144,649,486,46,16,Berry);
+                Write(book.deskWater,630,649,504,46,16,Petrol);
+            }
+            else
+            {
+                Card(257,646,766,52);
+                Write(room.Pad?book.padControls:book.hints,263,649,754,46,16,Blue);
+            }
         }
         if(s.retry>0)
         {

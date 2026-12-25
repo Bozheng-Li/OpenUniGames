@@ -4,6 +4,15 @@ using static Paper;
 
 public partial class Letter
 {
+#if UNITY_EDITOR
+    public static GameObject PrintStudent(bool source=false)
+    {
+        var parent=new GameObject("Student");
+        var model=new ExploreWalker(parent.transform,null,null,outfit:new PlayerProfile{model=Figure.Doll,equipped=Gear.Scarf},sourceGeometry:source);
+        model.StoryFrame(Vector3.zero,0,0,Vector3.zero,1);
+        return parent;
+    }
+#endif
     bool firstBinding, focusId, oldChapter, earlierProgress;
     Figure selectedFigure;
     string readerId, formError;
@@ -18,7 +27,7 @@ public partial class Letter
 
     void Unseal()
     {
-        firstBinding=true;
+        firstBinding=!PlayerProfile.Valid(PlayerProfile.Current.id);
         OpenFlyleaf();
     }
 
@@ -38,7 +47,7 @@ public partial class Letter
     void OpenIdentity()
     {
         var card=PlayerProfile.Current;
-        readerId=card.id;
+        readerId=PlayerProfile.Valid(card.id)?card.id:MenuText.Text.guest;
         oldChapter=LegacyRecords.Retired;
         selectedFigure=card.model;
         formError=null;
@@ -51,7 +60,8 @@ public partial class Letter
         if (!firstBinding && keys.escapeKey.wasPressedThisFrame) { BackToCover(); return; }
         if (keys.tabKey.wasPressedThisFrame)
         {
-            selectedFigure=selectedFigure==Figure.Doll ? Figure.Cat : Figure.Doll;
+            int slot=System.Array.IndexOf(PaperCast.Readers,selectedFigure);
+            selectedFigure=PaperCast.Readers[(slot+1)%PaperCast.Readers.Length];
             PaperAction(turnLeaf);
             focusId=true;
         }
@@ -82,19 +92,19 @@ public partial class Letter
         Picture("Marks/Bookmark",256,99,52,52);
         BookType(Copy.identity,new Rect(326,92,412,64),36,Blue,TextAnchor.MiddleLeft);
         Face(Copy.model,new Rect(752,109,251,40),20,Petrol,TextAnchor.MiddleRight);
-        for(int i=0;i<3;i++)
+        for(int i=0;i<PaperCast.Readers.Length;i++)
         {
-            float x=258+257*i;
-            bool selected=(int)selectedFigure==i;
-            var row=new Rect(x,172,244,128);
-            bool hover=i<2 && row.Contains(Event.current.mousePosition);
+            var reader=PaperCast.Readers[i];
+            float x=246+159*i;
+            bool selected=selectedFigure==reader;
+            var row=new Rect(x,165,150,143);
+            bool hover=row.Contains(Event.current.mousePosition);
             Plate(row,Print("CardStock"),selected?Cream:Ghost);
-            if (i==1) PaperDollIcon(x+122,209);
-            else Picture(i==0?"Marks/Cat":"Marks/Pen",x+94,182,56,56,null,i==0?1:.5f);
-            Face(Copy.models[i],new Rect(x,237,244,29),21,selected?Berry:Blue,TextAnchor.MiddleCenter);
-            Face(Copy.modelLines[i],new Rect(x,265,244,27),14,Buckram,TextAnchor.MiddleCenter);
-            Fill(x,296,244,selected?5:2,selected?Red:hover?Blue:BrassInk);
-            if(i<2 && Hit(row)) { selectedFigure=(Figure)i; focusId=true; PaperAction(turnLeaf); }
+            Picture("Places/"+(reader==Figure.Doll?"Student":PaperCast.Cats[i]),x+31,163,88,88);
+            Face(Copy.models[(int)reader],new Rect(x,244,150,29),21,selected?Berry:Blue,TextAnchor.MiddleCenter);
+            Face(Copy.modelLines[(int)reader],new Rect(x,272,150,27),15,Buckram,TextAnchor.MiddleCenter);
+            Fill(x,303,150,selected?5:2,selected?Red:hover?Blue:BrassInk);
+            if(Hit(row)) { selectedFigure=reader; focusId=true; PaperAction(turnLeaf); }
         }
         Face(Copy.name,new Rect(263,327,130,54),24,Blue);
         readerField??=new GUIStyle(GUI.skin.textField)
@@ -115,18 +125,5 @@ public partial class Letter
         Face(formError ?? (oldChapter?Copy.retired:Copy.dedication),new Rect(250,432,780,48),18,
             formError==null?Blue:Berry,TextAnchor.MiddleCenter,true);
         if(Flag(new Rect(486,498,308,57),Copy.confirm,true,21,Berry)) ConfirmReader();
-    }
-
-    void PaperDollIcon(float x,float y)
-    {
-        Fill(x-18,y+4,36,21,Petrol);
-        Fill(x-22,y-19,44,32,Blue);
-        Fill(x-18,y-15,36,24,Cream);
-        Fill(x-9,y-6,4,6,Ink);
-        Fill(x+5,y-6,4,6,Ink);
-        Fill(x-18,y+10,36,5,Red);
-        var saved=AtAngle(new Vector2(x,y-19),-30);
-        Fill(x,y-25,14,7,Leaf);
-        GUI.matrix=saved;
     }
 }

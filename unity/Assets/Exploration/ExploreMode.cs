@@ -9,7 +9,8 @@ using static UnityEngine.Mathf;
 internal sealed partial class ExploreMode : MonoBehaviour
 {
     readonly Wardrobe wardrobe=new();
-    enum Page { Title, Outfit, Prepare, Walking, Map, Pause, Adjust, Passage, Campuses, Leaving }
+    CampusSupper supper;
+    enum Page { Title, Supper, Outfit, Prepare, Walking, Map, Pause, Adjust, Passage, Campuses, Leaving }
     const string BookScene = "Xiasha";
 
     Letter book;
@@ -93,7 +94,8 @@ internal sealed partial class ExploreMode : MonoBehaviour
         pass = ExplorePass.Read();
         var flight = ExploreFlightPlan.Read();
         voyage = new ExploreVoyage(transform, stage, trail, flight, pass, Tell);
-        desk = new TravelDesk(ui,pass,voyage);
+        desk=new TravelDesk(ui,pass,voyage);
+        supper=new CampusSupper(transform,stage.Camera,trail);
         voyage.Resume(saved);
         OnCompanionEnter();
         ApplyDay();
@@ -120,6 +122,7 @@ internal sealed partial class ExploreMode : MonoBehaviour
             case Page.Passage: PassInput(keys); break;
             case Page.Pause: PauseInput(keys); break;
             case Page.Campuses: SwitchCampus(keys); break;
+            case Page.Supper: if(supper.Input(ui,keys))Turn(Page.Walking); break;
             case Page.Outfit:
                 if(wardrobe.Input(ui,keys,walker)) Turn(Page.Walking);
                 climate.RefreshLantern();
@@ -133,6 +136,12 @@ internal sealed partial class ExploreMode : MonoBehaviour
 
     void Walk(Keyboard k, Mouse mouse)
     {
+        if(supper.Request(ui,k,mouse))
+        {
+            supper.Show(voyage.Riding||voyage.Busy||stage.Air>0);
+            Turn(Page.Supper);
+            return;
+        }
         if(Wardrobe.Requested(ui,k,mouse)) { Turn(Page.Outfit); return; }
         if (k != null)
         {
@@ -181,6 +190,7 @@ internal sealed partial class ExploreMode : MonoBehaviour
         }
         if (mouse != null && mouse.leftButton.wasPressedThisFrame)
         {
+            supper.Stop();
             revisiting = false;
             if (trail.Click(stage.Camera.ScreenPointToRay(mouse.position.ReadValue())))
             {
@@ -212,12 +222,14 @@ internal sealed partial class ExploreMode : MonoBehaviour
             direction=new Vector3(stick.x,0,stick.y);
             if(stick.sqrMagnitude>0)speed*=Mathf.Lerp(.37f,1,stick.magnitude);
         }
+        if(direction.sqrMagnitude>0)supper.Stop();
         Vector3 old = trail.Position;
         stage.JumpFrame(jump, dt);
         trail.Step(rig.Direction(direction), speed * dt, stage.Air);
         var delta = trail.Position - old;
         dirty |= delta.sqrMagnitude > 0;
         Frame(delta, use, dt);
+        if(supper.Step(trail.Moving,delta))Turn(Page.Supper);
     }
 
     void Frame(Vector3 travel, bool use, float dt)
@@ -250,6 +262,7 @@ internal sealed partial class ExploreMode : MonoBehaviour
 
     void Turn(Page next)
     {
+        if(next is Page.Map or Page.Campuses or Page.Passage)supper.Stop();
         if(next==Page.Campuses) CampusDoor.Open(CampusMode.Explore);
         if (next == Page.Map)
         {
@@ -288,7 +301,7 @@ internal sealed partial class ExploreMode : MonoBehaviour
         Time.timeScale = timeScale;
         page = Page.Leaving;
         if (quit) Application.Quit();
-        else SceneManager.LoadScene(BookScene);
+        else SceneManager.LoadScene(CampusDoor.Home);
     }
 
     void OnApplicationFocus(bool focused)
@@ -305,6 +318,7 @@ internal sealed partial class ExploreMode : MonoBehaviour
 
     void OnDestroy()
     {
+        supper?.Dispose();
         pocket?.Dispose();
         if (stage != null) Time.timeScale = timeScale;
         if (voyage != null) OnCompanionExit();

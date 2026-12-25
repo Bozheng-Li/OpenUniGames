@@ -5,14 +5,24 @@ using UnityEngine;
 
 [Flags]
 internal enum Gear { None = 0, Scarf = 1, Lantern = 2, Backpack = 4 }
-internal enum Figure { Cat, Doll }
+internal enum Figure { Cat=0, Doll=1, Jade=2, Snow=3, Inkwell=4 }
+
+internal static class PaperCast
+{
+    // Identity numbers are save keys. The swan remains a guest only on the two-person stage.
+    internal static readonly Figure[] Readers={Figure.Cat,Figure.Jade,Figure.Snow,Figure.Inkwell,Figure.Doll};
+    internal static readonly string[] Cats={"Orange","Teal","Snow","Inkwell"};
+    internal static int Skin(Figure figure)=>figure==Figure.Doll?5:Array.IndexOf(Readers,figure);
+    internal static Figure Reader(int skin)=>skin==5?Figure.Doll:Readers[skin];
+    internal static PaperModel Master(int skin)=>skin<2?PaperCase.Read.cats:PaperCase.Read.evening;
+}
 
 [Serializable]
 internal sealed class PlayerProfile
 {
     public int version = 1;
     public string id = "";
-    public Figure model = Figure.Doll;
+    public Figure model = Figure.Cat;
     public Gear owned = Gear.Scarf | Gear.Lantern | Gear.Backpack;
     public Gear equipped = Gear.Lantern;
 
@@ -20,9 +30,9 @@ internal sealed class PlayerProfile
     static PlayerProfile current;
     internal static PlayerProfile Current => current ??= Load();
     // Only the visible costume crosses the connection. It is never serialized into a map.
-    internal int Look => (model==Figure.Doll ? 8 : 0) | (int)(equipped&owned);
+    internal int Look => ((int)model<<3) | (int)(equipped&owned);
     internal static PlayerProfile Costume(int look) =>
-        new() {model=(look&8)!=0?Figure.Doll:Figure.Cat,equipped=(Gear)(look&7)};
+        new() {model=look is >=0 and <40?(Figure)(look>>3):Figure.Cat,equipped=(Gear)(look&7)};
     internal string Label => id+"   /   "+Edition.Text.models[(int)model];
     internal bool Wearing(Gear item) => (owned & equipped & item) != 0;
     internal static bool Valid(string value) => !string.IsNullOrEmpty(value) && value.Length <= Edition.Text.idLimit &&

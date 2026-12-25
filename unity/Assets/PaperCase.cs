@@ -7,6 +7,8 @@ using UnityEngine;
 public sealed class PaperCase : ScriptableObject
 {
     public PaperModel cats;
+    public PaperModel evening;
+    public PaperModel student;
     public PaperModel tools;
     public PaperModel city;
 

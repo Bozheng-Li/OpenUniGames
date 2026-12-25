@@ -8,14 +8,17 @@ Yunnan University, Donglu Campus · `YnuDonglu` · [打开场景](../Assets/Scen
 
 ## 走进东陆
 
-用 Unity **6000.7.1f1** 打开 `unity/`。从 `Xiasha` 启动，选 **探索模式 → 国内高校 → 云南大学 → 东陆校区 → 选择校区**。也可以直接打开 `YnuDonglu` 场景，或在桌面版用 `-service ynu-donglu` 预选。仓库的 `web/` 试玩包仍是原来的三个校区。
+用 Unity **6000.7.1f1** 打开 `unity/`。从 [Cover](../Assets/Scenes/Cover.unity) 启动，选 **探索模式 → 国内高校 → 云南大学 → 东陆校区 → 选择校区**。编辑器也可以直接打开 `YnuDonglu` 场景。
+
+桌面版可用 `-service ynu-donglu` 预选。首次游玩时，从应用旁的 `CampusPacks/` 安装东陆校区包，或从与客户端匹配的下载源获取。移除校区包会保留足迹、纸印和晚饭回信。打包步骤见[校区交付说明](Delivery.md)。仓库的 `web/` 试玩包仍是原来的三个校区。
 
 | 去处 | 可以试试 |
 | --- | --- |
-| 71 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Resources/YnuDongluInk.png)，选一个地点步行前往。第一次到访后就能从空中回访。 |
+| 71 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Prints/YnuDongluInk.png)，选一个地点步行前往。第一次到访后就能从空中回访。 |
 | 23 处室内 | 在门前按 **F** 进出。从会泽院绕到纪念碑、至公堂和怀周楼，东侧的贡院号舍里摆着窄板桌和笔筒。 |
 | 20 枚纸印 | 在地标旁或进屋后按 **E** 读小记。按 **M** 再按 **P** 打开纸印簿，重读不增加枚数。 |
 | 映秋院和银杏道 | 在天井往北看，二层围廊下就是咖啡角。穿过银杏道时留意树枝上的三只松鼠。走近时它们会往树干跳，退开一会儿再看。 |
+| 东陆一食堂 | 按 **B** 拆开饭票，跟橘邮去一食堂。选焖肉饵丝或玫瑰冰粉，等折痕对准红印时按 **E**，两份晚饭各有一封回信。 |
 | 钟楼和理科三馆 | 钟楼旁的草地上有只橘猫。到西边的物理馆看棱镜分光，或到东边的人类学博物馆看织机。 |
 | 水边 | 第二平台的喷水池只供观赏。想坐纸船，可以换到同一所学校下的[呈贡校区](YnuChenggong.md)，前往泽湖。 |
 
@@ -36,6 +39,7 @@ Yunnan University, Donglu Campus · `YnuDonglu` · [打开场景](../Assets/Scen
 ## 维护这一页
 
 - [校区平面](../Assets/Campuses/Resources/YnuDongluPlan.json)和[服务包](../Assets/Community/Resources/Services/Packs-v3/ynu-donglu.json)共用地点 ID、标题、短名和小记。改动时同步两处。[纸印图版](donglu_seals.py)按平面中有小记的地点顺序排列。
+- [地图](../Assets/Campuses/Prints/YnuDongluInk.png)与[纸印](../Assets/Campuses/Prints/YnuDongluSeals.png)保存在 `Campuses/Prints`，由场景里的 `CampusVisit.ink` 和 `CampusVisit.seals` 直接引用。[选校图](../Assets/Studio/Resources/Stationery/Places/YnuDonglu.png)取自会泽院的 `Huize` 模型。[晚饭约定](../Assets/Community/Resources/SupperZh.json)的目的地 `Dining` 对应东陆一食堂门口。
 - [高校目录](../Assets/Community/Resources/ServiceCatalogZh.json)中，`ynu-donglu` 和 `ynu-chenggong` 共用学校 ID `ynu`，各有自己的服务包。东陆的维护分支是 `campus/ynu-donglu`。目录修订号升到 4，旧版 v3 目录在读取时补入东陆，保留本地编辑和已经移除的校区包。东陆存档在玩家目录下的 `Maps/Explore/ynu/ynu-donglu/Foldbook.YnuDonglu.1.json`。
 - [南门和屋顶](donglu_arch.py)、[建筑立面](donglu_halls.py)、[室内](donglu_rooms.py)、[台阶与水池](donglu_gardens.py)、[银杏与松鼠](donglu_ginkgo.py)分开制作。更改树枝位置时保留 `Squirrel`、`Whiskers` 和 `Plume` 的编号及父子关系，核对[松鼠的起跳和落点](../Assets/Campuses/DongluSquirrels.cs)。
 - 四段台阶分别有 20、20、28、27 级，和 `terraces` 中四段坡面同起同止。改动时一起核对路面、扶栏、台面、两旁坡路和入口高度。非通航水池可以落在平台上，整个池岸必须位于同一块平地。可通航水面仍使用基础水位。
@@ -54,6 +58,7 @@ python -c "import sys; sys.path.insert(0, 'Atelier'); from campus_map import atl
 
 ```sh
 Unity -batchmode -nographics -projectPath . -executeMethod Press.Import -cuts YnuDongluHalls,YnuDongluGardens -meshesOnly -replaceCuts -quit
+Unity -batchmode -nographics -projectPath . -executeMethod CampusPortraits.Trips -quit
 ```
 
 ### 验证

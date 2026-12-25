@@ -224,7 +224,10 @@ internal sealed class XiashaPopup
         {
             float f=shortForm?1:SmoothStep(0,1,(t-start)/duration);
             axis.gameObject.SetActive(f>0 && open>.49f);
-            axis.localRotation=Quaternion.Euler(Lerp(90,finalAngle,f)-6.2f*Sin(PI*f)*f,0,0);
+            float rise=shortForm?1:Clamp01((t-start)/duration);
+            float turn=rise<.44f ? SmoothStep(0,1,rise/.44f) :
+                1+.21f*Sin((rise-.44f)*PI*7.14f)*Pow((1-rise)/.56f,2);
+            axis.localRotation=Quaternion.Euler(LerpUnclamped(90,finalAngle,turn),0,0);
         }
         if(Turn>0)
         {

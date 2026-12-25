@@ -1,8 +1,8 @@
 using UnityEngine;
 using static Paper;
+using static CutStock;
 
-// A folded rice dumpling in a teal paper coat. The little ginkgo above the hood,
-// the sleeve and the book ribbon all have independent creases.
+// The student has a folded jacket, layered hair, a newsboy cap and a hinged ginkgo pin.
 internal sealed partial class ExploreWalker
 {
     const string Edge = "202941", Jade = "189f91", Shade = "146776", Poppy = "ed5031";
@@ -10,16 +10,17 @@ internal sealed partial class ExploreWalker
     static readonly Vector3 Hook = V(.586f, .462f, -.082f);
     static readonly Vector3 Wick = V(0, -.297f);
 
+    readonly Transform[] pleats=new Transform[6];
     void FoldCoat()
     {
         var p = paper;
         for (int i = 0; i < 2; ++i)
         {
             p.Sleeve(Ivory, Wheat, V(), V(0,.19f), .047f, .056f);
-            gaiters[i] = p.Bind(root, "Pleated gaiter");
+            gaiters[i] = p.Bind(root, "Pleated gaiter "+i);
             p.Sleeve(Edge, Blue, V(0,.012f,-.026f), V(0,.084f,-.026f), .074f, .063f, 1.41f);
             p.Sleeve(Clay, Poppy, V(0,.062f,-.03f), V(0,.094f,-.03f), .074f, .057f, 1.36f);
-            boots[i] = p.Bind(root, "Folded shoe");
+            boots[i] = p.Bind(root, "Folded shoe "+i);
         }
 
         p.Sleeve(Edge, Shade, V(0,-.173f), V(0,-.129f), .213f, .212f, .82f);
@@ -29,6 +30,16 @@ internal sealed partial class ExploreWalker
         p.Fold("187787", V(-.04f,-.119f,-.192f), V(.113f,.104f,-.117f), V(.14f,-.11f,-.155f));
         p.Rod(Wheat, V(-.041f,-.124f,-.198f), V(.102f,.089f,-.136f), .009f);
         coat = p.Bind(root, "Jade overcoat");
+        for(int i=0;i<pleats.Length;i++)
+        {
+            float a=(i+.5f)*UnityEngine.Mathf.PI/3;
+            float side=UnityEngine.Mathf.Sin(a),back=UnityEngine.Mathf.Cos(a);
+            p.Panel(i%2==0?"32b5a4":"26858b",Shade,V(0,0,-.009f),V(-.081f,0),V(.081f,0),
+                V(.103f,-.174f,.054f),V(0,-.213f,.074f),V(-.103f,-.174f,.054f));
+            p.Fold("87d4b1",V(0,0,.013f),V(.1f,-.174f,.06f),V(0,-.207f,.08f));
+            p.Rod(Wheat,V(-.074f,-.16f,.063f),V(0,-.19f,.079f),.005f);
+            pleats[i]=p.Bind(coat,"Jacket pleat "+i,V(side*.187f,.021f,back*.163f));
+        }
         p.Sleeve(Clay, Poppy, V(0,.081f), V(0,.18f), .202f, .187f);
         p.Sleeve(Poppy, "ff8243", V(0,.118f), V(0,.167f), .217f, .203f);
         p.Oval(Wheat, 0, .068f, -.199f, .046f, .046f, 8);
@@ -63,51 +74,51 @@ internal sealed partial class ExploreWalker
     void FoldHood()
     {
         var p = paper;
-        p.Sleeve(Shade, Jade, V(0,0,-.101f), V(0,0,.082f), .323f, .282f, .86f, 16);
-        p.Sleeve(Shade, "174c62", V(0,0,.082f), V(0,0,.153f), .282f, .158f, .86f, 16);
-        // A fan-folded ginkgo sits on the back seam of the hood.
-        var stem = V(0,-.042f,.176f);
-        p.Rod(Wheat, stem, V(.016f,-.102f,.159f), .009f);
-        for (int side = -1; side <= 1; side += 2)
+        const string skin="ffd4a5", shade="d98d6b", hair="48313a", copper="7d4941", navy="233c5d";
+        p.Sleeve(skin,shade,V(0,-.245f),V(0,-.118f),.079f,.084f);
+        p.Sleeve(hair,"583644",V(0,-.144f,.047f),V(0,.065f,.046f),.194f,.237f,.84f,12);
+        p.Sleeve(hair,copper,V(0,.063f,.046f),V(0,.158f,.034f),.237f,.145f,.84f,12);
+        p.Sleeve(skin,"ffdcb5",V(0,-.154f,-.025f),V(0,.094f,-.025f),.156f,.193f,.72f,12);
+        p.Seal(skin,shade,V(0,-.017f,-.167f),.193f,.169f,.118f,18);
+        for(int i=-1;i<=1;i+=2)
         {
-            var peak = V(.042f*side,.097f,.16f);
-            var ridge = V(.107f*side,.061f,.179f);
-            var end = V(.133f*side,.011f,.158f);
-            p.Fold(Wheat, stem, V(0,.052f,.171f), peak);
-            p.Fold(Ivory, stem, peak, ridge);
-            p.Fold("ffae41", stem, ridge, end);
-            p.Fold(Wheat, stem, end, V(.096f*side,-.029f,.167f));
+            p.Seal(skin,shade,V(i*.199f,-.039f,-.088f),.045f,.055f,.077f,12);
+            p.Oval("ec9176",i*.125f,-.069f,-.171f,.038f,.02f,12);
+            p.Panel(hair,copper,V(0,0,.071f),V(.13f*i,.116f,-.174f),V(.214f*i,.104f,-.151f),
+                V(.214f*i,.01f,-.14f),V(.176f*i,-.058f,-.174f));
+            p.Rod(hair,V(.045f*i,.047f,-.174f),V(.103f*i,.049f,-.174f),.006f);
+            p.Rod("9d5250",V(0,-.101f,-.175f),V(i*.036f,-.087f,-.175f),.006f);
         }
-        p.Oval(Edge, 0, 0, -.106f, .328f, .284f, 20);
-        p.Oval(Jade, 0, .007f, -.109f, .307f, .264f, 20);
-        p.Oval(Shade, 0, -.012f, -.113f, .289f, .237f, 20);
-        p.Oval(Wheat, 0, -.019f, -.117f, .275f, .218f, 20);
-        p.Oval(Ivory, 0, -.005f, -.123f, .27f, .21f, 20);
-        p.Fold("ffe2a4", V(0,.197f,-.126f), V(.106f,.18f,-.126f), V(.049f,.113f,-.126f));
-        p.Fold("fabc59", V(0,.197f,-.127f), V(.049f,.113f,-.127f), V(-.035f,.139f,-.127f));
-        for (int side = -1; side <= 1; side += 2)
+        for(int n=0;n<5;n++)
         {
-            p.Oval("f98164", .181f * side, -.064f, -.128f, .051f, .028f, 10);
-            p.Rod(Clay, V(.046f * side,-.048f,-.134f), V(.019f * side,-.071f,-.134f), .009f);
+            float x=(n-2)*.064f;
+            p.Panel(n%2==0?hair:"593843",copper,V(0,0,.037f),V(x-.042f,.131f,-.181f),
+                V(x+.05f,.132f,-.181f),V(x-.028f,.062f+(n%2)*.018f,-.184f));
         }
-        p.Rod(Clay, V(-.02f,-.071f,-.134f), V(.02f,-.071f,-.134f), .009f);
-        hood = p.Bind(coat, "Rice paper hood", V(0,.345f,.016f));
+        p.Sleeve(navy,Blue,V(0,.101f),V(0,.143f),.241f,.248f,.88f,12);
+        p.Sleeve("386787","284b70",V(0,.142f),V(-.024f,.218f,.018f),.257f,.239f,.9f,10);
+        p.Sleeve("417998","345878",V(-.024f,.217f,.018f),V(-.035f,.274f,.01f),.24f,.05f,.9f,10);
+        p.Sleeve(Wheat,Orange,V(0,.138f),V(0,.154f),.252f,.255f,.88f,12);
+        p.Sleeve(navy,Blue,V(0,.091f,-.15f),V(0,.109f,-.15f),.207f,.212f,.69f,12);
+        p.Seal(Wheat,Clay,V(0,.181f,-.225f),.041f,.042f,.022f,8);
+        p.Oval(Cream,0,.182f,-.228f,.014f,.022f,6);
+        p.Seal(Ivory,Shade,V(0,.066f,.24f),.061f,.04f,.009f,8);
+        hood=p.Bind(coat,"Student cap and hair",V(0,.345f,.016f));
+        for(int i=-1;i<=1;i+=2)
+        {
+            float x=.078f*i;
+            p.Oval(Edge,x,0,-.046f,.022f,.031f,12);
+            p.Oval(Cream,x-.006f,.011f,-.049f,.007f,.008f,8);
+        }
+        eyes=p.Bind(hood,"Ink eyes",V(0,.012f,-.134f));
 
-        for (int side = -1; side <= 1; side += 2)
-        {
-            float x = .109f * side;
-            p.Oval(Edge, x, 0, 0, .034f, .047f, 12);
-            p.Oval(Cream, x - .01f, .016f, -.004f, .011f, .013f, 8);
-        }
-        eyes = p.Bind(hood, "Ink eyes", V(0,.012f,-.134f));
-
-        p.Rod(Shade, V(), V(.019f,.111f), .014f);
+        p.Rod(Clay, V(), V(.019f,.111f), .009f);
         var a = V(.012f,.077f);
-        p.Fold("6ebc51", a, crown[2], crown[0]);
-        p.Fold("20855f", a, crown[0], crown[4]);
-        p.Fold(LeafTip, a, crown[3], crown[1]);
-        p.Fold("70af38", a, crown[1], crown[5]);
-        sprout = p.Bind(hood, "Two folded leaves", V(.005f,.246f));
+        p.Fold(Wheat, a, crown[2], crown[0]);
+        p.Fold(Orange, a, crown[0], crown[4]);
+        p.Fold(Ivory, a, crown[3], crown[1]);
+        p.Fold(Wheat, a, crown[1], crown[5]);
+        sprout = p.Bind(hood, "Folded ginkgo pin", V(.148f,.191f,-.106f));
     }
 
     void FoldLantern()

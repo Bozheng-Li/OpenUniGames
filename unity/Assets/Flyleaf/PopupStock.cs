@@ -24,8 +24,11 @@ internal sealed class PopupStock
 
     internal void Dispose()
     {
-        root.gameObject.SetActive(false);
-        Object.Destroy(root.gameObject);
+        if(root)
+        {
+            root.gameObject.SetActive(false);
+            Object.Destroy(root.gameObject);
+        }
         Object.Destroy(stock);
         foreach(var mesh in meshes) Object.Destroy(mesh);
     }

@@ -119,6 +119,15 @@ internal sealed class CampusSheet
     [NonSerialized] internal Outline border;
     [NonSerialized] internal int total;
     [NonSerialized] internal Site bridge;
+    internal Texture2D Ink {get;private set;}
+    internal Texture2D Seals {get;private set;}
+    internal void BindPrints(Texture2D ink,Texture2D seals)
+    {
+        if (!ink || !seals || ink.name!=name+"Ink" || seals.name!=name+"Seals")
+            throw new FormatException("Missing illustrated plates for "+name);
+        Ink=ink;
+        Seals=seals;
+    }
     internal Vector3 Start => new(entry[0],.029f,entry[1]);
     internal bool Old => name == CampusDoor.Jiaogong;
 

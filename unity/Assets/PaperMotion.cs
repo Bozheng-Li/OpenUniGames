@@ -119,6 +119,8 @@ public sealed partial class Yeye
         body.localPosition=V(0,jump+(1-wind)*(bob+.008f*breathing-.162f*seated));
         float sway=flat*(lean+drag+(.46f+stretch*3.4f)*Sin(t*.396f))*(1-curl);
         float turn=-gaze*13f*flat;
+        float pageStep=Sin(stroke*2)*speed*flat*(1-curl);
+        turn+=pageStep*5;
         card.localRotation=Quaternion.Euler(0,Lerp(90*side+turn,-66,wind),sway*(1-wind));
         card.localScale=V(1+press*.58f-stretch*.046f,1-press+stretch*.097f+.009f*breathing,1-.22f*side);
         bool wound=rollBlend>=.981f;
@@ -142,7 +144,7 @@ public sealed partial class Yeye
         tail.localRotation=Quaternion.Euler(0,Lerp(26.8f*curl*flat,77,tuck),Lerp(tailLag,-42,tuck));
         tail.localPosition=Wrap(V(-.25f,.33f,.032f),curl,k);
         Expression(dt,curl,k,flat,stretch,tie,now,seated,press);
-        Bend(curl,k,Sin(t)*flat,flat);
+        Bend(curl,k,Sin(t)*flat+pageStep*.55f,flat);
     }
 
     static void SetShown(Transform joint,bool visible)
