@@ -12,6 +12,7 @@ from campus_ink import crowns, sport
 from campus_seals import print_seals
 
 PAPER = Path(__file__).resolve().parents[1] / "Assets" / "Campuses" / "Resources"
+PRINTS = PAPER.parent / "Prints"
 CREAM = "#fffbed"
 NAVY = "#173451"
 SKIP = {"green", "park", "road", "yard", "dock", "pool", "trail", "circle"}
@@ -196,18 +197,18 @@ def atlas(name: str) -> None:
     draw.line(rim(edge)+rim(edge)[:1],"#996048",max(4,round(density*.56)))
     page.putalpha(mask)
     page=page.resize((2048,size[1]//2),Image.Resampling.LANCZOS)
-    page.save(PAPER/f"{name}Ink.png")
+    page.save(PRINTS/f"{name}Ink.png")
     marks=[s["id"] for s in data["sites"] if s.get("note")]
     if name=="GdutDxc":
         from gdut_seals import GdutDie
-        print_seals(marks,PAPER/f"{name}Seals.png",GdutDie)
+        print_seals(marks,PRINTS/f"{name}Seals.png",GdutDie)
     elif name=="YnuChenggong":
         from ynu_seals import YnuDie
-        print_seals(marks,PAPER/f"{name}Seals.png",YnuDie)
+        print_seals(marks,PRINTS/f"{name}Seals.png",YnuDie)
     else:
-        print_seals(marks,PAPER/f"{name}Seals.png")
+        print_seals(marks,PRINTS/f"{name}Seals.png")
 
 
 if __name__=="__main__":
-    for campus in ("Jiaogong","Tonglu","GdutDxc","YnuChenggong"):
-        atlas(campus)
+    for plan in sorted(PAPER.glob("*Plan.json")):
+        atlas(plan.stem.removesuffix("Plan"))

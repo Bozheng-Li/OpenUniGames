@@ -20,13 +20,14 @@ public partial class Letter
         if(replay)return;
         titleHand=Application.platform==RuntimePlatform.OSXPlayer || Application.platform==RuntimePlatform.OSXEditor ? Font.CreateDynamicFontFromOSFont(new[]{"Songti SC","STSong","SimSun","Microsoft YaHei","Noto Serif CJK SC","PingFang SC"},64) : font;
         if(!titleHand)titleHand=font;
-        if(!signedIn) coverPage=CoverPage.Welcome;
+        if(!coverOnly && !signedIn && !CampusDoor.Entering && !PlayerProfile.Valid(PlayerProfile.Current.id)) coverPage=CoverPage.Welcome;
     }
 
     void OpenFlyleaf()
     {
         if(!title||campusBook!=null)return;
         signedIn=true;
+        if(coverOnly){ReplayCover();return;}
         coverPage=CoverPage.Start;
         optionFocus=menuFocus=0;
         elapsedLeaf=0;

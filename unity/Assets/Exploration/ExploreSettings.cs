@@ -12,7 +12,7 @@ internal sealed class ExploreSettings
         public bool Valid => angle is > 0 and < 100 && Positive(height, behind);
     }
 
-    public float walk, run, stroll, maxStep, footfall, saveDelay, notice, confirm, cursorPulse;
+    public float trimRange, walk, run, stroll, maxStep, footfall, saveDelay, notice, confirm, cursorPulse;
     public float lookTime, focusTime, lensTime, horizon, lead, aperture;
     public Lens[] views;
     public Lens interior;
@@ -22,7 +22,7 @@ internal sealed class ExploreSettings
 
     internal void Check()
     {
-        if (!Positive(walk, run, stroll, maxStep, footfall, saveDelay, notice, confirm, cursorPulse,
+        if (!Positive(trimRange, walk, run, stroll, maxStep, footfall, saveDelay, notice, confirm, cursorPulse,
                       lookTime, focusTime, lensTime, horizon, lead, aperture)
             || walk <= stroll || walk >= run || maxStep > 1 || aperture > 1
             || views?.Length != 3 || !Array.TrueForAll(views, lens => lens.Valid) || !interior.Valid)

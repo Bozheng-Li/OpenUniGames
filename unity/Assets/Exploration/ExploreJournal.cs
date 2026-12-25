@@ -16,6 +16,22 @@ internal sealed class ExploreJournal : IDisposable
     const float Width = 1280, Height = 720;
     const int Diameter = 48;
     readonly Texture2D round;
+    readonly Texture2D ticket=Resources.Load<Texture2D>("Stationery/CardStock");
+    readonly Texture2D bag=Resources.Load<Texture2D>("Stationery/Marks/Satchel");
+    readonly Texture2D school=Resources.Load<Texture2D>("Stationery/Marks/Gate");
+    readonly Texture2D compass=Resources.Load<Texture2D>("Stationery/Marks/Compass");
+    internal void Supplies(Rect tab)=>Tool(tab,bag,Edition.Text.closet,"U");
+    internal void Schools(Rect tab)=>Tool(tab,school,Edition.Text.service,"G");
+    internal void Travel(Rect tab,string title)=>Tool(tab,compass,title,"T");
+    internal void Tool(Rect tab,Texture2D icon,string title,string key)
+    {
+        bool hot=Over(tab);
+        Box(new Rect(tab.x+1,tab.y+3,tab.width,tab.height),Shadow,ticket);
+        Box(tab,hot?Navy:PaperWhite,ticket);
+        Box(new Rect(tab.x+6,tab.y+4,36,36),Color.white,icon);
+        Text(title,new Rect(tab.x+43,tab.y,tab.width-(TouchDeck.Enabled?49:69),tab.height),title.Length>6?14:16,hot?PaperWhite:Navy);
+        if(!TouchDeck.Enabled)Text(key,new Rect(tab.xMax-29,tab.y,24,tab.height),14,hot?Gold:Rust);
+    }
     GUIStyle type;
     Matrix4x4 prior;
     Vector2 origin, cursor, down;

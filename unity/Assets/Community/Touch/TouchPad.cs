@@ -75,7 +75,8 @@ internal sealed class TouchPad
                 Coin(Key.G,t.assist,right-148,bottom-112);
                 Tile(Key.Escape,t.pause,25,133);
                 Tile(Key.F,t.meet,134,133);
-                Tile(Key.Tab,t.skip,243,133);
+                if(frame.Transfer)Tile(Key.V,t.lens,243,133);
+                else Tile(Key.Tab,t.skip,243,133);
                 return;
         }
         if(frame.Exploring)

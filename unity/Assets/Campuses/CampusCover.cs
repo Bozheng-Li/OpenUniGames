@@ -37,7 +37,7 @@ public partial class Letter
     internal void Arrived(CampusMode mode)
     {
         optionFocus=0;
-        menuFocus=(int)mode;
+        menuFocus=mode==CampusMode.Duo?1:0;
         if(mode==CampusMode.Duo)coverPage=CoverPage.Duo;
         else if(HasProgress||dataRepaired)coverPage=CoverPage.Plot;
         else StartTrip();

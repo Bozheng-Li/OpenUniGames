@@ -91,7 +91,7 @@ public partial class Letter
             partnerStep=at;
         }
         bool folded=Rolling||actor.Scroll>.01f;
-        actor.ShowPaper(partnerLook<8||folded);
+        actor.ShowPaper(PlayerProfile.Costume(partnerLook).model!=Figure.Doll||folded);
         partnerModel.Visible(actor.root.gameObject.activeSelf&&!folded);
         if(actor.root.gameObject.activeSelf&&!folded)
             partnerModel.StoryFrame(at,air,side,at-partnerStep,Time.deltaTime);

@@ -73,7 +73,7 @@ public partial class Letter {
             steps[3,k]=PrintSound("Snow",.265f,(t,l,m,h)=>(l+.19f*m)*Pulse(t,.089f,.079f)*(.65f+.35f*Sin(t*resonance)));
         }
     }
-    void PaperAction(AudioClip action){if(!replay&&effects)gestures.PlayOneShot(action,.31f);}
+    void PaperAction(AudioClip action){if(!replay&&effects&&gestures&&action)gestures.PlayOneShot(action,.31f);}
     void Footfall(){
         if(replay||!effects)return;
         int kind=Night?3:Gap(P,Sites[8])<8?2:Gap(P,Sites[2])<4?1:0;

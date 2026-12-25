@@ -71,15 +71,35 @@ internal sealed class ExploreWalkerPaper : IDisposable
     internal void Rod(string ink, Vector3 begin, Vector3 end, float radius) =>
         Sleeve(ink, ink, begin, end, radius, radius, 1, 6);
 
+    PaperModel master;
+    internal void BindMaster(PaperModel source)=>master=source;
+    internal Mesh Editable(Transform joint)
+    {
+        var filter=joint.GetComponent<MeshFilter>();
+        if(sheets.Contains(filter.sharedMesh))return filter.sharedMesh;
+        var mesh=UnityEngine.Object.Instantiate(filter.sharedMesh);
+        sheets.Add(mesh);
+        filter.sharedMesh=mesh;
+        return mesh;
+    }
     internal Transform Bind(Transform parent, string name, Vector3 pivot = default, float glow = 0)
     {
-        var mesh = new Mesh { name = name };
-        mesh.SetVertices(points);
-        mesh.SetColors(pigment);
-        mesh.SetUVs(0, fibre);
-        mesh.SetTriangles(indices, 0);
-        mesh.RecalculateNormals();
-        sheets.Add(mesh);
+        Mesh mesh;
+        if(master && master.Find(name,out var cut))
+        {
+            mesh=cut.GetComponent<MeshFilter>().sharedMesh;
+            if(!mesh || mesh.subMeshCount!=1)throw new InvalidOperationException("Expected one card stock on "+name);
+        }
+        else
+        {
+            mesh=new Mesh { name=name };
+            mesh.SetVertices(points);
+            mesh.SetColors(pigment);
+            mesh.SetUVs(0,fibre);
+            mesh.SetTriangles(indices,0);
+            mesh.RecalculateNormals();
+            sheets.Add(mesh);
+        }
         points.Clear();
         pigment.Clear();
         fibre.Clear();

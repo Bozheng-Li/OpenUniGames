@@ -43,6 +43,7 @@ public sealed partial class CampusVisit
         {
             switch(page)
             {
+                case Page.Supper: supper.Draw(ui); break;
                 case Page.Outfit: wardrobe.Draw(ui); break;
                 case Page.Walking: Hud(); break;
                 case Page.Travel: desk.DrawPass(); break;
@@ -91,7 +92,7 @@ public sealed partial class CampusVisit
         if (sheet.UnderDeck(Here)) title=W.underpass;
         else if (room==null && AtDoor) title+="   ·   "+W.enter;
         string campus=sheet.title;
-        var box=new Rect(24,22,Min(430,145+title.Length*18),44);
+        var box=new Rect(24,22,Min(414,145+title.Length*18),44);
         ui.Tab(box,stock);
         ui.Box(new Rect(24,22,115,44),sheet.Old?Seal:Teal);
         ui.Text(campus,new Rect(24,22,115,44),campus.Length>6?13:17,PaperWhite);
@@ -107,6 +108,7 @@ public sealed partial class CampusVisit
         ui.Tab(Pocket,ui.OnPocket?Wheat:stock);
         ui.Text(string.Format(W.button,archive.Count,sheet.total),Pocket,18,Navy);
         pocket.Draw(ui,Here,rig.Bearing,trail.Moving && !voyage.Riding ? trail.Destination : null);
+        supper.Badge(ui);
         Wardrobe.Badge(ui);
         CampusDoor.PaintTab(ui);
         desk.DrawMode(entered);
