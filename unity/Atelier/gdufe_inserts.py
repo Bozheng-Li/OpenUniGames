@@ -213,7 +213,7 @@ def rooms(book,plan):
         elif s.room=='exhibit':
             p=insert()
             for side in (-1,1): curtain(p,side*3.79,z-.21,.15,1.47,ink)
-        elif s.room in ('class','studio'):
+        elif s.room in ('class','studio') and s.id!='Lexue':
             seed=sum(map(ord,s.id))
             pinup(insert(),z,ink if seed%3 else light,seed%2)
         elif s.room=='canteen' and s.d>=9:
