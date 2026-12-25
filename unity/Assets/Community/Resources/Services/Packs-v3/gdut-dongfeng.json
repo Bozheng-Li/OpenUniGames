@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "service": "gdut-dongfeng",
+  "scene": "GdutDongfeng",
+  "branch": "campus/gdut-dongfeng",
+  "edition": 1,
+  "sites": [
+    {
+      "id": "SouthGate",
+      "title": "南苑正门",
+      "note": "东风东路七二九号。门楣上的金字在榕叶间一闪一闪，像有人正用橡皮擦去铅笔底稿。",
+      "caption": "广东工业大学"
+    },
+    {
+      "id": "Dongfeng",
+      "title": "东风东路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Avenue",
+      "title": "南苑榕荫道",
+      "note": "和同桌约好，各画一半树影，在纸缝里接起来。一阵风过去，两张速写里都多出了一点阳光。",
+      "caption": ""
+    },
+    {
+      "id": "Civil",
+      "title": "土木楼",
+      "note": "桌上的纸桥没有一颗钉子。试着从桥底望过去，三角形一个套着一个，尽头刚好框住窗外的树。",
+      "caption": ""
+    },
+    {
+      "id": "Racquets",
+      "title": "网球场",
+      "note": "网中央挂着一片干叶。球过网时它转了半圈，给两边各举了一次小旗。",
+      "caption": ""
+    },
+    {
+      "id": "Plaza",
+      "title": "升旗广场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Steps",
+      "title": "七号楼前阶",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Six",
+      "title": "六号楼",
+      "note": "滚筒推过一层朱红。急着揭开第一张，才发现忘了把刻版上的「东」字反过来写。",
+      "caption": ""
+    },
+    {
+      "id": "One",
+      "title": "一号楼 · 建筑与城市规划学院",
+      "note": "",
+      "caption": "建筑与城市规划学院"
+    },
+    {
+      "id": "Two",
+      "title": "二号楼 · 素描教室",
+      "note": "石膏几何体的暗面染了点绿。老师把窗关上，绿又悄悄退回树上。",
+      "caption": ""
+    },
+    {
+      "id": "Three",
+      "title": "三号楼 · 继续教育学院",
+      "note": "",
+      "caption": "继续教育学院"
+    },
+    {
+      "id": "Four",
+      "title": "四号楼 · 建筑模型室",
+      "note": "在模型上插好最后一棵树，才发现校门漏了一笔。剪下一枚书签的边角，刚好够折一道门。",
+      "caption": "建筑模型室"
+    },
+    {
+      "id": "Crit",
+      "title": "廊下评图",
+      "note": "夹子在一根线上排得笔直，图纸却总想翻页。隔壁组递来两个长尾夹，替我们的街道压住了风。",
+      "caption": ""
+    },
+    {
+      "id": "Cameras",
+      "title": "浩泽莱德设计博物馆",
+      "note": "隔着老摄影机的取景框，七号楼只剩两条竖线。等你把焦距拧回去，刚才停在楼顶的鸟已经飞远了。",
+      "caption": ""
+    },
+    {
+      "id": "WestShade",
+      "title": "西侧林荫道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CourtGarden",
+      "title": "教学楼小院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BackLane",
+      "title": "旧楼间巷",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Seven",
+      "title": "七号楼",
+      "note": "抬头看两根圆柱之间的三个长圆孔，天光从最左边慢慢移到中间。手里的蓝色铅笔只好跟着走。",
+      "caption": ""
+    },
+    {
+      "id": "Arcade",
+      "title": "七号楼后廊",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Exhibit",
+      "title": "广东省工业设计展览馆",
+      "note": "你刚靠近，展台上的纸风轮就转了。走远几步，叶片还在慢慢找回原来的颜色。",
+      "caption": "工业设计展览馆"
+    },
+    {
+      "id": "Library",
+      "title": "东风路校区图书馆",
+      "note": "一本旧画册里夹着透明描图纸。透过它看窗外，五号楼的竖线也成了画里的一部分。",
+      "caption": "图书馆"
+    },
+    {
+      "id": "Palms",
+      "title": "图书馆前棕榈道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Five",
+      "title": "五号楼 · 艺术与设计学院",
+      "note": "毕业展还差一把椅子。学姐把一整张纸连折几道，坐面、靠背和两条腿就都有了。",
+      "caption": "艺术与设计学院"
+    },
+    {
+      "id": "GalleryWalk",
+      "title": "毕业展小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BackGate",
+      "title": "南苑北门",
+      "note": "",
+      "caption": "南苑"
+    },
+    {
+      "id": "Huaxin",
+      "title": "华信中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bauhinia",
+      "title": "紫荆花径",
+      "note": "在落花里找两片一样的花瓣，拼了好久，拼出一只翅膀一大一小的蝴蝶。",
+      "caption": ""
+    },
+    {
+      "id": "Lane",
+      "title": "教学区斜路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthBall",
+      "title": "南篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ball",
+      "title": "北篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "田径场",
+      "note": "一圈跑完，鞋带松了两次。第二次蹲下来时，才看见跑道边那一排被雨水擦亮的字母。",
+      "caption": ""
+    },
+    {
+      "id": "Pitch",
+      "title": "足球场中圈",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TrackNorth",
+      "title": "北弯道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BikeShed",
+      "title": "单车棚",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Rostrum",
+      "title": "场边看台",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "TableTennis",
+      "title": "东侧乒乓球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthSteps",
+      "title": "天桥南梯口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Crossing",
+      "title": "环市东路人行天桥",
+      "note": "车流在脚下分成两行，勒杜鹃从栏杆里探出头。从南苑交完图回来，过完这一桥就能闻到饭香。",
+      "caption": "人行天桥"
+    },
+    {
+      "id": "Huanshi",
+      "title": "环市东路",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BusStop",
+      "title": "广东工大站",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthSteps",
+      "title": "天桥北梯口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthGate",
+      "title": "北苑生活区正门",
+      "note": "",
+      "caption": "北苑"
+    },
+    {
+      "id": "MainLane",
+      "title": "北苑生活大道",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormOne",
+      "title": "学生宿舍一栋",
+      "note": "靠窗的长桌上留着半张纸和一把直尺。室友用铅笔写着「要是还没睡，帮我把月亮画完」。",
+      "caption": ""
+    },
+    {
+      "id": "DormTwo",
+      "title": "学生宿舍二栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormThree",
+      "title": "学生宿舍三栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormFour",
+      "title": "学生宿舍四栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "EastYard",
+      "title": "一至四栋天井",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormFive",
+      "title": "学生宿舍五栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormSix",
+      "title": "学生宿舍六栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormSeven",
+      "title": "学生宿舍七栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "DormEight",
+      "title": "学生宿舍八栋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestYard",
+      "title": "五至八栋小院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "YouthHall",
+      "title": "青春报告厅",
+      "note": "红幕还没拉开，后台已经有人小声对词。台下翻节目单的沙沙声，倒先替他们下了一场雨。",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "校医院",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CanteenOne",
+      "title": "北苑第一饭堂",
+      "note": "蒸笼掀开一角，眼镜蒙上一层白。等看清楚时，朋友已经把最后一只虾饺留在了我碟子里。",
+      "caption": ""
+    },
+    {
+      "id": "CanteenThree",
+      "title": "北苑第三饭堂",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "CanteenTwo",
+      "title": "北苑第二饭堂",
+      "note": "阿姨用长勺在锅底一捞，绿豆沙里浮出一片陈皮。靠窗坐下，天桥上刚亮了第一排灯。",
+      "caption": ""
+    },
+    {
+      "id": "LongTable",
+      "title": "饭堂前长桌",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "HillWalk",
+      "title": "北苑树下小径",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WestCourt",
+      "title": "北苑门球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Post",
+      "title": "北苑收发处",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Garden",
+      "title": "北苑花架",
+      "note": "",
+      "caption": ""
+    }
+  ]
+}
