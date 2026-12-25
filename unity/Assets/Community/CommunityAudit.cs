@@ -485,11 +485,16 @@ public partial class Letter
         check(campus.Scope=="ynu/ynu-donglu" && campus.scene==CampusDoor.YnuDonglu &&
             campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
             !campus.Allows(CampusMode.Story),"Donglu exploration only");
+        check(campus.download && Array.IndexOf(CampusDelivery.OptionalScenes(),campus.scene)>=0 &&
+            !string.IsNullOrEmpty(campus.art) && Resources.Load<Texture2D>("Stationery/Places/"+campus.scene),
+            "Donglu desktop package and catalog portrait");
 
         // Keep the previous campus even when its local pack has been removed.
         old.revision=campus.since-1;
         old.services=Array.FindAll(old.services,s=>s.since<=old.revision);
         old.services[4].maintenance="Local notes";
+        old.services[4].download=false;
+        old.services[4].art=null;
         string original=JsonUtility.ToJson(old);
         string pack=Path.Combine(root,"Services",campus.path);
         File.Move(pack,pack+".first");
@@ -497,7 +502,9 @@ public partial class Letter
         LocalRecords.Write(Path.Combine(root,"Services","installed-v3"),old.revision.ToString());
         CampusServices.Refresh();
         CampusServices.Refresh();
-        check(CampusServices.Count==CampusDoor.Scenes.Count && CampusServices.At(4).maintenance=="Local notes" &&
+        var previous=CampusServices.At(4);
+        check(CampusServices.Count==CampusDoor.Scenes.Count && previous.maintenance=="Local notes" &&
+            previous.download && !string.IsNullOrEmpty(previous.art) &&
             File.ReadAllText(catalog)==original && !CampusServices.Select(4) &&
             CampusServices.Notice==Edition.Text.absent && CampusServices.Select(slot),"upgrade catalog to Donglu");
 
