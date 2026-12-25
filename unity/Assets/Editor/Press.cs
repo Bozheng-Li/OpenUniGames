@@ -118,7 +118,8 @@ public static class Press
     static void Process(string title,string file,bool replace)
     {
         Directory.CreateDirectory($"{Library}/{title}");
-        Directory.CreateDirectory(Prefabs);
+        string destination=title.EndsWith("Inlays",StringComparison.Ordinal) ? Studio+"/Resources/Inlays" : Prefabs;
+        Directory.CreateDirectory(destination);
         AssetDatabase.Refresh();
         var root=new GameObject(title);
         try
@@ -162,7 +163,7 @@ public static class Press
             }
             if(title=="Grounds")Orchard.Bind(nodes);
             model.Record(nodes);
-            string path=$"{Prefabs}/{title}.prefab";
+            string path=$"{destination}/{title}.prefab";
             if(replace || !File.Exists(path))
             {
                 PrefabUtility.SaveAsPrefabAsset(root,path,out bool success);
