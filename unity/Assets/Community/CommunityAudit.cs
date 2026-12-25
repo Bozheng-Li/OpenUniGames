@@ -371,6 +371,10 @@ public partial class Letter
         check(campus.schoolId==town.schoolId && campus.school==town.school && campus.Scope=="gdut/gdut-jieyang" &&
             campus.Allows(CampusMode.Explore) && !campus.Allows(CampusMode.Duo) &&
             !campus.Allows(CampusMode.Story),"Jieyang under GDUT, exploration only");
+        check(campus.download && Array.IndexOf(CampusDelivery.OptionalScenes(),campus.scene)>=0 &&
+            !string.IsNullOrWhiteSpace(campus.description) && !string.IsNullOrWhiteSpace(campus.highlights) &&
+            campus.art=="RoundLibrary" && Resources.Load<Texture2D>("Stationery/Places/"+campus.scene),
+            "Jieyang campus pack and library portrait");
         prior.revision=campus.since-1;
         prior.services=Array.FindAll(prior.services,s=>s.since<=prior.revision);
         town.maintenance="My own notes";

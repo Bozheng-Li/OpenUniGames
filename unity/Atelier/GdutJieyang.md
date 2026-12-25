@@ -8,7 +8,9 @@ Guangdong University of Technology, Jieyang Campus · `GdutJieyang` · [Explore 
 
 ## 走进校园
 
-用 Unity **6000.7.1f1** 打开 `unity/`。从 `Xiasha` 启动，选择 **探索模式 → 国内高校 → 广东工业大学 → 揭阳校区 → 选择校区**。也可以直接打开 [GdutJieyang.unity](../Assets/Scenes/GdutJieyang.unity)，或用桌面启动参数 `-service gdut-jieyang` 预选。本页仅开放探索，仓库现有的 `web/` 试玩包不含本页。
+用 Unity **6000.7.1f1** 打开 `unity/`。从 [Cover.unity](../Assets/Scenes/Cover.unity) 启动，选择 **探索模式 → 国内高校 → 广东工业大学 → 揭阳校区 → 选择校区**。也可以直接打开 [GdutJieyang.unity](../Assets/Scenes/GdutJieyang.unity)，或用桌面启动参数 `-service gdut-jieyang` 预选。本页仅开放探索，仓库现有的 `web/` 试玩包不含本页。
+
+桌面版将揭阳打成独立的[校区包](Delivery.md)。首次进入时可从程序旁的 `CampusPacks/` 目录安装，也可以使用为该版本配置的下载源。移除校区包会保留足迹、纸印和晚饭回信。
 
 ![透过北门的椭圆天窗和校名石望向湖畔](../../assets/gdut-jieyang-gate.jpg)
 
@@ -23,7 +25,9 @@ Guangdong University of Technology, Jieyang Campus · `GdutJieyang` · [Explore 
 
 ![图书馆入口正对临湖书阶，木台旁立着红白色的小帆灯](../../assets/gdut-jieyang-library.jpg)
 
-校区有 19 处室内和 20 枚纸印。想看机械臂去实验 1 号楼，想看纸车就去创新中心。有些纸印在室内，进门后再按 **E**。回到已经盖过印的地方可以重读小记。
+校区有 19 处室内和 20 枚[纸印](../Assets/Campuses/Prints/GdutJieyangSeals.png)。想看机械臂去实验 1 号楼，想看纸车就去创新中心。有些纸印在室内，进门后再按 **E**。回到已经盖过印的地方可以重读小记。
+
+在室外步行时按 **B**，让橘邮带你去东区食堂。选一碗牛肉粿条或一份潮汕蚝烙，等折痕对准红印时按 **E**，收下《折成纸船的饭票》的回信。
 
 ![环形阅览区的黄椅子、摊开的书和悬挂的纸页](../../assets/gdut-jieyang-reading.jpg)
 
@@ -37,8 +41,9 @@ Guangdong University of Technology, Jieyang Campus · `GdutJieyang` · [Explore 
 
 ## 维护与重建
 
-- [校区平面](../Assets/Campuses/Prints/GdutJieyangPlan.json)定义地点、道路、台地、桥梁和水域。[服务包](../Assets/Community/Resources/Services/Packs-v3/gdut-jieyang.json)按相同 ID 保存地名、题字和小记。两份数据应同步更新。纸印按平面里带小记的地点顺序排列。
+- [校区平面](../Assets/Campuses/Resources/GdutJieyangPlan.json)定义地点、道路、台地、桥梁和水域。[服务包](../Assets/Community/Resources/Services/Packs-v3/gdut-jieyang.json)按相同 ID 保存地名、题字和小记。两份数据应同步更新。纸印按平面里带小记的地点顺序排列。地图和纸印保存在 `Assets/Campuses/Prints/`，由场景内的 `CampusVisit` 直接引用。
 - [高校目录](../Assets/Community/Resources/ServiceCatalogZh.json)使用 `gdut` 作为学校 ID，服务为 `gdut-jieyang`，维护分支为 `campus/gdut-jieyang`。已有 v3 目录升级时只补入新校区。探索记录保存在玩家目录的 `Maps/Explore/gdut/gdut-jieyang/Foldbook.GdutJieyang.1.json`，与大学城校区分开。
+- 选校缩略图来自 `GdutJieyangHalls` 的 `RoundLibrary`。更新模型后可运行 `CampusPortraits.Trips` 重印。晚饭的目的地 `EastMeal`、菜单和两封回信见 [SupperZh.json](../Assets/Community/Resources/SupperZh.json)。
 - [建筑](jieyang_halls.py)、[地标](jieyang_landmarks.py)、[室内](jieyang_rooms.py)和[景观](jieyang_gardens.py)生成两份可编辑的 `.blend` 和对应的 `.folio` 裁片。[地图细节](jieyang_paper.py)与 3D 模型共用台阶、码头朝向和田块数据。[纸印](jieyang_seals.py)由制图脚本一同生成。
 
 以下命令在 `unity/` 中执行。使用 Blender 5.3.1，令 `FOLDBOOK_DIECUT` 指向适配 Blender 内置 Python 的 Shapely 安装目录。本页用 Shapely 2.2 和带 Pillow 的 Python 3.12 制作。
