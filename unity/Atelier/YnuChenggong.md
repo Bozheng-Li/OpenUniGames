@@ -12,7 +12,7 @@ Yunnan University, Chenggong Campus · `YnuChenggong` · [打开场景](../Asset
 
 | 去处 | 玩法 |
 | --- | --- |
-| 83 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Resources/YnuChenggongInk.png)，选一个地点步行前往。到访后可从空中回访。 |
+| 83 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Prints/YnuChenggongInk.png)，选一个地点步行前往。到访后可从空中回访。 |
 | 22 处室内 | 在门前按 **F** 进出。看看天文台的望远镜、古生物研究中心的展台、仰止楼的书架，再去馀味堂吃饭。 |
 | 20 枚纸印 | 按 **E** 读小记、收纸印，重复阅读不增加枚数。在地图里按 **P** 翻阅纸印簿。 |
 | 泽湖 | 在开阔的湖岸按 **T** 选纸船，留意两只会避让的黑天鹅，靠岸再收船。图书馆前的喷泉只供观赏。 |

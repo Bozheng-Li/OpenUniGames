@@ -110,7 +110,7 @@ fixed4 frag(Page p, fixed side : VFACE) : SV_Target
     bool floorPaper = _WalkWeather.w > .5 && p.world.y <= _WalkOrigin.y;
     if(_Mask>.5 && _Reader.w>0 && !floorPaper)
     {
-        float eye=LinearEyeDepth(p.pos.z);
+        float eye=unity_OrthoParams.w>.5?-mul(UNITY_MATRIX_V,float4(p.world,1)).z:LinearEyeDepth(p.pos.z);
         float window=max(gapInCover(_Reader,p.pos.xy,eye),gapInCover(_Friend,p.pos.xy,eye));
         // A soft torn edge rotates with the sheet. The face outside the cut remains in place.
         #ifdef PAPER_LINTEL

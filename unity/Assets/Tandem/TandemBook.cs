@@ -14,7 +14,8 @@ public sealed class TandemBook
     public sealed class Beat
     {
         public string heading, ember, bowl;
-        public Vector2 left, right;
+        public Vector2 left, right, relay;
+        public bool handoff;
         public float hold, attack;
         public int cue;
     }
@@ -31,6 +32,8 @@ public sealed class TandemBook
         public float scale, pitch;
     }
 
+    public string shared,deskFire,deskWater,deskReady,deskTogether,deskTurn,choose,anchor,received,seal;
+    public string[] endings,meals;
     public Chapter[] chapters;
     public Script[] rescueLines;
     public string[] looks, alerts;
@@ -53,7 +56,7 @@ public sealed class TandemBook
         var data=Resources.Load<TextAsset>("TandemZh");
         if(!data)throw new InvalidOperationException("Missing tandem chapter book");
         var book=JsonUtility.FromJson<TandemBook>(data.text);
-        if(book?.chapters?.Length!=4||book.looks?.Length!=6||book.rescueLines?.Length!=6||
+        if(book?.chapters?.Length!=4||book.looks?.Length!=6||book.endings?.Length!=3||book.meals?.Length!=2||book.rescueLines?.Length!=6||
             book.alerts?.Length!=4||book.ink?.Length!=5||book.hz is <10 or >60||book.speed<=0||book.radius<=0||
             book.freeze<=0||book.timeout<=book.freeze||book.rescueWindow<=book.rescueHold||
             book.frameLimit<=0||book.endTime<=0||book.speechTime<=0||book.jumpDuration<=0||
@@ -68,6 +71,7 @@ public sealed class TandemBook
                 page.backdrop is <0 or >10)throw new FormatException("Incomplete two-player chapter");
             foreach(var beat in page.beats)
                 if(beat.hold<=0||beat.attack<0||beat.cue is <-1 or >2||
+                    beat.handoff && (!book.InBounds(beat.relay) || Vector2.Distance(beat.relay,c==2?beat.left:beat.right)<=2*book.radius) ||
                     !book.InBounds(beat.left)||!book.InBounds(beat.right))
                     throw new FormatException("Invalid tandem cue");
             foreach(var speech in page.dialogue)Check(speech);
@@ -91,7 +95,7 @@ public sealed class TandemBook
 public sealed class TandemRecord
 {
     [NonSerialized] internal bool recovered;
-    public int edition=1, chapter;
+    public int edition=1, chapter, supper, bookmark;
     public bool leaf, complete;
 
     static bool Read(string slot,out TandemRecord result)
@@ -101,7 +105,7 @@ public sealed class TandemRecord
         try
         {
             result=JsonUtility.FromJson<TandemRecord>(LocalRecords.GetString(slot));
-            return result!=null&&result.edition==1&&result.chapter is >=0 and <4&&(!result.complete||result.chapter==3);
+            return result!=null&&result.edition==1&&result.chapter is >=0 and <4&&result.bookmark is 0 or 1&&result.supper is >=0 and <=3&&(!result.complete||result.chapter==3);
         }
         catch(ArgumentException)
         {

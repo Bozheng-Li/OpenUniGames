@@ -1,6 +1,6 @@
 {
-  "repository": "https://github.com/sangcodex/origami-game",
-  "defaultBranch": "merged-game",
+  "repository": "https://github.com/sangcodex/OpenUniGames",
+  "defaultBranch": "dev",
   "revision": 4,
   "services": [
     {
@@ -17,7 +17,11 @@
         "Explore",
         "Duo",
         "Story"
-      ]
+      ],
+      "download": false,
+      "description": "从飞翔门走到镜湖，夜里去图书馆寄信。",
+      "highlights": "飞翔门   /   镜湖   /   花钟",
+      "art": ""
     },
     {
       "id": "grove",
@@ -31,7 +35,11 @@
       "maintenance": "维护西院、天桥、东院的路牌与纸印。",
       "modes": [
         "Explore"
-      ]
+      ],
+      "download": false,
+      "description": "沿西区老图书馆散步，从天桥上看车流。",
+      "highlights": "西区图书馆   /   天桥   /   老礼堂",
+      "art": "WestLibrary"
     },
     {
       "id": "valley",
@@ -45,7 +53,11 @@
       "maintenance": "维护沿溪步道、山间书院与湖畔纸印。",
       "modes": [
         "Explore"
-      ]
+      ],
+      "download": false,
+      "description": "沿可名湖看纸鹅，穿过书院到兰苑吃饭。",
+      "highlights": "可名湖   /   青春广场   /   书院",
+      "art": "Library"
     },
     {
       "id": "gdut-dxc",
@@ -61,7 +73,11 @@
       "since": 2,
       "modes": [
         "Explore"
-      ]
+      ],
+      "download": true,
+      "description": "从南门走进创新大道，沿团结湖寻找工大魔方。",
+      "highlights": "创新大道   /   团结湖   /   工大魔方",
+      "art": "SouthGate"
     },
     {
       "id": "ynu-chenggong",
@@ -77,7 +93,11 @@
       "since": 3,
       "modes": [
         "Explore"
-      ]
+      ],
+      "download": true,
+      "description": "从北门登龙门道，到泽湖找黑天鹅，夜访天文台。",
+      "highlights": "泽湖   /   云山花田   /   天文台",
+      "art": "YunGate"
     },
     {
       "id": "gdut-jieyang",
@@ -93,8 +113,14 @@
       "since": 4,
       "modes": [
         "Explore"
-      ]
+      ],
+      "download": true,
+      "description": "从北门沿溪去划纸船，登上书阶，到环形图书馆看海。",
+      "highlights": "北门   /   环形图书馆   /   蓝色跑道",
+      "art": "RoundLibrary"
     }
   ],
-  "schema": 3
+  "schema": 3,
+  "installTimeout": 120,
+  "deliveryUrl": ""
 }

@@ -113,15 +113,15 @@ internal sealed class TouchDeck : MonoBehaviour
         }
         if(visit && visit.isActiveAndEnabled)return visit.TouchContext();
         if(library && library.Mode!=LibraryGate.Play.Campus)return library.TouchContext();
+        if(story && story.TryGetComponent<TandemDriver>(out var tandem))
+        {
+            if(!tandem.Active||tandem.Frozen||tandem.State.paused||tandem.State.finished||tandem.State.waiting)return default;
+            return new TouchFrame(TouchPage.Tandem,transfer:tandem.Adventure);
+        }
         if(walk && walk.isActiveAndEnabled)
         {
             var explore=walk.TouchContext();
             if(explore.Moving || !story || !story.enabled)return explore;
-        }
-        if(story && story.TryGetComponent<TandemDriver>(out var tandem))
-        {
-            if(!tandem.Active||tandem.Frozen||tandem.State.paused||tandem.State.finished||tandem.State.waiting)return default;
-            return new TouchFrame(TouchPage.Tandem);
         }
         return story && story.isActiveAndEnabled?story.TouchContext():default;
     }

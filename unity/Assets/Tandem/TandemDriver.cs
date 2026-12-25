@@ -11,7 +11,7 @@ using static UnityEngine.Mathf;
 [Serializable]
 internal sealed class TandemKeys
 {
-    public int x,z,epoch,skin,outfit;
+    public int x,z,epoch,skin,outfit,turn;
     public bool tool,hold,help,jump,meet,skip,toggle,enter;
 
     public void Latch(TandemKeys prior)
@@ -25,6 +25,7 @@ internal sealed class TandemKeys
         int Axis(float value)=>Abs(value)<threshold?0:value>0?1:-1;
         Vector2 motion=pad.leftStick.ReadValue()+pad.dpad.ReadValue();
         x=Axis(motion.x);z=Axis(motion.y);
+        turn=Axis(pad.rightStick.x.ReadValue());
         tool=pad.rightTrigger.isPressed;
         help=pad.buttonEast.isPressed;
         hold=pad.buttonWest.isPressed;
@@ -34,11 +35,27 @@ internal sealed class TandemKeys
         skip=pad.selectButton.wasPressedThisFrame;
         toggle=pad.startButton.wasPressedThisFrame;
     }
+    public void ReadDesk(Keyboard k,bool fire)
+    {
+        x=((fire?k.dKey:k.rightArrowKey).isPressed?1:0)-((fire?k.aKey:k.leftArrowKey).isPressed?1:0);
+        z=((fire?k.wKey:k.upArrowKey).isPressed?1:0)-((fire?k.sKey:k.downArrowKey).isPressed?1:0);
+        turn=((fire?k.tKey:k.rightBracketKey).isPressed?1:0)-((fire?k.rKey:k.leftBracketKey).isPressed?1:0);
+        tool=(fire?k.qKey:k.slashKey).isPressed;
+        help=(fire?k.gKey:k.rightShiftKey).isPressed;
+        var action=fire?k.eKey:k.enterKey;
+        hold=action.isPressed;
+        enter=action.wasPressedThisFrame;
+        jump=(fire?k.spaceKey:k.rightCtrlKey).wasPressedThisFrame;
+        meet=(fire?k.fKey:k.periodKey).wasPressedThisFrame;
+        skip|=k.tabKey.wasPressedThisFrame;
+        toggle|=k.escapeKey.wasPressedThisFrame;
+    }
     public void Read(Keyboard k)
     {
         if(k==null)return;
         x=(k.dKey.isPressed||k.rightArrowKey.isPressed?1:0)-(k.aKey.isPressed||k.leftArrowKey.isPressed?1:0);
         z=(k.wKey.isPressed||k.upArrowKey.isPressed?1:0)-(k.sKey.isPressed||k.downArrowKey.isPressed?1:0);
+        turn=(k.tKey.isPressed?1:0)-(k.rKey.isPressed?1:0);
         tool=k.qKey.isPressed;
         help=k.gKey.isPressed;
         hold=k.eKey.isPressed||k.enterKey.isPressed;
@@ -51,11 +68,15 @@ internal sealed class TandemKeys
 }
 
 /// <summary>One direct Postbox; the first validated ink packet opens the two-person story.</summary>
-public sealed class TandemDriver : MonoBehaviour
+public sealed partial class TandemDriver : MonoBehaviour
 {
-    const string Invite="T2/";
-    const string InputTag="Hand/2 ";
-    const string PageTag="Folio/2 ";
+    internal AfterClass Story {get;private set;}
+    internal CampusJourney Journey {get;private set;}
+    internal int View {get;private set;}
+    internal bool Adventure=>Story!=null;
+    string Invite=>Adventure?"X1/":"T3/";
+    const string InputTag="Hand/3 ";
+    const string PageTag="Folio/3 ";
     Letter letter;
     string slot;
     Postbox link;
@@ -75,28 +96,31 @@ public sealed class TandemDriver : MonoBehaviour
     internal TandemRecord Record {get;private set;}
     internal int Look {get;private set;}
     internal int Chapter {get;private set;}
-    internal bool Hosting=>link?.Hosting==true;
+    internal bool Local {get;private set;}
+    internal int SecondLook {get;private set;}
+    internal bool Hosting=>Local||link?.Hosting==true;
     internal bool Connected=>link!=null;
-    internal bool Active=>link?.Ready==true&&(Hosting?remote!=null:page!=null);
-    internal bool Frozen=>Active&&Time.realtimeSinceStartup-received>Book.freeze;
+    internal bool Active=>Local||link?.Ready==true&&(Hosting?remote!=null:page!=null);
+    internal bool Frozen=>!Local&&Active&&Time.realtimeSinceStartup-received>Book.freeze;
     internal bool Returning=>resume;
-    internal bool SaveFault=>game?.SaveFault==true;
+    internal bool SaveFault=>Journey?.Failed==true||game?.SaveFault==true;
     internal bool OwnReady=>Hosting?State.fireReady:State.waterReady;
-    internal TandemScene State=>game?.Scene??page;
-    internal string Invitation=>Hosting?Invite+link.Invitation:"";
-    internal string LocalOffer=>Hosting?Invite+IPAddress.Loopback+link.Invitation.Substring(link.Invitation.IndexOf(':')):"";
+    internal TandemScene State=>Journey?.Scene??game?.Scene??page;
+    internal string Invitation=>link?.Hosting==true?Invite+link.Invitation:"";
+    internal string LocalOffer=>link?.Hosting==true?Invite+IPAddress.Loopback+link.Invitation.Substring(link.Invitation.IndexOf(':')):"";
     internal string Warning=>warning;
     internal string Address="";
     internal bool MarkReady,SwitchPause,Skip;
 
-    internal void Open(Letter source,string key)
+    internal void Open(Letter source,string key,bool campus)
     {
         letter=source;
         slot=key;
+        if(campus)Story=AfterClass.Read();
         Book=TandemBook.Read();
         Record=TandemRecord.Load(slot);
         Chapter=Record.chapter;
-        Look=PlayerProfile.Current.model==Figure.Doll?5:0;
+        Look=Adventure?5:PaperCast.Skin(PlayerProfile.Current.model);
         if(Record.recovered)warning=MenuText.Text.repair;
         letter.enabled=false;
     }
@@ -104,7 +128,7 @@ public sealed class TandemDriver : MonoBehaviour
     internal void Dress(int step)
     {
         if(Active&&(!State.waiting||OwnReady))return;
-        Look=(Look+step+Book.looks.Length)%Book.looks.Length;
+        Look=NextLook(Look,step);
     }
     internal void PadToggle()
     {
@@ -150,6 +174,33 @@ public sealed class TandemDriver : MonoBehaviour
         }
         catch(Exception ex) when(ex is FormatException or UnityException){warning=Book.invalid;}
     }
+    internal int NextLook(int current,int change)
+    {
+        int count=Book.looks.Length;
+        int next=(current+change+count)%count;
+        if(Adventure&&next==4)next+=change;
+        return next;
+    }
+    void Pair(int guest)
+    {
+        if(Adventure)Journey??=new CampusJourney(letter.WalkWorld(this),Story,Book,Record,slot,Chapter,Look,guest);
+        else game??=new TandemGame(Book,Record,slot,Chapter,Look,guest);
+    }
+    void Advance(TandemKeys a,TandemKeys b)
+    {
+        float dt=Min(Book.frameLimit,Time.deltaTime);
+        if(Adventure)Journey.Advance(a,b,dt);
+        else game.Advance(a,b,dt);
+    }
+    internal void SitTogether()
+    {
+        if(Connected||Active||TouchDeck.Enabled)return;
+        SecondLook=Adventure?5:Look==1?0:1;
+        Local=true;
+        Pair(SecondLook);
+        warning="";
+    }
+
     internal void Seat(bool host)
     {
         if(link!=null)return;
@@ -172,7 +223,7 @@ public sealed class TandemDriver : MonoBehaviour
     {
         ReleasePad();
         bool host=Hosting;
-        resume=host&&game!=null;
+        resume=host&&(game!=null||Journey!=null);
         link?.Dispose();
         link=null;
         remote=queued=null;
@@ -181,6 +232,7 @@ public sealed class TandemDriver : MonoBehaviour
         if(host)
         {
             game?.Reinvite();
+            Journey?.Reinvite();
             Seat(true);
             if(Connected)warning=resume?Book.lost:Book.invalid;
         }
@@ -212,9 +264,9 @@ public sealed class TandemDriver : MonoBehaviour
         {
             if(!line.StartsWith(InputTag,StringComparison.Ordinal))throw new FormatException();
             var k=JsonUtility.FromJson<TandemKeys>(line.Substring(InputTag.Length));
-            if(k==null||k.outfit is <0 or >7||k.skin<0||k.skin>=Book.looks.Length||k.x is <-1 or >1||k.z is <-1 or >1)
+            if(k==null||k.outfit is <0 or >7||k.skin<0||k.skin>=Book.looks.Length||Adventure&&k.skin==4||k.turn is <-1 or >1||k.x is <-1 or >1||k.z is <-1 or >1)
                 throw new FormatException();
-            game??=new TandemGame(Book,Record,slot,Chapter,Look,k.skin);
+            Pair(k.skin);
             k.Latch(remote);
             remote=k;
         }
@@ -233,8 +285,20 @@ public sealed class TandemDriver : MonoBehaviour
         Abs(p.x)<=Book.bounds.x&&p.z>=Book.back&&p.z<=Book.bounds.y;
     void Validate(TandemScene s)
     {
+        if(Adventure)
+        {
+            if(s==null||s.chapter is <0 or >3 || s.beat is <0 or >1 || s.fireSkin is <0 or 4 or >5 || s.waterSkin is <0 or 4 or >5 ||
+                s.gates is <0 or >2 || !float.IsFinite(s.drift) || Abs(s.drift)>3 ||
+                s.fireVote is <0 or >2 || s.waterVote is <0 or >2 || s.ending is <0 or >2 ||
+                s.progress is <0 or >1 || !float.IsFinite(s.time+s.beatTime+s.yawA+s.yawB+s.fireAir+s.waterAir+s.progress+s.exit+s.primed+
+                s.fire.sqrMagnitude+s.water.sqrMagnitude+s.fireGoal.sqrMagnitude+s.waterGoal.sqrMagnitude) ||
+                !ExploreGround.Contains(s.fire)||!ExploreGround.Contains(s.water)||!ExploreGround.Contains(s.fireGoal)||!ExploreGround.Contains(s.waterGoal))
+                throw new FormatException("Invalid campus pair state");
+            return;
+        }
         if(s==null||s.chapter<0||s.chapter>=Book.chapters.Length||s.beat<0||
             (s.beat>=Book.chapters[s.chapter].beats.Length&&!(s.chapter==2&&s.clear&&s.beat==3))||
+            s.fireVote is <-1 or >1 || s.waterVote is <-1 or >1 || s.ending is <0 or >2 ||
             s.fireGear is <0 or >7||s.waterGear is <0 or >7||s.fireSkin<0||s.fireSkin>=Book.looks.Length||s.waterSkin<0||s.waterSkin>=Book.looks.Length||
             s.fireHurt is <0 or >3||s.waterHurt is <0 or >3||!OnStage(s.fire)||!OnStage(s.water)||
             !OnStage(s.fireGoal)||!OnStage(s.waterGoal)||s.speech is <-1 or >9||
@@ -255,7 +319,7 @@ public sealed class TandemDriver : MonoBehaviour
             if(remote==null)return;
             if(remote.epoch==State.epoch&&!Frozen&&!State.finished)
             {
-                game.Advance(keys,remote,Min(Book.frameLimit,Time.deltaTime));
+                Advance(keys,remote);
                 remote.ReleaseEdges();
             }
             if(now>=sent||changed!=State.epoch)
@@ -314,21 +378,67 @@ public sealed class TandemDriver : MonoBehaviour
             if(k.vKey.wasPressedThisFrame)Paste();
             if(k.wKey.wasPressedThisFrame||k.upArrowKey.wasPressedThisFrame)Select(-1);
             if(k.sKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame)Select(1);
-            if(k.hKey.wasPressedThisFrame)Seat(true);
+            if(k.cKey.wasPressedThisFrame && string.IsNullOrEmpty(Address))SitTogether();
+            else if(k.hKey.wasPressedThisFrame)Seat(true);
             if(k.jKey.wasPressedThisFrame)Seat(false);
         }
     }
+    void SharedKeys(Keyboard keyboard)
+    {
+        if(State.finished)
+        {
+            if(keyboard!=null&&(keyboard.escapeKey.wasPressedThisFrame||keyboard.enterKey.wasPressedThisFrame))Back();
+            return;
+        }
+        if(State.paused && keyboard!=null && keyboard.mKey.wasPressedThisFrame){Back();return;}
+        var fire=new TandemKeys{skin=Look,outfit=PlayerProfile.Current.Look&7,toggle=SwitchPause,skip=Skip};
+        var water=new TandemKeys{skin=SecondLook,outfit=(int)Gear.Scarf};
+        if(keyboard!=null)
+        {
+            fire.ReadDesk(keyboard,true);
+            water.ReadDesk(keyboard,false);
+            if(State.waiting && !State.paused)
+            {
+                if(!State.fireReady && fire.x!=0 && (keyboard.aKey.wasPressedThisFrame||keyboard.dKey.wasPressedThisFrame))Dress(fire.x);
+                if(!State.waterReady && water.x!=0 && (keyboard.leftArrowKey.wasPressedThisFrame||keyboard.rightArrowKey.wasPressedThisFrame))
+                    SecondLook=NextLook(SecondLook,water.x);
+                fire.skin=Look;
+                water.skin=SecondLook;
+            }
+        }
+        fire.enter|=MarkReady;
+        MarkReady=SwitchPause=Skip=false;
+        Advance(fire,water);
+    }
+
     void Update()
     {
         if(firstFrame){firstFrame=false;return;}
         var keyboard=Application.isFocused?TouchDeck.Keys:null;
+#if CAMPUS_PLAYTEST || UNITY_EDITOR
+        if(proofDriving)
+        {
+            if(Adventure && keyboard!=null && keyboard.vKey.wasPressedThisFrame)View=(View+1)%Story.focus.Length;
+            letter.ShowTandem(this);return;
+        }
+#endif
+        if(Adventure && Active && keyboard!=null && keyboard.vKey.wasPressedThisFrame)View=(View+1)%Story.focus.Length;
+        if(Local){SharedKeys(keyboard);if(!leaving)letter.ShowTandem(this);return;}
         Input(keyboard);
-        if(leaving)return;
+        if(leaving||Local)return;
         var keys=new TandemKeys{skin=Look,outfit=PlayerProfile.Current.Look&7,epoch=State?.epoch??0};
         if(Active&&Pad)keys.Read(pad,Book.stick);
         else if(Active)keys.Read(keyboard);
+        if(Active && TouchDeck.Enabled)
+        {
+            var motion=TouchDeck.Motion;
+            keys.x=RoundToInt(motion.x);keys.z=RoundToInt(motion.y);
+        }
         keys.enter|=MarkReady;keys.toggle|=SwitchPause;keys.skip|=Skip;
         MarkReady=SwitchPause=Skip=false;
+#if CAMPUS_PLAYTEST || UNITY_EDITOR
+        if(ProofNetwork && Active && Adventure)keys=WalkInput(Hosting,true);
+#endif
         try{Exchange(keys);}
         catch(Exception ex) when(LinkFault(ex)){Lost();}
         letter.ShowTandem(this);
@@ -341,6 +451,7 @@ public sealed class TandemDriver : MonoBehaviour
     {
         ReleasePad();
         link?.Dispose();
+        letter?.FinishWalk();
         letter?.DisposeTandem();
     }
 }

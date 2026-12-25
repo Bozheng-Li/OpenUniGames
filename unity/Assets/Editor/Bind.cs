@@ -33,12 +33,21 @@ public static partial class Bind
     [MenuItem("Foldbook/Build/Saved campus for Windows x64")]
     public static void PrintWindows() => Build(BuildOptions.None, "Build/Windows/OrigamiCampus.exe",BuildTarget.StandaloneWindows64);
 
-    public static void Profile() => Build(BuildOptions.Development, "Build/Measure.app",BuildTarget.StandaloneOSX);
+    public static void Profile()
+    {
+        var original=PlayerSettings.insecureHttpOption;
+        try
+        {
+            PlayerSettings.insecureHttpOption=InsecureHttpOption.DevelopmentOnly;
+            Build(BuildOptions.Development,"Build/Measure.app",BuildTarget.StandaloneOSX);
+        }
+        finally {PlayerSettings.insecureHttpOption=original;AssetDatabase.SaveAssets();}
+    }
 
     static string[] SavedScenes()
     {
         // Read saved authored scenes only. Never initialize or save during a build.
-        var scenes = CampusDoor.Scenes.Select(name => $"Assets/Scenes/{name}.unity").ToArray();
+        var scenes = new[]{CampusDoor.Cover}.Concat(CampusDoor.Scenes).Select(name => $"Assets/Scenes/{name}.unity").ToArray();
         foreach (string path in scenes)
         {
             if (!File.Exists(path) || !AssetDatabase.LoadAssetAtPath<SceneAsset>(path))
@@ -85,7 +94,9 @@ public static partial class Bind
         var stage=mac ? Path.Combine(parent,"Pending-"+Guid.NewGuid().ToString("N")) : parent;
         var destination=Path.Combine(stage,Path.GetFileName(final));
         Directory.CreateDirectory(stage);
-        var report = BuildPipeline.BuildPlayer(scenes, destination, target, options);
+        var delivery=CampusBuild.Publish(target,parent);
+        scenes=scenes.Where(path=>!delivery.Standalone(Path.GetFileNameWithoutExtension(path))).ToArray();
+        var report=CampusBuild.Player(scenes,destination,target,options,delivery);
         if (report.summary.result != BuildResult.Succeeded || report.summary.totalErrors != 0)
             throw new InvalidOperationException($"Build {report.summary.result}, errors {report.summary.totalErrors}");
         if (mac)

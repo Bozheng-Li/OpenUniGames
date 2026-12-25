@@ -40,7 +40,7 @@ public partial class Letter {
     int Phase=>(((S*10+I)*12+mail.bridges)*10+mail.repairs)*10+(edit!=null?1:ring>=0?2:choice>=0?3:ride>0?4:AlignPane?5:Erasing?6:Gardening?7:Mending?8:Patching?9:0);
     Walker Here()=>new(){pos=P,jump=jump,side=side,stride=stride,slip=slip,travel=travel,sole=sole,lastHeel=lastHeel};
     void Stand(Walker w){P=w.pos;jump=w.jump;side=w.side;stride=w.stride;slip=w.slip;travel=w.travel;sole=w.sole;lastHeel=w.lastHeel;}
-    void OnDestroy(){storyMap?.Dispose();serviceJournal?.Dispose();soloModel?.Dispose();partnerModel?.Dispose();if(replay)Application.logMessageReceived-=ProofFailed;box?.Dispose();cat?.Dispose();companion?.Dispose();CloseStudio();}
+    void OnDestroy(){entranceDetails?.Dispose();CloseCover();storyMap?.Dispose();serviceJournal?.Dispose();soloModel?.Dispose();partnerModel?.Dispose();if(replay)Application.logMessageReceived-=ProofFailed;box?.Dispose();cat?.Dispose();companion?.Dispose();CloseStudio();}
     void Leave(){
         if(paired)Save();box?.Dispose();box=null;paired=false;title=true;
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);

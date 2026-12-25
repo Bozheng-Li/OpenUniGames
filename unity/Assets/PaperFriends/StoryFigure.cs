@@ -18,8 +18,6 @@ internal sealed class StoryFigure : IDisposable
     readonly Transform root, puppet, tool, wick, blight, cinders, swan, leftWing, rightWing;
     readonly Transform[] drops = new Transform[5], feet = new Transform[2];
     readonly Yeye cat;
-    readonly LakeCat guide;
-    readonly SummerMelon melon;
     readonly MeshRenderer[] layers;
     readonly Color[] baseInk;
     float previousWet, previousBurn;
@@ -33,19 +31,15 @@ internal sealed class StoryFigure : IDisposable
         this.water = water;
         root = Group(parent, title: water ? "Ink keeper" : "Flame keeper");
         puppet = Group(root, title: "Character");
-        if (skin > 1) paper.Shade(root, .55f, .24f);
+        if (skin > 3) paper.Shade(root, .55f, .24f);
         switch (skin)
         {
             case 0:
             case 1:
-                cat = new Yeye(skin == 1);
-                cat.root.SetParent(root, false);
-                break;
             case 2:
-                guide = new LakeCat(paper, puppet);
-                break;
             case 3:
-                melon = new SummerMelon(paper, root);
+                cat = new Yeye(skin);
+                cat.root.SetParent(root, false);
                 break;
             case 4:
                 swan = Object.Instantiate(campus.swans[0], puppet, false);
@@ -66,7 +60,7 @@ internal sealed class StoryFigure : IDisposable
             default: throw new ArgumentOutOfRangeException(nameof(skin));
         }
         if(cat!=null || skin==5)
-            wardrobe=new ExploreWalker(root,null,null,storyActor:cat,outfit:PlayerProfile.Costume(outfit|(skin==5?8:0)));
+            wardrobe=new ExploreWalker(root,null,null,storyActor:cat,outfit:PlayerProfile.Costume(outfit|((int)PaperCast.Reader(skin)<<3)));
         layers = root.GetComponentsInChildren<MeshRenderer>(true);
         baseInk = new Color[layers.Length];
         for (int i = 0; i < layers.Length; i++) baseInk[i] = layers[i].sharedMaterial.color;
@@ -149,13 +143,6 @@ internal sealed class StoryFigure : IDisposable
             prior=root.position;
             positioned=true;
         }
-        if (guide != null) guide.Pose(t, stride, yaw, Max(action, pulling ? 1 : 0));
-        if (melon != null)
-        {
-            melon.root.localPosition = V(0, jump);
-            melon.root.localScale = puppet.localScale;
-            melon.Pose(t, yaw, action);
-        }
         if (swan)
         {
             float gait = Sin(stride), wave = Sin(t * 7) * (action * 34 + jump * 24 + 3);
@@ -191,7 +178,7 @@ internal sealed class StoryFigure : IDisposable
         if (soaked != previousWet || charred != previousBurn || cat != null && soaked + charred > 0)
         {
             Color stain = Color.Lerp(Color.white, Dye("ac7755"), charred);
-            Color wet = skin == 3 ? new Color(1.07f, 1.27f, 1.11f) : Dye("78a2b2");
+            Color wet = Dye("78a2b2");
             stain = Color.Lerp(stain, wet, soaked);
             for (int i = 0; i < layers.Length; i++) Tint(layers[i], baseInk[i] * stain);
             previousBurn = charred;

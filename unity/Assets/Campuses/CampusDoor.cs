@@ -21,7 +21,7 @@ internal sealed class CampusWords
     static CampusWords Read()
     {
         var data = JsonUtility.FromJson<CampusWords>(Resources.Load<TextAsset>("CampusZh").text);
-        if (data?.names?.Length != CampusDoor.Scenes.Count || data.lines?.Length != CampusDoor.Scenes.Count ||
+        if (data == null ||
             data.volume?.Length != 2 || data.signs == null)
             throw new FormatException("Check the campus labels");
         return data;
@@ -33,21 +33,22 @@ public static class CampusDoor
 {
     internal const string Jiaogong="Jiaogong", Tonglu="Tonglu", GdutDxc="GdutDxc", YnuChenggong="YnuChenggong",
         GdutJieyang="GdutJieyang";
-    // The startup scene is first. The service validator, player builds and recovery
-    // menu must agree on the set and order of authored scenes.
-    public static readonly System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes =
-        Array.AsReadOnly(new[] { "Xiasha", Jiaogong, Tonglu, GdutDxc, YnuChenggong, GdutJieyang });
+    public const string Cover="Cover";
+    public static System.Collections.ObjectModel.ReadOnlyCollection<string> Scenes => CampusCatalog.Scenes;
+    internal static bool Entering => entering;
+    internal static string Home => Application.CanStreamedLevelBeLoaded(Cover) ? Cover : "Xiasha";
     internal const int Cancel=-2, Wait=-1;
     internal static CampusMode Mode {get;private set;}
     internal static ExploreDay Day {get;private set;}
     internal static int Lens {get;private set;}
     internal static bool Sound {get;private set;}
-    static readonly Rect TabRect=new(602,22,123,44);
+    static readonly Rect TabRect=new(594,22,145,44);
     static bool entering;
     static ServicePicker picker;
 
     internal static void Open(CampusMode mode)
     {
+        CampusPackages.Cancel();
         CampusServices.Refresh();
         Mode=mode;
         picker=new ServicePicker(mode);
@@ -64,9 +65,12 @@ public static class CampusDoor
         }
         CampusServices.Schedule(slot);
         Time.timeScale=1;
-        SceneManager.LoadSceneAsync(slot<0?"Xiasha":CampusServices.At(slot).scene,LoadSceneMode.Single);
+        var scene=slot<0?Home:CampusServices.At(slot).scene;
+        if(slot>=0)Debug.Log("CAMPUS entering "+CampusServices.At(slot).Name);
+        SceneManager.LoadSceneAsync(scene,LoadSceneMode.Single);
     }
 
+    internal static void ReadLetter() => Mode=CampusMode.Story;
     internal static void RestartStory()
     {
         Mode=CampusMode.Story;
@@ -88,8 +92,7 @@ public static class CampusDoor
 
     internal static void PaintTab(ExploreJournal ui)
     {
-        ui.Tab(TabRect,ui.Over(TabRect)?Wheat:PaperWhite);
-        ui.Text(Edition.Text.service,TabRect,17,Navy);
+        ui.Schools(TabRect);
     }
 
     internal static int Selection(ExploreJournal ui,Keyboard k) => picker.Input(ui,k);

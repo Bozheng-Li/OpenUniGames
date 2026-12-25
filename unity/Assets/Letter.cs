@@ -27,7 +27,7 @@ public partial class Letter:MonoBehaviour {
  if(NeedsDisc){float d=float.MaxValue;var target=P;for(int j=0;j<=S;j++)if((mail.bits&(1<<j))==0&&Gap(P,campus.bits[j].position)<d){d=Gap(P,campus.bits[j].position);target=campus.bits[j].position;}return target;}
  switch(S){case 0:return South+V(2.3f,0,I==0?-1.16f:4);case 1:return Sites[1]+Cardinal(I)*2.6f;case 2:return I==0?Dock:Sites[2]+V(I==1?-1.19f:I==2?1.19f:0);case 3:return Sites[3]+V(-.873f);case 4:return Sites[4]+Atlas.site[4].stop;case 5:return PigeonPoint(I);case 6:return Sites[6]+(I==1?V(.647f,0,-.419f):V(-.518f,0,(I>1?I-1:I)*2-2.54f));case 7:return NextFlag;case 8:return Atlas.Leaf(OnVeins&&sole==I?I+1:I);case 9:return Atlas.site[9].At(Atlas.motto[I]-V(0,0,.913f));case 10:return Sites[10]+V(0,0,I==0?1.2f:-1.72f);case 11:return NextEcho;default:return StopPoint(0);}
  }}
- void Awake(){CampusServices.Arrive(gameObject.scene.name);CampusAtlas.Open(gameObject.scene.name);replay=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="-foldtest");PrepareAlbum();
+ void Awake(){if(BootCover())return;CampusServices.Arrive(gameObject.scene.name);CampusAtlas.Open(gameObject.scene.name);replay=Array.Exists(Environment.GetCommandLineArgs(),a=>a=="-foldtest");PrepareAlbum();
  font=CampusFont(36);
  PrepareType();PrepareArchive();
  cam=Group(null,0,0,0,"Book camera").gameObject.AddComponent<Camera>();cam.gameObject.AddComponent<AudioListener>();cam.clearFlags=CameraClearFlags.SolidColor;cam.nearClipPlane=.06f;cam.farClipPlane=76;ConfigureCamera(cam,29,.38f);cam.fieldOfView=47;RenderSettings.fog=true;RenderSettings.fogMode=FogMode.Linear;RenderSettings.fogStartDistance=16;RenderSettings.fogEndDistance=47;
@@ -94,6 +94,7 @@ public partial class Letter:MonoBehaviour {
  if(dragging)return;if(k.leftArrowKey.wasPressedThisFrame||k.aKey.wasPressedThisFrame)edit.selected=(edit.selected+edit.fold.Length-1)%edit.fold.Length;if(k.rightArrowKey.wasPressedThisFrame||k.dKey.wasPressedThisFrame)edit.selected=(edit.selected+1)%edit.fold.Length;
  if(k.upArrowKey.wasPressedThisFrame||k.wKey.wasPressedThisFrame)Rotate(1);if(k.downArrowKey.wasPressedThisFrame||k.sKey.wasPressedThisFrame)Rotate(-1);if(k.zKey.wasPressedThisFrame)Revert();if(k.hKey.wasPressedThisFrame){int h=edit.Hint();Say(h==0?StoryText.Get("Letter.013"):h==1?StoryText.Get("Letter.014"):StoryText.Get("Letter.015"));}if(k.eKey.wasPressedThisFrame)Bind();}
  void Update(){
+ if(coverOnly){UpdateCover();return;}
  if(ReadOpening())return;
  float dt=Min(.05f,Time.deltaTime);var k=TouchDeck.Keys;if(!replay&&LensInput&&Application.isFocused)sights.Capture(k,TouchDeck.Pointer);if(box!=null)PairFrame(dt,k);else if(panel){if(k!=null&&k.escapeKey.wasPressedThisFrame)CloseRoom();}else if(!replay&&k!=null&&Application.isFocused)InputFrame(k,dt);if(!title&&(paired?box.Hosting:!paused&&!map)){notice-=dt;flash-=dt;shake-=dt;burst-=dt;if(ring>=0&&(foldTimer-=dt)<=0){ring=-1;miss=0;Say(StoryText.Get("Letter.016"),true);}if((saveTimer+=dt)>3){saveTimer=0;Save();}}View(dt);}
  void InputFrame(Keyboard k,float dt){bool e=k.eKey.wasPressedThisFrame||k.enterKey.wasPressedThisFrame,esc=k.escapeKey.wasPressedThisFrame;

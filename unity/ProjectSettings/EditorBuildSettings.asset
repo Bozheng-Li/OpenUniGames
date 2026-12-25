@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Cover.unity
+    guid: 67d2f392fd2748ac8a769e913da01425
+  - enabled: 1
     path: Assets/Scenes/Xiasha.unity
     guid: 92f1eba6626d94d1487b2ea541945269
   - enabled: 0

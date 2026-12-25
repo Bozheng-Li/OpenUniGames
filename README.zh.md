@@ -1,143 +1,243 @@
-<p align="center">
-  <img src="assets/logo.png" width="160" alt="折纸高校">
-</p>
+<a id="top"></a>
 
-<h1 align="center">折纸高校</h1>
+<div align="center">
+  <img src="assets/logo.png" width="112" alt="折纸高校标志">
+  <h1>折纸高校 · Origami Campus</h1>
+  <p><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
+  <p><strong>把一所高校折到纸上，再走进这本立体书。</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="许可证：PolyForm Noncommercial 1.0.0"></a>
+    <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
+    <img src="https://img.shields.io/badge/%E6%A0%A1%E5%8C%BA-3%20%E6%89%80%E9%AB%98%E6%A0%A1%20%C2%B7%206%20%E4%B8%AA%E6%A0%A1%E5%8C%BA-AF3326?style=flat-square" alt="3 所高校 · 6 个校区">
+    <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%8E%A9-BC8936?style=flat-square" alt="WebGL 在线试玩"></a>
+    <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
+  </p>
+  <p>
+    <a href="https://sangcodex.github.io/OpenUniGames/"><strong>在线试玩</strong></a> ·
+    <a href="https://sangcodex.github.io/OrigamiCampusSite/"><strong>官方网站</strong></a> ·
+    <a href="assets/demo/campus-tour.mp4?raw=true"><strong>看 30 秒实机短片</strong></a> ·
+    <a href="https://www.bilibili.com/video/BV1cTUDzJEkX/">哔哩哔哩</a> ·
+    <a href="https://youtu.be/s-3h1FhwT3I">YouTube</a>
+  </p>
+  <p>
+    <a href="#快速开始">快速开始</a> ·
+    <a href="#玩法亮点">玩法亮点</a> ·
+    <a href="#已收录校园">已收录校园</a> ·
+    <a href="#内容安全说明">安全说明</a> ·
+    <a href="#参与共创">参与共创</a> ·
+    <a href="#本地运行与构建">本地运行</a> ·
+    <a href="#路线图">路线图</a> ·
+    <a href="#常见问题">常见问题</a>
+  </p>
+  <p>
+    <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="纸页摊开，飞翔门、教学楼、湖面和树木沿折痕立起。点击观看五校区实机短片"></a>
+  </p>
+  <p><em>晚风来信 · Unity 开发版实录</em><br>3 所高校 · 6 个校区 · 单人探索与双人合作</p>
+</div>
 
-<p align="center">
-  <a href="README.md">English</a> · 中文
-</p>
+还记得从教室走到食堂的那条路吗？下课铃一响，楼下就有人喊你。你说「先去吧」，走到校门口才发现，朋友还在等。
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="许可证：PolyForm Noncommercial 1.0.0"></a>
-  <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
-  <img src="https://img.shields.io/badge/campuses-6-e53c2a" alt="六个校区">
-  <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="含 WebGL 网页试玩">
-</p>
+《折纸高校》是我出于个人爱好发起的非官方开源游戏项目。我想把这些日常折进一本立体书，和各地的同学、校友以及喜欢游戏的朋友一起玩，也一起创作。
 
-<p align="center"><b>把一所高校折到纸上，再走进这本立体书。</b></p>
+> [!CAUTION]
+> **禁止提交涉密或敏感院系信息，海内外高校一律禁止。** 请守住底线，不要搞得我们没有游戏玩；拿不准能否公开的内容一律不要提交。[查看说明](#内容安全说明)
 
-《折纸高校》是一款开源的纸艺高校游戏。Unity 工程里有浙江工商大学的下沙、教工路、桐庐校区，广东工业大学的大学城、揭阳校区和云南大学的呈贡校区。你可以独自提灯逛校园，也可以在下沙和局域网里的同伴一起，把断掉的路折成桥，给四季写一封信。
+## 快速开始
 
-这个文件夹是单独的 GitHub 仓库：[sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames)。官网在另一个仓库。Unity 工程和 Unity 导出的网页端都已放进本仓库。
-
-## 仓库结构
-
-| 路径 | 内容 |
+| 想做什么 | 从这里进入 |
 | --- | --- |
-| [`unity/`](unity) | Unity 6000.7.1f1 工程：`Assets/`、`Packages/`、`ProjectSettings/`，以及美术与配乐源管线 `Atelier/`。 |
-| [`web/`](web) | Unity WebGL 静态导出。可直接打开 `web/index.html`，或用静态服务器托管。 |
-| [`prompts/`](prompts) | 多 Agent 协作提示词：通用总控提示词在 [`prompts/controller/`](prompts/controller)，下面每所学校一个文件夹。第一套是浙江工商大学的 [`prompts/zgs/`](prompts/zgs)。 |
-| [`assets/`](assets) | 项目标志和校区预览图。 |
+| 直接试玩 | [浏览器试玩众创版](https://sangcodex.github.io/OpenUniGames/)，可探索浙工商大下沙、教工路和桐庐。首次加载约 174 MiB，进度保存在本地浏览器，不含双人模式。 |
+| 访问官网 | 打开[折纸高校官网](https://sangcodex.github.io/OrigamiCampusSite/)，查看项目介绍、在线试玩与版本下载。 |
+| 先看实机 | [30 秒五校区短片](assets/demo/campus-tour.mp4?raw=true)为 Unity 开发版无声实录（720p，约 8.7 MiB）。顶部的哔哩哔哩和 YouTube 链接展示早期众创版。 |
+| 玩开发版或参与开发 | 用 Unity **6000.7.1f1** 打开 [`unity/`](unity)，运行 [`Cover` 场景](unity/Assets/Scenes/Cover.unity)，体验完整六校区与双人合作。见[本地运行与构建](#本地运行与构建)。 |
 
-## 分支
+## 玩法亮点
 
-| 分支 | 放什么 |
+### 探索模式：一条路，从白天走到亮灯
+
+在借阅证上选一位伙伴。你可以扮演提灯的学生**阿笺**，也可以选橘纹的**橘邮**、青色的**青苔**、戴花的**山茶**或额头有月牙的**墨点**。走过草丛时，纸叶会顺着脚步折下去，再慢慢弹回来。
+
+| 浙工商大 · 教工路 | 云南大学 · 呈贡 |
+| :---: | :---: |
+| ![橘邮提灯经过教工路校区，两侧教学楼的窗户在夜里亮起](assets/demo/day-night.gif) | ![墨点跟着山茶跑过云南大学北门，穿过落花去赴晚饭之约](assets/demo/cats.gif) |
+| 按 **N** 切换昼夜 | 按 **B** 跟着猫去吃晚饭 |
+
+每个校区都有两道可选的晚饭。等金色折痕对准红印，按 **E** 盖上饭盒，看看这次收到了谁的回信。
+
+<details>
+<summary><strong>探索按键、纸上出行与四季邮路</strong></summary>
+
+- **移动与视角**：**WASD** 移动，**Shift** 跑步，**空格** 跳跃。右键环视，滚轮缩放，**V** 切换正交俯视、斜俯视和近身 3D 视角。
+- **地图与纸印**：**M** 打开地图，**E** 互动或收纸印。在来访校区用 **F** 进出建筑，打开地图后按 **P** 翻阅纸印簿。
+- **换装与出行**：**U** 换装备，**G** 换校区，**T** 选出行方式，可步行、御剑、跳伞，或乘纸鹤、纸飞机和纸船。
+- **四季邮路**：在下沙出发页按 **L** 进入四季邮路，折起十一座桥，收集四季邮票，与探索进度分开保存。
+
+</details>
+
+### 双人模式：末班车前
+
+毕业照上有三个人的笔迹，画面里却只有两个人。还有一个人，当时站在镜头后面。
+
+在浙江工商大学下沙校区，两个人从飞翔门出发，分头找回信件、交换暗号、放飞纸飞机，一起赶赴迟到的晚饭。四章共八站，最后点的菜会改变寄往云南大学的那封信。
+
+<p align="center">
+  <img src="assets/demo/glider.gif" width="520" alt="双人分屏实录。左侧寻光人操纵纸飞机穿越金环，右侧折风人赶到镜湖栈道接信">
+</p>
+<p align="center"><em>左边送风、穿环，右边赶往镜湖接信。要是风停了，就喊同伴再搭把手。</em></p>
+
+**共用一副键盘**时，在双人模式选择《末班车前》，进入大厅按 **C**。左右两边各选好角色，分别按 **E** 和 **回车** 准备。看完一封信，两人一起翻页。
+
+<details>
+<summary><strong>双人按键、局域网联机与其他路线</strong></summary>
+
+| 动作 | 左侧 · 寻光人 | 右侧 · 折风人 |
+| --- | --- | --- |
+| 移动 | `W` `A` `S` `D` | 方向键 |
+| 互动、换图案、翻页 | `E` | `Enter` |
+| 使用道具 | 按住 `Q` | 按住 `/` |
+| 开始或停止引路 | `F` | `.`（句点键） |
+| 跳跃 | `Space` | 右 `Ctrl` |
+| 旋转镜头 | `R` / `T` | `[` / `]` |
+
+按 **V** 切换视角，**Esc** 暂停。放纸飞机时，寻光人按住 **Q** 送风并用 **A / D** 控制方向，折风人按 **回车** 放飞，再到镜湖接信。
+
+- **局域网联机**：需要两个同版本客户端。房主按 **H** 开房、按 **C** 复制邀请，同伴粘贴后按 **J** 加入。各用自己的 `WASD`、`E`、`Q`、`F`，由房主保存共同章节。只和信任的同伴分享邀请。
+- **更多双人路线**：下沙还包含四章火水合作解谜《灯火来信》，以及局域网修桥划船寄信的《折桥同行》。
+
+</details>
+
+## 已收录校园
+
+目前已收录 **3 所高校、6 个校区**，选校界面也为更多国内与海外高校留好了位置。
+
+<details>
+<summary><strong>展开查看全部 6 个校区与手册</strong></summary>
+
+| 高校与校区 | 交付方式 | 特色场景 | 规模与模式 | 手册 |
+| --- | --- | --- | --- | --- |
+| 浙江工商大学 · 下沙 | 内置 | 飞翔门、玻璃金字塔、镜湖、花钟、图书馆 | 探索 / 双人 / 四季邮路 | 主舞台 |
+| 浙江工商大学 · 教工路 | 内置 | 西区图书馆、博物馆、园林、天桥与东区 | 探索 | 内置 |
+| 浙江工商大学 · 桐庐（杭州商学院） | 内置 | 可名湖、青春广场、教学组团与书院宿舍 | 探索 | 内置 |
+| 广东工业大学 · 大学城 | 校区包 | 创新大道、团结湖、「工大魔方」、板球场 | 60 地点 / 14 室内 / 20 纸印 · 探索 | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| 广东工业大学 · 揭阳 | 校区包 | 北门、临湖书阶、环形图书馆、蓝色跑道 | 67 地点 / 19 室内 / 20 纸印 · 探索 | [GdutJieyang.md](unity/Atelier/GdutJieyang.md) |
+| 云南大学 · 呈贡 | 校区包 | 龙门道、泽湖黑天鹅、云山花田、钟楼、天文台 | 83 地点 / 22 室内 / 20 纸印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+
+</details>
+
+## 内容安全说明
+
+- **严禁涉密与敏感院系信息（海内外一律禁止）**：无论国内还是海外高校，严禁提交任何涉密信息、内部资料或敏感院系信息（涵盖代码、图文、模型、分支、提交历史、Issue、PR 及附件）。大家只是想开开心心一起玩游戏，**请守住安全底线，不要搞得我们没有游戏玩。**
+- **公开合法与审慎原则**：仅使用可公开传播的合法素材，遵守当地法律法规与校方规定，尊重隐私、肖像权与著作权。**拿不准能否公开时，直接不要提交**，也不要把原件上传供审核。维护者可直接要求修改、拒绝合并或移除违规内容。
+- **非官方与艺术化声明**：本项目为个人非官方爱好作品，不代表任何高校立场；校名仅用于场景识别，不使用未授权校徽；场景为折纸艺术化表达，不用于现实测绘或导航。
+- **高校及权利人反馈**：如发现内容失实、不宜公开或涉及侵权，请发邮件至 [aixiasang@163.com](mailto:aixiasang@163.com)，说明涉及的校区、页面或场景及处理诉求（**请勿附带敏感原件**），我们会及时核实并修正、替换或移除。
+
+## 参与共创
+
+你可以认领一整座校区，也可以从一只纸猫、一枚纸印、一处公共地标、修复问题或补充翻译开始。海内外高校与创作者均欢迎参与。
+
+1. **遵守安全底线**：推送至自己的 Fork 前，先确认内容符合上方的[内容安全说明](#内容安全说明)。
+2. **基于 `dev` 开发**：Fork 仓库，同步最新 `dev` 并创建分支（如 `campus/your-university` 或 `fix/topic`）。
+3. **遵循纸艺规范**：新校区独立成页，保留纸底、折痕、纸厚与可编辑模型，按[制作手册](unity/Atelier/Delivery.md)接入并完成本地测试。
+4. **向 `dev` 提交 PR**：提交前再次同步 `dev`，向 **`dev`** 发起 PR，说明改动、公开参考来源与验证结果。请勿直接向 `main` 提交或推送。
+
+<details>
+<summary><strong>仓库结构与分支约定</strong></summary>
+
+| 路径 / 分支 | 说明 |
 | --- | --- |
-| `main` | 可玩的稳定版本。 |
-| `dev` | 可玩的 pull request 提交到这里。复核通过后，合并进 `dev` 即可。 |
-| `ideas` | 只维护想法和游戏玩法笔记。这些笔记留给后续维护和优化，这个分支不放可玩工程。 |
-| `web` | GitHub Pages 网页试玩。 |
+| [`unity/`](unity) | Unity 6000.7.1f1 工程与 `Atelier/` 美术配乐源管线。 |
+| [`web/`](web) | 众创版 Unity WebGL 静态导出。 |
+| [`prompts/`](prompts/README.zh.md) | 多 Agent 协作提示词（[总控流程](prompts/controller)与各校示例）。 |
+| [`assets/`](assets) | 标志、校区预览与实机演示素材。 |
+| `main` / `dev` / `web` / `ideas` | `main` 存稳定版；**PR 请提至 `dev`**；`web` 发布网页试玩；[`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) 放设计与维护笔记。 |
 
-### 试玩网页版
+</details>
 
-在线试玩：<https://sangcodex.github.io/OpenUniGames/>（由 `web` 分支通过 GitHub Pages 发布）。
+## 本地运行与构建
 
-`web/` 是纯静态网站，不需要后端、密钥或特殊响应头。
+<details>
+<summary><strong>启动网页试玩（无需 Unity）</strong></summary>
 
-```bash
+[`web/`](web/README.zh.md) 为纯静态导出，保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 与 `index.html` 的相对路径即可。使用支持 WebGL 2 与 WebAssembly 的桌面浏览器：
+
+```sh
 cd web
 python3 -m http.server 8000
-# 用桌面浏览器打开 http://localhost:8000/
 ```
 
-也可以用桌面版 Chrome 直接打开 `web/index.html`。保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 与 `index.html` 的相对位置。首次加载约 174 MiB，需要 WebGL 2 和 WebAssembly。网页端可探索下沙、教工路和桐庐，剧情从下沙出发。网页端未开放双人局域网模式，双人请使用桌面或移动客户端。详见 [`web/README.zh.md`](web/README.zh.md)。
+打开 <http://localhost:8000/>，或用桌面版 Chrome 直接打开 [`web/index.html`](web/index.html)。
 
-### 打开 Unity 工程
+</details>
 
-用 Unity **6000.7.1f1** 打开 [`unity/`](unity)。场景在 `unity/Assets/Scenes/`（`Xiasha`、`Jiaogong`、`Tonglu`、`GdutDxc`、`YnuChenggong`、`GdutJieyang`）。构建命令在 Unity 编辑器的 `Foldbook` 菜单里。`Library/`、`Logs/`、`UserSettings/` 和本地 `Build/` 输出不纳入版本管理。
+<details>
+<summary><strong>打开 Unity 工程、安装校区包与构建</strong></summary>
 
-从 `Xiasha` 启动，进入 **探索模式 → 国内高校**，选学校和校区，点「选择校区」。也可以直接打开 [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) 从广工大学城南门出发，打开 [`GdutJieyang.unity`](unity/Assets/Scenes/GdutJieyang.unity) 从广工揭阳北门出发，或打开 [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity) 从云大北门出发。当前仓库里的 `web/` 试玩包仍是三个校区的版本。
+- 用 Unity **6000.7.1f1** 打开 [`unity/`](unity)，从 [`Cover.unity`](unity/Assets/Scenes/Cover.unity) 启动；编辑器也可直接打开 [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity)、[`GdutJieyang.unity`](unity/Assets/Scenes/GdutJieyang.unity) 或 [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity)。
+- 通过编辑器的 **Foldbook** 菜单构建。桌面端内置浙工商大三校区；广工与云大可通过同级 `CampusPacks/` 离线安装，或设置 `CAMPUS_PACK_URL` 指向匹配的 HTTPS 目录。移除校区包会保留本地足迹、纸印与回信。
+- 命令行自检与 macOS 构建（在 `unity/` 下执行，Windows 请切至 Windows x64 并改用 `Bind.PrintWindows`）：
 
-## 观看
+```sh
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod CampusAudit.Check
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Letter.CheckCommunity -foldprofile "OCCheck$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod TandemDriver.CheckLetters -foldprofile "OCCheckDuo$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Bind.Print -buildOutput "$PWD/Build/Evening/OrigamiCampus.app"
+```
 
-- 哔哩哔哩：[折纸高校-众创版](https://b23.tv/2rglgu1)
-- YouTube：[折纸高校 众创版](https://youtu.be/s-3h1FhwT3I?si=yVH0pckRq0ClDXhS)
+更多打包、Blender 角色母版（[阿笺](unity/Atelier/Models/Student.blend)、[纸猫](unity/Atelier/Models/PaperCats.blend)、[晚风猫](unity/Atelier/Models/EveningCats.blend)）与验证细节见 [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md)。
 
-## 游戏介绍
+</details>
 
-校园被折小以后，走路、折桥、划船和飞行，都还在同一张纸上发生。立体书在桌上展开，人就可以从这一页走进去。
+## 路线图
 
-- **探索模式。** 选个晴天出门，或者让天气与时辰随机决定。提灯散步，走进楼里，沿路收纸印，回到手账看自己走过的地方。
-- **双人模式（局域网）。** 一人压住纸角，一人把另一头接上。也可以走进双人剧情，一人执火，一人引水。
-- **剧情模式。** 带着一封信出发，折起桥，收齐四季印记，读一读路上的回信。
-- **同一张借阅证。** 可选纸猫或纸偶。围巾、提灯和信封跟着你走，足迹留在原来的校区。
-- **纸上出行。** 提灯步行、御剑、跳伞、纸鹤、纸飞机和纸船。
+- [x] 六座可探索纸艺校园、单人探索、晚饭回信与下沙四季邮路
+- [x] 双人同屏与局域网合作（《末班车前》《灯火来信》《折桥同行》）
+- [x] 可插拔校区包与可编辑 Blender 角色/建筑母版
+- [ ] 发布多平台校区包官方 HTTPS 源，并更新网页试玩导出
+- [ ] 扩展云南大学双人续章与有校方公开史料及授权的校史馆专题
+- [ ] 持续接纳合规的海内外高校社区 PR
 
-目前默认纸高校和下沙校区提供三种模式。教工路、桐庐、广工大学城、广工揭阳和云大呈贡校区开放探索。海外校区留了位置。进度保存在本机。双人需要两个游戏实例。
+## 常见问题
 
-后续模式可能会调整。场景经过艺术化处理。角色、纸景和配乐由项目自制。校名只作文字标注，不使用学校图形标志。
+<details>
+<summary><strong>网页版和 Unity 开发版有什么区别？</strong></summary>
 
-## 六座校园
+当前 `web/` 与 GitHub Pages 是早期众创版（含浙工商大三校区单人探索）。广工大学城、云大呈贡及《晚风来信》双人玩法目前在 `dev` 分支的 Unity 工程中，新版网页导出将在后续更新。
 
-| 校区 | 这张纸页上能走到哪里 |
-| --- | --- |
-| 下沙 | 主舞台。飞翔门、玻璃金字塔、墨湖、花钟、图书馆，以及四季邮路。 |
-| 教工路 | 西区图书馆和博物馆、园林、体育馆，经天桥走向中区，再走到东区。 |
-| 桐庐 · 杭州商学院 | 图书馆、青春广场、可名湖、教学组团、文体场所和书院宿舍。 |
-| 广东工业大学 · 大学城 | 从南门沿创新大道走到团结湖，进「工大魔方」读书，去板球场看球，再到生活区吃肠粉。 |
-| 广东工业大学 · 揭阳 | 在北门校名石旁望见圆屋顶，沿溪去湖边划纸船。登上临湖书阶进图书馆，再到东区的蓝色跑道走一圈。 |
-| 云南大学 · 呈贡 | 从北门登龙门道，去泽湖找黑天鹅，穿过云山花田到钟楼，再进天文台看星图。 |
+</details>
 
-[广工大学城](unity/Atelier/GdutDxc.md)有 60 个地点和 14 处室内，[广工揭阳](unity/Atelier/GdutJieyang.md)有 67 个地点和 19 处室内，[云大呈贡](unity/Atelier/YnuChenggong.md)有 83 个地点和 22 处室内。这三个校区各有 20 枚纸印。按 **M** 展开地图，**F** 进出建筑，**E** 收集纸印，在地图里按 **P** 翻阅纸印簿。
+<details>
+<summary><strong>存档存在哪里？卸载校区包会丢进度吗？</strong></summary>
 
-浙江工商大学是第一所高校模型。后面每一所学校都可以按同样的办法，折成自己的纸页。
+网页版存在浏览器本地数据中（避免无痕窗口或清缓存）；桌面版按校区独立保存在本机，卸载校区包只会清理资源缓存，足迹、纸印与回信均会保留。
 
-## 开源，并维护自己的高校
+</details>
 
-为了推广和维护，我们把全部源代码开放出来，欢迎大家加入，维护自己的高校。国内高校和海外高校都收。
+<details>
+<summary><strong>可以二次创作、录播或商用吗？</strong></summary>
 
-你可以认领自己的学校，在自己的分支上维护它。校区改动留在这个分支上。pull request 提到 `dev`。复核通过后，合并进 `dev` 即可。不要提交到 `main`。
+本项目采用 **PolyForm Noncommercial 1.0.0** 并附加 **Claude 限制**。非商业性质的游玩、学习、研究与创作分享在许可范围内；商业使用需另行获得权利人书面授权；Claude、Anthropic 及代表其行事的个人或系统不得使用本作品。详见 [`LICENSE`](LICENSE)。
 
-- `main` 保留可玩的稳定版本，不接收新的提交
-- `dev` 接收可玩的 pull request，复核通过后合并即可
-- `ideas` 维护想法和游戏玩法笔记，留给后续维护和优化，不放可玩校区代码
-- 各高校和校区在复核完成前，都留在自己的分支上
-- 不要直接向 `main` 提交或推送
-- 校区地图尽量做成单独纸页，方便以后把高校地图选择做成可插拔
+</details>
 
-### 提交 PR
+## 许可、合作与致谢
 
-欢迎提交 PR。请在分支上完成工作，再等待复核：
+- **开源许可**：遵循 **PolyForm Noncommercial 1.0.0** 并附加 Claude 限制，全文见 [`LICENSE`](LICENSE)。
+- **合作联系**：欢迎就高校文化展示、校庆定制、赞助与发行等事宜联系 [aixiasang@163.com](mailto:aixiasang@163.com)。
+- **致谢**：感谢为广工、云大及仓库维护做出贡献的[社区伙伴](https://github.com/sangcodex/OpenUniGames/graphs/contributors)，以及 [`xikhar/papercraft`](https://github.com/xikhar/papercraft) 提供的纸艺灵感。
 
-1. Fork 本仓库，并克隆自己的 fork。
-2. 开工前先拉取本仓库最新的 `dev`，打开 pull request 前再同步一次。
-3. 新建自己的分支，例如校区维护用 `campus/your-university`，修问题用 `fix/topic`。
-4. 新校区保持和现有校园一致的折纸风格：纸底、折痕、纸厚、纸树和纸建筑。
-5. 在本地用 Unity 工程验证。
-6. 把分支推到自己的 fork，再向本仓库的 `dev` 发起 pull request。
-7. 等待复核。通过后，维护者把 pull request 合并进 `dev` 即可。不要提交到 `main`。
+## 写在最后
 
-新校区、修问题、文档和翻译都欢迎。也可以先提一个小 PR，试试整个流程。
+多年以后，我或许已经记不起那门课考了几分，却还记得图书馆窗外的晚霞，食堂里熟悉的味道，还有毕业那天没说完的话。
 
-`ideas` 分支保存后续维护和优化要用的笔记：当前玩法说明、选校、折纸风格、复核，以及后续玩法思考。改模式或加学校之前先读这些笔记。可玩改动进入 `dev` 之后，再回到同一批笔记，把还没做完的事项补上。
+我想把它们折进一本书里。等你再翻开这一页，校门口那只猫还在，朋友也给你留了座。
 
-制作时用过的多 Agent 提示词放在 [`prompts/`](prompts)，方便别人按同样的路径，把自己的校园折进游戏。
+<p align="center">
+  <img src="unity/Assets/Studio/Resources/Stationery/EveningPostcard.png" width="560" alt="四只纸猫围着提灯吃晚饭，身后是湖面和飞翔门"><br>
+  <em>游戏内晚饭明信片 · AI 辅助绘制。餐食、人物与书信均为游戏创作。</em>
+</p>
 
-## 制作经过
+**让每一所大学，都有属于自己的一页。**
 
-思路来自折纸，也来自 GPT Astra 6.3 的能力。
+—— 夏桑
 
-这个项目用 GPT Prox 20，五个 agent 并行，在一天里从零做出可玩的折纸高校游戏。引擎是 Unity。第一所模型学校是浙江工商大学，三个校区一起落地。之后的校区可以先放在各自的分支上，复核后再进入 `dev`。合并进 `dev` 即可，不要提交到 `main`。玩法想法留在 `ideas` 分支，方便后续维护时从同一批笔记继续。
-
-## 合作、赞助与高校定制
-
-期待游戏厂商合作，欢迎赞助。
-
-我们后续会把游戏上架海内外平台。欢迎厂商合作、发行和赞助。也接受高校特殊定制，按学校自己的校区、活动和纪念需求做纸页。游戏内广告位正在等待合作方，具体位置和期限以双方确认为准。
-
-写信：[aixiasang@163.com](mailto:aixiasang@163.com)
-
-## 许可
-
-采用 PolyForm Noncommercial 1.0.0，并附加 Claude 限制。不允许商用。Claude 与 Anthropic 不得使用本作品。全文见 [LICENSE](LICENSE)。
+<p align="right"><a href="#top">回到顶部 ↑</a></p>

@@ -11,15 +11,18 @@ public sealed partial class CampusVisit : MonoBehaviour
     public Camera eye;
     public Light sun;
     public PaperModel gardens, halls;
+    public Texture2D ink, seals;
 
     readonly Wardrobe wardrobe=new();
-    enum Page { Walking, Outfit, Map, Reading, Campuses, Travel, Pause, Leaving }
+    CampusSupper supper;
+    enum Page { Walking, Supper, Outfit, Map, Reading, Campuses, Travel, Pause, Leaving }
     CampusSheet sheet;
     CampusWalk spec;
     CampusArchive archive;
     CampusCamera rig;
     KemingFlock flock;
     CampusSprigs sprigs;
+    EntranceDetails trim;
     CampusTrail trail;
     CampusMap map;
     ExploreJournal ui;
@@ -50,6 +53,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         sheet=CampusServices.Take(gameObject.scene.name);
         if (!halls || !gardens || !sun || !eye || halls.document!=sheet.name+"Halls" ||
             gardens.document!=sheet.name+"Gardens") throw new InvalidOperationException("Check scene bindings");
+        sheet.BindPrints(ink,seals);
         spec=CampusWalk.Read();
         settings=JsonUtility.FromJson<ExploreSettings>(Resources.Load<TextAsset>("ExploreTuning").text);
         settings.Check();
@@ -77,7 +81,9 @@ public sealed partial class CampusVisit : MonoBehaviour
         var sky=new ExploreAirspace(sheet,trail,flight,new[]{gardens,halls},flock);
         voyage=new ExploreVoyage(transform,trail,sky,null,flight,pass,Tell,sound.Turn,sound.Lift);
         desk=new TravelDesk(ui,pass,voyage);
+        supper=new CampusSupper(transform,eye,trail,sheet);
         voyage.Resume(Data.passage,sheet.edition==Data.edition);
+        trim=new EntranceDetails(settings.trimRange);
         LetterSigns();
         if (archive.Recovered) Tell(archive.Damaged ? MenuText.Text.repair : W.recovered);
         entered=Time.unscaledTime;
@@ -114,6 +120,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             if (!halls.Find("Plate_"+site.id,out var board)) continue;
             Write(board,site.Label);
             var bounds=board.GetComponent<MeshFilter>().sharedMesh.bounds;
+            if(site.Open)trim.Add(board,bounds.size.x,bounds.size.y,bounds.min.z);
             site.signTop=board.TransformPoint(new Vector3(0,bounds.max.y,0));
             for (int n=1; halls.Find($"Plate_{site.id}_Wing{n}",out var wing); n++)
                 Write(wing,site.Label);
@@ -131,6 +138,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         ui.Read(mouse, page==Page.Walking && keys!=null && keys.hKey.isPressed);
         switch (page)
         {
+            case Page.Supper: if(supper.Input(ui,keys))Turn(Page.Walking); break;
             case Page.Outfit: if(wardrobe.Input(ui,keys,walker)) Turn(Page.Walking); break;
             case Page.Walking: Walk(keys,mouse); break;
             case Page.Campuses:
@@ -154,6 +162,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void Turn(Page next)
     {
+        if(next is Page.Map or Page.Campuses or Page.Travel)supper.Stop();
         if(next==Page.Campuses) CampusDoor.Open(CampusMode.Explore);
         if (page==Page.Walking) Save();
         choice=0;
@@ -180,6 +189,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         if (page!=Page.Walking) Turn(Page.Walking);
         if (request<0) return;
         until=0;
+        supper.Stop();
         if (!voyage.Choose((ExploreRide)request,rig.Bearing)) return;
         target=null;
         dirty=true;
@@ -212,6 +222,7 @@ public sealed partial class CampusVisit : MonoBehaviour
     // the same floor sampling and jamb clearance as manual movement.
     void ThroughDoor()
     {
+        supper.Stop();
         var site=room ?? nearest;
         bool enter=room==null;
         if (!trail.Aim(enter ? site.Foyer : site.Door)) { Tell(W.blocked); return; }
@@ -223,6 +234,12 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void Walk(Keyboard k, Mouse mouse)
     {
+        if(supper.Request(ui,k,mouse))
+        {
+            supper.Show(voyage.Riding||voyage.Busy||jump>0);
+            Turn(Page.Supper);
+            return;
+        }
         if(Wardrobe.Requested(ui,k,mouse)) { Turn(Page.Outfit); return; }
         bool click=mouse!=null && mouse.leftButton.wasPressedThisFrame;
         if (k!=null && k.escapeKey.wasPressedThisFrame || click && !TouchDeck.Enabled && ui.Over(PauseTag)) { Turn(Page.Pause); return; }
@@ -249,6 +266,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         if (k!=null && k.vKey.wasPressedThisFrame)
         {
             Data.lens=(Data.lens+1)%3;
+            Tell(MenuText.Text.lenses[Data.lens]);
             dirty=true;
         }
         dirty|=rig.Look(mouse,voyage.Riding);
@@ -283,6 +301,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         }
         if (click)
         {
+            supper.Stop();
             target=null;
             if (!trail.Click(eye.ScreenPointToRay(mouse.position.ReadValue()))) Tell(W.blocked);
         }
@@ -308,7 +327,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             d=new Vector3(stick.x,0,stick.y);
             if(stick.sqrMagnitude>0)gait*=Lerp(.37f,1,stick.magnitude);
         }
-        if (d.sqrMagnitude>0) target=null;
+        if(d.sqrMagnitude>0){target=null;supper.Stop();}
         if (jump>0 || rising>0)
         {
             rising-=15.9f*dt;
@@ -319,6 +338,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         if (!trail.Moving) target=null;
         dirty|=Here!=before;
         Frame(Here-before,dt);
+        if(supper.Step(trail.Moving,Here-before))Turn(Page.Supper);
     }
 
     void Frame(Vector3 delta, float dt)
@@ -328,6 +348,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         rig.Frame(Here,jump,room,nearest,voyage,dt);
         voyage.Draw(walker,jump,delta,Data.night,dt);
         sprigs.Brush(Here+Vector3.up*jump,dt);
+        trim.Step(Here,Here,dt);
         rig.LightWalker(walker);
         if (!voyage.Riding && walker.FootDown) sound.Step(room!=null);
     }
@@ -385,6 +406,8 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void OnDestroy()
     {
+        supper?.Dispose();
+        trim?.Dispose();
         pocket?.Dispose();
         voyage?.Dispose();
         rig?.Dispose();

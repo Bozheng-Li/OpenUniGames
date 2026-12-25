@@ -216,6 +216,8 @@ public static class Press
             changed=true;
         }
         Assign(ref caseFile.cats,"PaperCats");
+        Assign(ref caseFile.evening,"EveningCats");
+        Assign(ref caseFile.student,"Student");
         Assign(ref caseFile.tools,"CatTools");
         Assign(ref caseFile.city,"LetterCity");
         if(fresh)

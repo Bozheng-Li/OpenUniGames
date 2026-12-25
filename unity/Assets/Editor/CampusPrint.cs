@@ -62,7 +62,9 @@ public static class CampusPrint
             }
             visit.gardens = BindModel("Gardens");
             visit.halls = BindModel("Halls");
-            if (!visit.gardens || !visit.halls || !EditorSceneManager.SaveScene(scene,path))
+            visit.ink=AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Campuses/Prints/{campus}Ink.png");
+            visit.seals=AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/Campuses/Prints/{campus}Seals.png");
+            if (!visit.ink || !visit.seals || !visit.gardens || !visit.halls || !EditorSceneManager.SaveScene(scene,path))
                 throw new IOException("Could not bind "+path);
             Debug.Log("CAMPUS added "+path);
         }
