@@ -127,7 +127,7 @@ public partial class Letter
             Stroke(new Vector2(211,417),new Vector2(535,417),2,BrassInk);
             Face(Edition.Text.dedication,new Rect(129,444,488,51),21,Berry,TextAnchor.MiddleCenter);
         }
-        Face(leaf.place,new Rect(127,566,490,36),17,Petrol,TextAnchor.MiddleCenter);
+        Face(leaf.place,new Rect(127,566,490,36),leaf.place.Length>34?13:leaf.place.Length>28?15:17,Petrol,TextAnchor.MiddleCenter);
         GUI.matrix=saved;
     }
     const string BrassInk="bc8936";

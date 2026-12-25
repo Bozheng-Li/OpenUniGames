@@ -96,11 +96,13 @@ public static class CampusPortraits
         {
             if(string.IsNullOrEmpty(entry.art))continue;
             var model=Load(entry.scene+"Halls");
-            var root=model.Part(entry.art);
-            Print(root,entry.scene);
+            var roots=entry.scene=="GdutLongdong"&&entry.art=="Teaching"
+                ? new[]{model.Part("Teaching"),model.Part("Lecture"),model.Part("Seminar")}
+                : new[]{model.Part(entry.art)};
+            Print(roots,entry.scene);
         }
         var student=Letter.PrintStudent();
-        try { Print(student.transform,"Student"); }
+        try { Print(new[]{student.transform},"Student"); }
         finally
         {
             foreach(var part in student.GetComponentsInChildren<MeshFilter>(true))
@@ -112,11 +114,22 @@ public static class CampusPortraits
     [Serializable] sealed class PreviewBook { public Preview[] services; }
     [Serializable] sealed class Preview { public string scene, art; }
 
-    static void Print(Transform root,string portrait=null)
+    static bool IsInterior(Transform node,Transform root)
     {
+        for(var cur=node;cur&&cur!=root;cur=cur.parent)
+            if(cur.name.StartsWith("Interior_",StringComparison.Ordinal))return true;
+        return false;
+    }
+
+    static void Print(Transform root,string portrait=null)=>Print(new[]{root},portrait);
+
+    static void Print(Transform[] roots,string portrait=null)
+    {
+        var root=roots[0];
         var pitch=portrait!=null&&portrait!="Student"?22f:root.name is "FieldTwo" or "SouthSports" or "NorthSports"?21f:7f;
         var view=Matrix4x4.Rotate(Quaternion.Euler(-pitch,portrait!=null&&portrait!="Student"?-27:root.name=="FlightGate"?-3:5,0))*root.worldToLocalMatrix;
-        var pieces=root.GetComponentsInChildren<MeshFilter>().Select(p=>new Part(p,view)).ToArray();
+        var pieces=roots.SelectMany(r=>r.GetComponentsInChildren<MeshFilter>().Where(p=>!IsInterior(p.transform,r)))
+            .Select(p=>new Part(p,view)).ToArray();
         var frame=new Bounds(pieces[0].v[0],Vector3.zero);
         foreach(var part in pieces)foreach(var v in part.v)frame.Encapsulate(v);
         float size=(Wide-34*Samples)/Max(frame.size.x,frame.size.y);

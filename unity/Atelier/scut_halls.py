@@ -329,7 +329,7 @@ def reading(room: Room) -> None:
     for side in (-1,1):
         for j in range(3):
             room.shelf(side*10.6, (j-1)*4.8, 3.538, 90*side, 4)
-        # Carrels surround the open aisle beneath the cap.
+        # Carrels surround the open aisle beneath the skylight.
         for j in range(3):
             z = (j-1)*4.141
             room.table(3.1*side,z,2.39,"lamp")

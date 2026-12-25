@@ -68,9 +68,13 @@ internal sealed class CampusCamera : System.IDisposable
             // crosses the folded crown well above it. Use each tree's actual
             // pruned mesh and transform, without widening its walking volume.
             if (name is "Overpass" or "CloudRoof" or "ChulanReading" or "Ridge" or "Grandstand" or
-                "RainGallery" or "PaperBusStop" or "LibrarySteps" or "PaperLanding" ||
+                "RainGallery" or "PaperBusStop" or "LibrarySteps" or "PaperLanding" or
+                "RoundCourt" or "TeachingStairs" or "StairGardens" or "SouthCycleShed" or
+                "LaundryRacks" or "RoadMedian" ||
                 name.StartsWith("Crown_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Palm_",System.StringComparison.Ordinal) ||
+                name.StartsWith("Shore_",System.StringComparison.Ordinal) ||
+                name.StartsWith("FlowerBox_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Read_",System.StringComparison.Ordinal) ||
                 name.StartsWith("StreamBridge_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Stone_",System.StringComparison.Ordinal) ||

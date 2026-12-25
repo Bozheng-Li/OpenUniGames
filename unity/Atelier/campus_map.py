@@ -274,7 +274,7 @@ def atlas(name: str) -> None:
                  "courtHouse":"#488883","science":"#bb6448","gate":"#b05d43",
                  "residence":"#e7a332","dining":"#d97437"}.get(form,ink)
         if name=="ScutGzic":
-            ink={"library":"#257464","core":"#a33a30","experiment":"#b4523b","lab":"#b96245",
+            ink={"library":"#b4503c","core":"#a33a30","experiment":"#b4523b","lab":"#b96245",
                  "dining":"#e89341","house":"#d88963","highrise":"#ebbe86","gate":"#8d422e",
                  "teaching":"#b5573c"}.get(form,"#c36347")
         for slab in slabs:
@@ -302,9 +302,13 @@ def atlas(name: str) -> None:
             x,z=s["x"],s["z"]
             if s["id"]=="Stacks":
                 for side in (-1,1):
-                    for end in (-1,1):
-                        line([pixel(x+side*s["w"]/2,z+end*s["d"]/2),pixel(x,z)],.25,CREAM)
-                draw.rectangle([pixel(x-3.85,z+3.85),pixel(x+3.85,z-3.85)],"#75c5cc",CREAM,width=4)
+                    wing=dict(s,x=x+side*9.6,w=9.8,d=s["d"]-2.2)
+                    floor(wing,"#c9674b",outline=CREAM)
+                    for k in range(-3,4):
+                        rz=z+k*2.4
+                        line([pixel(x+side*5.2,rz),pixel(x+side*14.0,rz)],.18,CREAM)
+                floor(dict(s,w=9.4,d=s["d"]-2.0),"#8fc6cd",outline=CREAM)
+                floor(dict(s,z=z-s["d"]/2+.75,w=12.8,d=2.2),CREAM,outline="#735349")
             if s["id"]=="Core":
                 for i in range(3):
                     u,row=x+(-1)**i*.79,z+3.52*(i-1)

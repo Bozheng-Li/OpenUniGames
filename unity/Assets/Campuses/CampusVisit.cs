@@ -96,28 +96,39 @@ public sealed partial class CampusVisit : MonoBehaviour
         Save();
     }
 
+    bool HasBuiltPorch(Site site) =>
+        sheet.name==CampusDoor.ScutGzic && site.id is "Stacks" or "Core" ||
+        sheet.name==CampusDoor.GdutLongdong && site.id is "Waterside" or "Inside" or "Clinic" or "Reading" ||
+        sheet.name==CampusDoor.GdutDongfeng && site.id is "Five" or "Cameras" or "Exhibit" or "Seven" ||
+        sheet.name==CampusDoor.YnuDonglu && site.id is "Zhigong" or "Zeqing" or "EastCells" or "Residence" or
+            "Yingqiu" or "Huize" or "Physics" or "Biology" or "Chemistry" or "DongluLibrary";
+
     void LetterSigns()
     {
         void Write(Transform board,string text)
         {
-            var size=board.GetComponent<MeshFilter>().sharedMesh.bounds.size;
+            var box=board.GetComponent<MeshFilter>().sharedMesh.bounds;
+            var size=box.size;
+            float front=box.min.z-.013f;
             void Print(string word,float y,float height,string color)
             {
-                var ink=Label(board,word,0,y,-.047f,height,color);
+                var ink=Label(board,word,0,y,front,height,color);
                 var print=ink.GetComponent<MeshRenderer>();
                 print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
                 print.receiveShadows=false;
             }
             var signInk=(sheet.name==CampusDoor.ScutGzic && board.name=="Plate_SouthGate") ||
-                board.name=="Inscription_GzicSouth" ? "51483e" : Cream;
+                board.name=="Inscription_GzicSouth" ? "51483e" :
+                board.name=="Inscription_GzicCafe" ? "3b231a" : Cream;
             if (size.y>size.x)
             {
-                // The Donglu pillars have rectangular tablets. Leave extra
-                // headroom for the tapered stone inscriptions elsewhere.
+                // Rectangular tablets and facade banners center vertically;
+                // leave extra headroom for tapered stone boulders elsewhere.
                 float step=size.y*.73f/Max(1,text.Length);
-                float top=sheet.name==CampusDoor.YnuDonglu ? .365f : .276f;
+                float top=sheet.name is CampusDoor.YnuDonglu or CampusDoor.GdutLongdong ? .365f : .276f;
+                float glyph=Min(step*.9f,size.x*.68f);
                 for (int i=0;i<text.Length;i++)
-                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,step*.9f,"932c23");
+                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,glyph,"932c23");
                 return;
             }
             Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),signInk);
@@ -127,7 +138,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             if (!halls.Find("Plate_"+site.id,out var board)) continue;
             Write(board,site.Label);
             var bounds=board.GetComponent<MeshFilter>().sharedMesh.bounds;
-            if(site.Open)trim.Add(board,bounds.size.x,bounds.size.y,bounds.min.z);
+            if(site.Open && !HasBuiltPorch(site))trim.Add(board,bounds.size.x,bounds.size.y,bounds.min.z);
             site.signTop=board.TransformPoint(new Vector3(0,bounds.max.y,0));
             for (int n=1; halls.Find($"Plate_{site.id}_Wing{n}",out var wing); n++)
                 Write(wing,site.Label);

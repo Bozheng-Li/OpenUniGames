@@ -86,16 +86,43 @@ internal sealed class EveningProof : MonoBehaviour
         Debug.Log("PROOF complete "+run);
         Application.Quit();
     }
+    IEnumerator SelectCampus(int targetSlot)
+    {
+        int start=CampusServices.InitialSelection;
+        var origin=CampusServices.At(start);
+        var target=CampusServices.At(targetSlot);
+        Check(origin.region==target.region,"same catalog region "+target.scene);
+        var schools=new System.Collections.Generic.List<string>();
+        for(int i=0;i<CampusServices.Count;i++)
+        {
+            var s=CampusServices.At(i);
+            if(s.region==target.region && !schools.Contains(s.schoolId))schools.Add(s.schoolId);
+        }
+        int fromSchool=schools.IndexOf(origin.schoolId);
+        int toSchool=schools.IndexOf(target.schoolId);
+        int schoolSteps=(toSchool-fromSchool+schools.Count)%schools.Count;
+        for(int s=0;s<schoolSteps;s++)yield return Press(Key.RightArrow);
+        var campuses=new System.Collections.Generic.List<int>();
+        for(int i=0;i<CampusServices.Count;i++)
+        {
+            var s=CampusServices.At(i);
+            if(s.region==target.region && s.schoolId==target.schoolId)campuses.Add(i);
+        }
+        int fromCampus=schoolSteps==0?campuses.IndexOf(start):0;
+        int toCampus=campuses.IndexOf(targetSlot);
+        int campusSteps=(toCampus-fromCampus+campuses.Count)%campuses.Count;
+        for(int c=0;c<campusSteps;c++)yield return Press(Key.DownArrow);
+        yield return Press(Key.Enter);
+    }
     IEnumerator Visit()
     {
         for(int i=0;i<CampusDoor.Scenes.Count;i++)
         {
             string scene=CampusDoor.Scenes[i];
             Check(PlayerProfile.Current.Save("CampusProof",PaperCast.Readers[(i+4)%5],Gear.Lantern|Gear.Scarf),"profile "+scene);
-            static Key SlotKey(int slot)=>slot<9?(Key)((int)Key.Digit1+slot):Key.Digit0;
             yield return Press(Key.Digit1);
             if(i==0)yield return Shot("catalog");
-            yield return Press(SlotKey(i));
+            yield return SelectCampus(i);
             yield return WaitFor(()=>!CampusPackages.Busy,"finished delivery "+scene);
             yield return Shot(scene+"-start");
             Check(CampusPackages.Ready(scene),"ready "+scene);
@@ -150,7 +177,7 @@ internal sealed class EveningProof : MonoBehaviour
                 CampusPackages.Remove(file);
                 Check(!CampusPackages.Installed(file),"uninstall "+scene);
                 yield return Press(Key.Digit1);
-                yield return Press(SlotKey(i));
+                yield return SelectCampus(i);
                 yield return WaitFor(()=>!CampusPackages.Busy,"reinstall "+scene);
                 yield return Press(Key.Enter);
                 yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit "+scene);

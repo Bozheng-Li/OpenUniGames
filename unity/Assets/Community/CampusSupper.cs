@@ -186,7 +186,7 @@ internal sealed class CampusSupper : IDisposable
             ui.Text(t.after,new Rect(637,255,303,45),18,Teal);
             ui.Text(entry.dishes[choice],new Rect(631,298,304,42),25,SealColor);
             var note=entry.answers[choice];
-            int n=Min(15,note.Length);
+            int n=SplitReply(note);
             ui.Text(note.Substring(0,n),new Rect(636,355,299,35),17,Navy);
             ui.Text(note.Substring(n),new Rect(636,388,299,35),17,Navy);
             action=t.again;
@@ -216,6 +216,23 @@ internal sealed class CampusSupper : IDisposable
         if(problem!=null)ui.Text(problem,new Rect(324,460,632,35),17,SealColor);
         ui.Button(stage==Stage.Reply?t.got:t.close,Close,false,17);
         ui.Button(problem==t.meet?t.close:action,Go,true,19);
+    }
+    static int SplitReply(string note)
+    {
+        if(string.IsNullOrEmpty(note)||note.Length<=15)return note?.Length??0;
+        const string Stops="\u3002\uff01\uff1f\uff1b\uff0c\u3001\uff1a",
+            Closing="\u3002\uff01\uff1f\uff1b\uff0c\u3001\uff1a\u201d\u2019\uff09";
+        int low=Max(1,note.Length-17),high=Min(17,note.Length-1),best=-1,bestScore=int.MaxValue;
+        for(int i=low;i<=high;i++)
+        {
+            if(Stops.IndexOf(note[i-1])<0||Closing.IndexOf(note[i])>=0)continue;
+            int score=Abs(i*2-note.Length);
+            if(score<bestScore){bestScore=score;best=i;}
+        }
+        if(best>0)return best;
+        int mid=Clamp(15,Max(1,note.Length-16),Min(16,note.Length-1));
+        if(Closing.IndexOf(note[mid])>=0)mid=mid+1<note.Length&&mid+1<=17?mid+1:Max(1,mid-1);
+        return mid;
     }
     static Color SealColor=>ExploreJournal.Seal;
     public void Dispose()=>guide?.Dispose();

@@ -24,14 +24,18 @@ class ScutDie(_Die):
         self.line(25, 94, 103, 94, w=3)
 
     def _cap(self):
-        self.cut(25, 46, 64, 32, 103, 46, 64, 59)
-        self.line(44, 55, 44, 61, 64, 67, 84, 61, 84, 55)
-        self.line(94, 49, 94, 62, w=2)
-        self.spot(94, 64, 3)
+        # Outward-leaning brick book wings flanking the glazed atrium over an open book.
+        for side in (-1, 1):
+            self.line(64+11*side, 67, 64+34*side, 67, 64+40*side, 38, 64+13*side, 38, 64+11*side, 67, w=4)
+            for k in (19, 26, 33):
+                self.line(64+(k-2)*side, 65, 64+(k+2)*side, 40, w=2)
+        self.loop(52, 41, 24, 26, 1, 3)
+        self.line(64, 43, 64, 65, w=2)
+        self.bar(46, 54, 82, 58)
         for side in (-1, 1):
             x = 64+28*side
-            self.line(64, 78, 64+15*side, 71, x, 71, x, 85, 64+15*side, 85, 64, 92, 64, 78)
-            self.line(64+7*side, 81, 64+17*side, 77, 64+23*side, 77, w=2)
+            self.line(64, 79, 64+15*side, 73, x, 73, x, 86, 64+15*side, 86, 64, 92, 64, 79)
+            self.line(64+7*side, 82, 64+17*side, 78, 64+23*side, 78, w=2)
 
     def _windows(self):
         for j in range(3):

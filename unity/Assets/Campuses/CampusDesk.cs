@@ -96,7 +96,7 @@ public sealed partial class CampusVisit
         ui.Tab(box,stock);
         ui.Box(new Rect(24,22,115,44),sheet.Old?Seal:Teal);
         ui.Text(campus,new Rect(24,22,115,44),campus.Length>6?13:17,PaperWhite);
-        ui.Text(title,new Rect(139,22,box.width-115,44),title.Length>15?14:18,Navy);
+        ui.Text(title,new Rect(139,22,box.width-115,44),title.Length>24?12:title.Length>15?14:18,Navy);
         if(!TouchDeck.Enabled)
         {
             ui.Tab(DayTag,ui.Over(DayTag)?Wheat:stock);

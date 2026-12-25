@@ -38,7 +38,15 @@ internal sealed class ServicePicker
     Page page;
     int index, region, current, row;
     bool blocked;
-    bool OneSchool=>regionSlots.Count==CampusServices.Count && schools.Count==1;
+    bool MultiRegion
+    {
+        get
+        {
+            for(int i=0;i<CampusServices.Count;i++)
+                if(CampusServices.At(i).region!=region)return true;
+            return false;
+        }
+    }
     CampusServices.Service Selected=>CampusServices.At(index);
     bool Lake=>Selected.scene=="Xiasha";
     internal ExploreDay Day;
@@ -71,9 +79,18 @@ internal sealed class ServicePicker
         {
             var service=CampusServices.At(i);
             if(service.region!=region)continue;
-            regionSlots.Add(i);
             if(seen.Add(service.schoolId))schools.Add(i);
             if(service.schoolId==Selected.schoolId)campuses.Add(i);
+        }
+        // Group sequential navigation by university so Up/Down follows the visible campus list.
+        foreach(int schoolSlot in schools)
+        {
+            string schoolId=CampusServices.At(schoolSlot).schoolId;
+            for(int i=0;i<CampusServices.Count;i++)
+            {
+                var service=CampusServices.At(i);
+                if(service.region==region && service.schoolId==schoolId)regionSlots.Add(i);
+            }
         }
     }
 
@@ -148,12 +165,19 @@ internal sealed class ServicePicker
                 confirmRemoval=!confirmRemoval;
                 return Wait;
             }
-            if(!OneSchool)
-            {
-                if(dx!=0)SetRegion(1-region);
+            if(MultiRegion)
                 for(int i=0;i<2;i++)if(ui.Hit(Region(i)))SetRegion(i);
+            if(dx!=0)
+            {
+                if(schools.Count>1)
+                {
+                    int s=schools.FindIndex(i=>CampusServices.At(i).schoolId==Selected.schoolId);
+                    Focus(schools[(s+dx+schools.Count)%schools.Count]);
+                    return Wait;
+                }
+                if(MultiRegion)SetRegion(1-region);
+                else dy=dx;
             }
-            else if(dx!=0)dy=dx;
             if(dy!=0)Focus(regionSlots[(regionSlots.IndexOf(index)+dy+regionSlots.Count)%regionSlots.Count]);
             int a=SchoolStart,b=CampusStart;
             if(schools.Count>PageSize && ui.Hit(MoreSchools))
@@ -277,8 +301,8 @@ internal sealed class ServicePicker
         }
         var user=PlayerProfile.Current;
         ui.Text(user.id+"   /   "+edition.models[(int)user.model],new Rect(572,173,528,42),18,Teal,TextAnchor.MiddleRight);
-        Label(ui,t.school,178,228,221,17,Rust);
-        Label(ui,t.campus,423,228,170,17,Rust);
+        Label(ui,t.school,178,228,132,17,Rust);
+        Label(ui,t.campus,423,228,90,17,Rust);
         int a=SchoolStart,b=CampusStart;
         if(schools.Count>PageSize)ui.Button(t.more,MoreSchools,false,15);
         if(campuses.Count>PageSize)ui.Button(t.more,MoreCampuses,false,15);
@@ -301,9 +325,11 @@ internal sealed class ServicePicker
         }
         ui.Box(new Rect(625,238,2,254),Rule);
         if(campusMark)ui.Box(new Rect(942,206,161,161),Color.white,campusMark);
+        string highlights=s.highlights??s.school;
+        string summary=s.description??s.maintenance;
         Label(ui,s.campus,649,240,285,28,Navy);
-        Label(ui,s.highlights??s.school,649,294,298,16,Teal);
-        Label(ui,s.description??s.maintenance,649,346,469,16,Ink);
+        Label(ui,highlights,649,294,298,highlights.Length>26?14:16,Teal);
+        Label(ui,summary,649,346,469,summary.Length>28?14:16,Ink);
         var package=Package;
         string state=package==null?t.availableHere:(installed?t.installed:
             CampusPackages.Local?t.offline:t.unpacked)+"   /   "+(package.length/1048576f).ToString("0.0")+" MiB";

@@ -138,7 +138,7 @@
     {"id": "D3", "title": "D3 · 公共实验楼", "zone": 0, "x": -54, "z": -39, "w": 26, "d": 17, "angle": 180, "floors": 5, "form": "experiment", "front": [-54, -28.62], "room": "studio", "note": "圆窗像镜头，楼梯把镜头分成两半。光沿着台阶一格格爬上来，实验还没开始，第一条曲线已经画好了。", "caption": "D3 公共实验楼"},
     {"id": "Chime", "title": "湖畔钟楼", "zone": 0, "x": -42, "z": -26, "w": 3, "d": 3, "angle": 180, "floors": 1, "form": "tower", "front": [-42, -21.5], "note": "报时声先到桥头，再贴着水面绕回来。第二声落进手心，只剩下指针轻轻拨动纸面的声音。"},
     {"id": "CoreBridge", "title": "湖上长廊桥", "zone": 0, "x": -35, "z": 0, "w": 34, "d": 5.6, "angle": 90, "floors": 0, "form": "trail", "front": [-35, -6.5], "note": "急雨落下时，桥两边垂起了水帘。沿着檐下的一排暖灯走，数到第九盏，外面的天又亮了。"},
-    {"id": "Bank", "title": "湖畔 · 纸船埠", "zone": 0, "x": -11, "z": -15.5, "w": 3, "d": 3, "angle": 0, "floors": 0, "form": "dock", "front": [-11, -15.5], "note": "把课程表折成小船，沿着湖岸推开。空出来的那一格，正够装下一趟没有铃声的午后。"},
+    {"id": "Bank", "title": "湖畔 · 纸船埠", "zone": 0, "x": -11, "z": -15.5, "w": 3, "d": 3, "angle": 0, "floors": 0, "form": "dock", "front": [-11, -15.5], "note": "把课程表折成小船，沿着湖岸推开。空出来的那一格，正够装下一趟没有铃声的午后。", "caption": "纸船埠"},
     {"id": "AxisBridge", "title": "中轴步桥", "zone": 0, "x": 0, "z": 0, "w": 36, "d": 5, "angle": 90, "floors": 0, "form": "trail", "front": [0, 0]},
     {"id": "EastBridge", "title": "东侧小桥", "zone": 0, "x": 51, "z": 0, "w": 28, "d": 4.5, "angle": 90, "floors": 0, "form": "trail", "front": [51, 0]},
     {"id": "Lotus", "title": "荷塘小径", "zone": 0, "x": 28, "z": -15, "w": 6, "d": 4, "angle": 0, "floors": 0, "form": "trail", "front": [28, -16]},
