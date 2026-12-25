@@ -27,7 +27,7 @@ internal sealed class CampusFriends : IDisposable
     sealed class Notes
     {
         public float notice, greeting, rest, visible, slowWalk, roll, waddle;
-        public string[] cat, melon, field;
+        public string[] cat, camellia, field;
         public string ducks, fish;
 
         public static Notes Read()
@@ -37,7 +37,7 @@ internal sealed class CampusFriends : IDisposable
             var n = JsonUtility.FromJson<Notes>(text.text);
             if (n == null || n.notice <= 0 || n.greeting <= 0 || n.rest < n.greeting ||
                 n.visible < n.notice || n.slowWalk <= 0 || n.roll <= 0 || n.waddle <= 0 ||
-                n.cat?.Length != 2 || n.melon?.Length != 2 || n.field?.Length != 2 ||
+                n.cat?.Length != 2 || n.camellia?.Length != 2 || n.field?.Length != 2 ||
                 string.IsNullOrWhiteSpace(n.ducks) || string.IsNullOrWhiteSpace(n.fish))
                 throw new FormatException("Invalid lakeside annotations");
             return n;
@@ -48,7 +48,7 @@ internal sealed class CampusFriends : IDisposable
     readonly Notes notes = Notes.Read();
     readonly Transform bay, farm;
     readonly LakeCat cat;
-    readonly SummerMelon dockMelon, farmMelon;
+    readonly Yeye dockCat, farmCat;
     readonly Mallard[] ducks = new Mallard[4];
     readonly PaperCarp[] fish = new PaperCarp[6];
     readonly ExploreTrail trail;
@@ -66,11 +66,12 @@ internal sealed class CampusFriends : IDisposable
         bay.position = Campus.Sites[(int)CampusAtlas.Landmark.InkLake];
         farm.position = Campus.Sites[(int)CampusAtlas.Landmark.SunField];
         cat = new LakeCat(p, bay);
-        dockMelon = new SummerMelon(p, bay);
-        farmMelon = new SummerMelon(p, farm);
+        dockCat=new Yeye(2);
+        farmCat=new Yeye(3);
+        dockCat.root.SetParent(bay,false);
+        farmCat.root.SetParent(farm,false);
+        dockCat.root.localScale=farmCat.root.localScale=Vector3.one*.79f;
         p.Shade(cat.root, .491f, .226f);
-        p.Shade(dockMelon.root, .419f, .192f);
-        p.Shade(farmMelon.root, .419f, .192f);
         for (int i = 0; i < ducks.Length; ++i) ducks[i] = new Mallard(p, bay, i);
         for (int i = 0; i < fish.Length; ++i) fish[i] = new PaperCarp(p, bay, i);
     }
@@ -135,11 +136,12 @@ internal sealed class CampusFriends : IDisposable
             float facing = -31 * Lerp(Cos(catWalk), Clamp(q.x - cat.root.localPosition.x, -1, 1), w);
             cat.Pose(time, Abs(x) < 1 ? catWalk * 11 : 0, facing, w);
             Notice(0, q - cat.root.localPosition);
-            float interest = Watch(q - dockMelon.root.localPosition);
+            float interest = Watch(q - dockCat.root.localPosition);
             dockWalk += dt * notes.roll * (1 - interest);
-            dockMelon.root.localPosition = Foot(bay, dockMelon.root, V(1.51f + .591f * Sway(dockWalk), 0, -5.219f));
-            dockMelon.Pose(time, -24 * Clamp(q.x - dockMelon.root.localPosition.x, -1, 1), interest);
-            Notice(1, q - dockMelon.root.localPosition);
+            dockCat.root.localPosition = Foot(bay, dockCat.root, V(1.51f + .591f * Sway(dockWalk), 0, -5.219f));
+            dockCat.Act(interest>.6f?Yeye.Pose.Wonder:Yeye.Pose.Stroll);
+            dockCat.Draw(dockCat.root.position,Quaternion.Euler(19,-19,0),0,0,dockWalk*9,false,false);
+            Notice(1, q - dockCat.root.localPosition);
             for (int i = 0; i < ducks.Length; ++i)
             {
                 float distance = time * notes.waddle - .938f * i;
@@ -167,11 +169,12 @@ internal sealed class CampusFriends : IDisposable
         if (farm.gameObject.activeSelf)
         {
             Vector3 q = player - farm.position;
-            float watch = Watch(q - farmMelon.root.localPosition);
+            float watch = Watch(q - farmCat.root.localPosition);
             farmWalk += dt * notes.roll * (1 - watch);
-            farmMelon.root.localPosition = Foot(farm, farmMelon.root, V(.967f * Sway(farmWalk), 0, -5.528f));
-            farmMelon.Pose(time + 2, -27 * Clamp(q.x, -1, 1), watch);
-            Notice(2, q - farmMelon.root.localPosition);
+            farmCat.root.localPosition = Foot(farm, farmCat.root, V(.967f * Sway(farmWalk), 0, -5.528f));
+            farmCat.Act(watch>.6f?Yeye.Pose.Joy:Yeye.Pose.Stroll);
+            farmCat.Draw(farmCat.root.position,Quaternion.Euler(18,23,0),0,0,farmWalk*8,false,false);
+            Notice(2, q - farmCat.root.localPosition);
         }
         if (!inRange) hold = 0;
         if (voice < 0)
@@ -184,7 +187,7 @@ internal sealed class CampusFriends : IDisposable
             int line = alternation++ % 2;
             speech = voice switch
             {
-                0 => notes.cat[line], 1 => notes.melon[line], 2 => notes.field[line],
+                0 => notes.cat[line], 1 => notes.camellia[line], 2 => notes.field[line],
                 3 => notes.ducks, _ => notes.fish
             };
             previous = voice;
@@ -196,6 +199,8 @@ internal sealed class CampusFriends : IDisposable
 
     public void Dispose()
     {
+        dockCat.Dispose();
+        farmCat.Dispose();
         p.Dispose();
         if (bay) Object.Destroy(bay.gameObject);
         if (farm) Object.Destroy(farm.gameObject);

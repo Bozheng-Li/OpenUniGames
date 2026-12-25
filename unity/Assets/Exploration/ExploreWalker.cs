@@ -35,7 +35,7 @@ internal sealed partial class ExploreWalker : IDisposable
     internal float Chime { get; private set; }
     internal float Effort { get; private set; }
 
-    internal ExploreWalker(Transform parent, Camera camera, Footprints floors, float footfall = .78f, float walkingSpeed = 2.62f, CampusSheet campus = null, Yeye storyActor = null, PlayerProfile outfit = null)
+    internal ExploreWalker(Transform parent, Camera camera, Footprints floors, float footfall = .78f, float walkingSpeed = 2.62f, CampusSheet campus = null, Yeye storyActor = null, PlayerProfile outfit = null,bool sourceGeometry=false)
     {
         root = Group(parent, title: "Lantern keeper");
         eye = camera ? camera.transform : parent;
@@ -48,6 +48,7 @@ internal sealed partial class ExploreWalker : IDisposable
         }
         this.footfall = footfall;
         this.walkingSpeed = walkingSpeed;
+        if(!sourceGeometry && (outfit??PlayerProfile.Current).model==Figure.Doll)paper.BindMaster(PaperCase.Read.student);
         FoldCoat();
         satchel = FoldSatchel();
         FoldHood();
@@ -55,8 +56,13 @@ internal sealed partial class ExploreWalker : IDisposable
         elbow = staff.localPosition;
         story=storyActor!=null;
         costume=outfit;
-        if((outfit??PlayerProfile.Current).model==Figure.Cat)
-            paperCat=storyActor ?? new Yeye();
+        var reader=(outfit??PlayerProfile.Current).model;
+        if(reader!=Figure.Doll)
+        {
+            int skin=PaperCast.Skin(reader);
+            paperCat=storyActor ?? new Yeye(skin);
+            paperCat.WearCoat(skin);
+        }
         if(!story && paperCat!=null) paperCat.root.SetParent(parent,false);
         SelectFigure();
     }
@@ -147,11 +153,20 @@ internal sealed partial class ExploreWalker : IDisposable
         coat.localRotation = Quaternion.Euler(V(bend, shoulder, stride * 3 + lean * 5) * (1-sidle));
         coat.localScale = V(1,1,1-.26f*sidle);
         GatherHem(root.position,dt);
+        if(paperCat==null)
+        {
+            for(int i=0;i<pleats.Length;i++)
+            {
+                float flick=Max(0,Sin(phase*2-i*.52f))*weight;
+                float rise=(flick*27+lift*40+motion*7)*(1-sidle)*(1-crease);
+                pleats[i].localRotation=Quaternion.Euler(-rise,(i+.5f)*60,0);
+            }
+        }
         float pitch = Asin(Clamp(-view.y, -1, 1)) * Rad2Deg;
         float front = Cos((look - shoulder - glance) * Deg2Rad);
         float tilt = pitch * (.16f + .54f * front);
         var upright = V(-bend, glance + (night ? -4 : 0), Sin(time * 2) * 2 + pedal * 3);
-        if (Aboard) hood.localRotation = Quaternion.Euler(upright + Vector3.right * tilt);
+        if (Aboard||floors==null) hood.localRotation = Quaternion.Euler(upright + Vector3.right * tilt);
         float blink = Abs(Repeat(time + 1.3f, 4.7f) - 2.35f);
         eyes.localScale = V(1, SmoothStep(.09f, 1, blink / .095f), 1);
         eyes.localPosition = V(-glance * .00039f, .012f + .009f * breath, -.134f);
@@ -168,7 +183,7 @@ internal sealed partial class ExploreWalker : IDisposable
             if (!story)
             {
                 paperCat.root.localScale=Vector3.one*(Scale*.76f);
-                paperCat.Draw(root.position,eye.rotation,0,fold,phase,false,false,sidle);
+                paperCat.Draw(at,eye.rotation,air/Max(.01f,Scale*.76f),fold,phase,false,false,sidle);
             }
         }
         HoldLantern(cameraYaw, stride, pedal, breath, lift, dt, snap);

@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: PaperCase
   m_EditorClassIdentifier: Assembly-CSharp::PaperCase
   cats: {fileID: 8674308098833832263, guid: e0e4d29e3228540ab90a7c70531d8ea5, type: 3}
+  evening: {fileID: 7685704154219652825, guid: 76c1e99f1f4e3440498514e8f0c99203, type: 3}
+  student: {fileID: 4887831540924845293, guid: e88339be4921847cc8d8cde224e69aa4, type: 3}
   tools: {fileID: 3574809462650518651, guid: ac79bcb148c404fb2a31fdd62bfb5886, type: 3}
   city: {fileID: 3030112632818948246, guid: d4dfee0fa083a42a894d1b702ae3980d, type: 3}

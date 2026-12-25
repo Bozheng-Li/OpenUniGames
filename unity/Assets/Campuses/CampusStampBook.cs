@@ -27,7 +27,7 @@ internal sealed class CampusStampBook
     {
         this.sheet=sheet;
         this.archive=archive;
-        plate=Resources.Load<Texture2D>(sheet.name+"Seals");
+        plate=sheet.Seals;
         marks=Array.FindAll(sheet.sites,s=>s.Collectible);
         rows=(marks.Length+Columns-1)/Columns;
         if (rows==0 || rows>4 || !plate || plate.width*rows!=plate.height*Columns)

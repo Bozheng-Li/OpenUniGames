@@ -1,143 +1,243 @@
-<p align="center">
-  <img src="assets/logo.png" width="160" alt="Origami Campus">
-</p>
+<a id="top"></a>
 
-<h1 align="center">Origami Campus</h1>
+<div align="center">
+  <img src="assets/logo.png" width="112" alt="Origami Campus logo">
+  <h1>Origami Campus</h1>
+  <p><strong>English</strong> · <a href="README.zh.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
+  <p><strong>Fold a university onto paper, then walk into the pop-up book.</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="License: PolyForm Noncommercial 1.0.0"></a>
+    <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
+    <img src="https://img.shields.io/badge/Campuses-3%20Universities%20%C2%B7%206%20Campuses-AF3326?style=flat-square" alt="3 Universities, 6 Campuses">
+    <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-Play%20Online-BC8936?style=flat-square" alt="Play WebGL Online"></a>
+    <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
+  </p>
+  <p>
+    <a href="https://sangcodex.github.io/OpenUniGames/"><strong>Play in Browser</strong></a> ·
+    <a href="https://sangcodex.github.io/OrigamiCampusSite/"><strong>Official Site</strong></a> ·
+    <a href="assets/demo/campus-tour.mp4?raw=true"><strong>Watch 30s Tour</strong></a> ·
+    <a href="https://www.bilibili.com/video/BV1cTUDzJEkX/">Bilibili</a> ·
+    <a href="https://youtu.be/s-3h1FhwT3I">YouTube</a>
+  </p>
+  <p>
+    <a href="#start-here">Start Here</a> ·
+    <a href="#gameplay">Gameplay</a> ·
+    <a href="#campuses">Campuses</a> ·
+    <a href="#content-safety">Content Safety</a> ·
+    <a href="#contribute-a-campus">Contribute</a> ·
+    <a href="#run-and-build-locally">Build Locally</a> ·
+    <a href="#roadmap">Roadmap</a> ·
+    <a href="#faq">FAQ</a>
+  </p>
+  <p>
+    <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="The book opens and the gate, lecture hall, lake and paper trees rise from the page. Select the animation for a tour of five campuses."></a>
+  </p>
+  <p><em>Evening Letters · Unity development build</em><br>3 universities · 5 campuses · Solo and co-op</p>
+</div>
 
-<p align="center">
-  English · <a href="README.zh.md">Chinese</a>
-</p>
+Remember the walk from class to the canteen? Someone called up from the courtyard. You told them to go on ahead. When you reached the gate, they were still waiting.
 
-<p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue" alt="License: PolyForm Noncommercial 1.0.0"></a>
-  <img src="https://img.shields.io/badge/Unity-6000.7.1f1-black" alt="Unity 6000.7.1f1">
-  <img src="https://img.shields.io/badge/campuses-6-e53c2a" alt="Six campuses">
-  <img src="https://img.shields.io/badge/WebGL-playable-173451" alt="WebGL build included">
-</p>
+I started **Origami Campus** as a personal, unofficial open-source project so students, alumni and fellow game enthusiasts can play with those memories and fold their own universities into the book.
 
-<p align="center"><b>Fold a university onto paper, then walk into the pop-up book.</b></p>
+> [!CAUTION]
+> **Do not submit classified or sensitive department information—prohibited for all universities worldwide (domestic and international alike).** Please respect this boundary and don't ruin the game for everyone; when in doubt, leave it out. [Read more](#content-safety)
 
-**Origami Campus** is an open-source paper university game. The Unity project includes Xiasha, Jiaogong Road and Tonglu at Zhejiang Gongshang University, the University Town and Dongfeng Road campuses of Guangdong University of Technology (GDUT), and the Chenggong Campus of Yunnan University (YNU). Wander with a paper lantern, join a friend on the local network at Xiasha to fold a broken road into a bridge, or carry a letter through the four seasons.
+## Start here
 
-This folder is its own GitHub repository: [sangcodex/OpenUniGames](https://github.com/sangcodex/OpenUniGames). The official site lives in a separate repository. The Unity project and the Unity WebGL export are both included here.
-
-## Repository layout
-
-| Path | What it is |
+| What would you like to do? | Where to start |
 | --- | --- |
-| [`unity/`](unity) | Unity 6000.7.1f1 project: `Assets/`, `Packages/`, `ProjectSettings/`, and the `Atelier/` art and sound source pipeline. |
-| [`web/`](web) | Unity WebGL static export. Open `web/index.html` or serve the folder over HTTP. |
-| [`prompts/`](prompts) | Multi-agent production prompts: shared controller prompt in [`prompts/controller/`](prompts/controller), then one folder per school. The first set is [`prompts/zgs/`](prompts/zgs) for Zhejiang Gongshang University. |
-| [`assets/`](assets) | Project logo and campus previews. |
+| Play right away | [Open the Community Edition in your browser](https://sangcodex.github.io/OpenUniGames/). Explore Xiasha, Jiaogong Road and Tonglu (~174 MiB initial download, browser saves, single-player). |
+| Visit the official site | Browse [Origami Campus Site](https://sangcodex.github.io/OrigamiCampusSite/) for an overview, embedded web play and downloads. |
+| See the game in motion | Watch the [30-second tour of five campuses](assets/demo/campus-tour.mp4?raw=true) (silent Unity dev build, 720p, ~8.7 MiB). Bilibili and YouTube links above show the earlier Community Edition. |
+| Try the dev build or develop | Open [`unity/`](unity) in Unity **6000.7.1f1** and play [Cover.unity](unity/Assets/Scenes/Cover.unity) for all six campuses and co-op. See [Run and build locally](#run-and-build-locally). In-game UI is in Chinese. |
 
-## Branches
+## Gameplay
 
-| Branch | What it holds |
+### Explore: Walk the same path after dark
+
+Choose a companion on your library card. Carry a lantern as the student **Ajian**, or roam as one of four cats: **Orange Post** with stripes, **Moss** in teal, **Camellia** with a blossom, or **Inkspot** with a crescent moon. Paper grass folds underfoot and springs back as you pass.
+
+| Zhejiang Gongshang · Jiaogong Road | Yunnan University · Chenggong |
+| :---: | :---: |
+| ![An orange cat walks down the same tree-lined path by day and after the windows light up](assets/demo/day-night.gif) | ![Inkspot follows Camellia through falling petals beside the north gate on the way to dinner](assets/demo/cats.gif) |
+| Press **N** for day or night | Press **B** to follow a cat to dinner |
+
+Each campus offers two dinner choices. Press **E** when the gold crease aligns with the red seal, close the lunchbox and read who wrote back.
+
+<details>
+<summary><strong>Explore controls, paper vehicles and the four-season mail route</strong></summary>
+
+- **Movement & camera**: **WASD** to move, **Shift** to run, **Space** to jump. Right-drag to look around, scroll to zoom, and **V** to cycle orthographic, angled and close 3D views.
+- **Map & stamps**: **M** opens the map and **E** interacts or collects stamps. On visiting campuses, **F** steps through doorways and **P** inside the map opens your stamp album.
+- **Gear & travel**: **U** swaps gear, **G** switches campuses and **T** chooses travel options—walk, ride a paper sword, parachute, fly on a crane or plane, or sail a paper boat.
+- **Four-season mail route**: On the Xiasha departure page, press **L** to fold eleven bridges and collect seasonal stamps on a separate save.
+
+</details>
+
+### Duo: Before the Last Bus
+
+Three people wrote on the back of a graduation photo. Only two appear in it. The third was holding the camera.
+
+Start at the winged gate on Zhejiang Gongshang University's Xiasha campus. Split up to find the letters, trade clues, launch a paper glider and make it to a long-overdue dinner. Across four chapters and eight stops, even your dinner order changes the letter bound for Yunnan University.
+
+<p align="center">
+  <img src="assets/demo/glider.gif" width="520" alt="Split-screen co-op. The player on the left steers a paper glider through gold hoops while the player on the right runs to the lakeside pier to catch the letter.">
+</p>
+<p align="center"><em>One player keeps the glider aloft. The other has to reach the pier in time.</em></p>
+
+**Sharing a keyboard?** Pick *Before the Last Bus* under Duo and press **C** in the lobby. Choose a character on each side, then press **E** and **Enter** to ready up. Both players turn the page after reading a letter.
+
+<details>
+<summary><strong>Co-op controls, LAN play and other routes</strong></summary>
+
+| Action | Left · Light | Right · Wind |
+| --- | --- | --- |
+| Move | `W` `A` `S` `D` | Arrow keys |
+| Interact, swap symbols, turn page | `E` | `Enter` |
+| Hold tool | `Q` | `/` |
+| Start or stop guidance | `F` | `.` (Period) |
+| Jump | `Space` | Right `Ctrl` |
+| Rotate view | `R` / `T` | `[` / `]` |
+
+Press **V** to change views and **Esc** to pause. At launch, the left player holds **Q** and steers with **A / D**, while the right player presses **Enter** to launch and runs to the lake to catch the letter.
+
+- **LAN co-op**: Needs two clients on the same version. The host presses **H** to open a room and **C** to copy the invite; the guest pastes it and presses **J** to join. Both use `WASD`, `E`, `Q` and `F` on their own keyboard, and the host keeps the chapter bookmark. Share invites only with people you trust.
+- **More duo routes**: Xiasha also includes *Lantern Letters* (four fire-and-water chapters) and the LAN bridge route (repair bridges, row a boat and exchange letters).
+
+</details>
+
+## Campuses
+
+Currently includes **3 universities and 6 campuses**, with room reserved in the selector for more domestic and international schools.
+
+<details>
+<summary><strong>Show all 6 campuses and guides</strong></summary>
+
+| University and campus | Delivery | Highlights | Scale and modes | Notes |
+| --- | --- | --- | --- | --- |
+| Zhejiang Gongshang University · Xiasha | Built-in | Winged gate, glass pyramid, lake, flower clock, library | Explore / Duo / Four-season mail route | Main stage |
+| Zhejiang Gongshang University · Jiaogong Road | Built-in | West library, museum, gardens, footbridge and east grounds | Explore | Built-in |
+| Zhejiang Gongshang University · Tonglu (Hangzhou College of Commerce) | Built-in | Keming Lake, Youth Square, academic blocks and residences | Explore | Built-in |
+| Guangdong University of Technology · University Town | Campus pack | Innovation Avenue, Tuanjie Lake, Cube library, cricket oval | 60 places / 14 interiors / 20 stamps · Explore | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| Guangdong University of Technology · Dongfeng Road | Campus pack | Building 7, design galleries, Huanshi East Road footbridge | 63 places / 18 interiors / 20 stamps · Explore | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
+| Yunnan University · Chenggong | Campus pack | Longmen steps, Zehu Lake black swans, flower fields, bell tower, observatory | 83 places / 22 interiors / 20 stamps · Explore | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+
+</details>
+
+## Content safety
+
+- **No classified or sensitive department info (prohibited worldwide)**: For every university—both domestic and international—never upload, submit or share classified information, internal records or sensitive department information across code, text, media, models, branches, commit history, Issues, PRs or attachments. We want everyone to keep enjoying this game together—**please keep it safe and don't ruin the game for everyone.**
+- **Public sources only**: Use only lawful, publicly shareable material; follow local laws and school policies, and respect privacy, likeness and copyright. **If you are unsure whether something may be made public, do not submit it** or upload originals for review. Maintainers may request changes, decline PRs or remove non-compliant material.
+- **Unofficial & artistic project**: Origami Campus is an independent hobby project and does not represent any university. School names identify the settings only, official logos are not used without permission, and stylized paper scenes are unsuitable for surveying or navigation.
+- **Universities and rights holders**: If you spot an inaccuracy, unsuitable material or a potential rights issue, email [aixiasang@163.com](mailto:aixiasang@163.com) with the campus, page or scene and requested action (**do not attach sensitive originals**). We will investigate promptly and correct, replace or remove it as needed.
+
+## Contribute a campus
+
+Maintain an entire campus, or start with a cat, stamp, public landmark, bug fix or translation. Contributors from domestic and international universities are welcome.
+
+1. **Follow the safety rule**: Before pushing to your fork, make sure your contribution follows [Content safety](#content-safety).
+2. **Branch from `dev`**: Fork the repo, sync the latest `dev` and create a branch such as `campus/your-university` or `fix/topic`.
+3. **Keep the papercraft style**: Keep each new campus on its own page with paper base, creases, card thickness and editable models; follow the [production guide](unity/Atelier/Delivery.md) and test locally.
+4. **Open a PR against `dev`**: Sync `dev` again and open your PR to **`dev`** with a summary, public sources and test results. Do not push or submit PRs directly to `main`.
+
+<details>
+<summary><strong>Repository layout and branches</strong></summary>
+
+| Path / Branch | Purpose |
 | --- | --- |
-| `main` | Playable stable build. |
-| `dev` | Playable pull requests land here. After review, merging into `dev` is enough. |
-| `ideas` | Ideas and gameplay notes only. These notes are kept for later maintenance and optimization. This branch is not the playable game. |
-| `web` | GitHub Pages web preview. |
+| [`unity/`](unity) | Unity 6000.7.1f1 project and `Atelier/` art and audio pipeline. |
+| [`web/`](web) | Static Unity WebGL export of the Community Edition. |
+| [`prompts/`](prompts/README.md) | Multi-agent production prompts ([controller workflow](prompts/controller) and school examples). |
+| [`assets/`](assets) | Logo, campus renders and gameplay clips. |
+| `main` / `dev` / `web` / `ideas` | `main` holds stable builds; **target PRs to `dev`**; `web` deploys GitHub Pages; [`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) holds design and maintenance notes. |
 
-### Run the web build
+</details>
 
-Play in the browser: <https://sangcodex.github.io/OpenUniGames/> (published from the `web` branch with GitHub Pages).
+## Run and build locally
 
-`web/` is a static site with no backend, API key, or special headers.
+<details>
+<summary><strong>Run the web preview (no Unity required)</strong></summary>
 
-```bash
+The static [web export](web/README.md) needs no backend or API key. Keep `Build/`, `StreamingAssets/`, `Flight.jpg` and `index.html` together and use a desktop browser with WebGL 2 and WebAssembly:
+
+```sh
 cd web
 python3 -m http.server 8000
-# open http://localhost:8000/ in a desktop browser
 ```
 
-You can also open `web/index.html` directly in desktop Chrome. Keep `Build/`, `StreamingAssets/`, and `Flight.jpg` beside `index.html`. The first load is about 174 MiB and needs WebGL 2 and WebAssembly. In the browser, exploration covers Xiasha, Jiaogong Road, and Tonglu, and the story starts from Xiasha. Duo play over the local network is not available in the browser; use a desktop or mobile build for duo. See [`web/README.md`](web/README.md).
+Open <http://localhost:8000/>, or open [`web/index.html`](web/index.html) directly in desktop Chrome.
 
-### Open the Unity project
+</details>
 
-Open [`unity/`](unity) with Unity **6000.7.1f1**. Saved scenes live in `unity/Assets/Scenes/` (`Xiasha`, `Jiaogong`, `Tonglu`, `GdutDxc`, `YnuChenggong`, `GdutDongfeng`). Build commands are available under the `Foldbook` menu in the Unity Editor. `Library/`, `Logs/`, `UserSettings/`, and local `Build/` output are not tracked.
+<details>
+<summary><strong>Open Unity, install campus packs and build</strong></summary>
 
-Start from `Xiasha`, choose **Explore → Domestic universities**, then select a university and campus. You can also open a scene directly for [GDUT University Town](unity/Assets/Scenes/GdutDxc.unity), [GDUT Dongfeng Road](unity/Assets/Scenes/GdutDongfeng.unity) or [YNU Chenggong](unity/Assets/Scenes/YnuChenggong.unity). The bundled `web/` preview still covers the original three campuses.
+- Open [`unity/`](unity) in Unity **6000.7.1f1** and launch [`Cover.unity`](unity/Assets/Scenes/Cover.unity), or open [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity) / [`GdutDongfeng.unity`](unity/Assets/Scenes/GdutDongfeng.unity) / [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity) directly in the Editor.
+- Build from the **Foldbook** menu. Desktop builds include the three Zhejiang Gongshang campuses; install GDUT or YNU offline via a sibling `CampusPacks/` folder or set `CAMPUS_PACK_URL` to a matching HTTPS directory. Removing a pack keeps local trails, stamps and letters.
+- Batch checks and macOS build from `unity/` (on Windows switch to Windows x64 and run `Bind.PrintWindows`):
 
-## Watch
+```sh
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod CampusAudit.Check
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Letter.CheckCommunity -foldprofile "OCCheck$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod TandemDriver.CheckLetters -foldprofile "OCCheckDuo$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Bind.Print -buildOutput "$PWD/Build/Evening/OrigamiCampus.app"
+```
 
-- Bilibili: [Origami Campus — Community Edition](https://b23.tv/2rglgu1)
-- YouTube: [Origami Campus — Community Edition](https://youtu.be/s-3h1FhwT3I?si=yVH0pckRq0ClDXhS)
+See [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) for packaging, Blender masters ([Ajian](unity/Atelier/Models/Student.blend), [PaperCats](unity/Atelier/Models/PaperCats.blend), [EveningCats](unity/Atelier/Models/EveningCats.blend)) and verification details.
 
-## The game
+</details>
 
-The campus is a sheet of paper that opens like a book. Walking, bridge-folding, boating, and flying still happen on that same sheet.
+## Roadmap
 
-- **Explore.** Pick a clear day, or let the hour and weather fall at random. Walk with a lantern, enter buildings, collect paper seals, and review the route in the journal.
-- **Duo, local network.** One player holds a paper corner while the other joins the far edge. In the duo story, one carries fire and the other carries water.
-- **Story.** Leave with a letter, fold the bridges, collect the seasonal seals, and read the reply at the end of the route.
-- **One library card.** Choose a paper cat or a paper figure. A scarf, a lantern, and a letter bag travel with you. Footprints stay on the campus where you left them.
-- **Paper travel.** Walk with a lantern, ride a paper sword, glide under a paper canopy, fly on a paper crane, sit in a paper plane, or row a paper boat.
+- [x] Six playable papercraft campuses, solo exploration, dinner replies and the Xiasha four-season mail route
+- [x] Split-screen and LAN co-op (*Before the Last Bus*, *Lantern Letters*, *Bridge Together*)
+- [x] Modular campus packs and editable Blender character/building masters
+- [ ] Official HTTPS hosting for multi-platform campus packs and an updated WebGL export
+- [ ] Yunnan University co-op continuation and authorized, source-verified campus history galleries
+- [ ] Ongoing compliant community PRs from domestic and international universities
 
-The default paper campus and Xiasha offer all three modes. Jiaogong Road, Tonglu, both GDUT campuses and YNU Chenggong offer exploration. An overseas campus slot is reserved. Saves stay on the machine. Duo play needs two game instances.
+## FAQ
 
-Modes may change later. Scenes are artistic paper models. Characters, sets, and music were made for this project. School names appear as text. Official emblems are not used.
+<details>
+<summary><strong>How does the web preview differ from the Unity dev build?</strong></summary>
 
-## Six campuses
+The current `web/` export and GitHub Pages site run the earlier Community Edition (three ZJSU campuses, solo only). GDUT, YNU and *Evening Letters* co-op live in the Unity project on `dev`; the web build will be updated later.
 
-| Campus | What this sheet holds |
-| --- | --- |
-| Xiasha | The main stage: the flying gate, glass pyramid, ink lake, flower clock, library, and the seasonal mail route. |
-| Jiaogong Road | West library and museum, gardens, gymnasium, the bridge toward the middle campus, then the east campus. |
-| Tonglu, Hangzhou College of Commerce | Library, youth square, Keming Lake, teaching clusters, sports halls, and academy housing. |
-| GDUT, University Town | Follow Innovation Avenue to Tuanjie Lake, visit the Magic Cube library, then head west to the cricket oval and the student dining halls. |
-| GDUT, Dongfeng Road | Walk under the banyans to Building 7, turn a paper wheel in the design gallery and cross Huanshi East Road on a flower-lined footbridge to the dorms. |
-| YNU, Chenggong | Climb the Longmen steps, spot black swans on Zehu Lake and walk through the flowers on Yunshan to the bell tower and observatory. |
+</details>
 
-[GDUT University Town](unity/Atelier/GdutDxc.md) has 60 map locations and 14 interiors. [GDUT Dongfeng Road](unity/Atelier/GdutDongfeng.md) has 63 locations and 18 interiors. [YNU Chenggong](unity/Atelier/YnuChenggong.md) has 83 locations and 22 interiors. These three campuses each have 20 collectible stamps. Use **M** for the map, **F** to enter or leave a building, **E** to collect a stamp and **P** to open the album from the map.
+<details>
+<summary><strong>Where are saves kept? Does removing a campus pack erase progress?</strong></summary>
 
-Zhejiang Gongshang University is the first university model. Other schools can fold their own campuses into the same game.
+Web saves live in local browser storage (avoid private windows or clearing site data). Desktop saves are stored locally per campus; uninstalling a pack removes only cached bundle files while preserving trails, stamps and letters.
 
-## Open source, and maintain your own campus
+</details>
 
-The full source is open so the game can be shared, played, and kept alive.
+<details>
+<summary><strong>Can I record videos, make fan works or use this commercially?</strong></summary>
 
-Students, clubs, and developers in China and overseas are welcome to claim a university and maintain it on their own branch. Keep campus work on that branch. Open the pull request against `dev`. After review, merging into `dev` is enough. Do not submit to `main`.
+This project uses **PolyForm Noncommercial 1.0.0** plus the **Claude Restriction**. Noncommercial play, study, research and creative sharing are allowed; commercial use requires separate written permission, and Claude, Anthropic and parties acting for them may not use this work. See [`LICENSE`](LICENSE).
 
-- `main` keeps the playable stable build and does not receive new submissions
-- `dev` receives playable pull requests; after review, that merge is enough
-- `ideas` maintains ideas and gameplay notes for later maintenance and optimization; do not put playable campus code there
-- Each university or campus stays on its own branch until review is finished
-- Do not commit or push to `main`
-- Campus maps should stay as separate sheets where possible, so campus selection can later load a campus as a plug-in
+</details>
 
-### Send a pull request
+## License, partnerships and credits
 
-Pull requests are welcome. Work on a branch, then wait for review:
+- **License**: **PolyForm Noncommercial 1.0.0** with the Claude Restriction. See [`LICENSE`](LICENSE).
+- **Partnerships**: Contact [aixiasang@163.com](mailto:aixiasang@163.com) for campus exhibitions, anniversary editions, sponsorship or publishing.
+- **Credits**: Thanks to our [community contributors](https://github.com/sangcodex/OpenUniGames/graphs/contributors) for GDUT, YNU and repo upkeep, and to [`xikhar/papercraft`](https://github.com/xikhar/papercraft) for papercraft inspiration.
 
-1. Fork this repository and clone your fork.
-2. Pull the latest `dev` from this repository into your fork before you start, and again before you open the pull request.
-3. Create your own branch, for example `campus/your-university` for a campus or `fix/topic` for a bug fix.
-4. Keep new campus art in the same paper style as the existing campuses: cream paper, folded edges, visible paper thickness, paper trees, and paper buildings.
-5. Test the change locally with the Unity project.
-6. Push the branch to your fork and open a pull request against `dev` here.
-7. Wait for review. After the pull request passes, the maintainer merges it into `dev`. That is enough. Do not submit to `main`.
+## A note from the creator
 
-New campuses, bug fixes, documentation, and translations are all welcome. You can also open a small PR first just to try the workflow.
+Years from now I might forget what I scored on that exam. I'll still remember the sunset outside the library window, the smell of dinner and the things we never quite said on graduation day.
 
-The `ideas` branch keeps the working notes for later maintenance and optimization: how the current modes play, campus selection, paper style, review, and later gameplay thinking. Read those notes before changing a mode or adding a school. After a playable change lands on `dev`, return to the same notes and update what is still unfinished.
+I wanted to fold those moments into a book. When you open it again, the cat is still by the gate, and a friend has saved you a seat.
 
-The multi-agent prompts used to make this game are in [`prompts/`](prompts), so other teams can follow the same path and fold their own campus into the game.
+<p align="center">
+  <img src="unity/Assets/Studio/Resources/Stationery/EveningPostcard.png" width="560" alt="Four paper cats share dinner around a lantern with the lake and winged gate behind them."><br>
+  <em>In-game dinner postcard · AI-assisted illustration. The dishes, characters and letters are fictional.</em>
+</p>
 
-## How it was made
+**A page for every university.**
 
-The idea comes from origami, and from GPT Astra 6.3.
+— Xia Sang
 
-A playable origami university game was made in one day, from zero, with GPT Prox 20 and five agents working in parallel. The engine is Unity. The first model university is Zhejiang Gongshang University, with three campuses. Later campuses can arrive on their own branches and join `dev` after review. A merge into `dev` is enough; do not submit to `main`. Gameplay ideas stay on the `ideas` branch, so later maintenance can start from the same notes.
-
-## Collaboration, sponsorship, and custom campuses
-
-We hope to work with game studios, and we welcome sponsorship.
-
-The game is planned for storefronts in China and overseas. Studios are welcome to partner, publish, or sponsor. Universities can commission a custom campus sheet for their own grounds, events, or anniversary. In-game ad slots are waiting for partners. Placement and term follow a written agreement.
-
-Email: [aixiasang@163.com](mailto:aixiasang@163.com)
-
-## License
-
-PolyForm Noncommercial 1.0.0, plus a Claude Restriction. Commercial use is not allowed. Claude and Anthropic may not use this work. See [LICENSE](LICENSE).
+<p align="right"><a href="#top">Back to top ↑</a></p>

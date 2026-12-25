@@ -34,16 +34,20 @@ public sealed partial class Yeye : IDisposable
         public float lift;
     }
 
-    public Yeye(bool partner=false)
+    int coatSkin;
+    public Yeye(bool partner=false) : this(partner?1:0) { }
+    internal Yeye(int skin)
     {
+        coatSkin=skin;
+        bool partner=skin==1;
         phase=partner?2.137f:0;
-        string name=partner?"Teal":"Orange";
-        root=Group(null,0,0,0,partner?"Jade":"Orange");
+        string name=PaperCast.Cats[skin];
+        root=Group(null,0,0,0,name);
         body=Group(root,0,0,0,"Spine");
         shadow=Oval(root,.118f,.053f,-.092f,.5f,.212f,Brown,true);
         glint=Box(body,0,.067f,-.124f,1.3f,.046f,.02f,Cream);
         var source=PaperCase.Read;
-        card=Mount(source.cats,name,body,Vector3.zero);
+        card=Mount(PaperCast.Master(skin),name,body,Vector3.zero);
         var ink=Resources.Load<Shader>("CatPaper");
         if(!ink)throw new InvalidOperationException("Missing fold shader");
         surface.SetFloat(Cutout,0);
@@ -107,7 +111,7 @@ public sealed partial class Yeye : IDisposable
         }
 
         var tools=source.tools;
-        roll=Mount(tools,name+"Roll",body,V(0,.428f),V(0,24));
+        roll=Mount(tools,(skin%2==0?"Orange":"Teal")+"Roll",body,V(0,.428f),V(0,24));
         folder=Mount(tools,"BoneFolder",leftRight[1].arm,V(-.089f,-.188f,-.022f),V(0,0,68));
         pencil=Mount(tools,"Pencil",leftRight[0].arm,V(.089f,-.188f,-.024f),V(0,0,-68));
         book=Mount(tools,"PocketBook",card,V(0,.536f,-.263f),V(-14));
@@ -118,6 +122,24 @@ public sealed partial class Yeye : IDisposable
         coverHome=cover.localRotation;
         pageHome=page.localRotation;
         foreach(var t in new[]{roll,folder,pencil,book,thread,glint})t.gameObject.SetActive(false);
+    }
+
+    // All four Blender masters share the same scored joints. Replace just the printed pieces so
+    // the bridge, rope, book and existing move state continue to point to the same pivots.
+    internal void WearCoat(int skin)
+    {
+        if(coatSkin==skin)return;
+        string name=PaperCast.Cats[skin];
+        var master=PaperCast.Master(skin);
+        foreach(var layer in layers)Swap(layer);
+        foreach(var layer in loose)Swap(layer);
+        void Swap(MeshRenderer layer)
+        {
+            string suffix=layer.name.Substring(layer.name.IndexOf('_'));
+            layer.GetComponent<MeshFilter>().sharedMesh=master.Part(name+suffix).GetComponent<MeshFilter>().sharedMesh;
+        }
+        root.name=name;
+        coatSkin=skin;
     }
 
     static Transform Mount(PaperModel model,string key,Transform parent,Vector3 where,Vector3 angle=default)

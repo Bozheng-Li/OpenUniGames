@@ -9,6 +9,7 @@ internal sealed partial class ExploreMode
     void ChooseRide(int id)
     {
         if (stage.Air > 0 || voyage.Busy) { Tell(pass.wait); return; }
+        supper.Stop();
         messageUntil = 0;
         if (voyage.Choose((ExploreRide)id, rig.Bearing))
         {
@@ -52,7 +53,7 @@ internal sealed class TravelDesk
         this.voyage = voyage;
     }
 
-    static readonly Rect RideMark = new(737, 22, 310, 44), ClosePass = new(848, 561, 96, 44);
+    static readonly Rect RideMark = new(743, 22, 145, 44), ClosePass = new(848, 561, 96, 44);
     static Rect RideRow(int id) => new(338, 165 + 62 * id, 604, 48);
     int passFocus;
 
@@ -125,10 +126,7 @@ internal sealed class TravelDesk
 
     internal void DrawMode(float entered)
     {
-        bool hot = ui.Over(RideMark);
-        ui.Tab(RideMark, hot ? Wheat : Alpha(PaperWhite, .97f));
-        ui.Box(new Rect(RideMark.x, RideMark.y, 5, RideMark.height), Seal);
-        ui.Text(string.Format(pass.caption, pass.places[(int)voyage.Mode]), RideMark, 18, Navy);
+        ui.Travel(RideMark,pass.places[(int)voyage.Mode]);
         if (!voyage.Riding) return;
         if (voyage.Airborne)
         {

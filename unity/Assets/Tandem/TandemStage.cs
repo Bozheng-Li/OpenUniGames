@@ -4,7 +4,7 @@ using static Paper;
 
 public partial class Letter
 {
-    Transform theatre,plinth,leftMark,rightMark;
+    Transform theatre,plinth,leftMark,rightMark,passingLetter,mealLeft,mealRight;
     StoryFigure preview;
     TandemArt tableau;
     PaperModel backdrop;
@@ -13,10 +13,10 @@ public partial class Letter
     Vector3 storyFocus;
     float storyRange;
 
-    internal void OpenTandem()
+    internal void OpenTandem(bool campusStory=false)
     {
         if(!enabled||changingPage||!title||panel||replay)return;
-        gameObject.AddComponent<TandemDriver>().Open(this,saveSpace+"Foldbook.Tandem.1");
+        gameObject.AddComponent<TandemDriver>().Open(this,saveSpace+(campusStory?"Foldbook.Tandem.Walk.1":"Foldbook.Tandem.1"),campusStory);
     }
     internal void DisposeTandem()
     {
@@ -41,7 +41,7 @@ public partial class Letter
             float u=i*PI/6;
             Box(stamp,.84f*Sin(u),.039f,.84f*Cos(u),.078f,.012f,.088f,Gold).localEulerAngles=V(0,30*i);
         }
-        Label(stamp,mark,0,.049f,.019f,.72f,Cream).localEulerAngles=V(90);
+        Label(stamp,mark,0,.049f,.019f,mark.Length==1?.72f:.44f,Cream).localEulerAngles=V(90);
         return stamp;
     }
     void SetScene(TandemBook book,int chapter)
@@ -67,6 +67,15 @@ public partial class Letter
             tableau=new TandemArt(theatre,campus);
             leftMark=StampRing(book.ink[0],book.flame);
             rightMark=StampRing(book.ink[1],book.water);
+            passingLetter=Group(theatre,title:"Relay letter");
+            Box(passingLetter,0,0,0,.67f,.43f,.046f,Cream);
+            for(int i=-1;i<=1;i+=2)
+                Box(passingLetter,.156f*i,.09f,-.028f,.38f,.023f,.01f,Brown).localEulerAngles=V(0,0,i*32);
+            Oval(passingLetter,0,0,-.04f,.066f,.066f,Red);
+            mealLeft=StampRing(book.ink[0],book.meals[0]);
+            mealRight=StampRing(book.ink[1],book.meals[1]);
+            mealLeft.localPosition=V(-3,0,-2);
+            mealRight.localPosition=V(3,0,-2);
         }
         bool midnight=chapter==1;
         bool fall=chapter==2;
@@ -173,6 +182,12 @@ public partial class Letter
     }
     internal void ShowTandem(TandemDriver room)
     {
+        if(room.Adventure && (room.Active || room.Returning))
+        {
+            WalkWorld(room);
+            if(room.Active && !room.Frozen)ShowWalk(room);
+            return;
+        }
         int chapter=room.Active?room.State.chapter:-1;
         if(!theatre||shown!=chapter)SetScene(room.Book,chapter);
         if(chapter<0){PreviewTandem(room);return;}
@@ -182,6 +197,18 @@ public partial class Letter
         if(state.paused)return;
         if(chapter==0)RaiseWings(SmoothStep(0,1,state.exit));
         tableau.Draw(state);
+        bool dining=state.clear && state.chapter==room.Book.chapters.Length-1;
+        mealLeft.gameObject.SetActive(dining);
+        mealRight.gameObject.SetActive(dining);
+        passingLetter.gameObject.SetActive(state.handed&&!state.clear);
+        if(state.handed)
+        {
+            var runner=state.chapter==2?state.fire:state.water;
+            var anchor=state.chapter==2?state.water:state.fire;
+            float u=InverseLerp(.45f,.79f,state.progress);
+            passingLetter.localPosition=Vector3.Lerp(anchor,runner,u)+V(0,1.49f+.55f*Sin(u*PI),.11f);
+            passingLetter.localRotation=Quaternion.Euler(34,0,15*Sin(state.time*4));
+        }
         ShowStamp(leftMark,state.fireGoal,state.fire,state,room.Book.radius);
         ShowStamp(rightMark,state.waterGoal,state.water,state,room.Book.radius);
         if(lastLine!=state.eventId&&state.speech>=0)

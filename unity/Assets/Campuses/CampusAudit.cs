@@ -18,7 +18,7 @@ public static class CampusAudit
             throw new InvalidOperationException("Run the check outside Play mode.");
         var expected = CampusDoor.Scenes;
         var active = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path);
-        if (!active.SequenceEqual(expected.Select(id => $"Assets/Scenes/{id}.unity")))
+        if (!active.SequenceEqual(new[]{"Assets/Scenes/Cover.unity"}.Concat(expected.Select(id => $"Assets/Scenes/{id}.unity"))))
             throw new InvalidDataException("Check the saved scene order and disabled entries.");
         var labels = new HashSet<string>();
         foreach (string campus in expected.Skip(1))
@@ -48,8 +48,9 @@ public static class CampusAudit
         Require(visit.sun && visit.eye && visit.gardens && visit.halls, "scene references");
         Require(visit.gardens.document==sheet.name+"Gardens" && visit.halls.document==sheet.name+"Halls",
             "unexpected paper model");
+        sheet.BindPrints(visit.ink,visit.seals);
         CampusMap.VerifyEntries(sheet);
-        var seals = Resources.Load<Texture2D>(sheet.name+"Seals");
+        var seals = sheet.Seals;
         Require(seals && seals.width*((sheet.total+4)/5)==seals.height*5, "stamp sheet");
         var models = new[] { visit.halls, visit.gardens };
         const string prefix = "Inscription_";
@@ -159,6 +160,8 @@ public static class CampusAudit
         }
         if (sheet.name==CampusDoor.GdutDongfeng)
         {
+            var entry=Array.Find(CampusCatalog.Stock.services,item=>item.scene==sheet.name);
+            Require(!string.IsNullOrEmpty(entry?.art) && visit.halls.Find(entry.art,out _),"selection card model");
             Require(sheet.waters.Length==0 && !sky.Board(sheet.Start,out _),"no skiff on an urban sheet");
             var wheel=DesignWheel.Bind(visit.halls);
             Require(wheel!=null,"design wheel");
