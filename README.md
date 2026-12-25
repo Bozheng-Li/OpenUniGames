@@ -124,7 +124,7 @@ Currently includes **4 universities and 10 campuses**, with room reserved in the
 | Guangdong University of Technology · Dongfeng Road | Campus pack | Building No. 7, industrial design galleries, kinetic wheel, bougainvillea footbridge | 63 places / 18 interiors / 20 stamps · Explore | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | Yunnan University · Chenggong | Campus pack | Longmen steps, Zehu Lake black swans, flower fields, bell tower, observatory | 83 places / 22 interiors / 20 stamps · Explore | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | Yunnan University · Donglu | Campus pack | 95 steps, Huize Hall, Zhigong Hall, bell tower, Ginkgo Avenue squirrels | 71 places / 23 interiors / 20 stamps · Explore | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| South China University of Technology · Guangzhou International | Campus pack | Palm avenue, brick-red E3 library, Zhihe, clock tower, covered lake bridge | 63 places / 16 interiors / 20 stamps · Explore | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| South China University of Technology · Guangzhou International | Campus pack | Palm avenue, brick-red E3 library, Zhihe, clock tower, covered lake bridge | 63 places / 20 interiors / 20 stamps · Explore | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 

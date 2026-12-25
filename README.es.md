@@ -124,7 +124,7 @@ Actualmente incluye **4 universidades y 10 campus**, con espacio reservado en el
 | Guangdong University of Technology · Dongfeng Road | Paquete de campus | Edificio n.º 7, galerías de diseño industrial, rueda cinética, pasarela con buganvillas | 63 lugares / 18 interiores / 20 sellos · Explorar | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | Universidad de Yunnan · Chenggong | Paquete de campus | Escalinata Longmen, cisnes negros del lago Zehu, campos de flores, campanario, observatorio | 83 lugares / 22 interiores / 20 sellos · Explorar | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | Universidad de Yunnan · Donglu | Paquete de campus | 95 escalones, Huize Hall, Zhigong Hall, campanario, ardillas de la avenida de ginkgos | 71 lugares / 23 interiores / 20 sellos · Explorar | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| South China University of Technology · Guangzhou International | Paquete de campus | Avenida de palmeras, biblioteca roja E3, Zhihe, torre del reloj, puente cubierto | 63 lugares / 16 interiores / 20 sellos · Explorar | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| South China University of Technology · Guangzhou International | Paquete de campus | Avenida de palmeras, biblioteca roja E3, Zhihe, torre del reloj, puente cubierto | 63 lugares / 20 interiores / 20 sellos · Explorar | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 

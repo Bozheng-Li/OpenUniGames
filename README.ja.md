@@ -124,7 +124,7 @@
 | 広東工業大学 · 東風路 | キャンパスパック | 7 号館、工業デザイン展示館と紙風車、ブーゲンビリアの歩道橋 | 63 地点 / 18 屋内 / 20 紙印 · 探索 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 雲南大学 · 呈貢 | キャンパスパック | 龍門道、沢湖のコクチョウ、雲山花畑、鐘楼、天文台 | 83 地点 / 22 屋内 / 20 紙印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | 雲南大学 · 東陸 | キャンパスパック | 九五階段、会沢院、至公堂、鐘楼、イチョウ並木の紙リス | 71 地点 / 23 屋内 / 20 紙印 · 探索 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| 華南理工大学 · 広州国際 | キャンパスパック | ヤシ並木、E3 赤レンガ図書館、智核、時計塔、湖上の屋根付き回廊橋 | 63 地点 / 16 屋内 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| 華南理工大学 · 広州国際 | キャンパスパック | ヤシ並木、E3 赤レンガ図書館、智核、時計塔、湖上の屋根付き回廊橋 | 63 地点 / 20 屋内 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 

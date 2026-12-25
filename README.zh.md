@@ -124,7 +124,7 @@
 | 广东工业大学 · 东风路 | 校区包 | 七号楼、工业设计展馆与纸风轮、环市东路花桥 | 63 地点 / 18 室内 / 20 纸印 · 探索 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 云南大学 · 呈贡 | 校区包 | 龙门道、泽湖黑天鹅、云山花田、钟楼、天文台 | 83 地点 / 22 室内 / 20 纸印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | 云南大学 · 东陆 | 校区包 | 九五台阶、会泽院、至公堂、钟楼、银杏道纸松鼠 | 71 地点 / 23 室内 / 20 纸印 · 探索 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| 华南理工大学 · 广州国际 | 校区包 | 棕榈中轴、E3 砖红图书馆、智核、钟楼、湖上长廊桥 | 63 地点 / 16 室内 / 20 纸印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| 华南理工大学 · 广州国际 | 校区包 | 棕榈中轴、E3 砖红图书馆、智核、钟楼、湖上长廊桥 | 63 地点 / 20 室内 / 20 纸印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 

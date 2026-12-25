@@ -124,7 +124,7 @@
 | 광둥공업대 · 둥펑루 | 캠퍼스 팩 | 7호관, 산업디자인 전시관과 종이 풍차, 부겐빌레아 육교 | 63개 장소 / 18개 실내 / 20개 스탬프 · 탐험 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 윈난대 · 청궁 | 캠퍼스 팩 | 룽먼 계단, 저호 흑고니, 꽃밭, 종루, 천문대 | 83개 장소 / 22개 실내 / 20개 스탬프 · 탐험 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | 윈난대 · 둥루 | 캠퍼스 팩 | 95계단, 회택원, 지공당, 종루, 은행나무길 다람쥐 | 71개 장소 / 23개 실내 / 20개 스탬프 · 탐험 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| 화남이공대 · 광저우국제 | 캠퍼스 팩 | 야자수 중앙축, E3 붉은 벽돌 도서관, 지핵, 시계탑, 호수 회랑교 | 63개 장소 / 16개 실내 / 20개 스탬프 · 탐험 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| 화남이공대 · 광저우국제 | 캠퍼스 팩 | 야자수 중앙축, E3 붉은 벽돌 도서관, 지핵, 시계탑, 호수 회랑교 | 63개 장소 / 20개 실내 / 20개 스탬프 · 탐험 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 

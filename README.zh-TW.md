@@ -124,7 +124,7 @@
 | 廣東工業大學 · 東風路 | 校區包 | 七號樓、工業設計展館與紙風輪、環市東路花橋 | 63 地點 / 18 室內 / 20 紙印 · 探索 | [GdutDongfeng.md](unity/Atelier/GdutDongfeng.md) |
 | 雲南大學 · 呈貢 | 校區包 | 龍門道、澤湖黑天鵝、雲山花田、鐘樓、天文台 | 83 地點 / 22 室內 / 20 紙印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
 | 雲南大學 · 東陸 | 校區包 | 九五台階、會澤院、至公堂、鐘樓、銀杏道紙松鼠 | 71 地點 / 23 室內 / 20 紙印 · 探索 | [YnuDonglu.md](unity/Atelier/YnuDonglu.md) |
-| 華南理工大學 · 廣州國際 | 校區包 | 棕櫚中軸、E3 磚紅圖書館、智核、鐘樓、湖上長廊橋 | 63 地點 / 16 室內 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
+| 華南理工大學 · 廣州國際 | 校區包 | 棕櫚中軸、E3 磚紅圖書館、智核、鐘樓、湖上長廊橋 | 63 地點 / 20 室內 / 20 紙印 · 探索 | [ScutGzic.md](unity/Atelier/ScutGzic.md) |
 
 </details>
 
