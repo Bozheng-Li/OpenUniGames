@@ -421,13 +421,17 @@ public partial class Letter
 
     static void CheckDongfeng(string root,string catalog,Action<bool,string> check)
     {
-        var stock=JsonUtility.FromJson<CampusServices.Catalog>(Resources.Load<TextAsset>("ServiceCatalogZh").text);
+        var stock=CampusCatalog.Stock;
         int index=Array.FindIndex(stock.services,s=>s.scene==CampusDoor.GdutDongfeng);
         var east=stock.services[index];
         var town=CampusServices.At(3);
         check(east.Scope=="gdut/gdut-dongfeng" && east.schoolId==town.schoolId && east.school==town.school &&
             east.Allows(CampusMode.Explore) && !east.Allows(CampusMode.Duo) && !east.Allows(CampusMode.Story),
             "Dongfeng Road shares GDUT in exploration only");
+        check(Array.IndexOf(CampusDelivery.OptionalScenes(),east.scene)>=0 &&
+            !string.IsNullOrWhiteSpace(east.description) && !string.IsNullOrWhiteSpace(east.highlights) &&
+            !string.IsNullOrEmpty(east.art) && Resources.Load<Texture2D>("Stationery/Places/"+east.scene),
+            "Dongfeng Road desktop package and selection card");
 
         stock.revision=east.since-1;
         stock.services=Array.FindAll(stock.services,s=>s.since<=stock.revision);

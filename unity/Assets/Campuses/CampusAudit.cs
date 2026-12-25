@@ -209,6 +209,8 @@ public static class CampusAudit
         }
         if (sheet.name==CampusDoor.GdutDongfeng)
         {
+            var entry=Array.Find(CampusCatalog.Stock.services,item=>item.scene==sheet.name);
+            Require(!string.IsNullOrEmpty(entry?.art) && visit.halls.Find(entry.art,out _),"selection card model");
             Require(sheet.waters.Length==0 && !sky.Board(sheet.Start,out _),"no skiff on an urban sheet");
             var wheel=DesignWheel.Bind(visit.halls);
             Require(wheel!=null,"design wheel");
