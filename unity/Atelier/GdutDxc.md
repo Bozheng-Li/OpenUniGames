@@ -12,7 +12,7 @@ Guangdong University of Technology, University Town Campus · `GdutDxc` · [Expl
 
 | 想去哪里 | 怎么走 |
 | --- | --- |
-| 60 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Resources/GdutDxcInk.png)，选地点步行前往。到访后可以空中回访。 |
+| 60 个地点 | 按 **M** 展开[地图](../Assets/Campuses/Prints/GdutDxcInk.png)，选地点步行前往。到访后可以空中回访。 |
 | 14 处室内 | 在门前按 **F** 进出。试试工学三号馆的工作台、教一的讲台和东二食堂的餐桌。 |
 | 20 枚纸印 | 在纸印旁按 **E** 收下小记。在地图里按 **P** 翻阅纸印簿，查看还缺哪一枚。 |
 | 团结湖 | 在开阔的湖岸按 **T**，选纸船下水。靠岸再收船。游泳池和观赏水景不通航。 |

@@ -14,6 +14,8 @@ internal static class CampusServices
     {
         public string id, schoolId, school, campus, scene, repository, branch, path, maintenance;
         public string[] modes;
+        public string description, highlights, art;
+        public bool download;
         public int region, since;
         internal string Name => school+" · "+campus;
         internal string Scope => schoolId+"/"+id;
@@ -21,7 +23,8 @@ internal static class CampusServices
     }
     [Serializable] internal sealed class Catalog
     {
-        public int schema, revision;
+        public int schema, revision, installTimeout;
+        public string deliveryUrl;
         public string repository, defaultBranch;
         public Service[] services;
     }
@@ -34,8 +37,7 @@ internal static class CampusServices
     }
     [Serializable] sealed class Caption { public string id, title, caption, note; }
 
-    // A future downloader can stage a branch snapshot separately. Only validated
-    // installed files should be exposed here, never an in-progress checkout.
+    // Local text corrections remain separate from the versioned scene cache.
     internal interface IPackSource
     {
         string Load(Service service);
@@ -77,6 +79,7 @@ internal static class CampusServices
     internal static void Arrive(string scene)
     {
         if(scheduled!=null && scheduled.scene!=scene) throw new InvalidDataException("Mismatched map");
+        CampusPackages.Arrived(scene);
         Active=scheduled;
         // Opening a visiting scene directly in the editor bypasses the picker.
         // Its autosave still belongs to that school's own map directory.
@@ -152,6 +155,7 @@ internal static class CampusServices
         string template=Resources.Load<TextAsset>("ServiceCatalogZh").text;
         catalog=stock=Parse(template);
         useStock=false;
+        CampusPackages.Configure(stock);
         try
         {
             Directory.CreateDirectory(Path.Combine(Folder,"Staging"));
@@ -168,6 +172,15 @@ internal static class CampusServices
                     e.id==s.id || string.Equals(e.path,s.path,StringComparison.OrdinalIgnoreCase) ||
                     e.schoolId==s.schoolId && (e.school!=s.school || e.region!=s.region))) continue;
                 entries.Add(s);
+            }
+            foreach(var entry in entries)
+            {
+                var original=Array.Find(stock.services,s=>s.scene==entry.scene);
+                if(original==null)continue;
+                entry.download=original.download;
+                entry.description=original.description;
+                entry.highlights=original.highlights;
+                entry.art=original.art;
             }
             local.services=entries.ToArray();
             // The old installed-v3 marker contained "1". Install each new pack

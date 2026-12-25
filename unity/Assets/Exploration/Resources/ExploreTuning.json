@@ -1,5 +1,5 @@
 {
-  "walk": 2.62, "run": 5.45, "stroll": 1.22,
+  "trimRange": 38, "walk": 2.62, "run": 5.45, "stroll": 1.22,
   "maxStep": 0.06, "footfall": 0.78, "saveDelay": 4.0,
   "notice": 2.4, "confirm": 5, "cursorPulse": 1.25,
   "lookTime": 0.23, "focusTime": 0.135, "lensTime": 0.34,

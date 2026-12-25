@@ -11,3 +11,7 @@ unity/UserSettings/
 unity/Build/
 unity/*.csproj
 unity/*.sln
+
+# Local optional art reference and Blender bytecode
+/.agents/skills/papercraft
+unity/Atelier/__pycache__/

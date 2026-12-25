@@ -42,6 +42,7 @@ internal sealed class TandemGame
     void Next(int beat)
     {
         s.beat=beat;
+        s.handed=false;
         s.beatTime=s.progress=s.primed=s.danger=clock=heat=curtain=0;
         s.shield=s.firing=s.pouring=s.firePress=s.waterPress=false;
         s.fireGoal=Flat(Beat.left);
@@ -172,6 +173,7 @@ internal sealed class TandemGame
     {
         if(fire)s.fireHurt=type;else s.waterHurt=type;
         s.shield=s.firing=s.pouring=s.firePress=s.waterPress=false;
+        s.handed=false;
         s.remaining=book.rescueWindow;
         s.rescue=s.danger=s.progress=0;
         s.epoch=++revision;
@@ -213,6 +215,7 @@ internal sealed class TandemGame
         s.clear=true;
         s.fireReady=s.waterReady=s.pouring=s.firing=s.shield=s.firePress=s.waterPress=false;
         s.turn=s.danger=0;
+        s.handed=false;
         s.epoch=++revision;
         if(s.chapter==2){s.beat=3;s.fireGoal=s.waterGoal=V(0,0,1);}
         Say(3);
@@ -237,11 +240,21 @@ internal sealed class TandemGame
             Store();
             return;
         }
+        if(s.chapter==book.chapters.Length-1)
+        {
+            if(fire.enter && s.fireAir<=0)s.fireVote=s.fire.x<0?0:1;
+            if(water.enter && s.waterAir<=0)s.waterVote=s.water.x<0?0:1;
+            if(s.fireVote<0||s.waterVote<0)return;
+            s.ending=s.fireVote==s.waterVote?s.fireVote:2;
+            record.supper=s.ending+1;
+            Store();
+            s.finished=true;
+            return;
+        }
         if(fire.enter)s.fireReady=true;
         if(water.enter)s.waterReady=true;
         if(!s.fireReady||!s.waterReady)return;
-        if(s.chapter+1<book.chapters.Length)Open(s.chapter+1,s.fireSkin,s.waterSkin);
-        else s.finished=true;
+        Open(s.chapter+1,s.fireSkin,s.waterSkin);
     }
 
     void PoseMonster()
@@ -271,6 +284,39 @@ internal sealed class TandemGame
         Hurt(true,1,4);
         return true;
     }
+    // One player sustains the lamp or stream while the runner carries the other half of the letter.
+    void PassLetter(bool lit,bool wet,float dt)
+    {
+        bool waterLeads=s.chapter==2;
+        bool anchor=waterLeads?wet:lit;
+        var runner=waterLeads?s.fire:s.water;
+        if(!s.handed)
+        {
+            s.progress=MoveTowards(s.progress,lit&&wet?.5f:0,dt/Beat.hold);
+            if(s.progress<.5f)return;
+            s.handed=true;
+            if(waterLeads)s.fireGoal=Flat(Beat.relay);
+            else s.waterGoal=Flat(Beat.relay);
+            s.epoch=++revision;
+            return;
+        }
+        if(!anchor)
+        {
+            s.progress=Max(0,s.progress-dt/book.fade);
+            if(s.progress==0)Next(s.beat);
+            return;
+        }
+        float remaining=Vector3.Distance(runner,Flat(Beat.relay));
+        float span=Vector3.Distance(Flat(waterLeads?Beat.left:Beat.right),Flat(Beat.relay));
+        float target=lit&&wet?1:.5f+.29f*(1-Clamp01(remaining/span));
+        s.progress=MoveTowards(s.progress,target,dt/Beat.hold);
+        if(s.progress>=1)
+        {
+            s.handed=false;
+            if(s.beat+1==Page.beats.Length)Finish();
+            else Next(s.beat+1);
+        }
+    }
     void Gate(bool left,bool flame,bool pour,float dt)
     {
         switch(s.beat)
@@ -280,7 +326,8 @@ internal sealed class TandemGame
                 break;
             case 1:
                 s.shield=pour;
-                if(!Scorch(flame&&!pour,dt))Hold(flame&&pour,dt);
+                if(Beat.handoff)PassLetter(flame,pour,dt);
+                else if(!Scorch(flame&&!pour,dt))Hold(flame&&pour,dt);
                 break;
             case 2: Hold(s.firePress&&s.waterPress,dt);break;
         }
@@ -330,6 +377,7 @@ internal sealed class TandemGame
             s.primed=MoveTowards(s.primed,pour?1:0,dt/book.barkDry);
             Hold(s.primed>=1&&flame&&pour,dt);
         }
+        else if(Beat.handoff)PassLetter(flame,pour,dt);
         else Hold(flame&&pour,dt);
     }
     void Field(bool flame,bool pour,float dt)

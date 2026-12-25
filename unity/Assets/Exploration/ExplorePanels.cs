@@ -76,6 +76,7 @@ internal sealed partial class ExploreMode
             switch (page)
             {
                 case Page.Prepare: case Page.Adjust: DrawSlip(); break;
+                case Page.Supper: supper.Draw(ui); break;
                 case Page.Outfit: wardrobe.Draw(ui); break;
                 case Page.Walking: Hud(); break;
                 case Page.Passage: desk.DrawPass(); break;
@@ -123,6 +124,7 @@ internal sealed partial class ExploreMode
         ui.Box(new Rect(1158, 33, 1, 22), Fawn);
         ui.Text(words.lamp + "  " + climate.LampCount, new Rect(1162, 22, 90, 44), 18, Rust);
         pocket.Draw(ui,Here,rig.Bearing,trail.Moving && !voyage.Riding ? trail.Destination : null);
+        supper.Badge(ui);
         Wardrobe.Badge(ui);
         CampusDoor.PaintTab(ui);
         desk.DrawMode(entered);

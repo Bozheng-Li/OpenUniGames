@@ -317,6 +317,8 @@ MonoBehaviour:
   sun: {fileID: 93775915}
   gardens: {fileID: 363782450}
   halls: {fileID: 1490382542}
+  ink: {fileID: 2800000, guid: b39b0fd1fa3fd4f22a04760b0fdfe6f1, type: 3}
+  seals: {fileID: 2800000, guid: 1158a4a16ed3425fbe3595e802c1b14f, type: 3}
 --- !u!4 &783850884
 Transform:
   m_ObjectHideFlags: 0

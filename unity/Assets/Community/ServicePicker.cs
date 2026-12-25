@@ -13,6 +13,12 @@ internal sealed class ServicePicker
     readonly MenuText t=MenuText.Text;
     readonly Edition edition=Edition.Text;
     readonly System.Random random=new();
+    readonly Texture2D stock=Resources.Load<Texture2D>("Stationery/CardStock");
+    readonly Texture2D sheet=Resources.Load<Texture2D>("Stationery/Flyleaf");
+    readonly Texture2D[] signs=Array.ConvertAll(new[]{"Paw","StampAutumn","Marks/Compass"},
+        key=>Resources.Load<Texture2D>("Stationery/"+key));
+    Texture2D campusMark;
+    bool installed;
     static readonly Rect Back=new(177,564,161,49), Confirm=new(835,564,267,49), Default=new(388,564,393,49);
     static Rect Region(int i)=>new(178+177*i,172,169,46);
     static Rect School(int i)=>new(178,271+62*i,224,51);
@@ -22,13 +28,17 @@ internal sealed class ServicePicker
     static Rect MoreCampuses => new(518,228,83,37);
     int SchoolStart => schools.FindIndex(i=>CampusServices.At(i).schoolId==Selected.schoolId)/PageSize*PageSize;
     int CampusStart => campuses.IndexOf(index)/PageSize*PageSize;
-    static Rect Begin(int i)=>new(201+451*i,273,420,192);
+    static Rect Begin(int i)=>new(178+313*i,263,298,176);
+    static readonly Rect LetterRoute=new(804,561,298,50),RemovePack=new(649,444,217,40);
+    bool preparing,confirmRemoval;
+    CampusDelivery.FileEntry Package=>CampusPackages.Package(Selected.scene);
+    bool CanRemove=>installed && CampusServices.Active?.scene!=Selected.scene;
+    bool CanRead=>Lake && Selected.Allows(CampusMode.Story);
     static Rect Choice(int row,int i,int count)=>new(392+687f/count*i,229+100*row,687f/count-10,54);
     Page page;
     int index, region, current, row;
     bool blocked;
     bool OneSchool=>regionSlots.Count==CampusServices.Count && schools.Count==1;
-    static Rect CampusStrip(int i)=>new(178,237+88*i,322,74);
     CampusServices.Service Selected=>CampusServices.At(index);
     bool Lake=>Selected.scene=="Xiasha";
     internal ExploreDay Day;
@@ -49,7 +59,11 @@ internal sealed class ServicePicker
     {
         index=target;
         region=Selected.region;
-        if(clear) CampusServices.ClearNotice();
+        installed=CampusPackages.Installed(Package);
+        string art=Lake?"InkLake":string.IsNullOrEmpty(Selected.art)?"FlightGate":Selected.scene;
+        campusMark=Resources.Load<Texture2D>("Stationery/Places/"+art);
+        if(clear) {CampusServices.ClearNotice();CampusPackages.Cancel();}
+        confirmRemoval=false;
         blocked=false;
         regionSlots.Clear();schools.Clear();campuses.Clear();
         var seen=new HashSet<string>();
@@ -73,6 +87,14 @@ internal sealed class ServicePicker
     int OpenSelected(bool builtIn=false)
     {
         if(!Selected.Allows(mode)){blocked=true;return Wait;}
+        if(!CampusPackages.Ready(Selected.scene))
+        {
+            if(Package==null){blocked=true;return Wait;}
+            preparing=true;
+            confirmRemoval=false;
+            _=CampusPackages.Prepare(Package);
+            return Wait;
+        }
         if(!CampusServices.Select(index,builtIn))return Wait;
         if(mode!=CampusMode.Explore)return index;
         page=Page.Begin;
@@ -98,9 +120,19 @@ internal sealed class ServicePicker
     internal int Input(ExploreJournal ui,Keyboard k)
     {
         bool accept=k!=null && (k.enterKey.wasPressedThisFrame||k.eKey.wasPressedThisFrame||k.spaceKey.wasPressedThisFrame);
-        if(ui.Hit(Back)||k!=null&&(k.escapeKey.wasPressedThisFrame||k.gKey.wasPressedThisFrame))
+        bool back=ui.Hit(Back)||k!=null&&(k.escapeKey.wasPressedThisFrame||k.gKey.wasPressedThisFrame);
+        if(preparing)
         {
-            if(page==Page.Catalog)return Cancel;
+            if(back){CampusPackages.Cancel();preparing=false;installed=CampusPackages.Installed(Package);return Wait;}
+            if(CampusPackages.Busy)return Wait;
+            preparing=false;
+            installed=CampusPackages.Installed(Package);
+            return CampusPackages.Ready(Selected.scene)?OpenSelected():Wait;
+        }
+        if(CampusPackages.Busy)return Wait;
+        if(back)
+        {
+            if(page==Page.Catalog){CampusPackages.Cancel();return Cancel;}
             page=page==Page.Begin?Page.Catalog:Page.Begin;
             return Wait;
         }
@@ -110,6 +142,12 @@ internal sealed class ServicePicker
             k.sKey.wasPressedThisFrame||k.downArrowKey.wasPressedThisFrame||k.tabKey.wasPressedThisFrame?1:0);
         if(page==Page.Catalog)
         {
+            if(CanRemove && (ui.Hit(RemovePack)||k!=null&&k.deleteKey.wasPressedThisFrame))
+            {
+                if(confirmRemoval){CampusPackages.Remove(Package);installed=CampusPackages.Installed(Package);}
+                confirmRemoval=!confirmRemoval;
+                return Wait;
+            }
             if(!OneSchool)
             {
                 if(dx!=0)SetRegion(1-region);
@@ -118,22 +156,15 @@ internal sealed class ServicePicker
             else if(dx!=0)dy=dx;
             if(dy!=0)Focus(regionSlots[(regionSlots.IndexOf(index)+dy+regionSlots.Count)%regionSlots.Count]);
             int a=SchoolStart,b=CampusStart;
-            if(OneSchool && campuses.Count==3)
-            {
-                for(int i=0;i<3;i++)if(ui.Hit(CampusStrip(i))){Focus(campuses[i]);return Wait;}
-            }
-            else
-            {
-                if(schools.Count>PageSize && ui.Hit(MoreSchools))
-                {Focus(schools[a+PageSize<schools.Count?a+PageSize:0]);return Wait;}
-                if(campuses.Count>PageSize && ui.Hit(MoreCampuses))
-                {Focus(campuses[b+PageSize<campuses.Count?b+PageSize:0]);return Wait;}
-                for(int i=a;i<Math.Min(a+PageSize,schools.Count);i++)
-                    if(ui.Hit(School(i-a))){Focus(schools[i]);return Wait;}
-                for(int i=b;i<Math.Min(b+PageSize,campuses.Count);i++)
-                    if(ui.Hit(Campus(i-b))){Focus(campuses[i]);return Wait;}
-            }
-            if((blocked || catalogError!=null || CampusServices.Notice!=null || !Selected.Allows(mode)) && ui.Hit(Default))
+            if(schools.Count>PageSize && ui.Hit(MoreSchools))
+            {Focus(schools[a+PageSize<schools.Count?a+PageSize:0]);return Wait;}
+            if(campuses.Count>PageSize && ui.Hit(MoreCampuses))
+            {Focus(campuses[b+PageSize<campuses.Count?b+PageSize:0]);return Wait;}
+            for(int i=a;i<Math.Min(a+PageSize,schools.Count);i++)
+                if(ui.Hit(School(i-a))){Focus(schools[i]);return Wait;}
+            for(int i=b;i<Math.Min(b+PageSize,campuses.Count);i++)
+                if(ui.Hit(Campus(i-b))){Focus(campuses[i]);return Wait;}
+            if((blocked || catalogError!=null || CampusServices.Notice!=null || CampusPackages.Error!=null || !Selected.Allows(mode)) && ui.Hit(Default))
             { Focus(0);return OpenSelected(true); }
             if(k!=null)for(int i=0;i<Math.Min(9,CampusServices.Count);i++)
                 if(k[(Key)((int)Key.Digit1+i)].wasPressedThisFrame){Focus(i);return OpenSelected();}
@@ -141,12 +172,15 @@ internal sealed class ServicePicker
         }
         if(page==Page.Begin)
         {
-            if(dx!=0||dy!=0)current=1-current;
-            for(int i=0;i<2;i++)
+            if(CanRead && (ui.Hit(LetterRoute) || k!=null&&k.lKey.wasPressedThisFrame))
+            {CampusDoor.ReadLetter();return index;}
+            current=(current+dx+dy+3)%3;
+            for(int i=0;i<3;i++)
                 if(ui.Hit(Begin(i)) || k!=null&&k[(Key)((int)Key.Digit1+i)].wasPressedThisFrame)
                 {current=i;accept=true;}
             if(!accept)return Wait;
-            if(current==0){row=0;page=Page.Setup;return Wait;}
+            if(current==0)return index;
+            if(current==1){row=0;page=Page.Setup;return Wait;}
             Day.Surprise(random);
             Lens=random.Next(3);
             return index;
@@ -165,26 +199,31 @@ internal sealed class ServicePicker
     internal void Draw(ExploreJournal ui,string error)
     {
         ui.Dim();
-        ui.Box(new Rect(133,74,1030,593),Shadow);
-        ui.Tab(new Rect(125,65,1030,593),PaperWhite);
-        ui.Box(new Rect(125,65,10,593),Paper.Dye(Paper.Red));
+        ui.Box(new Rect(73,45,1134,639),Color.white,sheet);
         Label(ui,page==Page.Catalog?edition.service:Selected.Name,178,98,596,30,Navy);
         ui.Text(t.Mode(mode),new Rect(692,95,410,42),21,Teal,TextAnchor.MiddleRight);
-        ui.Box(new Rect(178,150,924,2),Fawn);
+        ui.Box(new Rect(178,153,924,2),Fawn);
         ui.Button(page==Page.Catalog && CampusServices.Active==null?t.backMode:t.back,Back);
         if(page==Page.Catalog){Catalog(ui,error);return;}
         Label(ui,t.regions[region]+"    /    "+(page==Page.Begin?t.changes:t.begin[0]),178,163,750,18,Teal);
         if(page==Page.Begin)
         {
-            for(int i=0;i<2;i++)
+            for(int i=0;i<3;i++)
             {
                 var area=Begin(i);
                 bool hot=i==current || ui.Over(area);
-                ui.Box(area,hot?Navy:Wheat);
-                ui.Box(new Rect(area.x,area.y,area.width,6),hot?Gold:Rust);
-                ui.Text(t.begin[i],new Rect(area.x,area.y+37,area.width,60),32,hot?PaperWhite:Ink);
-                ui.Text(t.beginNotes[i],new Rect(area.x,area.y+107,area.width,44),19,hot?Wheat:Navy);
+                ui.Box(new Rect(area.x+3,area.y+5,area.width,area.height),Alpha(Shadow,.24f),stock);
+                ui.Box(area,hot?Navy:Wheat,stock);
+                ui.Box(new Rect(area.center.x-25,area.y+14,50,50),Color.white,signs[i]);
+                ui.Text(t.begin[i],new Rect(area.x,area.y+62,area.width,53),28,hot?PaperWhite:Ink);
+                ui.Text(t.beginNotes[i],new Rect(area.x,area.y+114,area.width,37),17,hot?Wheat:Navy);
             }
+            if(CanRead)
+            {
+                ui.Box(LetterRoute,Teal,stock);
+                ui.Text(t.readLetter,LetterRoute,19,PaperWhite);
+            }
+            Label(ui,Selected.description??Selected.campus,181,466,898,19,Teal);
             return;
         }
         for(int r=0;r<3;r++)
@@ -199,37 +238,24 @@ internal sealed class ServicePicker
         ui.Button(t.start,Confirm,true,21);
     }
 
-    void CampusList(ExploreJournal ui,CampusServices.Service s)
-    {
-        Label(ui,s.school,178,173,415,29,Navy);
-        Label(ui,t.regions[s.region],416,174,170,18,Teal);
-        var player=PlayerProfile.Current;
-        ui.Text(player.id+"   /   "+edition.models[(int)player.model],new Rect(571,173,528,42),19,Teal,TextAnchor.MiddleRight);
-        for(int i=0;i<campuses.Count;i++)
-        {
-            var item=CampusServices.At(campuses[i]);
-            bool active=campuses[i]==index, open=item.Allows(mode);
-            Rect row=CampusStrip(i);
-            ui.Tab(row,active?Navy:ui.Over(row)?Wheat:Alpha(Fawn,.37f));
-            ui.Box(new Rect(row.x,row.y,7,row.height),active?Gold:Rule);
-            Label(ui,item.campus,row.x+25,row.y+17,170,24,active?PaperWhite:Ink);
-            ui.Text(open?t.available:t.unavailable,new Rect(row.x+194,row.y+16,113,44),17,active?Wheat:open?Teal:Rust);
-        }
-        ui.Box(new Rect(534,241,2,248),Rule);
-        Label(ui,edition.source,567,231,500,17,Rust);
-        Label(ui,s.repository,567,269,536,s.repository.Length>47?14:19,Navy);
-        Label(ui,edition.branch+"    "+s.branch,567,319,535,19,Navy);
-        Label(ui,edition.pack+"    "+s.path,567,366,532,18,Navy);
-        ui.Text(s.maintenance,new Rect(567,418,538,56),s.maintenance.Length>28?13:18,Teal,TextAnchor.MiddleLeft);
-        Status(ui,s.Allows(mode));
-    }
-
     void Status(ExploreJournal ui,bool open)
     {
-        string status=catalogError ?? CampusServices.Notice ?? (!open?t.unsupported:null);
-        ui.Text(status ?? edition.maintain,new Rect(175,500,928,45),18,status==null?Rust:Seal);
+        var package=Package;
+        bool ready=CampusPackages.Ready(Selected.scene);
+        string status=catalogError ?? CampusServices.Notice ?? CampusPackages.Error ??
+            (!ready&&package==null?t.unavailablePack:!open?t.unsupported:null);
+        if(CampusPackages.Busy)
+        {
+            float progress=CampusPackages.Progress;
+            ui.Box(new Rect(179,516,917,7),Fawn);
+            ui.Box(new Rect(179,516,917*progress,7),Teal);
+            ui.Text(t.installing+"   "+Mathf.FloorToInt(progress*100)+"%",Confirm,21,Navy);
+            return;
+        }
+        ui.Text(status ?? t.guide,new Rect(175,500,928,45),18,status==null?Rust:Seal);
         if(status!=null)ui.Button(t.fallback,Default,false,20);
-        if(open)ui.Button(t.confirm,Confirm,true,21);
+        string label=ready||installed?t.confirm:CampusPackages.Local?t.install:t.download;
+        if(open)ui.Button(label,Confirm,false,21);
         else ui.Text(t.unavailable,Confirm,20,Rust);
     }
 
@@ -239,12 +265,16 @@ internal sealed class ServicePicker
         catalogError=error;
         var s=Selected;
         bool open=s.Allows(mode);
-        if(OneSchool && campuses.Count==3)
+        for(int i=0;i<2;i++)
         {
-            CampusList(ui,s);
-            return;
+            for(int j=0;j<CampusServices.Count;j++)if(CampusServices.At(j).region==i)
+            {
+                var tab=Region(i);
+                ui.Text(t.regions[i],tab,19,region==i?Seal:Teal);
+                if(region==i)ui.Box(new Rect(tab.x+23,tab.yMax-3,tab.width-46,3),Seal);
+                break;
+            }
         }
-        if(!OneSchool)for(int i=0;i<2;i++)ui.Button(t.regions[i],Region(i),i==region,19);
         var user=PlayerProfile.Current;
         ui.Text(user.id+"   /   "+edition.models[(int)user.model],new Rect(572,173,528,42),18,Teal,TextAnchor.MiddleRight);
         Label(ui,t.school,178,228,221,17,Rust);
@@ -255,20 +285,30 @@ internal sealed class ServicePicker
         for(int i=a;i<Math.Min(schools.Count,a+PageSize);i++)
         {
             var item=CampusServices.At(schools[i]);
-            ui.Button(item.school,School(i-a),item.schoolId==s.schoolId,item.school.Length>10?14:18);
+            var box=School(i-a);
+            bool selected=item.schoolId==s.schoolId;
+            ui.Box(box,ui.Over(box)?Wheat:Alpha(Fawn,.34f),stock);
+            if(selected)ui.Box(new Rect(box.x,box.y+5,5,box.height-10),Seal);
+            ui.Text(item.school,box,item.school.Length>10?14:18,selected?Seal:Navy);
         }
         for(int i=b;i<Math.Min(campuses.Count,b+PageSize);i++)
         {
             var item=CampusServices.At(campuses[i]);
-            ui.Button(item.campus+(item.Allows(mode)?"":" · "+t.unavailable),Campus(i-b),campuses[i]==index,item.Allows(mode)?18:15);
+            var box=Campus(i-b);
+            bool selected=campuses[i]==index;
+            ui.Box(box,selected?Navy:ui.Over(box)?Wheat:Alpha(Fawn,.47f),stock);
+            ui.Text(item.campus,box,item.campus.Length>8?15:18,selected?PaperWhite:Ink);
         }
         ui.Box(new Rect(625,238,2,254),Rule);
-        Label(ui,t.regions[region]+"  /  "+s.school+"  /  "+s.campus,649,227,479,18,Navy);
-        Label(ui,edition.source,649,267,449,15,Rust);
-        Label(ui,s.repository,649,294,466,s.repository.Length>46?13:17,Navy);
-        Label(ui,edition.branch+"    "+s.branch,649,341,465,17,Navy);
-        Label(ui,edition.pack+"    "+(string.IsNullOrEmpty(s.path)?edition.builtin:s.path),649,384,465,16,Navy);
-        Label(ui,s.maintenance,649,435,478,s.maintenance.Length>29?12:16,Teal);
+        if(campusMark)ui.Box(new Rect(942,206,161,161),Color.white,campusMark);
+        Label(ui,s.campus,649,240,285,28,Navy);
+        Label(ui,s.highlights??s.school,649,294,298,16,Teal);
+        Label(ui,s.description??s.maintenance,649,346,469,16,Ink);
+        var package=Package;
+        string state=package==null?t.availableHere:(installed?t.installed:
+            CampusPackages.Local?t.offline:t.unpacked)+"   /   "+(package.length/1048576f).ToString("0.0")+" MiB";
+        Label(ui,state,649,393,458,17,Rust);
+        if(CanRemove&&!CampusPackages.Busy)ui.Button(confirmRemoval?t.removeAgain:t.remove,RemovePack,false,16);
         Status(ui,open);
     }
 }

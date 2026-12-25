@@ -236,11 +236,13 @@ internal sealed class CampusCamera : System.IDisposable
 
     internal void Frame(Vector3 p, float jump, CampusSheet.Site room, CampusSheet.Site nearby, ExploreVoyage ride, float dt)
     {
+        eye.orthographic=page.lens==2 && !ride.Riding && room==null;
         float t=dt>=1?1:1-Exp(-dt*9);
         float[] lens=room!=null ? spec.inside : page.lens==1 ? spec.near : page.lens==2 ? spec.far : spec.normal;
         float altitude=room!=null ? 1.03f : page.lens==0 ? 1.41f : .96f;
         float desiredPitch=Atan2(lens[1]-altitude,lens[2])*Rad2Deg;
         float desiredReach=Sqrt(Pow(lens[1]-altitude,2)+Pow(lens[2],2));
+        if(page.lens==1&&room==null&&!ride.Riding){desiredPitch=42;desiredReach=12;}
         float desiredYaw=page.bearing;
         float fov=lens[0];
         if (ride.Riding)
@@ -310,6 +312,12 @@ internal sealed class CampusCamera : System.IDisposable
         eye.fieldOfView=Lerp(eye.fieldOfView,Lerp(68,fov,InverseLerp(1.55f,2.75f,arm)),t);
         if (!ride.Riding)
             direction=KeepInFrame(direction,seat,p+Vector3.up*jump,nearby.signTop,attention);
+        if(eye.orthographic)
+        {
+            eye.orthographicSize=8.5f*page.zoom;
+            direction=Quaternion.Euler(79,yaw,0);
+            seat=p+direction*Vector3.back*desiredReach;
+        }
         eye.transform.SetPositionAndRotation(seat,direction);
         Shader.SetGlobalVector("_WalkOrigin",new Vector4(p.x,ride.Riding?.065f:p.y+.044f,p.z,0));
     }
@@ -350,7 +358,7 @@ internal sealed class CampusCamera : System.IDisposable
             q.y=eye.pixelHeight-q.y;
             lamp.y=eye.pixelHeight-lamp.y;
         }
-        float size=walker.Scale*eye.pixelHeight/(2*Max(1,q.z)*Tan(eye.fieldOfView*Deg2Rad*.5f));
+        float size=eye.orthographic?walker.Scale*eye.pixelHeight/(2*eye.orthographicSize):walker.Scale*eye.pixelHeight/(2*Max(1,q.z)*Tan(eye.fieldOfView*Deg2Rad*.5f));
         float close=1-SmoothStep(0,1,InverseLerp(2.3f,5,q.z));
         float bias=Lerp(.42f,.18f,close);
         Shader.SetGlobalVector("_Reader",new Vector4(q.x,q.y,q.z+bias,size*Lerp(.69f,.52f,close)));

@@ -5,6 +5,7 @@ using static UnityEngine.Mathf;
 // screen, including its save guard. Only ordinary title sessions can hand the stage over.
 public partial class Letter
 {
+    EntranceDetails entranceDetails;
     internal bool ExploreReady => title && enabled && !panel && !paired && box == null && !replay && !studying;
     internal string ExploreProfile => saveSpace;
 
@@ -59,19 +60,29 @@ public partial class Letter
             World.stamp.gameObject.SetActive(false);
             book.cat.root.gameObject.SetActive(false);
             foreach(var hall in World.interiors)hall.Set(start,start,1,false);
+            var details=new EntranceDetails(JsonUtility.FromJson<ExploreSettings>(Resources.Load<TextAsset>("ExploreTuning").text).trimRange);
+            book.entranceDetails=details;
+            foreach(var block in World.ExploreScenery)
+            {
+                if(!block.Find("Sign",out var sign))continue;
+                var place=System.Array.Find(CampusAtlas.Current.places,p=>p.id==block.document);
+                if(place!=null)details.Add(sign,place.signWidth,.6f,-.052f);
+            }
             // Index the pontoon after its marked leaves are fully open.
             MovePaper(start, 1);
             Floors = new Footprints();
             PageSound();
         }
 
-        internal void MovePaper(Vector3 at, float dt, bool riding = false, float skiff = -1, bool rowing = false)
+        internal void MovePaper(Vector3 at, float dt, bool riding = false, float skiff = -1, bool rowing = false, Vector3? partner=null)
         {
             scenery.pos = at;
             float time = Time.time;
             // A shadow on a roof is not a visitor crossing its doorway.
             var door = riding ? Campus.Sites[(int)CampusAtlas.Landmark.InkLake] : at;
-            foreach(var hall in World.interiors)hall.Set(door,door,dt,false);
+            var other=partner??door;
+            book.entranceDetails?.Step(at,other,dt);
+            foreach(var hall in World.interiors)hall.Set(door,other,dt,false);
             World.RaiseGate(true, at, dt);
             World.UpdateSkylight(scenery, 0, at, time, dt);
             bool sailing = skiff >= 0;
@@ -81,12 +92,12 @@ public partial class Letter
             World.Sail(Vector3.zero, bow, bow, rowing ? BothOars : 0, rowing, true, dt);
             World.FollowRoads(at, time, false);
             World.AnimateBotanics(scenery, dt);
-            World.Seminar(scenery, door, door, dt);
-            World.Pigeons(scenery, at, at, time, dt);
+            World.Seminar(scenery, door, other, dt);
+            World.Pigeons(scenery, at, partner??at, time, dt);
             World.OpenRoof(true, dt);
-            World.GamesHall(door, door, dt);
-            World.Flutter(at, at, time, dt, 5, 1);
-            World.ShowLabs(door, door, 4, time, dt, 0);
+            World.GamesHall(door, other, dt);
+            World.Flutter(at, partner??at, time, dt, 5, 1);
+            World.ShowLabs(door, other, 4, time, dt, 0);
             World.ArrangeWords(4, 0, dt);
             World.ReadingRoom(door, true, dt);
         }
@@ -112,7 +123,7 @@ public partial class Letter
             var lamp = Camera.WorldToScreenPoint(walker.LampPosition);
             // The focus pass renders to a texture. The paper shader sees this camera's
             // render-target coordinates, including Metal's projection flip.
-            float size = walker.Scale * Screen.height / (2 * Max(1, q.z) * Tan(Camera.fieldOfView * Deg2Rad * .5f));
+            float size = Camera.orthographic?walker.Scale*Camera.pixelHeight/(2*Camera.orthographicSize):walker.Scale * Screen.height / (2 * Max(1, q.z) * Tan(Camera.fieldOfView * Deg2Rad * .5f));
             // A deep window cut used by a wide shot can reach the sill behind
             // the hood at arm's length. Keep the foreground bias in front of the
             // figure when inspecting the paper up close.

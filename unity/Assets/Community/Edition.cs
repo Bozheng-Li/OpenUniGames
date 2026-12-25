@@ -19,7 +19,7 @@ internal sealed class Edition
     static Edition Read()
     {
         var data = JsonUtility.FromJson<Edition>(Resources.Load<TextAsset>("EditionZh").text);
-        if (data == null || string.IsNullOrWhiteSpace(data.title) || data.models?.Length != 3 ||
+        if (data == null || string.IsNullOrWhiteSpace(data.title) || data.models?.Length != PaperCast.Readers.Length ||
             data.modelLines?.Length != data.models.Length || data.gear?.Length != 3 || data.idLimit is < 1 or > 32)
             throw new FormatException("Invalid edition settings");
         return data;

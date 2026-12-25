@@ -31,7 +31,7 @@ internal sealed class PocketMap : IDisposable
         }
         else
         {
-            image=Resources.Load<Texture2D>(campus.name+"Ink");
+            image=campus.Ink;
             world=content=campus.border.Bounds;
             pins=Array.ConvertAll(campus.sites,item=>item.Door);
         }

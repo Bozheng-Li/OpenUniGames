@@ -27,6 +27,7 @@ public sealed partial class Campus
             height=b.size.y;
         }
 
+        public bool CloserTo(Vector3 first,Vector3 second)=>(basePoint-first).sqrMagnitude<(basePoint-second).sqrMagnitude;
         public void See(Vector3 foot,Vector3 lens,Vector3 right,Vector3 fore,float reach,float dt,
                         HashSet<Transform> folded)
         {
@@ -59,6 +60,17 @@ public sealed partial class Campus
             }
             tree.rotation=Quaternion.AngleAxis(bend.magnitude,Vector3.Cross(Vector3.up,bend))*planted;
         }
+    }
+
+    internal void ClearPaths(Vector3 a,Vector3 eyeA,Vector3 b,Vector3 eyeB,float dt)
+    {
+        var da=Vector3.ProjectOnPlane(eyeA-a,Vector3.up);
+        var db=Vector3.ProjectOnPlane(eyeB-b,Vector3.up);
+        var fa=da.normalized;var fb=db.normalized;
+        var ra=Vector3.Cross(fa,Vector3.up);var rb=Vector3.Cross(fb,Vector3.up);
+        foreach(var tree in roadside)
+            if(tree.CloserTo(a,b))tree.See(a,eyeA,ra,fa,da.magnitude,dt,lyingDown);
+            else tree.See(b,eyeB,rb,fb,db.magnitude,dt,lyingDown);
     }
 
     public void MakeWay(Vector3 p,Vector3 eye,float dt)

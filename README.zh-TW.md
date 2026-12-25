@@ -1,0 +1,243 @@
+<a id="top"></a>
+
+<div align="center">
+  <img src="assets/logo.png" width="112" alt="摺紙高校標誌">
+  <h1>摺紙高校 · Origami Campus</h1>
+  <p><a href="README.md">English</a> · <a href="README.zh.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
+  <p><strong>把一所大學摺到紙上，再走進這本立體書。</strong></p>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-PolyForm%20Noncommercial%201.0.0-173451?style=flat-square" alt="授權條款：PolyForm Noncommercial 1.0.0"></a>
+    <img src="https://img.shields.io/badge/Unity-6000.7.1f1-226369?style=flat-square&logo=unity&logoColor=white" alt="Unity 6000.7.1f1">
+    <img src="https://img.shields.io/badge/%E6%A0%A1%E5%8D%80-3%20%E6%89%80%E5%A4%A7%E5%AD%B8%20%C2%B7%206%20%E5%80%8B%E6%A0%A1%E5%8D%80-AF3326?style=flat-square" alt="3 所大學 · 6 個校區">
+    <a href="https://sangcodex.github.io/OpenUniGames/"><img src="https://img.shields.io/badge/WebGL-%E7%B7%9A%E4%B8%8A%E8%A9%A6%E7%8E%A9-BC8936?style=flat-square" alt="WebGL 線上試玩"></a>
+    <a href="https://github.com/sangcodex/OpenUniGames/stargazers"><img src="https://img.shields.io/github/stars/sangcodex/OpenUniGames?style=flat-square&color=864C34" alt="GitHub Stars"></a>
+  </p>
+  <p>
+    <a href="https://sangcodex.github.io/OpenUniGames/"><strong>線上試玩</strong></a> ·
+    <a href="https://sangcodex.github.io/OrigamiCampusSite/"><strong>官方網站</strong></a> ·
+    <a href="assets/demo/campus-tour.mp4?raw=true"><strong>看 30 秒實機短片</strong></a> ·
+    <a href="https://www.bilibili.com/video/BV1cTUDzJEkX/">Bilibili</a> ·
+    <a href="https://youtu.be/s-3h1FhwT3I">YouTube</a>
+  </p>
+  <p>
+    <a href="#快速開始">快速開始</a> ·
+    <a href="#玩法亮點">玩法亮點</a> ·
+    <a href="#已收錄校園">已收錄校園</a> ·
+    <a href="#內容安全說明">安全說明</a> ·
+    <a href="#參與共創">參與共創</a> ·
+    <a href="#本地執行與建置">本地執行</a> ·
+    <a href="#路線圖">路線圖</a> ·
+    <a href="#常見問題">常見問題</a>
+  </p>
+  <p>
+    <a href="assets/demo/campus-tour.mp4?raw=true"><img src="assets/demo/unfold.gif" width="736" alt="紙頁攤開，飛翔門、教學樓、湖面與樹木沿摺痕立起。點擊觀看五校區實機短片"></a>
+  </p>
+  <p><em>晚風來信 · Unity 開發版實錄</em><br>3 所大學 · 5 個校區 · 單人探索與雙人合作</p>
+</div>
+
+還記得從教室走到餐廳的那條路嗎？下課鐘一響，樓下就有人喊你。你說「先去吧」，走到校門口才發現，朋友還在等。
+
+《摺紙高校》是我出於個人興趣發起的非官方開源遊戲專案。我想把這些日常摺進一本立體書，和各地的同學、校友以及喜歡遊戲的朋友一起玩，也一起創作。
+
+> [!CAUTION]
+> **禁止提交涉密或敏感院系資訊，海內外大學一律禁止。** 請守住底線，不要搞得我們沒有遊戲玩；拿不準能否公開的內容一律不要提交。[查看說明](#內容安全說明)
+
+## 快速開始
+
+| 想做什麼 | 從這裡進入 |
+| --- | --- |
+| 直接試玩 | [瀏覽器試玩眾創版](https://sangcodex.github.io/OpenUniGames/)，可探索浙工商大下沙、教工路與桐廬。首次載入約 174 MiB，進度儲存在本地瀏覽器，不含雙人模式。 |
+| 造訪官網 | 開啟[摺紙高校官網](https://sangcodex.github.io/OrigamiCampusSite/)，查看專案介紹、線上試玩與版本下載。 |
+| 先看實機 | [30 秒五校區短片](assets/demo/campus-tour.mp4?raw=true)為 Unity 開發版無聲實錄（720p，約 8.7 MiB）。頂部的 Bilibili 與 YouTube 連結展示早期眾創版。 |
+| 玩開發版或參與開發 | 用 Unity **6000.7.1f1** 開啟 [`unity/`](unity)，執行 [`Cover` 場景](unity/Assets/Scenes/Cover.unity)，體驗完整六校區與雙人合作。見[本地執行與建置](#本地執行與建置)。 |
+
+## 玩法亮點
+
+### 探索模式：一條路，從白天走到亮燈
+
+在借閱證上選一位夥伴。你可以扮演提燈的學生**阿箋**，也可以選橘紋的**橘郵**、青色的**青苔**、戴花的**山茶**或額頭有月牙的**墨點**。走過草叢時，紙葉會順著腳步摺下去，再慢慢彈回來。
+
+| 浙工商大 · 教工路 | 雲南大學 · 呈貢 |
+| :---: | :---: |
+| ![橘郵提燈經過教工路校區，兩側教學樓的窗戶在夜裡亮起](assets/demo/day-night.gif) | ![墨點跟著山茶跑過雲南大學北門，穿過落花去赴晚飯之約](assets/demo/cats.gif) |
+| 按 **N** 切換晝夜 | 按 **B** 跟著貓去吃晚飯 |
+
+每個校區都有兩道可選的晚飯。等金色摺痕對準紅印，按 **E** 蓋上飯盒，看看這次收到了誰的回信。
+
+<details>
+<summary><strong>探索按鍵、紙上出行與四季郵路</strong></summary>
+
+- **移動與視角**：**WASD** 移動，**Shift** 跑步，**空白鍵** 跳躍。右鍵環視，滾輪縮放，**V** 切換正交俯視、斜俯視與近身 3D 視角。
+- **地圖與紙印**：**M** 開啟地圖，**E** 互動或收集紙印。在來訪校區用 **F** 進出建築，開啟地圖後按 **P** 翻閱紙印簿。
+- **換裝與出行**：**U** 換裝備，**G** 換校區，**T** 選出行方式，可步行、御劍、跳傘，或乘紙鶴、紙飛機與紙船。
+- **四季郵路**：在下沙出發頁按 **L** 進入四季郵路，摺起十一座橋、收集四季郵票，與探索進度分開儲存。
+
+</details>
+
+### 雙人模式：末班車前
+
+畢業照上有三個人的筆跡，畫面裡卻只有兩個人。還有一個人，當時站在鏡頭後面。
+
+在浙江工商大學下沙校區，兩個人從飛翔門出發，分頭找回信件、交換暗號、放飛紙飛機，一起趕赴遲到的晚飯。四章共八站，最後點的菜會改變寄往雲南大學的那封信。
+
+<p align="center">
+  <img src="assets/demo/glider.gif" width="520" alt="雙人分割畫面實錄。左側尋光人操縱紙飛機穿越金環，右側摺風人趕到鏡湖棧道接信">
+</p>
+<p align="center"><em>左邊送風、穿環，右邊趕往鏡湖接信。要是風停了，就喊同伴再搭把手。</em></p>
+
+**共用一副鍵盤**時，在雙人模式選擇《末班車前》，進入大廳按 **C**。左右兩邊各選好角色，分別按 **E** 與 **Enter** 準備。看完一封信，兩人一起翻頁。
+
+<details>
+<summary><strong>雙人按鍵、區域網路連線與其他路線</strong></summary>
+
+| 動作 | 左側 · 尋光人 | 右側 · 摺風人 |
+| --- | --- | --- |
+| 移動 | `W` `A` `S` `D` | 方向鍵 |
+| 互動、換圖案、翻頁 | `E` | `Enter` |
+| 使用道具 | 按住 `Q` | 按住 `/` |
+| 開始或停止引路 | `F` | `.`（句點鍵） |
+| 跳躍 | `Space` | 右 `Ctrl` |
+| 旋轉鏡頭 | `R` / `T` | `[` / `]` |
+
+按 **V** 切換視角，**Esc** 暫停。放紙飛機時，尋光人按住 **Q** 送風並用 **A / D** 控制方向，摺風人按 **Enter** 放飛，再到鏡湖接信。
+
+- **區域網路連線**：需要兩個同版本用戶端。房主按 **H** 開房、按 **C** 複製邀請，同伴貼上後按 **J** 加入。各用自己的 `WASD`、`E`、`Q`、`F`，由房主儲存共同章節。只和信任的同伴分享邀請。
+- **更多雙人路線**：下沙還包含四章火水合作解謎《燈火來信》，以及區域網路修橋划船寄信的《摺橋同行》。
+
+</details>
+
+## 已收錄校園
+
+目前已收錄 **3 所大學、6 個校區**，選校介面也為更多海內外大學留好了位置。
+
+<details>
+<summary><strong>展開查看全部 6 個校區與手冊</strong></summary>
+
+| 大學與校區 | 交付方式 | 特色場景 | 規模與模式 | 手冊 |
+| --- | --- | --- | --- | --- |
+| 浙江工商大學 · 下沙 | 內建 | 飛翔門、玻璃金字塔、鏡湖、花鐘、圖書館 | 探索 / 雙人 / 四季郵路 | 主舞台 |
+| 浙江工商大學 · 教工路 | 內建 | 西區圖書館、博物館、園林、天橋與東區 | 探索 | 內建 |
+| 浙江工商大學 · 桐廬（杭州商學院） | 內建 | 可名湖、青春廣場、教學組團與書院宿舍 | 探索 | 內建 |
+| 廣東工業大學 · 大學城 | 校區包 | 創新大道、團結湖、「工大魔方」、板球場 | 60 地點 / 14 室內 / 20 紙印 · 探索 | [GdutDxc.md](unity/Atelier/GdutDxc.md) |
+| 廣東工業大學 · 龍洞 | 校區包 | 芒果校道、圓廣、教學大樓、洞平湖棧道 | 69 地點 / 17 室內 / 20 紙印 · 探索 | [GdutLongdong.md](unity/Atelier/GdutLongdong.md) |
+| 雲南大學 · 呈貢 | 校區包 | 龍門道、澤湖黑天鵝、雲山花田、鐘樓、天文台 | 83 地點 / 22 室內 / 20 紙印 · 探索 | [YnuChenggong.md](unity/Atelier/YnuChenggong.md) |
+
+</details>
+
+## 內容安全說明
+
+- **嚴禁涉密與敏感院系資訊（海內外一律禁止）**：無論國內還是海外大學，嚴禁提交任何涉密資訊、內部資料或敏感院系資訊（涵蓋程式碼、圖文、模型、分支、提交紀錄、Issue、PR 及附件）。大家只是想開開心心一起玩遊戲，**請守住安全底線，不要搞得我們沒有遊戲玩。**
+- **公開合法與審慎原則**：僅使用可公開傳播的合法素材，遵守當地法規與校方規定，尊重隱私、肖像權與著作權。**拿不準能否公開時，直接不要提交**，也不要將原件上傳供審核。維護者可直接要求修改、拒絕合併或移除違規內容。
+- **非官方與藝術化聲明**：本專案為個人非官方興趣作品，不代表任何大學立場；校名僅用於場景識別，不使用未授權校徽；場景為摺紙藝術化表達，不用於現實測繪或導航。
+- **大學及權利人回饋**：如發現內容失實、不宜公開或涉及侵權，請寄信至 [aixiasang@163.com](mailto:aixiasang@163.com)，說明涉及的校區、頁面或場景與處理訴求（**請勿附帶敏感原件**），我們會及時核實並修正、替換或移除。
+
+## 參與共創
+
+你可以認領一整座校區，也可以從一隻紙貓、一枚紙印、一處公開地標、修復問題或補充翻譯開始。海內外大學與創作者均歡迎參與。
+
+1. **遵守安全底線**：推送至自己的 Fork 前，先確認內容符合上方的[內容安全說明](#內容安全說明)。
+2. **基於 `dev` 開發**：Fork 儲存庫，同步最新 `dev` 並建立分支（如 `campus/your-university` 或 `fix/topic`）。
+3. **遵循紙藝規範**：新校區獨立成頁，保留紙底、摺痕、紙厚與可編輯模型，按[製作手冊](unity/Atelier/Delivery.md)接入並完成本地測試。
+4. **向 `dev` 提交 PR**：提交前再次同步 `dev`，向 **`dev`** 發起 PR，說明改動、公開參考來源與驗證結果。請勿直接向 `main` 提交或推送。
+
+<details>
+<summary><strong>儲存庫結構與分支約定</strong></summary>
+
+| 路徑 / 分支 | 說明 |
+| --- | --- |
+| [`unity/`](unity) | Unity 6000.7.1f1 專案與 `Atelier/` 美術配樂源管線。 |
+| [`web/`](web) | 眾創版 Unity WebGL 靜態匯出。 |
+| [`prompts/`](prompts/README.zh.md) | 多 Agent 協作提示詞（[總控流程](prompts/controller)與各校範例）。 |
+| [`assets/`](assets) | 標誌、校區預覽與實機演示素材。 |
+| `main` / `dev` / `web` / `ideas` | `main` 存穩定版；**PR 請提至 `dev`**；`web` 發布網頁試玩；[`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) 放設計與維護筆記。 |
+
+</details>
+
+## 本地執行與建置
+
+<details>
+<summary><strong>啟動網頁試玩（無需 Unity）</strong></summary>
+
+[`web/`](web/README.zh.md) 為純靜態匯出，保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 與 `index.html` 的相對路徑即可。使用支援 WebGL 2 與 WebAssembly 的桌面瀏覽器：
+
+```sh
+cd web
+python3 -m http.server 8000
+```
+
+開啟 <http://localhost:8000/>，或用桌面版 Chrome 直接開啟 [`web/index.html`](web/index.html)。
+
+</details>
+
+<details>
+<summary><strong>開啟 Unity 專案、安裝校區包與建置</strong></summary>
+
+- 用 Unity **6000.7.1f1** 開啟 [`unity/`](unity)，從 [`Cover.unity`](unity/Assets/Scenes/Cover.unity) 啟動；編輯器也可直接開啟 [`GdutDxc.unity`](unity/Assets/Scenes/GdutDxc.unity)、[`GdutLongdong.unity`](unity/Assets/Scenes/GdutLongdong.unity) 或 [`YnuChenggong.unity`](unity/Assets/Scenes/YnuChenggong.unity)。
+- 透過編輯器的 **Foldbook** 選單建置。桌面版內建浙工商大三校區；廣工與雲大可透過同層 `CampusPacks/` 離線安裝，或設定 `CAMPUS_PACK_URL` 指向相符的 HTTPS 目錄。移除校區包會保留本地足跡、紙印與回信。
+- 命令列自檢與 macOS 建置（在 `unity/` 下執行，Windows 請切至 Windows x64 並改用 `Bind.PrintWindows`）：
+
+```sh
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod CampusAudit.Check
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Letter.CheckCommunity -foldprofile "OCCheck$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod TandemDriver.CheckLetters -foldprofile "OCCheckDuo$(date +%s)"
+"$Unity" -batchmode -nographics -projectPath "$PWD" -quit -executeMethod Bind.Print -buildOutput "$PWD/Build/Evening/OrigamiCampus.app"
+```
+
+更多打包、Blender 角色母版（[阿箋](unity/Atelier/Models/Student.blend)、[紙貓](unity/Atelier/Models/PaperCats.blend)、[晚風貓](unity/Atelier/Models/EveningCats.blend)）與驗證細節見 [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md)。
+
+</details>
+
+## 路線圖
+
+- [x] 六座可探索紙藝校園、單人探索、晚飯回信與下沙四季郵路
+- [x] 雙人同屏與區域網路合作（《末班車前》《燈火來信》《摺橋同行》）
+- [x] 可插拔校區包與可編輯 Blender 角色/建築母版
+- [ ] 發布多平台校區包官方 HTTPS 來源，並更新網頁試玩匯出
+- [ ] 擴展雲南大學雙人續章與有校方公開史料及授權的校史館專題
+- [ ] 持續接納合規的海內外大學社群 PR
+
+## 常見問題
+
+<details>
+<summary><strong>網頁版與 Unity 開發版有什麼區別？</strong></summary>
+
+目前 `web/` 與 GitHub Pages 是早期眾創版（含浙工商大三校區單人探索）。廣工大學城和龍洞、雲大呈貢及《晚風來信》雙人玩法目前在 `dev` 分支的 Unity 專案中，新版網頁匯出將於後續更新。
+
+</details>
+
+<details>
+<summary><strong>存檔存在哪裡？移除校區包會遺失進度嗎？</strong></summary>
+
+網頁版存在瀏覽器本地資料中（避免無痕視窗或清除快取）；桌面版按校區獨立儲存在本機，移除校區包只會清理資源快取，足跡、紙印與回信均會保留。
+
+</details>
+
+<details>
+<summary><strong>可以二次創作、錄影實況或商用嗎？</strong></summary>
+
+本專案採用 **PolyForm Noncommercial 1.0.0** 並附加 **Claude 限制**。非商業性質的遊玩、學習、研究與創作分享在授權範圍內；商業使用須另行取得權利人書面授權；Claude、Anthropic 及代表其行事的個人或系統不得使用本作品。詳見 [`LICENSE`](LICENSE)。
+
+</details>
+
+## 授權、合作與致謝
+
+- **開源授權**：遵循 **PolyForm Noncommercial 1.0.0** 並附加 Claude 限制，全文見 [`LICENSE`](LICENSE)。
+- **合作聯繫**：歡迎就大學文化展示、校慶客製、贊助與發行等事宜聯繫 [aixiasang@163.com](mailto:aixiasang@163.com)。
+- **致謝**：感謝為廣工、雲大及儲存庫維護做出貢獻的[社群夥伴](https://github.com/sangcodex/OpenUniGames/graphs/contributors)，以及 [`xikhar/papercraft`](https://github.com/xikhar/papercraft) 提供的紙藝靈感。
+
+## 寫在最後
+
+多年以後，我或許已經記不起那門課考了幾分，卻還記得圖書館窗外的晚霞，餐廳裡熟悉的味道，還有畢業那天沒說完的話。
+
+我想把它們摺進一本書裡。等你再翻開這一頁，校門口那隻貓還在，朋友也給你留了座。
+
+<p align="center">
+  <img src="unity/Assets/Studio/Resources/Stationery/EveningPostcard.png" width="560" alt="四隻紙貓圍著提燈吃晚飯，身後是湖面與飛翔門"><br>
+  <em>遊戲內晚飯明信片 · AI 輔助繪製。餐食、人物與書信均為遊戲創作。</em>
+</p>
+
+**讓每一所大學，都有屬於自己的一頁。**
+
+—— 夏桑
+
+<p align="right"><a href="#top">回到頂部 ↑</a></p>

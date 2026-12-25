@@ -36,7 +36,7 @@ internal sealed partial class CampusMap
         this.sheet=sheet;
         this.archive=archive;
         Book=new CampusStampBook(sheet,archive);
-        paper=Resources.Load<Texture2D>(sheet.name+"Ink");
+        paper=sheet.Ink;
         if (!paper) throw new System.InvalidOperationException("Missing illustrated campus plate");
     }
 
