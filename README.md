@@ -46,7 +46,7 @@ I started **Origami Campus** as a personal, unofficial open-source project so st
 
 | What would you like to do? | Where to start |
 | --- | --- |
-| Play right away | [Open the Community Edition in your browser](https://sangcodex.github.io/OpenUniGames/). Explore Xiasha, Jiaogong Road and Tonglu (~174 MiB initial download, browser saves, single-player). |
+| Play right away | [Open v0.5.0 in your browser](https://sangcodex.github.io/OpenUniGames/). Includes all **6 universities / 15 campuses** (~241 MiB initial download for 3 ZJSU campuses + 3D cast; other 12 campuses stream on demand at 31–55 MiB each, browser saves, single-player). |
 | Visit the official site | Browse [Origami Campus Site](https://sangcodex.github.io/OrigamiCampusSite/) for an overview, embedded web play and downloads. |
 | See the game in motion | Watch the [30-second tour of five campuses](assets/demo/campus-tour.mp4?raw=true) (silent Unity dev build, 720p, ~8.7 MiB). Bilibili and YouTube links above show the earlier Community Edition. |
 | Try the dev build or develop | Open [`unity/`](unity) in Unity **6000.7.1f1** and play [Cover.unity](unity/Assets/Scenes/Cover.unity) for all fifteen campuses and co-op. See [Run and build locally](#run-and-build-locally). In-game UI is in Chinese. |
@@ -69,7 +69,7 @@ Each campus offers two dinner choices. Press **E** when the gold crease aligns w
 
 - **Movement & camera**: **WASD** to move, **Shift** to run, **Space** to jump. Right-drag to look around, scroll to zoom, and **V** to cycle orthographic, angled and close 3D views.
 - **First person** in exploration mode. Press **C** to look through your character’s eyes on foot or look around freely while riding. Press **C** or **V** to return to the previous view. Press **V** again to cycle cameras. Scroll to zoom, middle-click to reset, and use **[** and **]** or the pause menu to adjust mouse sensitivity.
-- **Map, stamps, multi-floor & easter eggs**: **M** opens the map and **E** interacts or collects stamps. On visiting campuses, **F** steps through doorways and **P** inside the map opens your stamp album. On multi-floor campuses (SCUT & GDUFE), press **L** or **Page Up / Page Down** to walk stairs between floors, **K** for campus activities and **Q** to read posters or solve trail prompts; 20 interactive papercraft easter eggs are tucked along their landmarks (see [CampusEggs.zh.md](unity/Atelier/CampusEggs.zh.md)).
+- **Map, stamps, multi-floor, album & easter eggs**: **M** opens the map and **E** interacts or collects stamps. On visiting campuses, **F** steps through doorways and **P** inside the map opens your stamp album. On multi-floor campuses (SCUT & GDUFE), press **L** or **Page Up / Page Down** to walk stairs between floors, **K** for campus activities, **Q** to read posters or solve trail prompts, and on GDUFE press **O** for the day/night postcard album; 20 interactive papercraft easter eggs are tucked along their landmarks (see [CampusEggs.zh.md](unity/Atelier/CampusEggs.zh.md)).
 - **Gear & travel**: **U** swaps gear, **G** switches campuses and **T** chooses travel options—walk, ride a paper sword, parachute, fly on a crane or plane, or sail a paper boat.
 - **Four-season mail route**: On the Xiasha departure page, press **L** to fold eleven bridges and collect seasonal stamps on a separate save.
 
@@ -163,7 +163,7 @@ Maintain an entire campus, or start with a cat, stamp, public landmark, bug fix 
 | Path / Branch | Purpose |
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 project and `Atelier/` art and audio pipeline. |
-| [`web/`](web) | Static Unity WebGL export of the Community Edition. |
+| [`web/`](web) | Static Unity `6000.7.1f1` WebGL export (v0.5.0, core build + 12 on-demand `CampusPacks/`). |
 | [`prompts/`](prompts/README.md) | Multi-agent production prompts ([controller workflow](prompts/controller) and school examples). |
 | [`assets/`](assets) | Logo, campus renders and gameplay clips. |
 | `main` / `dev` / `web` / `ideas` | `main` holds stable builds; **target PRs to `dev`**; `web` deploys GitHub Pages; [`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) holds design and maintenance notes. |
@@ -219,7 +219,7 @@ See [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) for packaging, Blen
 <details>
 <summary><strong>How does the web preview differ from the Unity dev build?</strong></summary>
 
-The current `web/` export and GitHub Pages site run the earlier Community Edition (three ZJSU campuses, solo only). GDUT, YNU, SCUT, GDUFE, XISU and *Evening Letters* co-op live in the Unity project on `dev`; the web build will be updated later.
+The `web/` export and GitHub Pages site run the synced **v0.5.0** WebGL build with all 15 campuses (3 ZJSU campuses built in, plus 12 on-demand browser packs in `CampusPacks/`), the 3D soft-vinyl cast, 6 dynamic skies, first-person look, Club Studio, History Hall, Photo Mode, and GDUFE's day/night album. LAN *Evening Letters* co-op, LAN Club Studio visits, and desktop VoiceBridge remain in the native desktop/mobile builds.
 
 </details>
 

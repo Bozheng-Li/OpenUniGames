@@ -744,6 +744,11 @@ namespace OpenCampus.DIY
         {
             ThrowIfDisposed();
 
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                throw new NotSupportedException("LAN peer sync hosting is not supported in WebGL.");
+            }
+
             if (port < 0 || port > 65535)
             {
                 throw new ArgumentOutOfRangeException(nameof(port), "Port must be between 0 and 65535.");
