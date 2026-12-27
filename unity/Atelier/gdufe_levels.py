@@ -46,6 +46,12 @@ WHITE, SHADE, OAK, IRON = 'fff8dd','bba888','ba8154','344956'
 PITCH = 3.04
 LANE = 1.62
 
+def gallery_start(i):
+    # First teaching link faces the lake. Upper links are recessed to reveal
+    # the two inner facades and open up a daylit court over the entrance.
+    return -10.5+WALL if i<3 else -.96
+
+
 def section(s):
     titles = FLOORS.get(s.id)
     if titles is None:
@@ -62,10 +68,13 @@ def section(s):
     # The raked library piers widen into the corner by the second landing.
     stair_x=-s.w/2+(2.56 if s.id=='Books' else 2.01)
     if s.id=='Shop': z0,z1=-.99,1.26
-    return dict(site=s.id,titles=titles,heights=levels,stairX=round(stair_x,4),
+    result=dict(site=s.id,titles=titles,heights=levels,stairX=round(stair_x,4),
                 startZ=round(z0,4),endZ=round(z1,4),lane=LANE,
                 growX=1.28 if s.id=='Books' else 0,growZ=.24 if s.id=='Books' else 0,
                 ceiling=round(BASE+LOBBY+PITCH*(len(titles)-1),4))
+    if s.id=='Tongxin':
+        result['hallZ']=[-s.d/2+1.84 if i<3 else round(gallery_start(i)+1.575,4) for i in range(len(titles))]
+    return result
 
 
 def write_sections(plan,data):
@@ -165,7 +174,7 @@ def paving(book,p,s,layout,i,accent):
         if r<=l or back<=front: raise ValueError(s.id)
         w,d=r-l,back-front;cx,cz=(l+r)/2,(front+back)/2
         if i:
-            p.slab((cx,-.078,cz),(w,.156,d),tone,'Kraft','b09875',WHITE)
+            p.slab((cx,-.078,cz),(w,.156,d),tone,'Card','b09875','edf5f6')
             book.block((cx,-.156,cz),w,d,.156,role='Deck',parent=p)
         else:
             p.slab((cx,-.004,cz),(w,.008,d),tone,'Kraft',CORE)
@@ -178,11 +187,21 @@ def paving(book,p,s,layout,i,accent):
     if i==0: panel(-x,x,-z,z,stone)
     else:
         panel(-x,cut,-z,a,stone)
+        # The central stair sits in the same place on every floor. Complete
+        # the narrow strip at the glazing, including the library's growing bay.
+        outer=layout['stairX']-LANE-.058
+        if outer>-x+.01:panel(-x,outer,a,z,stone)
         if s.id=='Tongxin':
             panel(cut,-6.64,-z,z,stone); panel(6.64,x,-z,z,stone)
-            panel(-6.64,6.64,-z,-z+3.15,'e2c59d')
-            rail(p,(-6.64,0,-z+3.1),(6.64,0,-z+3.1))
-            book.block((0,0,-z+3.1),13.28,.12,1.04,role='Rail',parent=p)
+            front=gallery_start(i)
+            panel(-6.64,6.64,front,front+3.15,'e5d6bc')
+            rail(p,(-6.64,0,front+3.1),(6.64,0,front+3.1))
+            book.block((0,0,front+3.1),13.28,.12,1.04,role='Rail',parent=p)
+            for row in (.31,2.84):
+                p.slab((0,.013,front+row),(13.25,.012,.051),accent)
+            for side in (-1,1):
+                for k in (-1,1):
+                    p.beam((side*5.53,.022,front+1.57),(side*5.17,.022,front+1.57+k*.24),.053,accent)
         elif s.id=='Gymnasium':
             panel(cut,x,-z,-z+3.35,'ddb887');panel(cut,cut+1.32,-z+3.35,z,stone)
             rail(p,(cut+1.29,0,-z+3.31),(x,0,-z+3.31));rail(p,(cut+1.29,0,-z+3.31),(cut+1.29,0,z))
@@ -201,10 +220,18 @@ def paving(book,p,s,layout,i,accent):
                 book.block((layout['stairX'],0,z),2*LANE,.1,1.04,role='Rail',parent=p)
             rail(p,(cut-.051,0,a),(cut-.051,0,z))
             book.block((cut-.051,0,(z+a)/2),.094,z-a,1.04,role='Rail',parent=p)
+    # Rounded kick plate under the first riser and a navigation stripe on
+    # the floor. The paired brass studs mark the head of the descending flight.
+    if i:
+        for j in range(2):
+            for k in range(8):
+                p.disc((layout['stairX']+LANE/2+(k-3.5)*.156,.014,a-.177-j*.116),.034,.013,GOLD,'Gold',6)
     # Continuous line linking the entrance to the stairs. Two narrow brass
     # inlays distinguish the western and eastern campus paper stocks.
     for k,c in ((-.117,accent),(.115,GOLD)):
-        p.slab((0,.006,-z+.79+k),(x*2-.34,.005,.052),c)
+        if i>=3 and s.id=='Tongxin':
+            for side in (-1,1):p.slab((10.74*side,.006,-z+.79+k),(7.89,.005,.052),c)
+        else:p.slab((0,.006,-z+.79+k),(x*2-.34,.005,.052),c)
     if not (i and s.id in ('Gymnasium','Tongxin')):
         for dx in (-.78,.78):p.slab((dx,.009,0),(.044,.004,2*z-.29),accent)
     if i+1<len(layout['titles']): stair(book,p,s,layout,i,accent)

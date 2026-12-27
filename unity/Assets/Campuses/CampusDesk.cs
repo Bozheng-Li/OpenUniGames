@@ -67,6 +67,7 @@ public sealed partial class CampusVisit
                 case Page.Map: map.Paint(ui,voyage.Airborne,Notice); break;
                 case Page.Campuses: CampusDoor.Paint(ui,failed?W.error:null); break;
                 case Page.Reading: Read(); break;
+                case Page.Album: AlbumPage(); break;
                 case Page.Floors:
                 case Page.Activities:
                     if (sheet.guide!=null) ScutDirectoryPage();
@@ -214,7 +215,7 @@ public sealed partial class CampusVisit
         {
             if (showBadges && (emoteWheelGui == null || !emoteWheelGui.IsOpen))
             {
-                diyWorkshop.DrawHudBadge(DiyBadgeRect);
+                diyWorkshop.DrawHudBadge(DiyBadgeRect, showShortcut: !GdufeActivityShortcut);
                 if (!voyage.Riding)
                 {
                     photoModeGui?.DrawHudBadge(PhotoBadgeRect);

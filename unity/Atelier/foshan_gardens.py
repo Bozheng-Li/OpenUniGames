@@ -8,7 +8,8 @@ from campus_grove import dress
 from gdufe_streets import streets
 from campus_border import hem
 from campus_sport import field, courts as ball_courts
-from craft import Book, CREAM, CORE, GOLD, KRAFT, NAVY, Vector, tint
+from gdufe_paper import CampusBook as Book
+from craft import CREAM, CORE, GOLD, KRAFT, NAVY, Vector, tint
 from garden import blossom
 
 
@@ -22,7 +23,15 @@ def spans(book, plan):
             return .134 if i else .134+.86*(1-(2*j/n-1)**2)
         for j in range(n):
             x, y = (j+.5)*w/n-w/2, height(j+.5)
-            p.slab((x,y-.076,0), (w/n-.004,.152,d), ('eadfbe','f2e5cc')[j%2], 'Kraft', CORE)
+            # Staggered limestone courses on the west span. The wide east
+            # deck uses pale pavers flanking a narrower band of blue stone.
+            p.slab((x,y-.076,0),(w/n-.004,.152,d),('eadfbe','f2e5cc')[j%2],'Kraft',CORE)
+            for k in range(-2,3):
+                dye=('f2e6ce','e9d9bb','f2e2c5')[(k+j*2)%3] if not i else ('a4b4b5' if abs(k)<2 else 'e4d9bd')
+                p.slab((x,y+.004,k*1.013),(.491,.008,1.004),dye,edge='a48e71')
+            for edge in (-1,1):
+                p.slab((x,y+.009,edge*2.431),(.492,.009,.092),'d49848' if i else 'a67352')
+                if j%3==0:p.disc((x,y+.016,edge*2.37),.038,.008,CREAM,n=7)
             book.block((x,0,0),w/n,d,y,role='Deck',parent=p)
             for side in (-1,1):
                 z = side*(d/2-.1)
@@ -35,6 +44,13 @@ def spans(book, plan):
                     p.slab((x,y+.579,z),(.21,1.158,.22),'fdf1d3',edge=CORE)
                     p.disc((x,y+1.19,z),.17,.076,'d6b076','Kraft',8)
                     p.rod((x,y+1.23,z),(x,y+1.37,z),.14,'ffe2a7','Lamplight',6,.04)
+                if j%4==2:
+                    p.slab((x-.036,y+.524,z+side*.093),(.627,.621,.119),CREAM,edge='ab8d62')
+                    for edge in (-1,1):
+                        p.oval((x-.036,y+.525,z+edge*.179),.227,.247,.027,'ba946c',n=12)
+                        p.oval((x-.036,y+.525,z+edge*.201),.187,.207,.025,'f4e7c5',n=12)
+                        for line in range(3):
+                            p.beam((x-.167,y+.457+line*.071,z+edge*.224),(x+.082,y+.457+line*.071,z+edge*.224),.026,'c69d62')
                 if i and j%8==5:
                     p.rod((x,-.38,z*.76),(x,y-.102,z*.76),.18,'958370',n=7)
         if not i:
@@ -45,6 +61,13 @@ def spans(book, plan):
                         return max(-.31,.69-.015*x*x)
                     p.cut([(x0,soffit(x0)),(x1,soffit(x1)),(x1,height((j+1)*n/32)-.09),
                            (x0,height(j*n/32)-.09)],side*2.81-.08,.16,'c7a583','Kraft',CREAM)
+                    # Dark soffit and the dressed keystones in the outer face.
+                    t0,t1=soffit(x0),soffit(x1)
+                    if side==-1:
+                        p.panel([(x0,t0,-2.837),(x1,t1,-2.837),(x1,t1,2.837),(x0,t0,2.837)],
+                                (0,.043,0),'a0856d','Kraft','7d6655')
+                    p.cut([(x0+.008,t0),(x1-.008,t1),(x1-.021,t1+.144),(x0+.021,t0+.144)],
+                          side*2.918-.054,.108,('dcbd91','f2dcac')[j%2],'Kraft','ab8159')
 
 
 def fig(p, index):
@@ -123,6 +146,30 @@ def waterfront(book,plan):
         for j in range(10):
             z=-13.76+j*2.04
             p.rod((x,-.36,z),(x,.85,z),.083,'846043',n=6)
+    # Low reading benches face the lake, clear of the two access paths.
+    for x in (-19.76,-8.21,8.21,19.76):
+        for sign in (-1,1):
+            p.slab((x+sign*1.017,.322,-10.224),(.122,.362,.467),'425660',edge=CORE)
+            p.slab((x+sign*1.017,.68,-9.946),(.093,.867,.072),'425660')
+        for j in range(5):p.slab((x,.54,-10.226+.114*(j-2)),(2.661,.08,.103),'bc824f',edge='966044')
+        for j in range(3):p.slab((x,.744+.135*j,-9.982),(2.661,.12,.081),'c78f54',edge='966044')
+        book.block((x,.14,-10.207),2.68,.67,1.012,role='Bench',parent=p)
+    for x in (-23.55,-14.38,0,14.38,23.55):
+        p.slab((x,.758,-13.792),(.083,1.221,.083),NAVY,edge=CORE)
+        p.slab((x,1.377,-13.792),(.243,.325,.243),'ffefa6','Lamplight')
+        p.slab((x,1.57,-13.792),(.308,.074,.308),NAVY,edge=CORE)
+        for sign in (-1,1):p.slab((x+sign*.121,1.376,-13.792),(.029,.345,.264),NAVY)
+    for side in (-1,1):
+        x=27.84*side
+        for y in (.361,.576):p.beam((x,y,-13.88),(x,y,4.76),.037,'b28e66')
+        for k in range(13):
+            u=side*26.133
+            p.slab((u,.148,-10.085+k*1.667),(.088,.011,.631),'b3834e')
+        # Lifebuoys on both return railings, with four narrow reflecting bands.
+        x=side*24.404
+        for k in range(24):
+            def pt(i):return (x+.325*cos(i*tau/24),.603+.325*sin(i*tau/24),-13.715)
+            p.rod(pt(k),pt(k+1),.077,CREAM if k%6<2 else 'd85933',n=7)
     p.slab((0,.053,12.03),(48,.052,5.05),'ecdbbb','Kraft',CORE)
     for j in range(31):
         p.slab(((j-15)*1.54,.082,12.03),(.029,.005,5.04),'ceaa82')
@@ -222,6 +269,6 @@ def make():
     courts(book,plan)
     hem(book,plan)
     layout=streets(book,plan,banks(book,plan))
-    dress(book,plan,layout,tree=fig,spacing=17,scatter=442,flowers=370)
+    dress(book,plan,layout,tree=fig,spacing=21,scatter=277,flowers=467)
     book.part('DistantFold').slab((0,-1.55,0),(449,.56,402),'a7c8a9','Torn',CORE)
     book.save()

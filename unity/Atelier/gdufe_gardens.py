@@ -9,27 +9,68 @@ from campus_sport import make_sports
 from campus_grove import dress
 from gdufe_streets import streets
 from campus_detail import canopy_tag
-from craft import Book, CORE, CREAM, GOLD, NAVY, KRAFT, Vector
+from gdufe_paper import CampusBook as Book
+from craft import CORE, CREAM, GOLD, NAVY, KRAFT, Vector
 from garden import blossom
+from gdufe_commons import stand, scholar, folded_portal, reserve as public_space
 
 
 def waterfall(book, site):
     p = book.part("Stone_Caiyuan", (site.x, 0, site.z))
     rng = Random(1983)
-    for step in range(3):
-        y, z = 1.2*step, 1.2*step-1.26
-        p.slab((0, (y+1.34)/2, z), (12, y+1.34, 1.2), "46636b", "Kraft", CORE)
-        p.slab((0, y+1.36, z), (11.7, .04, 1.22), "67b8b8", "Ripple")
-        for j in range(72):
-            x = (j-35.5)*.16
-            width = rng.uniform(.068, .157)
-            p.slab((x, y+.76, z-.63), (width, 1.24, .05),
-                   rng.choice(("7dbabc", "b5e4df", "4a99aa", "d2f1ef")), "Frost")
-    p.slab((0, .12, -2.39), (12.3, .21, 1.05), "83cfcb", "Ripple", CORE)
+    # Split the dark slate face into irregular ledges. Narrow paper ribbons
+    # turn out over the lip, then flare into the shallows at different depths.
+    p.slab((0,1.951,.462),(11.98,3.821,3.526),'32485a','Torn','4a6165')
+    for row in range(9):
+        for i in range(12):
+            x=i-5.5
+            depth=rng.uniform(.13,.39)
+            p.slab((x,.331+.406*row,-1.232-depth/2),(.993,.401,depth),
+                   rng.choice(('384c53','50646b','46595d','344851')),'Torn','293a41')
+    for j in range(18):
+        x=(j-8.5)*.663
+        p.slab((x,3.864,.31),(.654,.135,3.976),'637575','Torn',CORE)
+        p.slab((x,3.947,-.141),(.652,.045,3.131),'85beb8','Ripple')
+    p.slab((0,.148,-2.139),(12.32,.177,1.678),'507b7d','Ripple',CORE)
+    for i in range(132):
+        x=(i-65.5)*.086
+        w=rng.uniform(.019,.071)
+        z=rng.uniform(-1.96,-1.713);top=rng.uniform(3.93,3.99)
+        fall=rng.uniform(-.057,.057)
+        ink=rng.choice(('8badae','92bfcb','b7d5d4','e8fbeb','569094','bcdcd6'))
+        if i%8==3:continue
+        last=None
+        for y,t,k,dx in ((top,-1.61,.81,0),(top-.054,z,.97,0),(3.58,z-.084,.83,0),
+                         (1.19,z-.114,.58,fall),(.367,z-.171,1.19,fall),(.253,z-.344,1.94,fall*1.5)):
+            pair=((x+dx-k*w/2,y,t),(x+dx+k*w/2,y,t))
+            if last:p.face([last[0],last[1],pair[1],pair[0]],ink,'Washi' if i%3 else 'Frost')
+            last=pair
+        if i%2==0:
+            p.disc((x,.266+rng.random()*.028,z-.34),rng.uniform(.087,.223),.029,'d5f4e5','Frost',7)
+        if i%7==0:
+            p.ring((x,.261,z-.39),.343,.031,.012,'d5f1f4','Washi',n=12,start=201,end=330,ratio=.49)
+    for j in range(16):
+        x=(j-7.5)*.776
+        p.slab((x,.193,-2.916),(.766,.301,.176),'758683','Torn','54676c')
+    for sign in (-1,1):
+        for j in range(5):
+            x=sign*(5.783+.11*(j%3));z=-1.72+.755*j
+            p.rod((x,.012,z),(x-.158,.51+.121*(j%3),z+.176),.497,'65787b','Torn',6,.293)
+    # Small reflected highlights under the shelving rock.
+    for i in range(73):
+        x=rng.uniform(-5.65,3.38);y=rng.uniform(.286,.58);z=rng.uniform(-2.827,-2.045)
+        p.blade((x,y,z),(x+.047,y+rng.uniform(.042,.181),z+.058),(.023,.017,.019),
+                (.066,.089,.019),'ecfff5','Washi')
     book.block((0, 0, -.42), 12.3, 5.06, 3.77, parent=p)
     rock = book.part("Inscription_GcFalls", (4.94, 2.28, -2.92), parent=p)
-    rock.cut([(-1.3,-2.25), (-1.16,1.26), (-.51,2.11), (.36,2.22),
-              (1.1,1.37), (1.29,-2.25)], 0, 1.25, "534740", "Torn", "71625c")
+    rim=[(-1.29,-2.25),(-1.168,-.346),(-.912,1.281),(-.62,1.883),(-.332,2.123),(.012,2.226),
+         (.388,2.134),(.837,1.843),(1.09,1.267),(1.272,.381),(1.29,-2.25)]
+    rock.cut(rim,0,1.25,'303b42','Torn','687171')
+    for side in (-1,1):
+        pts=rim[:6] if side<0 else rim[5:]
+        for j,(a,b) in enumerate(zip(pts,pts[1:])):
+            rock.face([(*a,-.004),(*b,-.004),(b[0]*.78,b[1]*.94,-.014),(a[0]*.78,a[1]*.94,-.014)],
+                      ('414b50','536266','3e494d')[j%3],'Torn')
     book.block((0, -2.28, .62), 2.58, 1.25, 4.53, parent=rock)
 
 
@@ -76,7 +117,7 @@ def avenues(book, plan):
                     lawn.disc((u, .176, v), .38, .195, "639345", "Leaf", 7)
                     blossom(lawn, Vector((u,.323,v)), .185, "ff8850" if slug=="Pomegranate" else CREAM,
                             6, 2, seed=k+j)
-    return merge(reserve)
+    return merge(reserve+public_space())
 
 
 def square(book, plan):
@@ -90,12 +131,9 @@ def square(book, plan):
     p = book.part("Read_Zhengxin", (plaza.x,0,plaza.z))
     for i in range(4):
         p.ring((0,.045,0), 4.3+i*.8, .127, .018, "c5834f", n=48)
-    for side in (-1,1):
-        for j in range(3):
-            x = side*(10+.64*j)
-            p.beam((x, .15, -1.37), (x+side*.62, 3.53+.78*j, 1.25), .37, GOLD, "Gold")
-            p.beam((x, .15, 1.37), (x+side*.62, 3.53+.78*j, -1.25), .36, "c58340")
-        book.block((side*10.98, 0, 0), 2.62, 3.1, 5.32, parent=p)
+    folded_portal(book,p)
+    stand(book)
+    scholar(book)
     dock = plan.sites["Ferry"]
     p = book.part("PaperLanding", (dock.x,0,dock.z+.33))
     for i in range(8):
@@ -179,6 +217,12 @@ def make():
             deck.slab((x,h-.13,line),(.5,.52,.22),'e2dfce',edge=CORE)
             if j%2==0:deck.rod((x,h,line),(x,h+.974,line),.048,'5b7276',n=6)
             book.block((x,h,line),.5,.141,1.04,role='Rail',parent=deck)
+            if j%4==1:
+                deck.slab((x,h+.51,line),(.113,1.121,.183),'eee6cf',edge='b2a894')
+                deck.slab((x,h+1.091,line),(.183,.074,.234),'c39559','Gold')
+                deck.slab((x,h+.226,line-side*.1),(.091,.192,.028),'fff5c8','Lamplight')
+            if j<12 or j>35:
+                deck.slab((x+(.194 if j>35 else -.194),h+.006,side*1.033),(.074,.009,2.064),'b59253')
             if j in (4,11,18,29,36,43):
                 deck.slab((x,(h-.183)/2,side*1.7),(.34,h-.183,.34),'eee8da',edge=CORE)
             if j<47:
@@ -200,7 +244,7 @@ def make():
     make_sports(book, plan)
     hem(book, plan)
     layout=streets(book,plan,avenues(book,plan))
-    dress(book,plan,layout,tree=grove,spacing=16,scatter=334,flowers=330)
+    dress(book,plan,layout,tree=grove,spacing=19,scatter=255,flowers=396)
     paper = book.part("DistantFold")
     paper.slab((0,-1.55,0), (375,.56,396), "a7c8a9", "Torn", CORE)
     book.save()

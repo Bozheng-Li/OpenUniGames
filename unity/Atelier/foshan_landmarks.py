@@ -4,7 +4,7 @@ from math import cos, sin, pi
 
 from campus_detail import canopy_tag
 from campus_facades import BASE, LOBBY, sides, windows, shell, plaque
-from gdufe_levels import PITCH as STOREY, envelope, ground, rail
+from gdufe_levels import PITCH as STOREY, envelope, ground, rail, gallery_start
 from craft import CREAM, CORE, NAVY, KRAFT, GOLD, tint
 
 GLASS = '355b6a'
@@ -55,6 +55,20 @@ def gate(book, site, p):
     board=book.part('Plate_EastArch',(-13,1.67,-2.105),parent=p)
     board.slab((0,0,0),(10.94,2.27,.058),'fff2d6',edge=CORE)
     book.block((-13,0,-1.55),11.7,1.57,3.01,parent=p)
+    # Delicate joint lines along the sill, a narrower second line of lettering,
+    # and the folded frame of the wicket below the high arch.
+    for x in (-17.84,-15.36,-12.95,-10.62,-8.21):
+        p.slab((x,.174,-2.346),(.02,.342,.032),'d3c096')
+    for sign in (-1,1):
+        for j in range(3):
+            x=sign*(6.28+j*.51)
+            p.slab((x,.524,.083),(.181,1.048,.3),GLASS,edge=LIME)
+            p.slab((x,1.038,.083),(.209,.051,.323),'bbd5c6')
+            p.slab((x,.898,-.082),(.131,.086,.039),'85e8bf','Lamplight')
+        book.block((sign*6.79,0,.083),1.26,.331,1.101,parent=p)
+    for i in range(9):
+        x=(i-4)*1.91
+        p.slab((x,edge(x,0)-.029,-.34),(.246,.041,.809),'fff2c9','Lamplight')
     # The concertina barrier folds back against the north pier.
     for j in range(9):
         x=8.45+j*.35
@@ -86,24 +100,49 @@ def library(book,s,root,p,ink):
             bay=s.d/11
             for k in range(8):
                 y=.81+k*(top-.98)/8
-                p.slab((u+bay/2,y,-.52),(bay-.146,.156,.7),BRONZE,edge='bb9171')
+                p.slab((u+bay/2,y,-.52),(bay-.146,.122,.78),'563c36',edge='8e654e')
                 delta=(.27,.48,.69,.32,.53)[(k*3+j)%5]
                 p.slab((u+bay*delta,y+.93,-.58),(.088,1.75,.46),'976750',edge=CORE)
+                if (j+k)%3!=1:
+                    x1=u+bay*(delta+.29 if delta<.51 else delta-.31)
+                    p.slab((x1,y+.562,-.834),(.042,.945,.098),'d0ad76')
+                    p.slab((x1,y+1.084,-.872),(.644,.052,.094),'ecc992')
                 if (j+3*k)%4==1:
                     p.slab((u+bay*delta/2,y+.72,-.46),(bay*delta-.13,1.14,.07),IVORY,'Kraft',CORE)
         p.local()
         book.block((side*(x+.51),.67,0),.78,s.d,top-.5,parent=root)
     p.slab((0,top+.21,-1.24),(s.w+.6,.42,s.d+4.06),IVORY,'Kraft',CORE)
     p.slab((0,top-.28,-z-3.19),(s.w,.96,.48),ink.paper,edge=LIME)
-    for j in range(43):
-        u=(j-21)*1.08
-        length=.69 if j%6 else 1.11
-        p.slab((u,top*.51,z+length/2+.14),(.122,top-.29,length),'d3a754','Gold',LIME)
+    # Open limestone bays with paired bronze sunshades. The end bays are
+    # stone-faced, the four central bays retain views down to the water.
+    for j in range(9):
+        u=(j-4)*5.196
+        p.slab((u,top*.51,z+.52),(.417,top-.21,.994),'e9c49d','Card',IVORY)
+        if j==8:continue
+        for k in range(4):
+            xx=u+.881+k*1.14
+            for level in range(5):
+                y=.47 if level==0 else BASE+LOBBY+(level-1)*STOREY+.25
+                h=3.167 if level==0 else 2.658
+                if (j+level)%5==2 and k==2:continue
+                p.slab((xx,y+h/2,z+.537),(.088,h,.69),'b88d57','Gold','d8b688')
+            p.slab((u+2.598,BASE+LOBBY+k*STOREY+.081,z+.546),(4.78,.253,1.011),IVORY,edge='d5b78d')
+    for sign in (-1,1):
+        x0=sign*22.498
+        p.slab((x0,top/2,z+.565),(2.89,top,.846),'e5c4a2',edge=IVORY)
+        for i in range(13):p.slab((x0,.419+i*1.18,z+.997),(2.867,.024,.023),'bc9471')
     book.block((0,0,z+.67),s.w,1.29,top,parent=root)
     canopy_tag(book,root,'FsLibrary',(0,4.32,-z-5.47),6.04,.87,BRONZE)
     for j in range(4):
-        y=4.51+j*STOREY
-        p.slab((0,y,z+1.24),(28,.15,.24),'d0a54f','Gold',LIME)
+        y=BASE+LOBBY+j*STOREY+.113
+        p.slab((0,y,z+1.076),(41.57,.093,.151),'b88e59','Gold',LIME)
+    for side in (-1,1):
+        for j in range(5):
+            u=side*(2.24+j*4.49)
+            for v in range(3):
+                p.slab((u,top-.128,-z-.79-v*.72),(4.211,.144,.064),BRONZE)
+            p.slab((u,3.36,-z-.24),(2.836,.084,.377),'d5ab84',edge=BRONZE)
+            p.slab((u,3.311,-z-.27),(2.424,.032,.151),'ffefc8','Lamplight')
     # Narrow vertical perforations and the deep stone casing frame the side screens.
     for sign in (-1,1):
         for u in (-z+.49,z-.49):
@@ -111,9 +150,9 @@ def library(book,s,root,p,ink):
             for k in range(1,6):
                 for j in (-1,0,1):
                     p.slab((sign*(x+.94),top*k/6,u+.199*j),(.054,.862,.099),BRONZE)
-        for k in range(9):
-            u=sign*(.51+k*1.087)
-            p.slab((u,2.34,z+1.093),(.079,3.21,.279),'b8843d','Gold',IVORY)
+        for k in range(3):
+            u=sign*(5.23+k*5.19)
+            p.slab((u,.295,z+.82),(.847,.461,.646),'a58261',edge=IVORY)
     # Glazed central skylight and a lattice of fins cast shadows on its panes.
     p.slab((0,top+.53,0),(31,.21,10),'538991','Window',CORE)
     for i in range(21):
@@ -149,12 +188,23 @@ def tongxin(book,s,root,p,ink):
     p.slab((0,rise-.092,1.63),(13.29,.184,17.41),LIME,edge=CORE)
     for j in range(5):
         y=rise+j*STOREY
-        p.slab((0,y+.136,-10.38),(13.38,.29,.24),LIME,edge=CORE)
-        rail(p,(-6.71,y,-10.3),(6.71,y,-10.3),BRONZE)
-        book.block((0,y,-10.3),13.41,.19,1.09,role='Rail',parent=root)
+        front=gallery_start(j+1)
+        p.slab((0,y+.083,front-.052),(13.38,.434,.24),'e4c397',edge=IVORY)
+        p.slab((0,y-.107,front-.192),(13.38,.083,.086),'986949')
+        rail(p,(-6.71,y,front+.032),(6.71,y,front+.032),GLASS)
+        book.block((0,y,front+.032),13.41,.146,1.09,role='Rail',parent=root)
         for side in (-1,1):
-            book.block((side*6.61,y,-7.2),.197,.51,1.13,role='Rail',parent=root)
-    p.slab((0,rise+5*STOREY+.119,-8.91),(13.41,.237,3.64),LIME,edge=CORE)
+            book.block((side*6.61,y,front+3.11),.197,.27,1.13,role='Rail',parent=root)
+        if j in (1,4):
+            p.slab((0,y+STOREY+.119,front+1.544),(13.42,.237,3.54),IVORY,edge=CORE)
+        for k in range(7):
+            x=(k-3)*1.932
+            p.slab((x,y+STOREY-.194,front+2.43),(.896,.076,.219),'fff4bf','Lamplight')
+            p.slab((x,y+STOREY-.243,front+2.43),(.951,.031,.021),BRONZE)
+    # A shallow sun canopy over the high walkways casts a cool shadow into the court.
+    for i in range(14):
+        x=(i-6.5)*.942
+        p.slab((x,rise+5*STOREY+.271,.61),(.113,.139,3.9),BRONZE,edge=IVORY)
     for side in (-1,1):
         x=10.82*side
         wing=replace(s,w=8.36,d=21)
@@ -174,20 +224,36 @@ def tongxin(book,s,root,p,ink):
                 for i in (-1,0,1):
                     p.slab((centre+i*1.09,y0+h/2,z-.442),(.083,h,.11),BRONZE)
                 continue
-            # Cut an actual open entrance into each inward-facing wing.
             inner=abs(x+u)<7
             lo,hi=-width/2,width/2
-            if inner:
-                if a==90:hi-=3.15
-                else:lo+=3.15
             p.local((u+x,0,z),(0,a,0))
             for k in range(5):
-                windows(p,lo,hi,y0+STOREY*k,STOREY,ink,k,tall=True,clear=True)
-            book.block((x+u*(1-.173/wing.w),y0,z*(1-.173/wing.d)-(lo+hi)*.5*sin(a*pi/180)),hi-lo,.173,h,a,parent=root)
+                y=y0+STOREY*k
+                panels=[(lo,hi)]
+                if inner:
+                    front=gallery_start(k+1)
+                    gap=sorted((-sin(a*pi/180)*front,-sin(a*pi/180)*(front+3.15)))
+                    panels=[(lo,gap[0]),(gap[1],hi)]
+                    p.slab((sum(gap)/2,y+2.813,-.119),(3.16,.427,.317),LIME,edge=IVORY)
+                for left,right in panels:
+                    if right-left<.02:continue
+                    windows(p,left,right,y,STOREY,ink,k,tall=True,clear=True)
+                    book.block((x+u*(1-.173/wing.w),y,z*(1-.173/wing.d)-(left+right)*.5*sin(a*pi/180)),right-left,.173,STOREY,a,parent=root)
+                    if inner:
+                        p.slab(((left+right)/2,y+.234,-.197),(right-left,.356,.389),LIME,edge=BRONZE)
+                        p.slab(((left+right)/2,y+2.741,-.226),(right-left,.096,.457),IVORY,edge=CORE)
             p.local()
         p.slab((x,y0+h+.16,0),(8.76,.32,20.19),IVORY,edge=CORE)
-        for j in range(2,8):
-            p.slab((x-side*4.41,y0+h/2,(j-3.5)*2.69),(.39,h,.28),BRONZE,edge=CORE)
+        for j in range(7):
+            dz=-6.678+j*2.726
+            if -.99<=dz<=2.46:continue
+            p.slab((x-side*4.41,y0+h/2,dz),(.39,h,.28),BRONZE,edge=CORE)
+        for k in range(1,5):
+            p.slab((x,rise+k*STOREY,-10.799),(8.314,.027,.023),'ab896a')
+        for j in range(5):
+            for n in range(3):
+                p.slab((x-side*2.71,y0+STOREY*j+.761+n*.68,-10.959),(2.183,.047,.041),'8dc2c2')
+        p.slab((x,y0+h+.104,-10.48),(8.79,.278,1.01),IVORY,edge=BRONZE)
         book.block((x,rise+h,0),8.91,21,.32,parent=root)
     p.slab((0,rise,-11.18),(31.12,1.18,1.74),ink.paper,edge=CORE)
     book.block((0,rise-.59,-11.18),31.12,1.74,1.18,parent=root)

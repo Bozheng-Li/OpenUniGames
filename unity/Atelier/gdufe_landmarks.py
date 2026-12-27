@@ -52,7 +52,7 @@ def library(book,s,root,p,ink):
                 p.beam((edge+sign*.25,y,end*(d/2+1.057)),(edge+sign*1.53,y+PITCH,end*(d/2+1.057)),.06,CREAM)
                 book.block((sign*(w/2-.176),y,end*(d/2-.06)),1.83,2.02,PITCH,parent=root)
     top=base+7*PITCH
-    p.slab((0,top+.131,0),(w+3.89,.862,d+2.45),STONE,edge=CORE)
+    p.slab((0,top+.235,0),(w+3.89,.655,d+2.45),STONE,edge=CORE)
     p.slab((0,top+.645,0),(w+4.01,.171,d+2.57),SLATE,edge=CONCRETE)
     p.slab((0,top+.781,0),(w+2.77,.12,d+1.44),'91a7a6')
     # Recessed roof lantern over the digital learning floor.
@@ -62,7 +62,7 @@ def library(book,s,root,p,ink):
     for sign in (-1,1):
         p.slab((sign*12.27,top+1.328,0),(3.4,1.02,11.7),STONE,edge=CORE)
         for j in range(7):p.slab((sign*12.27,top+1.896,(j-3)*1.522),(2.9,.132,1.347),SLATE,edge=CORE)
-    book.block((0,top-.221,0),w+3.89,d+2.45,1.06,parent=root)
+    book.block((0,top-.094,0),w+3.89,d+2.45,.939,parent=root)
     canopy_tag(book,p,'GcLibrary',(w*.32,top+.175,-d/2-1.282),5.68,.874,SLATE)
     # Crescent brick plinth on the track side, glazed entrance on the north lawn.
     for j in range(28):
@@ -85,6 +85,22 @@ def library(book,s,root,p,ink):
         p.slab((u,3.34,-11.19),(.873,.092,2.62),'86b7bd','Cellophane',CORE)
         p.slab((u-.444,3.31,-11.19),(.051,.174,2.63),SLATE)
     p.slab((0,3.32,-12.53),(10.33,.17,.118),STONE)
+    # The north entrance reads at pedestrian height as well as across the square.
+    canopy_tag(book,p,'GcReading',(0,3.664,-12.592),6.64,.782,'284d59')
+    for sign in (-1,1):
+        p.slab((sign*2.89,3.58,-12.513),(.094,.694,.154),SLATE)
+        # Curved brick return below the white reading slab, with open lancets.
+        for j in range(7):
+            x=sign*(5.43+j*.916)
+            p.slab((x,1.521,-10.196),(.226,3.02,.334),BRICK,edge='c47454')
+            p.slab((x,3.14,-10.237),(.926,.313,.451),BRICK,edge='ac6044')
+            for k in range(7):p.slab((x,.36+k*.364,-10.376),(.216,.019,.014),'d79672')
+            book.block((x,0,-10.196),.237,.334,3.13,parent=root)
+    for j in range(1,7):
+        y=base+j*PITCH;depth=(s.d+.48*j)/2
+        for sign in (-1,1):
+            p.slab((0,y+.139,sign*(depth+.369)),(s.w+2*1.28*j-.838,.104,.046),'e7ecec')
+            p.slab((0,y+.481,sign*(depth+.368)),(s.w+2*1.28*j-.968,.091,.043),'899da0')
 
 
 def industry(book,s,root,p,ink):
@@ -177,4 +193,16 @@ def belfry(book,s):
     p.disc((0,15.949,0),.861,.122,GOLD,'Gold',16)
     p.disc((0,15.704,0),.122,.28,SLATE,n=8)
     book.block((0,0,0),4.14,4.14,18.6,parent=p)
-    plaque(book,s,p,(0,2.2,-2.16),2.39,NAVY)
+    entry=book.part('NorthFace_Bell',(0,0,0),(0,180,0),parent=p)
+    plaque(book,s,entry,(0,2.2,-2.16),2.39,NAVY)
+    for face in range(4):
+        p.local(rot=(0,90*face,0))
+        for h,w in ((.31,4.21),(.47,4.15),(11.87,4.25)):
+            p.slab((0,h,-2.066),(w,.127,.114),STONE,edge=CONCRETE)
+        for j in range(3):
+            u=(j-1)*1.12
+            p.rod((u-.32,17.185,-1.833),(u+.32,17.185,-1.833),.025,SLATE,n=6)
+        for j in range(7):
+            u=(j-3)*.112
+            p.slab((u,6.39,-1.825),(.037,10.64,.064),'72868c')
+    p.local()

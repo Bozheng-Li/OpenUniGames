@@ -500,7 +500,7 @@ namespace OpenCampus.DIY
             return true;
         }
 
-        public void DrawHudBadge(Rect? customRect = null)
+        public void DrawHudBadge(Rect? customRect = null, bool showShortcut = true)
         {
             if (IsOpen || (Event.current != null && Event.current.type != EventType.Repaint))
             {
@@ -522,12 +522,15 @@ namespace OpenCampus.DIY
                     15,
                     hovered ? ColPaperWhite : ColNavy,
                     TextAnchor.MiddleLeft);
-                PaintText(
-                    "K",
-                    new Rect(rect.xMax - 28f, rect.y, 22f, rect.height),
-                    14,
-                    hovered ? ColGold : ColRust,
-                    TextAnchor.MiddleCenter);
+                if (showShortcut)
+                {
+                    PaintText(
+                        "K",
+                        new Rect(rect.xMax - 28f, rect.y, 22f, rect.height),
+                        14,
+                        hovered ? ColGold : ColRust,
+                        TextAnchor.MiddleCenter);
+                }
             }
             finally
             {

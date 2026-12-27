@@ -7,7 +7,8 @@ from campus_facades import BASE, LOBBY, Stock, shell, roof
 from campus_detail import canopy_tag
 from gdufe_levels import PITCH as STOREY, envelope, write_sections
 from gdufe_rooms import furnish
-from craft import Book, CORE, CREAM, GOLD, KRAFT, NAVY, tint
+from gdufe_paper import CampusBook as Book
+from craft import CORE, CREAM, GOLD, KRAFT, NAVY, tint
 from foshan_landmarks import gate, library, tongxin, IVORY, LIME, BRONZE
 
 TILE='d95d36'
@@ -112,9 +113,25 @@ def hall(book,s,root,p,ink):
                 if (k+j)%3:
                     p.slab((x,y,-z-.831),(.69,.69,.069),('e6c074','67909d','b34c42')[(k+j*2)%3],'Washi',CORE)
     if s.form=='college':
-        for j in range(21):
-            x=(j-10)*s.w/21
-            p.slab((x,top/2+2,-z-.38),(.24,top-4,.47),ink.paper,edge=LIME)
+        bays=11 if s.id=='YouweiNine' else 9
+        for j in range(bays+1):
+            x=(j/bays-.5)*(s.w-.336)
+            p.slab((x,top/2+1.89,-z-.321),(.358,top-3.72,.527),'c57554',edge='db996b')
+            p.slab((x-.109,top/2+1.93,-z-.611),(.046,top-3.91,.075),'f3dbb7')
+            if j==bays:continue
+            step=(s.w-.336)/bays;u=x+step*.5
+            for k in range(1,s.floors):
+                y=BASE+LOBBY+(k-1)*STOREY
+                p.slab((u,y+.776,-z-.446),(step-.296,.146,.496),IVORY,edge='914c38')
+                p.slab((u,y+1.744,-z-.373),(.081,1.85,.067),GLASS)
+                p.slab((u,y+2.447,-z-.393),(step-.334,.069,.112),'87b3b6')
+            if abs(u)>4.68:
+                p.slab((u,1.481,-z-.366),(.257,2.962,.49),'b5644d',edge=IVORY)
+                book.block((u,0,-z-.366),.268,.53,2.992,parent=root)
+                for k in range(10):p.slab((u,.227+k*.254,-z-.619),(.236,.016,.015),'e4b081')
+        for j in range(11):
+            p.slab(((j-5)*s.w/11,top+.431,-z-.716),(.109,.291,1.39),BRONZE)
+        p.slab((0,top+.759,-z-.851),(s.w+2.1,.142,.143),'466970',edge=IVORY)
         for j in range(1,s.floors):
             y=BASE+LOBBY+(j-1)*STOREY
             p.slab((0,y+.27,-z-.418),(s.w,.49,.26),'b86247',edge=CORE)
@@ -124,6 +141,12 @@ def hall(book,s,root,p,ink):
         for j in range(11):
             p.slab(((j-5)*.71,3.68,-z-.96),(.59,1.21,.4),LIME,edge=CORE)
         canopy_tag(book,root,'Fs'+s.id,(0,3.57,-z-1.19),6.41,.9,BRONZE)
+        for side in (-1,1):
+            u=side*3.514
+            p.slab((u,1.628,-z-.813),(.337,3.231,.357),IVORY,edge='bc7956')
+            book.block((u,0,-z-.813),.354,.364,3.321,parent=root)
+            for v in range(4):p.slab((u,1.26+v*.294,-z-1.009),(.206,.173,.036),'b4844f','Gold')
+            p.slab((side*2.229,3.128,-z-.711),(1.529,.021,.378),'ffefad','Lamplight')
     if s.form in ('dining','shop'):
         count=round(s.w/.68)
         for j in range(count):

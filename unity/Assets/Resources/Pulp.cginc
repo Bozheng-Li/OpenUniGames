@@ -14,6 +14,8 @@ float4 _Reader, _Friend;
 half _Evening, _Sunset, _Reading;
 float4 _ReadingRoom, _Heliotropes;
 half _Morning;
+// Per-renderer bounced light on fitted interior paper. Unset on outdoor stock.
+half _RoomLight;
 // x..w are spring, summer, autumn, winter. Weather is snow, rain, diffuse light, walk active.
 half4 _WalkSeason, _WalkWeather;
 float4 _WalkMist, _WalkOrigin;
@@ -137,6 +139,15 @@ fixed4 frag(Page p, fixed side : VFACE) : SV_Target
     half shine=_Brass*(.14+.29*rim+(.63-_Roughness*.5)*saturate(dot(sight,normalize(n+light+half3(.001,0,0)))));
     half3 rgb=(pigment+fiber*(pigment*.55+.37))*shade;
     rgb+=shine*lerp(half3(.94,.66,.29),half3(.84,.97,1),saturate(pigment.b-pigment.r+.4));
+    if(_RoomLight>0)
+    {
+        half ceiling=saturate(-n.y);
+        half3 diffuse=half3(.109,.135,.153)+ceiling*half3(.086,.167,.221);
+        diffuse+=_Evening*half3(.251,.154,.027);
+        rgb+=pigment*diffuse*_RoomLight;
+        // The diffuser and the printed window panes use different glow grades.
+        rgb=lerp(rgb,half3(1,.976,.849)+fiber*.24,step(.96,_Glow)*_RoomLight);
+    }
     if(_Morning<1.0)
     {
         float2 field=p.world.xz-_Heliotropes.xz;
