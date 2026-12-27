@@ -9,7 +9,8 @@ internal sealed partial class CampusTrail
 
     bool AlongRoads(Vector3 end)
     {
-        if ((Position-end).sqrMagnitude<100) return false;
+        // A nearby upstairs entrance may require a long detour to the foot.
+        if ((Position-end).sqrMagnitude<100 && Mathf.Abs(Position.y-end.y)<spec.rise) return false;
         if (lanes.Count==0)
         {
             void Join(Vector3 a,Vector3 b)

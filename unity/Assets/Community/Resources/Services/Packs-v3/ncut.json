@@ -3,7 +3,7 @@
   "service": "ncut",
   "scene": "Ncut",
   "branch": "campus/ncut",
-  "edition": 5,
+  "edition": 6,
   "sites": [
     {
       "id": "Gate",
@@ -243,6 +243,102 @@
       "id": "WorksSouth",
       "title": "工厂南院门",
       "note": "",
+      "caption": ""
+    },
+    {
+      "id": "First",
+      "title": "一公寓西门",
+      "note": "玉兰路和法桐路之间，灰瓦屋顶向东延伸。沿楼走到另一头，隔着慧德路就是二公寓。",
+      "caption": ""
+    },
+    {
+      "id": "FirstEast",
+      "title": "一公寓东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Second",
+      "title": "二公寓西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SecondEast",
+      "title": "二公寓东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Xian",
+      "title": "贤斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Peony",
+      "title": "牡丹园",
+      "note": "慧德路把两排绿篱分在两侧。贤斋和齐斋的短翼各在外端，蓝色雨棚朝向园里。",
+      "caption": ""
+    },
+    {
+      "id": "Qi",
+      "title": "齐斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Moon",
+      "title": "毓秀园月亮门",
+      "note": "站在广场西沿，透过圆圆的门洞向西望。常青树在路两边排成两行，一直通到崇德路。",
+      "caption": ""
+    },
+    {
+      "id": "Student",
+      "title": "学生服务楼西门",
+      "note": "白柱下是红色柱脚。转身向西，广场的方形铺砖一层套一层，尽头的月亮门框住了园路。",
+      "caption": ""
+    },
+    {
+      "id": "De",
+      "title": "德斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Xin",
+      "title": "馨斋东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hongye",
+      "title": "红叶公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Market",
+      "title": "校园超市",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Leshan",
+      "title": "学五食堂·乐膳轩",
+      "note": "北栋一层是乐膳轩。沿西墙向南走，两栋楼之间有一段向东升起的外梯。",
+      "caption": "乐膳轩"
+    },
+    {
+      "id": "Xinrong",
+      "title": "学五食堂·欣荣居",
+      "note": "从西向东上两段阶梯，在平台左转朝北，就到欣荣居的二层南门。隔着楼间小路，南边是综合服务楼。",
+      "caption": "欣荣居"
+    },
+    {
+      "id": "Comprehensive",
+      "title": "综合服务楼东门",
+      "note": "学五食堂南面是综合服务楼。楼下有打印店、理发店、蜜雪冰城和银行。",
       "caption": ""
     }
   ]

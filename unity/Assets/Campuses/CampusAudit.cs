@@ -560,6 +560,18 @@ public static class CampusAudit
             trail.Step(Vector3.left,6);
             Require(trail.Position.x>-135.76f,"do not cross works footgate");
             Walk(Site("Lingxiu").Door,"back via Mingde");
+            Walk(Site("Student").Door,"Yuxiu square");
+            var chongde=new Vector3(81.56f,0,79.41f);
+            OnFoot(Site("Moon").Door,chongde,Site("Moon").Door,Site("Student").Door);
+            Require(!trail.Top(new Vector3(157.15f,0,83),out _),"solid moon gate surround");
+            OnFoot(new Vector3(203.42f,1.17f,79.63f),Site("Student").Door);
+            Walk(Site("Leshan").Door,"fifth dining hall");
+            var startFlight=new Vector3(208.12f,0,.02f);
+            var upperTurn=new Vector3(220.76f,3.84f,.02f);
+            Walk(startFlight,"west foot of Xinrong");
+            OnFoot(upperTurn,Site("Xinrong").Door,upperTurn,startFlight);
+            Walk(Site("Xinrong").Door,"eastbound up to Xinrong");
+            Walk(Site("Leshan").Door,"westbound down to Leshan");
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");

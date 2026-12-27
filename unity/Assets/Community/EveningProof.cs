@@ -235,6 +235,10 @@ internal sealed class EveningProof : MonoBehaviour
             ("Bocai",31),("BocaiNorth",32),("Boyi",33),("Bowen",34),
             ("Practice",35),("Institute",36),("InstituteEast",37),("WorksEast",38),
             ("WorksSouth",39),
+            ("First",40),("FirstEast",41),("Second",42),("SecondEast",43),
+            ("Xian",44),("Peony",45),("Qi",46),("Moon",47),
+            ("Student",48),("De",49),("Xin",50),("Hongye",51),
+            ("Market",52),("Leshan",53),("Xinrong",54),("Comprehensive",55),
             ("Gate",0),("NorthGate",26)})
         {
             bool returning=previous>=0 && visitor.NcutVisitedStamp(id);
@@ -302,6 +306,23 @@ internal sealed class EveningProof : MonoBehaviour
                 Check(visitor.NcutWalkTo(252.10f,-127.2f,90),"descend Juxian");
                 Check(visitor.NcutWalkTo(256.87f,-122.65f,180),"round the steps to Shangde");
             }
+            if (id=="Moon")
+            {
+                Check(visitor.NcutWalkTo(152,79.78f,270),"west through moon gate");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-MoonPass");
+                Check(visitor.NcutWalkTo(162.52f,79.78f,90),"east through moon gate");
+            }
+            if (id=="Xinrong")
+            {
+                Check(visitor.NcutWalkTo(208.12f,.02f,90),"down west from Xinrong");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-XinrongFoot");
+                Check(visitor.NcutWalkTo(220.76f,.02f,0,3.84f),"east up Xinrong");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-XinrongTurn");
+                Check(visitor.NcutWalkTo(220.76f,1.65f,0,3.84f),"turn north to Xinrong");
+            }
             if (id=="Lixue")
             {
                 foreach (var (x,side) in new[]{(7.1f,"West"),(24.98f,"East")})
@@ -326,6 +347,9 @@ internal sealed class EveningProof : MonoBehaviour
         yield return Press(Key.M);
         yield return Press(Key.P);
         yield return Shot("Ncut-album");
+        yield return Press(Key.PageDown);
+        yield return Shot("Ncut-album-next");
+        yield return Press(Key.PageUp);
         yield return Press(Key.M);
         yield return Press(Key.Escape);
         yield return Press(Key.UpArrow);
@@ -344,7 +368,7 @@ internal sealed class EveningProof : MonoBehaviour
         yield return Press(Key.Enter);
         yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
         visitor=FindAnyObjectByType<CampusVisit>();
-        Check(visitor.AtNcutStop("NorthGate",20),"restored Ncut north gate and all stamps");
+        Check(visitor.AtNcutStop("NorthGate",27),"restored Ncut north gate and all stamps");
         yield return Press(Key.Escape);
         yield return Press(Key.UpArrow);
         yield return Press(Key.Enter);

@@ -304,19 +304,19 @@
       "school": "北方工业大学",
       "schoolId": "ncut",
       "region": 0,
-      "campus": "正门与南北教学区",
+      "campus": "南北教学与生活区",
       "scene": "Ncut",
       "repository": "https://github.com/knight02-bit/OpenUniGames",
       "branch": "campus/ncut",
       "path": "Packs-v3/ncut.json",
-      "maintenance": "维护正门与南北教学区的室外步行路线、入口和纸印。",
+      "maintenance": "维护南北教学与生活区的室外步行路线、入口和纸印。",
       "since": 14,
       "modes": [
         "Explore"
       ],
       "download": true,
-      "description": "从正门向北，穿过博智楼前的藤架，沿银杏路上励学楼双梯，再经浩学楼到北门。向西穿过实验楼内院，到教学实习楼。",
-      "highlights": "静学楼   /   博智楼   /   图书馆",
+      "description": "穿过毓秀园的月亮门去学生服务楼，沿外梯登上欣荣居。向北经励学楼到北门，向南可去图书馆。",
+      "highlights": "毓秀园   /   博智楼   /   图书馆",
       "art": "Dunpin"
     }
   ],
