@@ -242,6 +242,9 @@ internal sealed class EveningProof : MonoBehaviour
             ("RoundStair",56),("GuangBridge",57),("WestGate",58),("Arena",59),
             ("ArenaLow",60),("NorthCourt",61),("Track",62),("Baseball",63),
             ("SouthCourt",64),("Boyuan",65),("BoyuanEast",66),("BoyuanBridge",67),
+            ("Pavilion",68),("PineGarden",69),("Clinic",70),("Exercise",71),
+            ("Hui",72),("GreenGate",73),("Ya",74),("Fangxiu",75),
+            ("HalalWest",76),("HalalEast",77),("MealGate",78),("PrintWorks",79),
             ("Gate",0),("NorthGate",26)})
         {
             bool returning=previous>=0 && visitor.NcutVisitedStamp(id);
@@ -253,6 +256,7 @@ internal sealed class EveningProof : MonoBehaviour
                 if (id=="HanxueNorth") yield return Shot("Ncut-route");
                 if (id=="Yue") yield return Shot("Ncut-east-map");
                 if (id=="Lixue") yield return Shot("Ncut-north-map");
+                if (id=="Fangxiu") yield return Shot("Ncut-HomesMap");
                 if (id=="Jingxue") yield return Shot("Ncut-west-map");
                 yield return Press(Key.Enter);
                 for (int n=0;n<2400 && visitor.AdvanceNcutTrail();n++)
@@ -290,6 +294,36 @@ internal sealed class EveningProof : MonoBehaviour
                 yield return new WaitForSecondsRealtime(.55f);
                 yield return Shot("Ncut-BowenPass");
                 Check(visitor.NcutWalkTo(-90.11f,119.22f,90),"back under Bowen");
+            }
+            if (id=="PineGarden")
+            {
+                Check(visitor.NcutFreeStep(72.92f,232.82f,135),"west along pine pool");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-PineBank");
+                Check(visitor.NcutFreeStep(80.42f,230.74f,180),"back to pine garden");
+            }
+            if (id=="Ya")
+            {
+                Check(visitor.NcutFreeStep(309.54f,156.04f,270),"east from Ya entrance");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-YaLane");
+                Check(visitor.NcutFreeStep(296.14f,156.02f,270),"back to Ya entrance");
+            }
+            if (id=="HalalEast")
+            {
+                Check(visitor.NcutFreeStep(407.97f,38.26f,270),"walk to restaurant yard gate");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-MealLane");
+                Check(visitor.NcutFreeStep(388.99f,38.78f,270),"walk back from restaurant yard gate");
+            }
+            if (id=="PrintWorks")
+            {
+                Check(visitor.NcutWalkTo(268.73f,-80.3f,180),"return along Houde");
+                Check(visitor.NcutFreeStep(268.75f,-116.01f,0),"through Yue from the north");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-YueReturn");
+                Check(visitor.NcutFreeStep(268.73f,-80.3f,0),"back to Houde from the south");
+                Check(visitor.NcutWalkTo(390.02f,-15.6f,0),"return to print works");
             }
             if (id=="RoundStair")
             {
@@ -411,7 +445,7 @@ internal sealed class EveningProof : MonoBehaviour
         yield return Press(Key.Enter);
         yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
         visitor=FindAnyObjectByType<CampusVisit>();
-        Check(visitor.AtNcutStop("NorthGate",32),"restored Ncut north gate and all stamps");
+        Check(visitor.AtNcutStop("NorthGate",39),"restored Ncut north gate and all stamps");
         yield return Press(Key.Escape);
         yield return Press(Key.UpArrow);
         yield return Press(Key.Enter);

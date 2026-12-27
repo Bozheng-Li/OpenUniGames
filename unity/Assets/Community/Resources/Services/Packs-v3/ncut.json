@@ -3,7 +3,7 @@
   "service": "ncut",
   "scene": "Ncut",
   "branch": "campus/ncut",
-  "edition": 7,
+  "edition": 8,
   "sites": [
     {
       "id": "Gate",
@@ -411,6 +411,78 @@
       "id": "BoyuanBridge",
       "title": "博远楼二层北门",
       "note": "北门外的直梯可以下到地面。沿玻璃廊向东，桥的另一端有两条路，一条去图书馆，一条下到人行横道。",
+      "caption": ""
+    },
+    {
+      "id": "Pavilion",
+      "title": "石亭",
+      "note": "从北门东边的小径拐进古松园，六根石柱撑着小巧的尖顶。亭外两条小路，一条回北门，一条去古松路。",
+      "caption": ""
+    },
+    {
+      "id": "PineGarden",
+      "title": "古松园",
+      "note": "石头从青绿色的池面探出头，松枝伸过矮矮的树池。绕过水边，东边的小路通向卫生服务中心。",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "社区卫生服务中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Exercise",
+      "title": "古松园健身角",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hui",
+      "title": "慧斋南门",
+      "note": "沿木秋路向东走，过了充电站，抬头就能看见一排排阳台。慧斋也叫八公寓，南门在楼身中央。",
+      "caption": ""
+    },
+    {
+      "id": "GreenGate",
+      "title": "绿化院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ya",
+      "title": "雅斋东门",
+      "note": "雅斋也叫十公寓，从南往北，屋顶一级级降下来。入口在东边，沿楼前支路向南就是银杏路。",
+      "caption": ""
+    },
+    {
+      "id": "Fangxiu",
+      "title": "芳秀园",
+      "note": "国槐路南边，两座方花台把小路折成了几段。走到园子东头，隔着广德路就是清真餐厅。",
+      "caption": ""
+    },
+    {
+      "id": "HalalWest",
+      "title": "清真餐厅西门",
+      "note": "西门望向芳秀园。沿广德路向北，再从六号楼南边绕到餐厅背面，就能找到东门。",
+      "caption": ""
+    },
+    {
+      "id": "HalalEast",
+      "title": "清真餐厅东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "MealGate",
+      "title": "餐厅东院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "PrintWorks",
+      "title": "印刷厂南侧",
+      "note": "从玉兰路向北看，几扇卷帘门并排立着。长屋顶上嵌着四道采光带，另一头对着清真餐厅。",
       "caption": ""
     }
   ]

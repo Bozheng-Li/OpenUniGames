@@ -611,6 +611,40 @@ public static class CampusAudit
             Walk(stairs,"Boyuan to ground");
             Walk(new Vector3(-20.58f,0,-228),"east road below Boyuan");
             OnFoot(new(-20.58f,0,-243),new(-20.58f,0,-228));
+            Walk(Site("NorthGate").Door,"return to north gate from west district");
+            Walk(Site("Pavilion").Door,"garden pavilion");
+            var pavilionFoot=new Vector3(29.65f,0,216.87f);
+            OnFoot(pavilionFoot,Site("Pavilion").Door,pavilionFoot);
+            Walk(Site("PineGarden").Door,"pine pool north bank");
+            var poolCentre=new Vector3(80.86f,0,223.04f);
+            Require(sheet.waters.Length==2 && sheet.waters.Any(w=>w.id=="PinePool" && w.shore.Contains(poolCentre,.1f))
+                && !trail.Top(poolCentre,out _) && !sky.Board(poolCentre,out _),"pine pond and skiff barrier");
+            trail.Step(Vector3.back,12);
+            Require(trail.Position.z>226,"cannot enter pine pond "+trail.Position);
+            Walk(Site("Clinic").Door,"clinic south awning");
+            Walk(Site("Exercise").Door,"fitness court");
+            Walk(Site("Hui").Door,"Hui south entrance");
+            OnFoot(new Vector3(314.19f,0,253.051f),Site("Hui").Door);
+            Walk(Site("GreenGate").Door,"garden yard");
+            Walk(Site("Ya").Door,"Ya from east lane");
+            OnFoot(new Vector3(309.54f,0,156.04f),Site("Ya").Door);
+            Require(!trail.Top(new Vector3(275.84f,0,155.91f),out _) &&
+                !sheet.sites.Any(s=>Vector3.Distance(s.Door,new Vector3(275.84f,0,155.91f))<4),"restricted west gate");
+            Walk(Site("Fangxiu").Door,"Fangxiu west garden");
+            var bend=new Vector3(331.02f,0,25.5f);
+            OnFoot(bend,new(331.02f,0,29),new(341.02f,0,29),new(341.02f,0,25.5f),
+                new(341.02f,0,29),new(331.02f,0,29),bend,Site("Fangxiu").Door);
+            Walk(Site("HalalWest").Door,"restaurant from garden");
+            Walk(Site("HalalEast").Door,"via the north side of the restaurant");
+            OnFoot(Site("MealGate").Door,Site("HalalEast").Door);
+            Walk(Site("MealGate").Door,"east yard");
+            Walk(Site("HalalWest").Door,"back around the restaurant");
+            Walk(Site("PrintWorks").Door,"print works apron");
+            Walk(Site("Ya").Door,"return to Ya");
+            Walk(new Vector3(264.47f,0,118.39f),"Ginkgo at Houde");
+            Walk(new Vector3(268.73f,0,-80.3f),"south along Houde");
+            OnFoot(new(268.75f,0,-116.01f),new(268.73f,0,-80.3f));
+            Walk(Site("NorthGate").Door,"Yue to north gate");
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");
