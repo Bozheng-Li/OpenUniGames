@@ -8,6 +8,8 @@ from campus_plan import RESOURCES,box_at,merge
 from campus_ground import stock
 from craft import CORE,CREAM,NAVY,TEAL,RED,KRAFT,GOLD,tint,Vector
 from garden import blossom
+from gdufe_posters import poster, PALETTES
+from gdufe_transit import station, rack, car_trim
 
 PAPER='fff2cf'; RUBBER='35434a'; STEEL='547781'; BRASS='c49a55'; VERMILION='ba4836'; SEA='247471'; MINT='91bdb2'
 
@@ -101,6 +103,7 @@ def vehicle(p,kind,ink):
         p.panel([(-x,sill,sign*(z-cut)),(x,sill,sign*(z-cut)),(x-.136,h-.127,sign*(z-(2.11 if sign>0 else 1.67)*cut)),
                  (-x+.136,h-.127,sign*(z-(2.11 if sign>0 else 1.67)*cut))],(0,0,-sign*.044),'547f90','Window',STEEL)
     p.slab((0,h-.073,-.22*cut),(w-.185,.147,d-3.62*cut),PAPER if bus else ink,edge=CORE)
+    car_trim(p,x,z,sill,h,ink,van,bus)
     if bus:
         p.slab((0,h-.332,z-.092),(w-.38,.344,.114),SLATE)
         for k in range(3):p.slab((0,h+.1,(k-1)*1.82),(1.41,.204,1.01),'c8d2c8',edge=CORE)
@@ -141,24 +144,6 @@ def booth(p,ink):
     for j in range(5):
         p.slab(((j-2)*.485,1.36,.903),(.421,.63+.114*(j%3),.034),(SEA,VERMILION,BRASS,SLATE,MINT)[j],edge=CORE)
         p.oval(((j-2)*.485,1.49,.873),.126,.126,.017,PAPER,n=8)
-
-
-def poster(p,ink,index):
-    # Hinged A-frame, a duplex print, a folded corner and a different motif per theme.
-    for s in (-1,1):
-        for t in (-1,1):p.beam((s*.553,0,t*.445),(s*.553,1.959,0),.065,'80593e')
-        p.slab((0,1.132,s*.091),(1.139,1.614,.051),PAPER,'Kraft',BRASS)
-        p.slab((0,1.661,s*.127),(1.077,.453,.042),ink,edge=CORE)
-        p.slab((0,.558,s*.128),(1.048,.266,.045),ink,edge=CORE)
-    p.rod((-.638,1.976,0),(.638,1.976,0),.047,BRASS,'Gold',8)
-    for j in range(6):
-        a=tau*j/6
-        if index%3==0:p.oval((.164*sin(a),1.06+.178*cos(a),-.156-j*.003),.106,.107,.021,ink,n=9)
-        elif index%3==1:p.slab(((j-2.5)*.139,.958+.034*(j%3),-.159),(.109,.438+.069*(j%3),.062),[ink,BRASS,SEA][j%3],'Book',CORE)
-        else:p.beam((.31*cos(a),1.046+.31*sin(a),-.174),(.31*cos(a+pi/3),1.046+.31*sin(a+pi/3),-.174),.067,ink)
-    if index%3!=1:p.oval((0,1.059,-.19),.116,.116,.034,BRASS,'Gold',10)
-    p.cut([(.341,.363),(.548,.363),(.548,.552)],-.162,.035,BRASS,edge=CORE)
-
 
 
 def paving(book,plan):
@@ -228,17 +213,24 @@ def paving(book,plan):
 class Kerb:
     def __init__(self,book,plan,reserved):
         self.book,self.plan=book,plan
-        self.used=[];self.labels=[];self.notices=[];self.models={};self.count={}
+        # Keep the field of view free at both ground and raised shore markers.
+        views=json.loads((RESOURCES/(plan.name+'Views.json')).read_text(encoding='utf8'))['views']
+        self.used=[sh.LineString([(v['x'],v['z']),(v['tx'],v['tz'])]).buffer(.93)
+                   for v in views if v['floor']==0]
+        self.labels=[];self.notices=[];self.models={};self.count={}
         self.rng=Random(11014 if plan.name=='GdufeGz' else 11015)
         self.paths=merge(l.buffer(.98,quad_segs=2) for l in plan.sidewalks)
         self.avoid=merge([plan.beds.buffer(1.33),plan.guards.buffer(.4),plan.sport.buffer(.52),plan.signs,plan.wet.buffer(.37),
                           plan.entry.buffer(2.37),reserved,self.paths])
+        # A player should be able to stand in front of either printed face.
+        self.sight=plan.land-merge([plan.beds,plan.guards,plan.sport,reserved])
+        sh.prepare(self.sight)
         self.available=plan.land.buffer(-.47)-self.avoid
         sh.prepare(self.available)
     def check(self,x,z,w,d,yaw,gap=.37):
         shape=box_at(x,z,w,d,yaw)
         return self.available.contains(shape) and all(not sh.dwithin(shape,s,gap) for s in self.used)
-    def get(self,point,w,d,radius,limit=17):
+    def get(self,point,w,d,radius,limit=17,poster=False):
         x,z=point
         for j in range(int((limit-radius)*2.5)+1):
             r=radius+j*.4
@@ -247,6 +239,10 @@ class Kerb:
                 u,v=x+r*sin(a),z+r*cos(a)
                 if not self.check(u,v,w,d,degrees(a),.83):continue
                 if not self.plan.land.contains(sh.LineString([(u,v),point])):continue
+                if poster:
+                    view=box_at(u,v,1.54,5.86,degrees(a))
+                    if not self.sight.contains(view) or any(view.intersects(o) for o in self.used):continue
+                    self.used.append(view)
                 return u,v,degrees(a)
         raise ValueError(f'No kerbside place at {point}')
     def place(self,slug,coords,w,d,h,draw,master=None,pad=.31):
@@ -266,12 +262,12 @@ class Kerb:
     def events(self):
         for index,(where,what,title,dest,floor,hint,ending) in enumerate(ROUTES[self.plan.name]):
             at=self.plan.sites[where].front
-            ink=(SEA,VERMILION,'4d6282','a25e38')[index%4]
-            loc=self.get(at,1.28,.91,2.16,24)
-            name=self.place('Poster',loc,1.28,.91,2,lambda p:poster(p,ink,index))
+            ink,_,_,place=PALETTES[where]
+            loc=self.get(at,1.28,.91,2.16,24,poster=True)
+            name=self.place('Poster',loc,1.28,.91,2,lambda p:poster(p,where))
             for sign in (-1,1):
                 self.label(name,what,0,1.667,sign*.193,1.017,.216,angle=180 if sign>0 else 0)
-                self.label(name,'社团活动',0,.565,sign*.196,.864,.119,angle=180 if sign>0 else 0)
+                self.label(name,str(floor)+'F  ·  '+place,0,.556,sign*.196,.897,.116,angle=180 if sign>0 else 0)
             x,z,a=loc
             self.notices.append(dict(id=where,poster=name,heading=what,title=title,destination=dest,floor=floor,
                 hint=hint,ending=ending,x=round(x,4),z=round(z,4),yaw=round(a,3),
@@ -319,11 +315,19 @@ class Kerb:
         for j,kind in enumerate(('bus','bus','cart','cart','van','van')+('car',)*10+('bike',)*16+('bin',)*18):
             w,d,h={'bus':(2.53,7.86,3.17),'cart':(1.59,3.61,2.04),'van':(2.12,4.73,2.16),'car':(1.99,4.37,1.539),
                    'bike':(2.91,1.94,1.18),'bin':(1.14,.527,1.054)}[kind]
-            for x,z,a,width,k in slots:
+            def priority(slot):
+                x,z=slot[:2]
+                anchors=((21,-99),(1,117)) if plan.name=='GdufeGz' else ((110,0),(-76,0))
+                u,v=anchors[j]
+                return (u-x)**2+(v-z)**2
+            for x,z,a,width,k in (sorted(slots,key=priority) if kind=='bus' else slots):
                 offset=width*.5+.393+(w if kind not in ('bike','bin') else d)*.5
                 xx=x+sin(radians(a))*offset;zz=z+cos(radians(a))*offset
                 if k=='path' and kind not in ('bike','bin'):continue
-                angle=a+(90 if kind not in ('bike','bin') else 0)
+                angle=a+(-90 if kind=='bus' else 90 if kind not in ('bike','bin') else 0)
+                if kind=='bus':
+                    u=xx+2.82*cos(radians(angle));v=zz-2.82*sin(radians(angle))
+                    if not self.check(u,v,3.29,9.76,angle,1.07) or box_at(u,v,3.16,9.37,angle).intersects(plan.pavement):continue
                 if not self.check(xx,zz,w+.38,d+.48,angle,1.05):continue
                 if box_at(xx,zz,w+.13,d+.19,angle).intersects(plan.pavement):continue
                 ink={'bus':SEA,'cart':VERMILION,'van':'d6ab67'}.get(kind,('eee7d4','7bafad','57637a','d5755a')[j%4])
@@ -336,6 +340,7 @@ class Kerb:
                             t.slab((v,.797,-.249),(.408,.162,.027),'284149')
                             t.oval((v,.437,-.248),.129,.129,.028,PAPER,n=8)
                     elif kind=='bike':
+                        rack(t)
                         for m in range(3):
                             t.local(((m-1)*.889,.012,0),(0,0,0));bike(t,('e29736',TEAL,'c24a33')[m])
                             t.slab((0,.031,.534),(.334,.097,.601),STEEL,edge=CORE)
@@ -346,12 +351,14 @@ class Kerb:
                         vehicle(t,kind,ink)
                 name=self.place(kind,(xx,zz,angle),w,d,h,draw,(kind,ink) if kind=='car' else kind)
                 if kind=='bus':
+                    station(self,(xx,zz,angle))
                     self.label(name,'广财  ·  校园线',0,2.609,3.813,1.812,.243,angle=180)
                     for side in (-1,1):self.label(name,'校园接驳',side*1.224,.693,0,2.001,.212,angle=-90*side)
                 if kind=='bin':
                     for sign,label in ((-1,'可回收'),(1,'其他')):self.label(name,label,sign*.278,.192,-.275,.423,.081)
                 break
     def finish(self):
+        if self.count.get('bus')!=2:raise ValueError('Missing a shuttle stop on '+self.plan.name)
         file=RESOURCES/(self.plan.name+'Walks.json')
         file.write_text(json.dumps(dict(labels=self.labels,events=self.notices),ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
         print(self.plan.name,self.count,flush=True)

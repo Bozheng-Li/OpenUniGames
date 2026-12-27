@@ -8,7 +8,8 @@ from campus_detail import canopy_tag
 from gdufe_levels import PITCH as STOREY, envelope, write_sections
 from gdufe_rooms import furnish
 from gdufe_landmarks import belfry, library, industry, CONCRETE
-from craft import Book, Part, CORE, CREAM, GOLD, KRAFT, NAVY, tint
+from gdufe_paper import CampusBook as Book
+from craft import Part, CORE, CREAM, GOLD, KRAFT, NAVY, tint
 
 STONE = "e9e5d5"
 SLATE = "4a6677"
@@ -179,6 +180,25 @@ def gate(book, site):
     book.block((0, 4.77, 0), 13, 4.81, .65, parent=p)
     sign = book.part("Plate_"+site.id, (-9.34, 1.78, -.887), (0, -10.5, 0), parent=p)
     sign.slab((0, 0, .12), (8.12, 1.94, .25), BRICK, "Kraft", "8e3728")
+    for j in range(1,6):
+        sign.slab((0,j*.321-.963,-.012),(8.104,.011,.009),'ad533b')
+    for j in range(15):
+        for k in range(3):
+            u=(j-7)*.51+.234*(k%2)
+            sign.slab((u,k*.642-.802,-.012),(.009,.312,.009),'ae533f')
+    for side in (-1,1):
+        for j in range(6):
+            # Retracted rolling gate and red access-card reader beside the column.
+            u=side*(3.23+j*.217)
+            for dx in (-.212,.212):p.beam((u,.143,.438),(u+dx,1.31,.438),.028,SLATE)
+            p.rod((u,.121,.372),(u,.121,.523),.096,NAVY,n=7)
+        p.slab((side*3.186,.742,.437),(.237,1.446,.32),SLATE,edge=CORE)
+        p.slab((side*3.186,1.264,.264),(.164,.176,.037),'6fccb4','Lamplight')
+        book.block((side*3.794,0,.437),1.469,.389,1.51,parent=p)
+        for j in range(14):
+            # Narrow folded ribs underneath a bright, white, gently rising roof.
+            u=side*(.221+j*.442)
+            p.slab((u,4.761+.008*u*u,0),(.053,.05,4.38),'e1e1d6')
 
 
 def residences(book, s, root, upper, ink):

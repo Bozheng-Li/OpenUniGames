@@ -23,7 +23,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     readonly Wardrobe wardrobe=new();
     CampusSupper supper;
-    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Campuses, Travel, Pause, Leaving }
+    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving }
     CampusSheet sheet;
     CampusWalk spec;
     CampusArchive archive;
@@ -128,6 +128,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         InitNaiwaAndDiy();
         ResumeActivity();
         ScutResumeActivity();
+        ReadAlbum();
         if (archive.Recovered) Tell(archive.Damaged ? MenuText.Text.repair : W.recovered);
         entered=Time.unscaledTime;
         Frame(Vector3.zero,1);
@@ -172,7 +173,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                 float top=sheet.name is CampusDoor.YnuDonglu or CampusDoor.GdutLongdong ? .365f : .276f;
                 float glyph=Min(step*.9f,size.x*.68f);
                 for (int i=0;i<text.Length;i++)
-                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,glyph,"932c23");
+                    Print(text[i].ToString(),size.y*top-(i+.5f)*step,glyph,board.name=="Inscription_GcFalls"?"ffe090":"932c23");
                 return;
             }
             Print(text,.007f,Min(size.y*.62f,(size.x-.31f)/Max(1,text.Length)),signInk);
@@ -285,6 +286,7 @@ public sealed partial class CampusVisit : MonoBehaviour
                 if (sheet.guide!=null) ScutDirectoryInput(keys);
                 else DirectoryInput(keys);
                 break;
+            case Page.Album: AlbumInput(keys); break;
             case Page.Event:
                 if (sheet.guide!=null) ScutEventInput(keys);
                 else EventInput(keys);
@@ -318,7 +320,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void Turn(Page next)
     {
-        if(next is Page.Map or Page.Campuses or Page.Travel or Page.Floors or Page.Activities or Page.Event or Page.Reading)supper.Stop();
+        if(next is Page.Map or Page.Campuses or Page.Travel or Page.Floors or Page.Activities or Page.Event or Page.Reading or Page.Album)supper.Stop();
         if (next==Page.Outfit && rig.LookMode.AtEye)
         {
             resumeFirstPerson=true;
@@ -340,6 +342,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             }
         }
         if(next==Page.Campuses) CampusDoor.Open(CampusMode.Explore);
+        if (page==Page.Album) ClearPrint();
         if (page==Page.Walking || page==Page.Event || page==Page.ActivityDone) Save();
         choice=0;
         if (next==Page.Map)
@@ -447,7 +450,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             return;
         }
         bool activityPromptActive = eventAt != null || scutEventAt != null;
-        if (diyWorkshop != null && (diyWorkshop.ProcessInput(k, hudMouse, allowShortcutToggle: !activityPromptActive) || diyWorkshop.CheckHudBadgeClicked(hudMouse, DiyBadgeRect)))
+        if (diyWorkshop != null && (diyWorkshop.ProcessInput(k, hudMouse, allowShortcutToggle: !activityPromptActive && !GdufeActivityShortcut) || diyWorkshop.CheckHudBadgeClicked(hudMouse, DiyBadgeRect)))
         {
             if (diyWorkshop.IsOpen)
             {
@@ -1048,6 +1051,7 @@ public sealed partial class CampusVisit : MonoBehaviour
     void OnDestroy()
     {
         diyWorkshop?.Dispose();
+        ClearPrint();
         voiceBridge?.Dispose();
         historyHall?.Dispose();
         clubStudio?.Dispose();

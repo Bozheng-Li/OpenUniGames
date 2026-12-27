@@ -276,6 +276,8 @@ class Book:
 
     Create a Book("Page"), add paper parts and call save from Blender's Python console.
     """
+    part_type = Part
+
     def __init__(self,name: str) -> None:
         bpy.ops.wm.read_factory_settings(use_empty=True)
         self.name=name
@@ -288,7 +290,7 @@ class Book:
         if name in self.names or len(name)>58:
             raise ValueError(f"Non-unique or long pivot {name!r}")
         self.names.add(name)
-        p=Part(name=name,at=at,rot=rot,scale=scale,parent=parent,role=role,extents=extents)
+        p=self.part_type(name=name,at=at,rot=rot,scale=scale,parent=parent,role=role,extents=extents)
         self.parts.append(p)
         return p
 
@@ -326,4 +328,3 @@ class Book:
         model.parent.mkdir(exist_ok=True)
         bpy.ops.wm.save_as_mainfile(filepath=str(model),compress=True)
         export(HERE/"Exports"/(self.name+".folio"))
-

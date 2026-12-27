@@ -3,6 +3,8 @@ from __future__ import annotations
 from math import pi, sin, cos, ceil
 from random import Random
 from campus_rooms import Room
+from north_stock import DESK
+from gdufe_exhibits import notices, courtroom, diorama, tea, bamboo_basket, recipe
 from campus_facades import BASE, WALL, LOBBY
 from campus_sport import basket
 from campus_seminars import ledger, columns, signals, scales
@@ -41,11 +43,22 @@ class Floor(Room):
         s,p=self.site,self.p
         # Keep the lower lip above head height. Towers have a continuous
         # daylit circulation strip between the door, landing and two rooms.
+        # Top floors have no deck above to serve as a white reflector. Keep
+        # acoustic ceilings inside the facade and out of the open courtyard.
+        if self.i==len(self.layout['titles'])-1 and s.id!='Gymnasium':
+            dx=self.x+max(0,self.i-1)*self.layout['growX']
+            dz=self.z+max(0,self.i-1)*self.layout['growZ']
+            if s.id=='Tongxin':
+                for side in (-1,1):
+                    p.slab((side*(dx+6.71)/2,self.h-.139,0),(dx-6.71,.025,2*dz-.05),'e3ecee')
+            else:
+                p.slab((0,self.h-.139,0),(dx*2-.04,.025,dz*2-.04),'e3ecee')
         y=self.h-.4
-        self.board(f'{self.i+1}F   {self.title}',0,y,-self.z+1.24, min(5.5,s.w*.41),.46)
+        title_z=self.layout['hallZ'][self.i]-.47 if 'hallZ' in self.layout else -self.z+1.24
+        self.board(f'{self.i+1}F   {self.title}',0,y,title_z, min(5.5,s.w*.41),.46)
         for side in (-1,1):
             x=side*min(1.72,s.w*.126)
-            p.rod((x,y+.21,-self.z+1.24),(x,self.h,-self.z+1.24),.015,IRON,n=5)
+            p.rod((x,y+.21,title_z),(x,self.h,title_z),.015,IRON,n=5)
         if len(self.layout['titles'])>1:
             a=self.layout['startZ']
             tx=self.layout['stairX']
@@ -53,14 +66,36 @@ class Floor(Room):
             p.slab((tx+1.81,1.24,a+.045),(.181,2.48,.127),'c3b397',edge=CORE)
             self.turn(tx+1.81,a+.045);self.solid(0,0,.181,.15,2.48)
             self.turn(0,0)
-        if s.id=='Gymnasium' and self.i: return
         if s.id=='Gymnasium':return
         xs=(s.w/2-3.3,-s.w/2+5.16) if s.w>=15 else (s.w/2-2.42,)
         if s.form=='library':xs=(-self.x*.69,-self.x*.35,self.x*.34,self.x*.75)
         if s.id=='Tongxin' and self.i:xs=(-9.13,9.13,12.86)
+        # Break up the ceiling into light-painted acoustic panels, without
+        # spanning the cutout for a stair or the open air between the wings.
+        if s.id=='Tongxin' and self.i: bays=[(-self.x,-6.72), (6.72,self.x)]
+        else:bays=[(-self.x,self.x)]
+        for lo,hi in bays:
+            for edge in (lo+.114,hi-.114):
+                if edge<self.layout['stairX']+2.04:continue
+                p.slab((edge,self.h-.212,0),(.23,.113,2*self.z-.1),'e0e4e1',edge='ccc3ae')
+            for j in range(1,ceil(s.d/2.42)):
+                z=-self.z+2.42*j
+                start=max(lo,self.layout['stairX']+1.754) if z>self.layout['startZ'] else lo
+                if z>=self.z or hi-start<.2:continue
+                p.slab(((start+hi)/2,self.h-.17,z),(hi-start,.024,.047),'a9aba1')
+            x=(lo+hi)/2
+            if hi-lo>=11:
+                for u in (-1.404,1.404):
+                    p.slab((x+u,self.h-.187,0),(.126,.051,2*self.z-.18),tint(self.ink,.43),edge=CORE)
+                    p.slab((x+u,self.h-.219,0),(.047,.018,2*self.z-.19),'fff4c0','Lamplight')
+                for j in range(max(1,int(s.d/4.13))):
+                    z=-self.z+1.972+j*4.12
+                    p.slab((x,self.h-.19,z),(.872,.032,.393),WHITE,edge=SHADE)
+                    for k in range(5):p.slab((x,self.h-.213,z+.059*(k-2)),(.73,.014,.023),'798e8b')
         for x in xs:
             for j in range(max(1,int(s.d/3.13))):
                 z=(j+.5)*s.d/max(1,int(s.d/3.13))-s.d/2
+                if x<self.layout['stairX']+1.84 and z>self.layout['startZ']-.34:continue
                 p.slab((x,self.h-.189,z),(1.63,.065,.39),IRON,'Card',SHADE)
                 p.slab((x,self.h-.229,z),(1.52,.022,.308),'fff4c9','Lamplight',CORE)
                 p.slab((x,self.h-.243,z),(1.58,.008,.026),SHADE)
@@ -78,11 +113,14 @@ class Floor(Room):
         self.turn(x,z,yaw)
         p=self.p; h=rows*.352+.126
         self.solid(0,0,w,.445,h)
-        p.slab((0,h/2,.178),(w,h,.072),'76503e','Kraft',OAK)
+        # Freestanding bays are double-sided. A narrow central spine and
+        # open gaps show the volumes from both sides of the stack.
+        for k in (-1,0,1):
+            p.slab((k*w*.302,h/2,0),(.046,h,.393),self.ink,'Kraft',OAK)
         for edge in (-1,1):p.slab((edge*(w/2-.034),h/2,0),(.068,h,.418),OAK,'Kraft',CORE)
         for j in range(rows+1):
             y=.068+j*.352
-            p.slab((0,y,-.027),(w-.126,.046,.392),'bf9065','Kraft','e2c092')
+            p.slab((0,y,0),(w-.126,.046,.436),'bf9065','Kraft','e2c092')
             if j==rows:continue
             count=round((w-.18)/(.36 if kind=='archive' else .156));step=(w-.18)/count
             for k in range(count):
@@ -90,13 +128,22 @@ class Floor(Room):
                 if kind!='archive' and (k+3*j+self.key)%19==1:continue
                 height=.287 if kind=='archive' else .198+self.rng.random()*.109
                 dye=('9daeb5','dbbf87','dccba6')[(k+j)%3] if kind=='archive' else PAPER[(k*3+j+self.key)%8]
-                p.slab((u,y+.024+height/2,-.021),(step-.012,height,.267),dye,'Book',tint(dye,.21))
+                p.slab((u,y+.024+height/2,0),(step-.012,height,.334),dye,'Book',tint(dye,.15))
                 if k%3==1 or kind=='archive':
-                    p.slab((u,y+.135,-.158),(step*.63,.054 if kind=='archive' else .028,.009),WHITE)
+                    for face in (-1,1):
+                        p.slab((u,y+.116,face*.171),(step*.63,.054 if kind=='archive' else .028,.009),WHITE)
+        for side in (-1,1):
+            p.slab((side*(w/2+.009),h*.791,0),(.034,.31,.346),self.ink)
+            for k in (-1,1):p.slab((side*(w/2+.03),h*.791+.065*k,0),(.013,.027,.232-.034*k),GOLD)
         p.slab((0,h-.012,0),(w+.04,.051,.49),self.ink,edge=CORE)
 
     def study(self,x,z,w=2.65,mode='book',paired=False):
         self.table(x,z,w,{'book':'desk','pc':'screen','light':'lamp','meal':'dining'}.get(mode,'desk'))
+        if mode in ('book','light') and w>1.8:
+            dye=PAPER[(int(x*3+z)+self.key)%8]
+            self.p.slab((-w*.349,DESK+.019,.071),(.457,.038,.329),dye,'Book',CREAM)
+            self.p.slab((-w*.349,DESK+.041,.118),(.29,.006,.057),CREAM)
+            self.p.rod((.147,DESK+.012,-.264),(.438,DESK+.012,-.288),.012,IRON,n=5)
         if mode=='pc':
             self.p.slab((.56,.803,-.07),(.097,.043,.17),CREAM)
             self.p.slab((-.1,1.022,.131),(.38,.184,.009),'286986','Window')
@@ -216,7 +263,7 @@ def guangzhou_library(r):
             r.study(4.36*side,7.48,3.95,'light')
         for j in range(3):r.study(9.11,-4.56+j*4.11,2.69,'pc' if i==5 else 'light')
         if i==5:
-            r.turn(-9.42,-3.42,90)
+            r.turn(-9.42,-3.42,-90)
             # Thirteen rods, the upper bead set above the divider.
             r.p.slab((0,1.37,0),(4.3,2.06,.2),'834532',edge=GOLD)
             for j in range(13):
@@ -258,13 +305,18 @@ def foshan_library(r):
                 for j in range(3):
                     r.shelf_bay(side*(3.28+3.73*j),z-.346,3.56,0,7)
                     r.shelf_bay(side*(7.52+3.73*j),-z+.345,3.56,180,7)
-            else:r.display(side*8.12,.02,3.83,1 if side<0 else 2)
+            elif side<0:
+                r.turn(-8.12,.02);r.solid(0,0,3.83,.84,1.62,'Table')
+                r.p.slab((0,.43,0),(3.7,.86,.65),IRON,edge=CORE)
+                r.p.slab((0,.89,0),(3.83,.075,.84),OAK,edge=CORE)
+                diorama(r,-8.12,.9275,.02,True)
+            else:r.display(8.12,.02,3.83,2)
         r.board('岭南风物 · 地方文献' if i==2 else '原版外文书墙',0,2.13,z-.18,4.09)
     elif i==4:
         for u in (-15.17,15.17):
             partition(r,u,.52,8.72,'厚积堂' if u>0 else '研讨室')
             for k in (3.23,6.98):r.study(u,k,4.34,'book',True)
-            r.screen(u,-.052,4.72,3 if u>0 else 2)
+            r.screen(u+2.68,-.052,2.86,3 if u>0 else 2)
             for j in range(2):
                 for k in range(6):r.chair(u+(k-2.5)*1.03,-4.86+j*1.46,180)
             r.board('红棉厅' if u>0 else '云海厅',u,2.22,-z+.21,3.16,angle=180)
@@ -294,6 +346,14 @@ def stepped_class(r):
             for row in range(4 if side>0 else 3):
                 for k in range(2 if side>0 else 1):
                     r.study(u+(k-.5)*3.14 if side>0 else -8.55,-z+5.33+row*3.72,2.72,'pc' if pc else 'light',seminar)
+        for side in (-1,1):
+            dz=r.layout['hallZ'][i]
+            r.board(('西翼' if side<0 else '东翼')+'   '+str(i+1)+'0'+('1' if side<0 else '2'),side*6.72,2.39,dz,1.56,.291,IRON,-side*90)
+            for k in range(2):
+                x=side*(7.043+k*5.85)
+                r.p.slab((x,1.061,-z+.32),(.485,2.12,.351),'b28255',edge=SHADE)
+                for n in range(5):r.p.slab((x,.29+.374*n,-z+.517),(.422,.33,.049),INKS[(n+i)%6],edge=WHITE)
+                r.turn(x,-z+.32);r.solid(0,0,.51,.423,2.122);r.turn(0,0)
         return
     if read:
         r.shelf_bay(0,z-.39,min(x*.82,5.14),rows=5)
@@ -321,7 +381,12 @@ def stepped_class(r):
         if z>=5.4:r.display(0,z-1.8,3.28,2)
         if x>9:r.shelf_bay(x-.5,0,4.5,-90,4)
         return
-    if z>4.3:r.table(0,z-1.58,min(3.25,x*.47),'screen' if pc else 'desk')
+    if r.site.id=='Industry' and i in (3,4):
+        r.turn(0,z-1.58);r.solid(0,0,3.25,.82,1.54,'Table')
+        r.p.slab((0,.371,0),(3.12,.742,.769),IRON,edge=CORE)
+        r.p.slab((0,.764,0),(3.251,.044,.823),OAK,edge=CORE)
+        diorama(r,0,.786,z-1.58)
+    elif z>4.3:r.table(0,z-1.58,min(3.25,x*.47),'screen' if pc else 'desk')
     # Centre aisle and the front 1.7 m cross aisle reach every stair. The
     # left bay stops before the stairwell even in the narrow Lexue block.
     for side in (-1,1):
@@ -359,7 +424,29 @@ def canteen(r):
         p.slab((0,1.598,-.54),(w-.179,.047,.49),WHITE,edge=SHADE)
         p.slab((0,2.184,-.083),(w-.074,.41,1.29),dye,edge=CORE)
         word=counters[r.site.id][(k+r.i)%5]
-        r.board(word,u,2.166,z-1.5,w-.152,.41,dye)
+        # Separate stock and counter number for each service hatch.
+        r.board(f'{k+1:02}   '+word,u,2.166,z-1.5,w-.152,.41,dye)
+        r.turn(u,z-.75)
+        for j in range(4):
+            p.slab(((j-1.5)*w*.193,1.573,.333),(w*.152,.732,.018),WHITE,edge=CORE)
+            for t in range(3):p.slab(((j-1.5)*w*.193,1.41+t*.114,.32),(w*.096,.047,.009),dye)
+        for side in (-1,1):
+            p.slab((side*(w*.5-.061),.514,-.612),(.079,.863,.043),WHITE)
+        p.slab((0,.19,-.596),(w-.06,.061,.051),GOLD)
+        if word in ('蒸点','蒸包','蒸饺','点心'):
+            for j in (-1,0,1):bamboo_basket(p,j*.613,1.149,-.387)
+            if r.site.id=='SecondMeal' and r.i==1:recipe(r,u,z-1.402,1.616,'试吃券',dye)
+        elif word in ('凉茶','糖水','甜汤','甜水','豆浆','双皮奶'):
+            for j in range(5):
+                xx=(j-2)*.291
+                p.rod((xx,1.655,-.536),(xx,1.878,-.536),.071,CREAM,n=8,top=.093)
+                p.disc((xx,1.891,-.536),.103,.024,dye,n=8)
+        else:
+            for side in (-1,1):
+                xx=side*w*.221
+                p.rod((xx,1.655,-.536),(xx,1.814,-.536),.138,IRON,n=9,top=.181)
+                p.disc((xx,1.831,-.536),.197,.019,WHITE,n=10)
+                p.disc((xx,1.869,-.536),.043,.041,INKS[(r.i+k)%6],n=6)
     for side in (-1,1):
         for k in range(max(0,int((x-(4.07 if side<0 else .3)-1.07)/2.62))):
             for j in range(max(1,int((z*2-3.16)/3.52))):
@@ -443,6 +530,7 @@ def court(r):
         for k in range(3):
             r.chair(d*(1.83+1.38*k),-1.07,180)
             r.chair(d*(1.83+1.38*k),-2.614,180)
+    courtroom(r,z)
 
 
 def arena(r):
@@ -455,6 +543,8 @@ def arena(r):
             p.slab((0,.224,0),(.47,.448,.53),IRON)
             p.slab((0,.461,0),(.61,.09,.609),PAPER[j%3],edge=CORE)
             p.slab((0,.681,-.264),(.61,.438,.079),PAPER[j%3],edge=CORE)
+            p.slab((0,.754,-.311),(.19,.108,.021),CREAM)
+            if j%5==2:r.label(str(j+1),u,.754,-z+2.198,.146,.084,color=IRON)
         return
     r.turn(2.02,.06); w=24.1;d=11.05
     for j in range(30):p.slab((0,.014,(j-14.5)*d/30),(w,.025,d/30-.01),('eac287','e4b475')[j%2],'Kraft',OAK)
@@ -479,6 +569,14 @@ def arena(r):
             p.beam((u,6.21+(k%2)*.775,k*z/6),(u,6.21+((k+1)%2)*.775,(k+1)*z/6),.061,IRON)
         for v in (-3.1,3.1):p.slab((u,6.17,v),(.67,.082,.93),'fff2ba','Lamplight')
     r.board('主队   32     08:24     30   客队',2.02,4.644,z-.27,6.53,1.17,IRON)
+    for side in (-1,1):
+        for j in range(4):
+            u=side*(5.02+j*3.031)
+            p.cut([(u-.642,6.027),(u+.642,6.027),(u+.642,4.417),(u,3.973),(u-.642,4.417)],
+                  z-.219,.035,INKS[j],'Book',GOLD)
+            p.oval((u,5.344,z-.259),.307,.307,.032,CREAM,n=10)
+            r.label(('体','育','精','神')[j],u,5.344,z-.241,.49,.346,color=INKS[j])
+            p.slab((u,4.696,z-.248),(.756,.051,.031),GOLD)
 
 
 def counter(r):
@@ -531,5 +629,8 @@ def furnish(book,s,root):
         elif '展' in title or '旧书' in title or title=='数智体验厅':exhibits(r)
         elif ('洗衣' in title or '门厅' in title or '客厅' in title or '窗口' in title or
               title in ('接待前厅','办事大厅','茶歇与会客厅','咨询室')):lounge(r)
-        else:stepped_class(r)
+        else:
+            stepped_class(r)
+            if '茶座' in title or title=='读书沙龙':tea(r)
+        notices(r)
     return levels

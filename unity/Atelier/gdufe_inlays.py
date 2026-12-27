@@ -1,10 +1,12 @@
 """Street, shore and indoor inserts for the available GDUFE scenes."""
+import json
 from math import atan2, cos, degrees, hypot, sin, tau
 from random import Random
 
 from campus_plan import RESOURCES, Plan, box_at, merge
 import shapely as sh
-from craft import Book, CUT, GOLD, RED, tint
+from gdufe_paper import CampusBook as Book
+from craft import CUT, GOLD, RED, tint
 from gdufe_waterside import shore
 from gdufe_inserts import rooms
 
@@ -128,6 +130,35 @@ def streets(book,plan):
             p.blade((0,0,0),(.176,.014,0),(0,0,.052),(0,.018,0),rng.choice((RED,'f07834','fba04c')))
 
 
+def view_marks(book,plan):
+    # Inlay the camera pictogram in the floor, pointing at its subject. Decks,
+    # sports paint and the entry plaza sit just above the ground stock.
+    rows=json.loads((RESOURCES/(plan.name+'Views.json')).read_text(encoding='utf8'))['views']
+    floors=json.loads((RESOURCES/(plan.name+'Floors.json')).read_text(encoding='utf8'))['buildings']
+    bases={b['site']:b['heights'] for b in floors}
+    heights={'stand':.135,'ripple':.12,'screen':.13,'arch':.06}
+    for v in rows:
+        u,z=v['x'],v['z']
+        angle=degrees(atan2(v['tx']-u,v['tz']-z))
+        if v['floor']:
+            s=plan.sites[v['site']]
+            y=bases[s.id][v['floor']-1]+.018
+            u,z=s.world(u,z)
+            angle+=s.angle
+        else:
+            y=heights.get(v['id'],.046)
+        p=book.part('View_'+v['id'],(u,y,z),(0,angle,0))
+        ink='275357' if plan.name=='GdufeFs' else '884335'
+        p.disc((0,.003,0),.407,.006,ink,'Kraft',28)
+        p.ring((0,.007,0),.38,.023,.004,'f5ca79','Gold',n=28)
+        p.slab((0,.009,-.017),(.418,.005,.255),'fff5da')
+        p.slab((-.073,.01,.122),(.178,.006,.07),'fff5da')
+        p.disc((.014,.013,-.017),.103,.006,ink,'Kraft',14)
+        p.disc((.014,.017,-.017),.072,.005,'efbc68','Lamplight',12)
+        p.disc((-.153,.014,.044),.022,.005,ink,n=7)
+        print_face(p,[(-.096,.214),(0,.328),(.096,.214)],.012,'ffd778')
+
+
 def make():
     for name in WALKS:
         if not (RESOURCES/(name+"Plan.json")).is_file(): continue
@@ -136,4 +167,5 @@ def make():
         streets(book,plan)
         shore(book,plan)
         rooms(book,plan)
+        view_marks(book,plan)
         book.save()

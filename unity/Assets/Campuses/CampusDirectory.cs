@@ -27,7 +27,7 @@ internal sealed class CampusDirectory
     internal sealed class Building
     {
         public string site;
-        public float[] heights;
+        public float[] heights, hallZ;
         public string[] titles;
         public float stairX, startZ, endZ, lane, ceiling, growX, growZ;
         public Label[] labels;
@@ -45,7 +45,7 @@ internal sealed class CampusDirectory
         internal float HalfWidth(int i) => owner.w*.5f+Max(0,i-1)*growX;
         internal float HalfDepth(int i) => owner.d*.5f+Max(0,i-1)*growZ;
         internal Vector3 At(int i, float x, float z) => owner.Centre+owner.rotation*new Vector3(x,heights[i],z);
-        internal Vector3 Hall(int i) => At(i,0,-owner.d*.5f+1.84f);
+        internal Vector3 Hall(int i) => At(i,0,hallZ==null || hallZ.Length==0 ? -owner.d*.5f+1.84f : hallZ[i]);
         internal Vector3 Mouth(int i, bool up) => At(i,stairX+(up?-.5f:.5f)*lane,startZ-.75f);
         internal Vector3 Landing(int lower, bool left) => At(lower,stairX+(left?-.5f:.5f)*lane,endZ+.77f)
             +Vector3.up*((heights[lower+1]-heights[lower])*.5f);
@@ -57,6 +57,8 @@ internal sealed class CampusDirectory
                 !float.IsFinite(stairX+lane+startZ+endZ+growX+growZ+ceiling) || growX<0 || growZ<0 ||
                 Count>1 && (!(lane>1 && endZ>startZ+1 && startZ>-target.d*.5f+1.6f && endZ<target.d*.5f-1.4f) ||
                 Abs(stairX)+lane>target.w*.5f)) throw new FormatException("Invalid floor plan "+site);
+            if (hallZ is {Length:>0} && (hallZ.Length!=Count || Array.Exists(hallZ,z=>!float.IsFinite(z) || Abs(z)>=target.d*.5f)))
+                throw new FormatException("Invalid gallery landing "+site);
             for (int i=0;i<Count;i++)
                 if (!float.IsFinite(heights[i]) || string.IsNullOrWhiteSpace(titles[i]) ||
                     (i==0 ? Abs(heights[i])>.24f : heights[i]-heights[i-1]<2.45f))
@@ -90,6 +92,7 @@ internal sealed class CampusDirectory
     [Serializable] internal sealed class Streets { public Label[] labels; public Activity[] events; }
     public Building[] buildings;
     [NonSerialized] internal Streets streets;
+    [NonSerialized] internal CampusViews.View[] views;
     internal bool UnderFloor(Vector3 at)
     {
         at.y=0; // An uncached lattice point carries NaN until it is sampled.
@@ -130,6 +133,7 @@ internal sealed class CampusDirectory
                 !float.IsFinite(a.x+a.z+a.yaw+a.goalX+a.goalZ) || !sheet.border.Contains(a.Board) ||
                 !a.building.owner.Inside(a.Goal)) throw new FormatException("Invalid activity "+a.id);
         }
+        if (sheet.name is CampusDoor.GdufeGz or CampusDoor.GdufeFs) index.views=CampusViews.Read(sheet);
         return index;
     }
 }

@@ -16,6 +16,9 @@ public sealed partial class CampusVisit
     Building lastBuilding;
     int lastStorey=-1;
     bool fromBulletin;
+    // While walking at GDUFE, K opens the bulletin. The workshop remains on the HUD and in the wardrobe.
+    bool GdufeActivityShortcut => (sheet.name==CampusDoor.GdufeGz || sheet.name==CampusDoor.GdufeFs) &&
+        sheet.directory!=null && !voyage.Riding && !voyage.Busy && jump<=0;
     Activity[] Events => sheet.directory.streets.events;
     string Progress => Data.completed.Count+" / "+Events.Length;
 
@@ -35,9 +38,19 @@ public sealed partial class CampusVisit
             print.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
             print.receiveShadows=false;
         }
+        var light=new MaterialPropertyBlock();
+        int roomLight=Shader.PropertyToID("_RoomLight");
         foreach (var b in sheet.directory.buildings)
         {
             var root=halls.Part(b.site);
+            for (int i=0;sheet.directory.views!=null && i<b.Count;i++)
+            {
+                var part=halls.Part(i==0?"Interior_"+b.site:"Level_"+b.site+"_"+(i+1));
+                var surface=part.GetComponent<MeshRenderer>();
+                surface.GetPropertyBlock(light);
+                light.SetFloat(roomLight,1f);
+                surface.SetPropertyBlock(light);
+            }
             foreach (var l in b.labels) Set(root,l,.04f);
         }
         foreach (var label in sheet.directory.streets.labels)
@@ -86,6 +99,7 @@ public sealed partial class CampusVisit
         if (sheet.directory==null || voyage.Busy || jump>0) return false;
         var b=room?.directory;
         bool free=!rig.LookMode.Enabled;
+        if (prints!=null && AlbumRequest(k,click && free)) return true;
         if (b!=null && (k!=null && k.lKey.wasPressedThisFrame || free && ui.Hit(FloorsTag)))
         {
             Turn(Page.Floors);
@@ -208,6 +222,7 @@ public sealed partial class CampusVisit
 
     void DirectoryHud()
     {
+        if (prints!=null) AlbumTab();
         var d=W.directory;
         var b=room?.directory;
         if (b!=null) ui.Button(TouchDeck.Enabled?d.floorsTab:"L   "+d.floorsTab,FloorsTag,ui.Over(FloorsTag),16);

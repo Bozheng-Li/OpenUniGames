@@ -35,7 +35,7 @@ public static class GdufeAudit
 
     static void Verify(CampusVisit visit,CampusSheet sheet,List<string> faults)
     {
-        int prior=faults.Count,levels=0,links=0,turns=0,goals=0;
+        int prior=faults.Count,levels=0,links=0,turns=0,goals=0,resumed=0;
         void Fail(string detail)
         {
             faults.Add(sheet.name+" "+detail);
@@ -108,6 +108,36 @@ public static class GdufeAudit
             Fail(label+" manual stopped at "+trail.Position+" -> "+goal);
             return false;
         }
+        // The shelter, glass, seat, pole, bus and kerb are separate objects.
+        // Test the through lane at foot height, including the roof overhead.
+        int stops=0,shoreWalks=0;
+        for (int number=1;number<=2;number++)
+        {
+            string key="Street_Stop_"+number;
+            if (!visit.gardens.Find(key,out var stop) || !visit.gardens.Find("Street_bus_"+number,out var bus) ||
+                (bus.position-stop.position).sqrMagnitude>.001f || Quaternion.Angle(bus.rotation,stop.rotation)>.01f)
+            { Fail(key+" bus or shelter");continue; }
+            Vector3 Stand(float z) => stop.TransformPoint(1.93f,.082f,z);
+            var wait=Stand(2.44f);
+            if (!Check(wait,key+" boarding") || !Check(Stand(-2),key+" timetable") ||
+                !Walk(trail.Aim(wait),wait,key+" access")) continue;
+            if (!trail.Top(Stand(-5.05f),out var back,true) || !trail.Top(Stand(5.05f),out var front,true))
+            { Fail(key+" blocked approach");continue; }
+            if (Direct(back,key+" back") && Direct(front,key+" front") && Direct(back,key+" return")) stops++;
+        }
+        if (sheet.name=="GdufeFs")
+        {
+            if (!visit.gardens.Find("Read_Lakeside",out var promenade)) Fail("missing library boardwalk");
+            else
+            {
+                Vector3 Boardwalk(float x,float z=-11.8f) => promenade.TransformPoint(x,.14f,z);
+                var west=Boardwalk(-26);
+                var east=Boardwalk(26);
+                foreach (float x in new[]{-19.76f,-8.21f,8.21f,19.76f}) Check(Boardwalk(x,-11.14f),"library bench");
+                if (Walk(trail.Aim(west),west,"library west") && Direct(east,"library east") && Direct(west,"library return"))
+                    shoreWalks+=2;
+            }
+        }
         foreach (var b in directory.buildings)
         {
             string id=b.site;
@@ -125,6 +155,17 @@ public static class GdufeAudit
                 if (sheet.Room(trail.Position)!=s) Fail(key+" room");
                 if (b.site=="Tongxin" && i>0)
                 {
+                    // Old editions placed all five galleries above the front entry.
+                    // Only the upper three moved. A wing save must stay in its wing.
+                    foreach (float x in new[]{-10.56f,0f,10.56f})
+                    {
+                        var saved=b.At(i,x,-s.d*.5f+1.84f);
+                        var restored=new CampusTrail(sheet,spec,sample,saved);
+                        var expected=x==0?hall:saved;
+                        if ((restored.Position-expected).sqrMagnitude>.028f*.028f || !restored.Aim(s.Door))
+                            Fail(key+" old gallery position "+saved+" restored at "+restored.Position);
+                        else resumed++;
+                    }
                     foreach (float x in new[]{-10.56f,10.56f})
                     {
                         var wing=b.At(i,x,-6.63f);
@@ -180,7 +221,20 @@ public static class GdufeAudit
             if (!a.AtGoal(trail.Position) || a.AtGoal(trail.Position+Vector3.up*3.04f)) Fail(a.id+" activity trigger");
             goals++;
         }
-        Debug.Log($"GDUFE {sheet.name} doors={directory.buildings.Length} floors={levels} manualPairs={links} reroutes={turns} activities={goals} issues={faults.Count-prior}");
+        int photos=0;
+        foreach (var view in directory.views)
+        {
+            string key="view "+view.id;
+            if (!view.Resolve(trail,out var foot)) { Fail(key+" no foothold "+view.Mark); continue; }
+            if (!inlays.Find("View_"+view.id,out var marker) || (marker.localPosition-foot).sqrMagnitude>.071f*.071f)
+                Fail(key+" missing or misplaced camera marker");
+            if (!Walk(view.Walk(trail),foot,key)) continue;
+            if (!view.Near(trail.Position,sheet.Room(trail.Position)) || view.Near(foot+Vector3.up*3.04f,sheet.Room(foot)))
+                Fail(key+" wrong floor");
+            if (!Walk(trail.Aim(view.owner.Door),trail.Destination,key+" exit")) continue;
+            photos++;
+        }
+        Debug.Log($"GDUFE {sheet.name} doors={directory.buildings.Length} floors={levels} manualPairs={links} reroutes={turns} gallerySaves={resumed} stops={stops} shoreWalks={shoreWalks} views={photos} activities={goals} issues={faults.Count-prior}");
     }
 }
 #endif

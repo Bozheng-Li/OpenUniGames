@@ -54,7 +54,22 @@ internal sealed partial class CampusTrail : ITravelTrail
         this.sheet = sheet;
         this.spec = spec;
         PrepareGrid();
-        if (!Sample(start,out var height))
+        bool supported=Sample(start,out var height);
+        // A reprinted gallery may have moved sideways. A valid deck on a
+        // lower storey is not the player's saved floor. Keep valid stair saves.
+        if (sheet.name==CampusDoor.GdufeFs && (!supported || Abs(start.y-height)>spec.rise) &&
+            sheet.Room(start)?.directory is { hallZ: { Length: >0 } } building &&
+            !building.OnStairs(start.y) && building.Index(start.y)>0)
+        {
+            var hall=building.Hall(building.Index(start.y));
+            if (Sample(hall,out var y) && Abs(hall.y-y)<.028f)
+            {
+                start=hall;
+                height=y;
+                supported=true;
+            }
+        }
+        if (!supported)
         {
             if (!Nearest(start, out start)) start = sheet.Start;
             if (!Sample(start,out height)) throw new InvalidOperationException("Missing campus foothold");

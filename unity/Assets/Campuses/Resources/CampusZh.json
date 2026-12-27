@@ -1324,6 +1324,22 @@
     {
       "name": "StallYantaDining4",
       "text": "桂花糕"
+    },
+    {
+      "name": "GcReading",
+      "text": "广东财经大学图书馆"
+    },
+    {
+      "name": "GcGrandstand",
+      "text": "北田径场"
+    },
+    {
+      "name": "GcConfucius",
+      "text": "孔子"
+    },
+    {
+      "name": "GcZhengxin",
+      "text": "正心"
     }
   ],
   "heading": "高校服务",
