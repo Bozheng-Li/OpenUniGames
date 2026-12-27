@@ -16,7 +16,9 @@ internal sealed class CampusSheet
         public float[] front;
         [NonSerialized] internal Quaternion rotation;
         [NonSerialized] internal Vector3 signTop;
-        [NonSerialized] internal float plinth, approach;
+        [NonSerialized] internal float plinth;
+        // Outdoor entrances can open directly onto a raised landing.
+        [SerializeField] internal float approach;
         [NonSerialized] internal CampusDirectory.Building directory;
         [NonSerialized] internal ScutGuide.House house;
         internal bool Open => !string.IsNullOrEmpty(room);
@@ -164,7 +166,7 @@ internal sealed class CampusSheet
         {
             if (string.IsNullOrEmpty(s.id) || !ids.Add(s.id) || string.IsNullOrEmpty(s.title) ||
                 s.front?.Length != 2 || !(s.w>0 && s.d>0) || s.zone is < 0 or > 2 ||
-                !sheet.border.Contains(s.Door))
+                !float.IsFinite(s.approach) || !sheet.border.Contains(s.Door))
                 throw new FormatException("Invalid site "+s.id);
             s.rotation = Quaternion.Euler(0,s.angle,0);
             if (sheet.terraces is { Length: >0 })

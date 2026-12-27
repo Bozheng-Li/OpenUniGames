@@ -3,7 +3,7 @@
   "service": "ncut",
   "scene": "Ncut",
   "branch": "campus/ncut",
-  "edition": 3,
+  "edition": 4,
   "sites": [
     {
       "id": "Gate",
@@ -105,6 +105,66 @@
       "id": "International",
       "title": "国际教育中心",
       "note": "顺着杨柳路的弯道走，玻璃门厅和雨棚斜对着街道。转到楼的北侧，隔着窄巷就是食堂。",
+      "caption": ""
+    },
+    {
+      "id": "Bozhi",
+      "title": "博智楼南门",
+      "note": "穿过藤架，灰瓦屋脊在叶子间露出来。回头望向国槐路，敦品楼就在这条线的另一头。",
+      "caption": ""
+    },
+    {
+      "id": "BozhiWest",
+      "title": "博智楼西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lingxiu",
+      "title": "灵秀园",
+      "note": "东西园路从博智楼通往明德路。走到交叉口，景石在东北角，向北穿过松林便是银杏路。",
+      "caption": ""
+    },
+    {
+      "id": "Lixue",
+      "title": "励学楼二层南门",
+      "note": "从银杏路抬头，两道阶梯沿红色扶栏向上。走到平台中央回望，能看见博智楼的灰瓦。",
+      "caption": ""
+    },
+    {
+      "id": "LixueWing",
+      "title": "励学楼弧翼入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LixueNorth",
+      "title": "励学楼一层北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Haoxue",
+      "title": "浩学楼主楼南门",
+      "note": "古松路在楼前向东弯去。沿着主楼细长的竖线往上看，屋顶的钢架像两张打开的纸页。",
+      "caption": ""
+    },
+    {
+      "id": "HaoxueLow",
+      "title": "浩学楼裙楼南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "HaoxueEast",
+      "title": "浩学楼裙楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthGate",
+      "title": "北门",
+      "note": "越过木秋路，路面收窄，门房藏在左边。转身向南，浩学楼的玻璃窗一路排到古松路。",
       "caption": ""
     }
   ]

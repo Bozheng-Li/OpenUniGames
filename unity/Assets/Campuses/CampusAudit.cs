@@ -489,6 +489,57 @@ public static class CampusAudit
             trail.Step(new Vector3(-1,0,1),6);
             float approach=Vector3.Distance(before,trail.Position);
             Require(approach>.9f && approach<2.15f,"revolving door "+trail.Position);
+            // Exercise the same free movement used by the keyboard, including
+            // both turns around Dunpin and every tread in either direction.
+            void OnFoot(params Vector3[] points)
+            {
+                foreach (var tip in points)
+                {
+                    var delta=tip-trail.Position;
+                    delta.y=0;
+                    trail.Step(delta,delta.magnitude);
+                    Require((trail.Position-tip).sqrMagnitude<.0064f,
+                        "manual approach to "+tip+" stopped at "+trail.Position);
+                }
+            }
+            Walk(Site("Flag").Door,"flag to north axis");
+            OnFoot(new(4.8f,0,-24),new(4.8f,0,-18),new(0,0,-11.28f),
+                new(-80.86f,0,-10.7f),new(-81.72f,0,35.74f),new(.38f,0,37.1f),Site("Bozhi").Door);
+            Walk(Site("Flag").Door,"back around Dunpin");
+            Walk(Site("Bozhi").Door,"under the trellis");
+            Walk(Site("BozhiWest").Door,"Bozhi west");
+            var garden=Site("Lingxiu").Door;
+            var ginkgo=new Vector3(-61.35f,0,119.9f);
+            OnFoot(garden,ginkgo,garden,new(-82.54f,0,81.64f),garden,Site("BozhiWest").Door);
+            Walk(ginkgo,"garden northbound");
+            Walk(Site("BozhiWest").Door,"garden southbound");
+            Require(!trail.Top(new Vector3(.2f,0,80),out _) && !trail.Top(new Vector3(-55.88f,0,85.9f),out _),
+                "solid Bozhi and garden rock");
+            var upper=Site("Lixue").Door;
+            foreach (float x in new[]{7.1f,24.98f})
+            {
+                var foot=new Vector3(x,0,126.1f);
+                var turn=new Vector3(x,4.25f,141.48f);
+                Walk(foot,"Lixue stair foot");
+                OnFoot(turn,upper,turn,foot);
+                foreach (float step in new[]{.086f,.241f,.42f})
+                foreach (var tip in new[]{upper,foot})
+                {
+                    Require(trail.Aim(tip),"Lixue stair route");
+                    for(int n=0;trail.Moving && n<500;n++)
+                    {
+                        float start=trail.Position.y;
+                        trail.Step(Vector3.zero,step);
+                        Require(Mathf.Abs(trail.Position.y-start)<.32f,"Lixue skipped treads");
+                    }
+                    Require(!trail.Moving && (trail.Position-tip).sqrMagnitude<.0036f,
+                        "Lixue stair turn at "+step+" stopped at "+trail.Position);
+                }
+            }
+            Walk(Site("LixueNorth").Door,"around Lixue to ground floor");
+            Walk(Site("Gate").Door,"south gate");
+            Walk(Site("NorthGate").Door,"northbound across campus");
+            Walk(Site("Gate").Door,"southbound across campus");
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");

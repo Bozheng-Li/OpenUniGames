@@ -141,7 +141,7 @@ public partial class Letter
             int ncut=Array.FindIndex(CampusCatalog.Stock.services,s=>s.scene==CampusDoor.Ncut);
             var source=Path.Combine(root,"Services",CampusServices.At(ncut).path);
             var currentPack=File.ReadAllText(source);
-            foreach (var (version,count,marks) in new[]{(1,5,4),(2,11,8)})
+            foreach (var (version,count,marks) in new[]{(1,5,4),(2,11,8),(3,17,11)})
             {
                 var oldPack=JsonUtility.FromJson<EntrancePack>(currentPack);
                 oldPack.edition=version;
@@ -151,8 +151,8 @@ public partial class Letter
                 LocalRecords.Write(source,legacy);
                 Check(CampusServices.Select(ncut),"open NCUT edition "+version);
                 var extended=CampusServices.Take(CampusDoor.Ncut);
-                Check(extended.sites.Length==17 && extended.sites[count-1].title=="Local title" &&
-                    extended.total==11 && File.ReadAllText(source)==legacy,"preserve local NCUT captions "+version);
+                Check(extended.sites.Length==27 && extended.sites[count-1].title=="Local title" &&
+                    extended.total==16 && File.ReadAllText(source)==legacy,"preserve local NCUT captions "+version);
                 LocalRecords.Write(source,currentPack);
                 var oldSheet=CampusSheet.Read(CampusDoor.Ncut);
                 oldSheet.edition=version;

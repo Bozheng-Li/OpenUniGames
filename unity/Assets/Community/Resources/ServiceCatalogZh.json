@@ -304,19 +304,19 @@
       "school": "北方工业大学",
       "schoolId": "ncut",
       "region": 0,
-      "campus": "正门与南部教学区",
+      "campus": "正门与南北教学区",
       "scene": "Ncut",
       "repository": "https://github.com/knight02-bit/OpenUniGames",
       "branch": "campus/ncut",
       "path": "Packs-v3/ncut.json",
-      "maintenance": "维护正门与南部教学区的室外步行路线、入口和纸印。",
+      "maintenance": "维护正门与南北教学区的室外步行路线、入口和纸印。",
       "since": 14,
       "modes": [
         "Explore"
       ],
       "download": true,
-      "description": "从正门走到瀚学楼和图书馆，沿小操场北侧去悦斋和食堂，再顺杨柳路探访国际教育中心。",
-      "highlights": "敦品楼   /   瀚学楼   /   圆形广场",
+      "description": "从正门向北，穿过博智楼前的藤架，沿银杏路上励学楼双梯，再经浩学楼到北门。向南可前往图书馆与悦斋。",
+      "highlights": "博智楼   /   励学楼   /   图书馆",
       "art": "Dunpin"
     }
   ],

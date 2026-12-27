@@ -177,7 +177,7 @@ internal static class CampusServices
             {
                 var original=Array.Find(stock.services,s=>s.scene==entry.scene);
                 if(original==null)continue;
-                if (entry.scene==CampusDoor.Ncut && entry.campus=="正门片区")
+                if (entry.scene==CampusDoor.Ncut && entry.campus is "正门片区" or "正门与南部教学区")
                     entry.campus=original.campus;
                 entry.download=original.download;
                 entry.description=original.description;
@@ -241,8 +241,8 @@ internal static class CampusServices
             var sheet=CampusSheet.Read(service.scene);
             // NCUT editions append destinations. Only extend a known older layout
             // in memory, preserving local text and the normal ID validation below.
-            if (service.scene==CampusDoor.Ncut && sheet.edition==3 &&
-                (pack.edition==1 && pack.sites?.Length==5 || pack.edition==2 && pack.sites?.Length==11))
+            if (service.scene==CampusDoor.Ncut && pack.edition<sheet.edition &&
+                (pack.edition,pack.sites?.Length) is (1,5) or (2,11) or (3,17))
             {
                 int existing=pack.sites.Length;
                 Array.Resize(ref pack.sites,sheet.sites.Length);
