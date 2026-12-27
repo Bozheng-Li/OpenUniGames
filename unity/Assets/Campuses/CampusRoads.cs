@@ -7,6 +7,15 @@ internal sealed partial class CampusTrail
 {
     readonly Dictionary<Vector3,List<Vector3>> lanes=new();
 
+    readonly HashSet<Vector3> levelPoints=new();
+
+    bool LaneFoot(Vector3 p,bool layered,out Vector3 foot)
+    {
+        if (!layered) return Top(p,out foot,true);
+        foot=p;
+        return Fit(p,spec.RouteRadius,out foot.y) && Mathf.Abs(foot.y-p.y)<=spec.rise;
+    }
+
     bool AlongRoads(Vector3 end)
     {
         // A nearby upstairs entrance may require a long detour to the foot.
@@ -23,14 +32,25 @@ internal sealed partial class CampusTrail
                 var v=road.line;
                 for (int i=2;i<v.Length;i+=2)
                 {
-                    Vector3 a=new(v[i-2],0,v[i-1]), b=new(v[i],0,v[i+1]);
+                    Vector3 a=road.Vertex(i-2), b=road.Vertex(i);
+                    if (road.kind=="street" || road.levels is { Length: >0 })
+                    {
+                        levelPoints.Add(a);
+                        levelPoints.Add(b);
+                    }
                     Join(a,b);
                     Join(b,a);
                 }
             }
         }
         var goal=new Vector3(end.x,0,end.z);
-        if (!lanes.ContainsKey(goal)) return false;
+        if (!lanes.ContainsKey(goal))
+        {
+            // Retain the level of a pin on a landing above another flight.
+            foreach (var point in levelPoints)
+                if ((point-end).sqrMagnitude<.0016f) { goal=point; break; }
+            if (!lanes.ContainsKey(goal)) return false;
+        }
 
         // Search backwards so a walker mid-block can join either end of a
         // segment. Check the small approach from the actual foot position too.
@@ -53,17 +73,19 @@ internal sealed partial class CampusTrail
                 next[b]=a;
             }
         }
-        var here=new Vector3(Position.x,0,Position.z);
+        var here=Position;
         Vector3 join=default,first=default;
         float best=float.PositiveInfinity;
         foreach (var a in cost.Keys)
         foreach (var b in lanes[a])
         {
+            bool layered=levelPoints.Contains(a) && levelPoints.Contains(b);
+            here.y=layered ? Position.y : 0;
             var delta=b-a;
             var p=a+delta*Mathf.Clamp01(Vector3.Dot(here-a,delta)/delta.sqrMagnitude);
             float approach=Vector3.Distance(here,p);
             float score=approach*2+Vector3.Distance(p,a)+cost[a];
-            if (approach>9 || score>=best || !Top(p,out var foot,true) || !Segment(Position,foot)) continue;
+            if (approach>9 || score>=best || !LaneFoot(p,layered,out var foot) || !Segment(Position,foot)) continue;
             best=score;
             join=foot;
             first=a;
@@ -73,7 +95,7 @@ internal sealed partial class CampusTrail
         chain.Add(join);
         for (var at=first;;at=next[at])
         {
-            if (!Top(at,out var foot,true) || !Segment(chain[^1],foot)) return false;
+            if (!LaneFoot(at,levelPoints.Contains(at),out var foot) || !Segment(chain[^1],foot)) return false;
             chain.Add(foot);
             if (at.Equals(goal)) break;
         }

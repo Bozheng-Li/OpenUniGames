@@ -40,7 +40,15 @@ internal sealed class CampusSheet
         }
     }
 
-    [Serializable] internal sealed class Road { public string kind; public float width; public float[] line; }
+    [Serializable] internal sealed class Road
+    {
+        public string kind;
+        public float width;
+        public float[] line;
+        // Optional elevation at each junction of a stacked stair or deck.
+        public float[] levels;
+        internal Vector3 Vertex(int i) => new(line[i],levels is { Length: >0 } ? levels[i/2] : 0,line[i+1]);
+    }
     // Each crease joins corresponding corners of two chamfered rectangles.
     // The diagonal moves in both axes, so its inset is half the sum.
     [Serializable] internal sealed class Terrace
@@ -181,6 +189,10 @@ internal sealed class CampusSheet
                 sheet.bridge = s;
             }
         }
+        foreach (var road in sheet.roads)
+            if (road.levels is { Length: >0 } &&
+                (road.levels.Length*2!=road.line.Length || !Array.TrueForAll(road.levels,float.IsFinite)))
+                throw new FormatException("Invalid road elevations in "+scene);
         foreach (var w in sheet.waters) w.shore = new Outline(w.bank);
         if (!sheet.ValidBridge() || !sheet.border.Contains(sheet.Start))
             throw new FormatException("Missing crossing or entrance in "+scene);

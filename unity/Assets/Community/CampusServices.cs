@@ -242,7 +242,7 @@ internal static class CampusServices
             // NCUT editions append destinations. Only extend a known older layout
             // in memory, preserving local text and the normal ID validation below.
             if (service.scene==CampusDoor.Ncut && pack.edition<sheet.edition &&
-                (pack.edition,pack.sites?.Length) is (1,5) or (2,11) or (3,17) or (4,27) or (5,40))
+                (pack.edition,pack.sites?.Length) is (1,5) or (2,11) or (3,17) or (4,27) or (5,40) or (6,56))
             {
                 int existing=pack.sites.Length;
                 Array.Resize(ref pack.sites,sheet.sites.Length);

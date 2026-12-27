@@ -102,7 +102,7 @@ public static class CampusAudit
                 step.y=0;
                 Require(step.sqrMagnitude <= .242f*.242f,id+" non-continuous step");
             }
-            Require(!trail.Moving && (trail.Position-target).sqrMagnitude<.04f*.04f,id+" stopped short");
+            Require(!trail.Moving && (trail.Position-target).sqrMagnitude<.04f*.04f,id+" stopped short at "+trail.Position+" heading to "+target);
             return peak;
         }
 
@@ -122,10 +122,10 @@ public static class CampusAudit
             var coords=way.line;
             Require(coords!=null && coords.Length>=4 && coords.Length%2==0 &&
                 Array.TrueForAll(coords,float.IsFinite) && way.width>0,"malformed road "+i);
-            var from=new Vector3(coords[0],0,coords[1]);
+            var from=way.Vertex(0);
             for (int j=2; j<coords.Length; j+=2)
             {
-                var end=new Vector3(coords[j],0,coords[j+1]);
+                var end=way.Vertex(j);
                 int steps=Mathf.CeilToInt((end-from).magnitude/.09f);
                 Require(steps>0,"empty segment of road "+i);
                 float previous=0;
@@ -133,7 +133,7 @@ public static class CampusAudit
                 {
                     var point=Vector3.Lerp(from,end,(float)k/steps);
                     var foot=point;
-                    bool clear=way.kind=="street"
+                    bool clear=way.kind=="street" || way.levels is { Length: >0 }
                         ? trail.Sample(point,out foot.y)
                         : trail.Top(point,out foot,true);
                     if (!clear || k>0 && Mathf.Abs(foot.y-previous)>spec.rise)
@@ -406,7 +406,8 @@ public static class CampusAudit
         }
         if (sheet.name==CampusDoor.Ncut)
         {
-            Require(sheet.waters.Length==0 && !sky.Board(sheet.Start,out _),"dry entrance precinct");
+            Require(sheet.waters.All(w=>!w.navigable) && water>0 && !sky.Board(sheet.Start,out _),
+                "non-navigable ornamental pools");
             Require(!trail.Top(new Vector3(0,0,-48),out _) && !trail.Top(new Vector3(0,0,-21.15f),out _),
                 "name stone and flag plinth");
             foreach (float x in new[]{-7f,7f})
@@ -572,6 +573,44 @@ public static class CampusAudit
             OnFoot(upperTurn,Site("Xinrong").Door,upperTurn,startFlight);
             Walk(Site("Xinrong").Door,"eastbound up to Xinrong");
             Walk(Site("Leshan").Door,"westbound down to Leshan");
+            Walk(Site("RoundStair").Door,"Guangxue stair foot");
+            var high=Site("GuangBridge").Door;
+            var low=Site("RoundStair").Door;
+            var turns=new[]{
+                new Vector3(-57.1f,2.388f,-41.2f),new Vector3(-54.06f,2.388f,-41.2f),
+                new Vector3(-54.06f,4.52f,-33.46f),new Vector3(-57.1f,4.52f,-33.46f),
+                new Vector3(-57.1f,6.158f,-41.2f),high};
+            OnFoot(turns);
+            OnFoot(turns.Reverse().Skip(1).Append(low).ToArray());
+            Walk(high,"up Guangxue return stair");
+            trail.Step(Vector3.right,4);
+            Require(trail.Position.x<-54.5f && trail.Position.y>6,"Guangxue south rail");
+            Walk(low,"back down Guangxue return stair");
+            Walk(new Vector3(-48,0,-59.72f),"Jinyuanzhuang pavement");
+            OnFoot(new(-65,0,-59.72f),new(-48,0,-59.72f));
+            Walk(Site("Arena").Door,"gym forecourt");
+            var gymTop=new Vector3(-49.4f,5.84f,-103.71f);
+            OnFoot(gymTop,Site("Arena").Door);
+            Walk(gymTop,"gym fan stair and landing");
+            Walk(Site("Arena").Door,"down gym stair");
+            Walk(Site("Track").Door,"east track gate");
+            trail.Step(Vector3.left,9);
+            Require(trail.Position.x<-68,"track gate opening");
+            OnFoot(Site("Track").Door,new(-59.58f,0,-192));
+            trail.Step(Vector3.left,9);
+            Require(trail.Position.x>-64.6f,"solid stadium mesh");
+            var boyuan=Site("BoyuanBridge").Door;
+            var stairs=new Vector3(-34.59f,0,-223.39f);
+            Walk(stairs,"Boyuan ground landing");
+            OnFoot(new(-34.66f,5.74f,-233.58f),boyuan,new(-34.66f,5.74f,-233.58f),stairs);
+            Walk(boyuan,"Boyuan west steps");
+            Walk(Site("Library").Door,"Boyuan to library");
+            Walk(boyuan,"library to Boyuan");
+            Walk(new Vector3(50.2f,0,-223.6f),"pedestrian crossing descent");
+            Walk(boyuan,"return from pedestrian crossing");
+            Walk(stairs,"Boyuan to ground");
+            Walk(new Vector3(-20.58f,0,-228),"east road below Boyuan");
+            OnFoot(new(-20.58f,0,-243),new(-20.58f,0,-228));
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");

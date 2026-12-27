@@ -239,6 +239,9 @@ internal sealed class EveningProof : MonoBehaviour
             ("Xian",44),("Peony",45),("Qi",46),("Moon",47),
             ("Student",48),("De",49),("Xin",50),("Hongye",51),
             ("Market",52),("Leshan",53),("Xinrong",54),("Comprehensive",55),
+            ("RoundStair",56),("GuangBridge",57),("WestGate",58),("Arena",59),
+            ("ArenaLow",60),("NorthCourt",61),("Track",62),("Baseball",63),
+            ("SouthCourt",64),("Boyuan",65),("BoyuanEast",66),("BoyuanBridge",67),
             ("Gate",0),("NorthGate",26)})
         {
             bool returning=previous>=0 && visitor.NcutVisitedStamp(id);
@@ -287,6 +290,46 @@ internal sealed class EveningProof : MonoBehaviour
                 yield return new WaitForSecondsRealtime(.55f);
                 yield return Shot("Ncut-BowenPass");
                 Check(visitor.NcutWalkTo(-90.11f,119.22f,90),"back under Bowen");
+            }
+            if (id=="RoundStair")
+            {
+                Check(visitor.NcutWalkTo(-48,-59.72f,270),"approach Jinyuanzhuang");
+                Check(visitor.NcutFreeStep(-56.7f,-59.72f,270),"walk below Guangxue");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-GuangUnder");
+                Check(visitor.NcutFreeStep(-64,-59.72f,90),"leave Guangxue underpass");
+                Check(visitor.NcutWalkTo(-57.1f,-29,180),"round stair return");
+            }
+            if (id=="Arena")
+            {
+                Check(visitor.NcutWalkTo(-49.4f,-103.71f,90,5.84f),"ascend gym fan stair");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-ArenaTop");
+                Check(visitor.NcutWalkTo(-33.06f,-103.71f,270),"descend gym fan stair");
+            }
+            if (id=="BoyuanEast")
+            {
+                Check(visitor.NcutWalkTo(-20.58f,-242,0),"approach below Boyuan");
+                Check(visitor.NcutFreeStep(-20.58f,-234.3f,0),"under Boyuan");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-BoyuanUnder");
+                Check(visitor.NcutFreeStep(-20.58f,-227,180),"past Boyuan");
+                Check(visitor.NcutWalkTo(-20.58f,-263.44f,270),"back to east door");
+            }
+            if (id=="BoyuanBridge")
+            {
+                Check(visitor.NcutWalkTo(5.02f,-235.44f,90,6.38f),"inside glass truss");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-Truss");
+                Check(visitor.NcutWalkTo(44.73f,-229.58f,90,4.38f),"crosswalk branch");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-Branch");
+                Check(visitor.NcutWalkTo(50.2f,-223.6f,180),"descend crosswalk branch");
+                Check(visitor.NcutWalkTo(-30.26f,-233.58f,180,5.74f),"return to Boyuan door");
+                Check(visitor.NcutWalkTo(62.79f,-228.7f,180),"down to Library");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-LibraryBridge");
+                Check(visitor.NcutWalkTo(-30.26f,-233.58f,180,5.74f),"walk back across truss");
             }
             if (!visitor.NcutCollectible)
                 continue;
@@ -368,7 +411,7 @@ internal sealed class EveningProof : MonoBehaviour
         yield return Press(Key.Enter);
         yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
         visitor=FindAnyObjectByType<CampusVisit>();
-        Check(visitor.AtNcutStop("NorthGate",27),"restored Ncut north gate and all stamps");
+        Check(visitor.AtNcutStop("NorthGate",32),"restored Ncut north gate and all stamps");
         yield return Press(Key.Escape);
         yield return Press(Key.UpArrow);
         yield return Press(Key.Enter);
@@ -1114,10 +1157,22 @@ public sealed partial class CampusVisit
         Vector3 end=new(x,height,z);
         if (!trail.Aim(end)) return false;
         var before=Here;
-        for (int n=0;trail.Moving && n<250;n++) trail.Step(Vector3.zero,.42f);
+        for (int n=0;trail.Moving && n<2200;n++) trail.Step(Vector3.zero,.42f);
         Data.bearing=bearing;
         Frame(Here-before,.06f);
         return !trail.Moving && Vector3.Distance(Here,end)<.06f;
+    }
+
+    internal bool NcutFreeStep(float x,float z,float bearing)
+    {
+        var before=Here;
+        var target=new Vector3(x,.029f,z);
+        var delta=target-before;
+        delta.y=0;
+        trail.Step(delta,delta.magnitude);
+        Data.bearing=bearing;
+        Frame(Here-before,.06f);
+        return Vector3.Distance(Here,target)<.06f;
     }
 
     internal bool NcutSteps(bool library,bool up)
