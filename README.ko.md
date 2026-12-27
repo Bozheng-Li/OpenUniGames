@@ -46,7 +46,7 @@
 
 | 무엇을 하고 싶나요? | 여기에서 시작하세요 |
 | --- | --- |
-| 바로 플레이하기 | [브라우저에서 커뮤니티 에디션 열기](https://sangcodex.github.io/OpenUniGames/) (저장공상대 샤샤·자오궁루·퉁루 3개 캠퍼스 싱글 탐험. 초기 다운로드 약 174 MiB, 브라우저 로컬 저장). |
+| 바로 플레이하기 | [브라우저에서 v0.5.0 열기](https://sangcodex.github.io/OpenUniGames/) (전체 **6개 대학·15개 캠퍼스** 지원. 초기 약 241 MiB 로 저장공상대 3개 캠퍼스와 3D 캐릭터 로드, 나머지 12개 캠퍼스는 선택 시 31–55 MiB 온디맨드 스트리밍, 브라우저 로컬 저장). |
 | 공식 사이트 방문 | [종이접기 캠퍼스 공식 사이트](https://sangcodex.github.io/OrigamiCampusSite/)에서 소개, 웹 플레이 및 다운로드 정보를 확인할 수 있습니다. |
 | 플레이 영상 보기 | [5개 캠퍼스 30초 투어 영상](assets/demo/campus-tour.mp4?raw=true) (Unity 개발 빌드 무음 녹화, 720p, 약 8.7 MiB). 상단 Bilibili·YouTube 링크는 초기 커뮤니티 에디션 영상입니다. |
 | 개발 빌드 체험·개발 | Unity **6000.7.1f1** 로 [`unity/`](unity) 를 열고 [`Cover.unity`](unity/Assets/Scenes/Cover.unity) 를 실행하면 15개 캠퍼스와 2인 협동을 즐길 수 있습니다(게임 내 UI는 중국어). [로컬 실행 및 빌드](#로컬-실행-및-빌드) 참고. |
@@ -155,7 +155,7 @@
 | 경로 / 브랜치 | 설명 |
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 프로젝트 및 `Atelier/` 아트·사운드 파이프라인. |
-| [`web/`](web) | 커뮤니티 에디션 정적 Unity WebGL 빌드. |
+| [`web/`](web) | v0.5.0 정적 Unity `6000.7.1f1` WebGL 빌드(코어 + 12개 온디맨드 `CampusPacks/`). |
 | [`prompts/`](prompts/README.md) | 멀티 에이전트 제작 프롬프트([총괄 흐름](prompts/controller) 및 학교별 예시). |
 | [`assets/`](assets) | 로고, 캠퍼스 렌더 및 플레이 데모 파일. |
 | `main` / `dev` / `web` / `ideas` | `main` 은 안정 버전, **모든 PR 은 `dev` 대상**, `web` 은 GitHub Pages 배포용, [`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) 는 설계·유지보수 메모. |
@@ -210,7 +210,7 @@ python3 -m http.server 8000
 <details>
 <summary><strong>웹 프리뷰와 Unity 개발 빌드는 어떻게 다른가요?</strong></summary>
 
-현재 `web/` 과 GitHub Pages 는 초기 커뮤니티 에디션(저장공상대 3개 캠퍼스, 싱글 탐험)입니다. 광둥공업대·윈난대·화남이공대·광둥재경대·시안외국어대와 《저녁바람 편지》 2인 협동은 `dev` 브랜치의 Unity 프로젝트에 있으며, 웹 빌드는 추후 갱신될 예정입니다.
+현재 `web/` 과 GitHub Pages 는 **v0.5.0**(Unity `6000.7.1f1` WebGL)으로 동기화되어 전체 15개 캠퍼스(저장공상대 3개 내장 + 12개 `CampusPacks/` 온디맨드 스트리밍), 3D 소프트비닐 캐릭터, 6종 동적 하늘, 1인칭 시점, 동아리 스튜디오, 교사관, 포토 모드, 광둥재경대 주야간 앨범을 지원합니다. LAN 2인 협동과 로컬 음성 브리지는 데스크톱/모바일 빌드를 이용하세요.
 
 </details>
 

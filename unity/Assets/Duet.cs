@@ -46,10 +46,11 @@ public partial class Letter {
         UnityEngine.SceneManagement.SceneManager.LoadScene(0);
     }
     void StartRoom(bool host){
+        if(Application.platform==RuntimePlatform.WebGLPlayer){status=StoryText.Get("Duet.002");return;}
         try{
             box=host?new Postbox():new Postbox(address);
             status="";
-        }catch(Exception ex) when(ex is FormatException or System.Net.Sockets.SocketException or System.Net.NetworkInformation.NetworkInformationException){status=StoryText.Get("Duet.002");}
+        }catch(Exception ex) when(ex is FormatException or System.Net.Sockets.SocketException or System.Net.NetworkInformation.NetworkInformationException or PlatformNotSupportedException){status=StoryText.Get("Duet.002");}
     }
     void RoomGui(){
         Card(54,62,532,405);Fill(54,62,8,405,Red);

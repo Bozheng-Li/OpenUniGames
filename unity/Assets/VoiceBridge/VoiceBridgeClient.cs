@@ -271,6 +271,12 @@ namespace OpenCampus.VoiceBridge
 
         void StartWorker()
         {
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                connectionState = (int)VoiceConnectionState.Error;
+                lastError = "unsupported_webgl";
+                return;
+            }
             if (!settings.TryValidateForConnect(out string code))
             {
                 connectionState = (int)VoiceConnectionState.Error;

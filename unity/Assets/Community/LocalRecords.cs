@@ -51,8 +51,13 @@ internal static class LocalRecords
                 stream.Write(bytes,0,bytes.Length);
                 stream.Flush(true);
             }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            if (File.Exists(destination)) File.Delete(destination);
+            File.Move(tmp,destination);
+#else
             if (File.Exists(destination)) File.Replace(tmp,destination,null);
             else File.Move(tmp,destination);
+#endif
         }
         finally { if (File.Exists(tmp)) File.Delete(tmp); }
     }

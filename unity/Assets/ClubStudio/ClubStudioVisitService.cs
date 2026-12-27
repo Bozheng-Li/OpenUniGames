@@ -838,6 +838,11 @@ namespace OpenCampus.ClubStudio
         {
             ThrowIfDisposed();
 
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                throw new NotSupportedException("LAN Club Studio hosting is not supported in WebGL.");
+            }
+
             if (port < 0 || port > 65535)
             {
                 throw new ArgumentOutOfRangeException(nameof(port), "Port must be between 0 and 65535.");
@@ -1113,6 +1118,11 @@ namespace OpenCampus.ClubStudio
             CancellationToken ct = default)
         {
             ThrowIfDisposed();
+
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                return ClubVisitConnectResult.Failure(ErrorNetworkError, m_Labels.errNonLanEndpoint);
+            }
 
             if (hostEndpoint == null)
             {

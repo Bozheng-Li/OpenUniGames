@@ -46,7 +46,7 @@
 
 | やりたいこと | ここからスタート |
 | --- | --- |
-| すぐに遊ぶ | [コミュニティ版をブラウザでプレイ](https://sangcodex.github.io/OpenUniGames/)（浙江工商大学の下沙・教工路・桐廬の 3 キャンパスをソロ探索。初回読み込み約 174 MiB、セーブはブラウザ保存）。 |
+| すぐに遊ぶ | [v0.5.0 をブラウザでプレイ](https://sangcodex.github.io/OpenUniGames/)（全 **6 大学・15 キャンパス**対応。初回約 241 MiB で浙江工商大学 3 キャンパスと 3D キャラクターを収録、他 12 キャンパスは各 31–55 MiB をオンデマンド読込、ブラウザ保存・ソロ探索）。 |
 | 公式サイトを見る | [折り紙キャンパス公式サイト](https://sangcodex.github.io/OrigamiCampusSite/)で概要、埋め込み試遊、ダウンロード情報を確認できます。 |
 | 実機映像を見る | [5 キャンパスの 30 秒動画](assets/demo/campus-tour.mp4?raw=true)（Unity 開発ビルドの無音実機クリップ、720p、約 8.7 MiB）。上の Bilibili / YouTube 動画は初期コミュニティ版の映像です。 |
 | 開発版を遊ぶ・開発する | Unity **6000.7.1f1** で [`unity/`](unity) を開き、[`Cover.unity`](unity/Assets/Scenes/Cover.unity) を実行してください。15 キャンパスと 2 人協力プレイに対応しています（ゲーム内 UI は中国語）。手順は[ローカル実行とビルド](#ローカル実行とビルド)へ。 |
@@ -155,7 +155,7 @@
 | パス / ブランチ | 内容 |
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 プロジェクトおよび `Atelier/` 美術・音楽制作パイプライン。 |
-| [`web/`](web) | コミュニティ版の静的 Unity WebGL 出力。 |
+| [`web/`](web) | v0.5.0 Unity `6000.7.1f1` 静的 WebGL 出力（コア + 12 オンデマンド `CampusPacks/`）。 |
 | [`prompts/`](prompts/README.md) | マルチエージェント制作プロンプト（[全体進行](prompts/controller)と各校サンプル）。 |
 | [`assets/`](assets) | ロゴ、キャンパス画像、実機デモ素材。 |
 | `main` / `dev` / `web` / `ideas` | `main` は安定版、**PR はすべて `dev` へ**、`web` は GitHub Pages 公開用、[`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) は設計・保守メモ。 |
@@ -167,7 +167,7 @@
 <details>
 <summary><strong>ブラウザ版を起動する（Unity 不要）</strong></summary>
 
-[`web/`](web/README.md) はバックエンド不要の静的サイトです。`Build/`、`StreamingAssets/`、`Flight.jpg`、`index.html` の配置を保ったまま、WebGL 2 と WebAssembly 対応のデスクトップブラウザで開いてください：
+[`web/`](web/README.md) はバックエンド不要の静的サイトです。`Build/`、`CampusPacks/`、`StreamingAssets/`、`Flight.jpg`、`index.html` の配置を保ったまま、WebGL 2 と WebAssembly 対応のデスクトップブラウザで開いてください：
 
 ```sh
 cd web
@@ -210,7 +210,7 @@ python3 -m http.server 8000
 <details>
 <summary><strong>ブラウザ版と Unity 開発版の違いは何ですか？</strong></summary>
 
-現在の `web/` と GitHub Pages は初期のコミュニティ版（浙江工商大学 3 キャンパス・ソロ探索のみ）です。広東工業大学・雲南大学・華南理工大学・広東財経大学・西安外国語大学および《夕風の手紙》の 2 人協力プレイは `dev` ブランチの Unity プロジェクトに収録されており、WebGL 版は今後更新予定です。
+現在の `web/` と GitHub Pages は **v0.5.0**（Unity `6000.7.1f1` WebGL）に同期済みで、全 15 キャンパス（浙江工商大学 3 キャンパス内蔵 + 他 12 キャンパスは `CampusPacks/` からオンデマンド配信）、3D ソフトビニールキャラクター、6 種の空、一人称視点、サークルスタジオ、校史館、フォトモード、広東財経大学の昼夜アルバムに対応しています。LAN 2 人協力プレイや音声ブリッジはデスクトップ／モバイル版をご利用ください。
 
 </details>
 

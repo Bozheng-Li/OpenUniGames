@@ -46,7 +46,7 @@
 
 | 想做什麼 | 從這裡進入 |
 | --- | --- |
-| 直接試玩 | [瀏覽器試玩眾創版](https://sangcodex.github.io/OpenUniGames/)，可探索浙工商大下沙、教工路與桐廬。首次載入約 174 MiB，進度儲存在本地瀏覽器，不含雙人模式。 |
+| 直接試玩 | [瀏覽器試玩 v0.5.0](https://sangcodex.github.io/OpenUniGames/)，支援全部 **6 校 15 校區**（首次基礎載入約 241 MiB 含浙工商大三校區與 3D 角色體系，其餘 12 校區按需載入 31–55 MiB，進度儲存在本地瀏覽器，不含區域網路連線）。 |
 | 造訪官網 | 開啟[摺紙高校官網](https://sangcodex.github.io/OrigamiCampusSite/)，查看專案介紹、線上試玩與版本下載。 |
 | 先看實機 | [30 秒五校區短片](assets/demo/campus-tour.mp4?raw=true)為 Unity 開發版無聲實錄（720p，約 8.7 MiB）。頂部的 Bilibili 與 YouTube 連結展示早期眾創版。 |
 | 玩開發版或參與開發 | 用 Unity **6000.7.1f1** 開啟 [`unity/`](unity)，執行 [`Cover` 場景](unity/Assets/Scenes/Cover.unity)，體驗完整十五校區與雙人合作。見[本地執行與建置](#本地執行與建置)。 |
@@ -155,7 +155,7 @@
 | 路徑 / 分支 | 說明 |
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 專案與 `Atelier/` 美術配樂源管線。 |
-| [`web/`](web) | 眾創版 Unity WebGL 靜態匯出。 |
+| [`web/`](web) | v0.5.0 Unity `6000.7.1f1` WebGL 靜態匯出（基礎包 + 12 個按需 `CampusPacks/`）。 |
 | [`prompts/`](prompts/README.zh.md) | 多 Agent 協作提示詞（[總控流程](prompts/controller)與各校範例）。 |
 | [`assets/`](assets) | 標誌、校區預覽與實機演示素材。 |
 | `main` / `dev` / `web` / `ideas` | `main` 存穩定版；**PR 請提至 `dev`**；`web` 發布網頁試玩；[`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) 放設計與維護筆記。 |
@@ -167,7 +167,7 @@
 <details>
 <summary><strong>啟動網頁試玩（無需 Unity）</strong></summary>
 
-[`web/`](web/README.zh.md) 為純靜態匯出，保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 與 `index.html` 的相對路徑即可。使用支援 WebGL 2 與 WebAssembly 的桌面瀏覽器：
+[`web/`](web/README.zh.md) 為純靜態匯出，保留 `Build/`、`CampusPacks/`、`StreamingAssets/`、`Flight.jpg` 與 `index.html` 的相對路徑即可。使用支援 WebGL 2 與 WebAssembly 的桌面瀏覽器：
 
 ```sh
 cd web
@@ -210,7 +210,7 @@ python3 -m http.server 8000
 <details>
 <summary><strong>網頁版與 Unity 開發版有什麼區別？</strong></summary>
 
-目前 `web/` 與 GitHub Pages 是早期眾創版（含浙工商大三校區單人探索）。廣工、雲大、華工、廣財、西外各校區及《晚風來信》雙人玩法目前在 `dev` 分支的 Unity 專案中，新版網頁匯出將於後續更新。
+目前 `web/` 與 GitHub Pages 已同步至 **v0.5.0**（Unity `6000.7.1f1` WebGL），支援全部 15 個校區探索（內建浙工商大三校區，廣工、雲大、華工、廣財、西外 12 校區按需載入）、3D 軟膠角色體系、六種動態天空、第一人稱環視、社團工作室、校史館、攝影模式與廣財晝夜取景冊。《晚風來信》區域網路雙人合作、社團區域網路互訪與本地語音橋接需使用桌面或行動端版本。
 
 </details>
 

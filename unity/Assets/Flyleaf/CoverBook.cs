@@ -22,7 +22,7 @@ public partial class Letter
         CampusServices.Arrive("Xiasha");
         saveSpace = LocalRecords.Prefix;
         Time.timeScale = 1;
-        Application.targetFrameRate = 60;
+        Application.targetFrameRate = Application.platform == RuntimePlatform.WebGLPlayer ? -1 : 60;
         font = CampusFont(42);
         PrepareType();
         GetPreferences();

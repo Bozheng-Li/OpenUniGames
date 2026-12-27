@@ -46,7 +46,7 @@
 
 | 想做什么 | 从这里进入 |
 | --- | --- |
-| 直接试玩 | [浏览器试玩众创版](https://sangcodex.github.io/OpenUniGames/)，可探索浙工商大下沙、教工路和桐庐。首次加载约 174 MiB，进度保存在本地浏览器，不含双人模式。 |
+| 直接试玩 | [浏览器试玩 v0.5.0](https://sangcodex.github.io/OpenUniGames/)，支持全部 **6 校 15 校区**（首次基础加载约 241 MiB 含浙工商大三校区与 3D 角色体系，其余 12 校区按需加载 31–55 MiB，进度保存在本地浏览器，不含局域网联机）。 |
 | 访问官网 | 打开[折纸高校官网](https://sangcodex.github.io/OrigamiCampusSite/)，查看项目介绍、在线试玩与版本下载。 |
 | 先看实机 | [30 秒五校区短片](assets/demo/campus-tour.mp4?raw=true)为 Unity 开发版无声实录（720p，约 8.7 MiB）。顶部的哔哩哔哩和 YouTube 链接展示早期众创版。 |
 | 玩开发版或参与开发 | 用 Unity **6000.7.1f1** 打开 [`unity/`](unity)，运行 [`Cover` 场景](unity/Assets/Scenes/Cover.unity)，体验完整十五校区与双人合作。见[本地运行与构建](#本地运行与构建)。 |
@@ -69,7 +69,7 @@
 
 - **移动与视角**：**WASD** 移动，**Shift** 跑步，**空格** 跳跃。右键环视，滚轮缩放，**V** 切换正交俯视、斜俯视和近身 3D 视角。
 - **第一人称**　在探索模式中按 **C** 进入第一人称，乘坐交通工具时可自由环视。再按 **C** 或 **V** 返回原镜头，再按 **V** 切换镜头。滚轮缩放，中键复位，**[** 和 **]** 调整鼠标灵敏度，也可在暂停菜单中调整。
-- **地图、纸印与多层校园**：**M** 打开地图，**E** 互动或收纸印。在来访校区用 **F** 进出建筑，打开地图后按 **P** 翻阅纸印簿。在支持多层室内的华工与广财四校区，按 **L** 或 **Page Up / Page Down** 沿楼梯上下楼，按 **K** 查看校园活动、**Q** 读海报与寻迹互动，沿途还藏有 **20 个纸艺互动彩蛋**（见[彩蛋说明](unity/Atelier/CampusEggs.zh.md)）。
+- **地图、纸印、多层校园与取景册**：**M** 打开地图，**E** 互动或收纸印。在来访校区用 **F** 进出建筑，打开地图后按 **P** 翻阅纸印簿。在支持多层室内的华工与广财四校区，按 **L** 或 **Page Up / Page Down** 沿楼梯上下楼，按 **K** 查看校园活动、**Q** 读海报与寻迹互动，广财双校区按 **O** 打开昼夜取景册，沿途还藏有 **20 个纸艺互动彩蛋**（见[彩蛋说明](unity/Atelier/CampusEggs.zh.md)）。
 - **换装与出行**：**U** 换装备，**G** 换校区，**T** 选出行方式，可步行、御剑、跳伞，或乘纸鹤、纸飞机和纸船。
 - **四季邮路**：在下沙出发页按 **L** 进入四季邮路，折起十一座桥，收集四季邮票，与探索进度分开保存。
 
@@ -163,7 +163,7 @@
 | 路径 / 分支 | 说明 |
 | --- | --- |
 | [`unity/`](unity) | Unity 6000.7.1f1 工程与 `Atelier/` 美术配乐源管线。 |
-| [`web/`](web) | 众创版 Unity WebGL 静态导出。 |
+| [`web/`](web) | v0.5.0 Unity `6000.7.1f1` WebGL 静态导出（基础包 + 12 个按需 `CampusPacks/`）。 |
 | [`prompts/`](prompts/README.zh.md) | 多 Agent 协作提示词（[总控流程](prompts/controller)与各校示例）。 |
 | [`assets/`](assets) | 标志、校区预览与实机演示素材。 |
 | `main` / `dev` / `web` / `ideas` | `main` 存稳定版；**PR 请提至 `dev`**；`web` 发布网页试玩；[`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) 放设计与维护笔记。 |
@@ -175,7 +175,7 @@
 <details>
 <summary><strong>启动网页试玩（无需 Unity）</strong></summary>
 
-[`web/`](web/README.zh.md) 为纯静态导出，保留 `Build/`、`StreamingAssets/`、`Flight.jpg` 与 `index.html` 的相对路径即可。使用支持 WebGL 2 与 WebAssembly 的桌面浏览器：
+[`web/`](web/README.zh.md) 为纯静态导出，保留 `Build/`、`CampusPacks/`、`StreamingAssets/`、`Flight.jpg` 与 `index.html` 的相对路径即可。使用支持 WebGL 2 与 WebAssembly 的桌面浏览器：
 
 ```sh
 cd web
@@ -219,7 +219,7 @@ python3 -m http.server 8000
 <details>
 <summary><strong>网页版和 Unity 开发版有什么区别？</strong></summary>
 
-当前 `web/` 与 GitHub Pages 是早期众创版（含浙工商大三校区单人探索）。广工、云大、华工、广财、西外各校区及《晚风来信》双人玩法目前在 `dev` 分支的 Unity 工程中，新版网页导出将在后续更新。
+当前 `web/` 与 GitHub Pages 已同步至 **v0.5.0**（Unity `6000.7.1f1` WebGL），支持全部 15 个校区探索（内置浙工商大三校区，广工、云大、华工、广财、西外 12 校区按需加载）、3D 软胶角色体系、六种动态天空、第一人称环视、社团工作室、校史馆、摄影模式与广财昼夜取景册。《晚风来信》局域网双人合作、社团局域网互访与本地语音桥接需使用桌面或移动端版本。
 
 </details>
 
