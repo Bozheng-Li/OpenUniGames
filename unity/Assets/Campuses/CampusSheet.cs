@@ -147,7 +147,7 @@ internal sealed class CampusSheet
         if (sheet == null || sheet.name != scene || sheet.edition <= 0 ||
             sheet.regions?.Length != 3 || sheet.entry?.Length != 3 ||
             !(sheet.sites?.Length > 0) ||
-            sheet.waters == null || sheet.waters.Length == 0 && scene != CampusDoor.GdutDongfeng ||
+            sheet.waters == null || sheet.waters.Length == 0 && scene is not (CampusDoor.GdutDongfeng or CampusDoor.Ncut) ||
             !(sheet.roads?.Length > 0) || sheet.relief is { Length: not (0 or 6) } ||
             scene == CampusDoor.Tonglu && sheet.relief?.Length != 6)
             throw new FormatException("Incomplete campus plan for "+scene);

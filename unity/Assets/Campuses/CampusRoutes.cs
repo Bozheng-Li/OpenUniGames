@@ -198,7 +198,9 @@ internal sealed partial class CampusTrail
             Cancel();
             return false;
         }
-        return Nearest(point,out var end) && Route(end);
+        if (!Nearest(point,out var end)) return false;
+        if (sheet.name==CampusDoor.Ncut && AlongRoads(end)) return true;
+        return Route(end);
     }
 
     bool Leg(Vector3 from,Vector3 end,CampusDirectory.Building building=null,int floor=0)

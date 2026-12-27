@@ -1,7 +1,7 @@
 {
   "repository": "https://github.com/sangcodex/OpenUniGames",
   "defaultBranch": "dev",
-  "revision": 13,
+  "revision": 14,
   "services": [
     {
       "id": "xiasha",
@@ -298,6 +298,26 @@
       "description": "穿过法国梧桐老街访 1952 纪念楼与汉学院，泛舟荷塘远望大雁塔。",
       "highlights": "1952 老楼   /   汉学院   /   大雁塔远景",
       "art": "YantaMainGate"
+    },
+    {
+      "id": "ncut",
+      "school": "北方工业大学",
+      "schoolId": "ncut",
+      "region": 0,
+      "campus": "正门与南部教学区",
+      "scene": "Ncut",
+      "repository": "https://github.com/knight02-bit/OpenUniGames",
+      "branch": "campus/ncut",
+      "path": "Packs-v3/ncut.json",
+      "maintenance": "维护正门与南部教学区的室外步行路线、入口和纸印。",
+      "since": 14,
+      "modes": [
+        "Explore"
+      ],
+      "download": true,
+      "description": "从校名石走过玉兰路，再到瀚学楼南侧的圆形广场，沿树荫走向图书馆和小操场。",
+      "highlights": "敦品楼   /   瀚学楼   /   圆形广场",
+      "art": "Dunpin"
     }
   ],
   "schema": 3,

@@ -404,7 +404,47 @@ public static class CampusAudit
                 else ++water;
             }
         }
-        if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
+        if (sheet.name==CampusDoor.Ncut)
+        {
+            Require(sheet.waters.Length==0 && !sky.Board(sheet.Start,out _),"dry entrance precinct");
+            Require(!trail.Top(new Vector3(0,0,-48),out _) && !trail.Top(new Vector3(0,0,-21.15f),out _),
+                "name stone and flag plinth");
+            foreach (float x in new[]{-7f,7f})
+            {
+                Walk(new Vector3(x,0,-52),"gate approach");
+                trail.Step(Vector3.forward,10);
+                Require(trail.Position.z > -42.1f,"open gate passage");
+            }
+            CampusSheet.Site Site(string id) => sheet.sites.Single(s=>s.id==id);
+            Walk(sheet.Start,"street corner");
+            Require(trail.Aim(Site("HanxueNorth").Door),"cross-campus route");
+            trail.Step(Vector3.zero,26);
+            Require(Mathf.Abs(trail.Position.z+55.22f)<.3f && trail.Position.x>23,"follow Fatong Road "+trail.Position);
+            Walk(Site("HanxueNorth").Door,"north path");
+            trail.Step(Vector3.back,3.8f);
+            Require(trail.Position.y>.2f,"north threshold");
+            Walk(Site("Hanxue").Door,"around Hanxue");
+            trail.Step(Vector3.forward,11.65f);
+            Require(trail.Position.z > -139 && trail.Position.y>1.72f,"Hanxue south ascent");
+            trail.Step(Vector3.back,11.65f);
+            Require(trail.Position.y<.05f && trail.Position.z < -150,"Hanxue descent");
+            Walk(Site("Circle").Door,"circle axis");
+            Require(trail.Aim(Site("Library").Door),"library via forecourt");
+            trail.Step(Vector3.zero,47);
+            Require(Mathf.Abs(trail.Position.z+221.68f)<.2f,"turn west at the lawn "+trail.Position);
+            Walk(Site("Library").Door,"west of the inscription");
+            trail.Step(Vector3.back,6.7f);
+            Require(trail.Position.z < -235 && trail.Position.y>.6f,"library ascent");
+            trail.Step(Vector3.forward,6.7f);
+            Require(trail.Position.y<.05f && trail.Position.z > -229,"library descent");
+            Walk(Site("FieldGate").Door,"west mesh gate");
+            trail.Step(Vector3.right,6);
+            Require(trail.Position.x>156,"field entry");
+            Walk(new Vector3(150.57f,0,-180),"outside mesh");
+            trail.Step(Vector3.right,6);
+            Require(trail.Position.x<153.5f,"mesh outside the gate");
+        }
+        else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");
         Debug.Log($"CAMPUS {sheet.name} sites={sheet.sites.Length} rooms={rooms} stamps={sheet.total} roadSamples={samples} arrivals={arrivals} water={water} crossings={bridges}");
     }

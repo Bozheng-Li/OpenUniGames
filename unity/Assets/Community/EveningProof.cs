@@ -82,7 +82,7 @@ internal sealed class EveningProof : MonoBehaviour
         if(run=="journey")yield return Journey();
         else if(run=="delivery")yield return Delivery();
         else if(run=="duo")yield return Duo();
-        else if(run=="campus")yield return Visit();
+        else if(run=="campus" || run=="ncut")yield return Visit();
         else if(run=="naiwa")yield return NaiwaShowcase();
         else if(run!="cover" && run!="readers")throw new ArgumentException("Unknown proof");
         Debug.Log("PROOF complete "+run);
@@ -138,6 +138,7 @@ internal sealed class EveningProof : MonoBehaviour
         for(int i=0;i<CampusDoor.Scenes.Count;i++)
         {
             string scene=CampusDoor.Scenes[i];
+            if(run=="ncut" && scene!=CampusDoor.Ncut)continue;
             Check(PlayerProfile.Current.Save("CampusProof",PaperCast.Readers[(i+4)%PaperCast.Readers.Length],Gear.Lantern|Gear.Scarf),"profile "+scene);
             yield return Press(Key.Digit1);
             if(i==0)yield return Shot("catalog");
@@ -161,6 +162,11 @@ internal sealed class EveningProof : MonoBehaviour
             yield return Press(Key.M);
             yield return Shot(scene+"-map");
             yield return Press(Key.M);
+            if(scene==CampusDoor.Ncut)
+            {
+                yield return NcutWalk(i);
+                continue;
+            }
             yield return Press(Key.B);
             yield return Shot(scene+"-meal");
             yield return Press(Key.E);
@@ -211,6 +217,80 @@ internal sealed class EveningProof : MonoBehaviour
                 yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"revisit complete "+scene);
             }
         }
+    }
+    // The entrance precinct has no dining hall. Follow the map from the gate
+    // to both north-facing entrances and verify the four outdoor stamps.
+    IEnumerator NcutWalk(int slot)
+    {
+        const string scene=CampusDoor.Ncut;
+        var visitor=FindAnyObjectByType<CampusVisit>();
+        Check(visitor && !visitor.TestMeal.Available && visitor.AtNcutStop("Gate",0),"Ncut gate arrival");
+        int previous=-1;
+        foreach (var (id,index) in new[]{("Gate",0),("Flag",1),("Dunpin",2),("Guangxue",3),("WestDoor",4),
+            ("Gate",0),("HanxueNorth",5),("Hanxue",6),("Circle",7),("Library",8),("FieldGate",9),("SmallField",10)})
+        {
+            bool returning=index==0 && previous>=0;
+            if (previous>=0)
+            {
+                yield return Press(Key.M);
+                for (int k=0;k<Mathf.Abs(index-previous);k++)
+                    yield return Press(index>previous ? Key.DownArrow : Key.UpArrow);
+                if (id=="HanxueNorth") yield return Shot("Ncut-route");
+                yield return Press(Key.Enter);
+                for (int n=0;n<1200 && visitor.AdvanceNcutTrail();n++)
+                {
+                    if (id=="Guangxue" && n==60) yield return Shot("Ncut-Yulan");
+                    if (id=="Library" && n==106) yield return Shot("Ncut-Forecourt");
+                    if (id=="Hanxue" && n==170) yield return Shot("Ncut-Bypass");
+                    if (id=="HanxueNorth" && n==43) yield return Shot("Ncut-Fatong");
+                    if (n%8==0) yield return null;
+                }
+                yield return new WaitForSecondsRealtime(.45f);
+            }
+            previous=index;
+            Check(visitor.AtNcutStop(id,-1),"walk to "+id);
+            if (returning) continue;
+            yield return Shot("Ncut-"+id);
+            if (id is "WestDoor" or "HanxueNorth" or "FieldGate") continue;
+            yield return Press(Key.E);
+            Check(visitor.ReadNcutStamp(id),"stamp "+id);
+            yield return new WaitForSecondsRealtime(.48f);
+            yield return Shot("Ncut-stamp-"+id);
+            yield return Press(Key.E);
+            if (id is "Hanxue" or "Library")
+            {
+                Check(visitor.NcutSteps(id=="Library",true),"climb "+id);
+                yield return new WaitForSecondsRealtime(.75f);
+                yield return Shot("Ncut-landing-"+id);
+                Check(visitor.NcutSteps(id=="Library",false) && visitor.AtNcutStop(id,-1),"descend "+id);
+            }
+        }
+        yield return Press(Key.M);
+        yield return Press(Key.P);
+        yield return Shot("Ncut-album");
+        yield return Press(Key.M);
+        yield return Press(Key.Escape);
+        yield return Press(Key.UpArrow);
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"return Ncut");
+        var pack=CampusPackages.Package(scene);
+        if(pack!=null)
+        {
+            Check(CampusPackages.Installed(pack),"cache Ncut");
+            CampusPackages.Remove(pack);
+            Check(!CampusPackages.Installed(pack),"uninstall Ncut");
+        }
+        yield return Press(Key.Digit1);
+        yield return SelectCampus(slot);
+        yield return WaitFor(()=>!CampusPackages.Busy,"reinstall Ncut");
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
+        visitor=FindAnyObjectByType<CampusVisit>();
+        Check(visitor.AtNcutStop("SmallField",8),"restored Ncut position and eight stamps");
+        yield return Press(Key.Escape);
+        yield return Press(Key.UpArrow);
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"revisit complete Ncut");
     }
     IEnumerator Delivery()
     {
@@ -938,6 +1018,33 @@ internal sealed partial class ExploreMode
 }
 public sealed partial class CampusVisit
 {
+    internal bool AtNcutStop(string id,int stamps) =>
+        page==Page.Walking && !trail.Moving && nearest.id==id &&
+        Vector3.Distance(Here,nearest.Door)<(id=="Gate"?2f:.1f) &&
+        (stamps<0 || archive.Count==stamps);
+
+    internal bool ReadNcutStamp(string id) => page==Page.Reading && archive.Has(id);
+
+    internal bool NcutSteps(bool library,bool up)
+    {
+        var before=Here;
+        Vector3 direction=library ? Vector3.back : Vector3.forward;
+        trail.Step(up ? direction : -direction,library ? 6.7f : 11.65f);
+        Data.bearing=library ? 0 : 180;
+        Frame(Here-before,.06f);
+        return up ? Here.y>(library ? .6f : 1.7f) : Here.y<.05f;
+    }
+
+    internal bool AdvanceNcutTrail()
+    {
+        if (!trail.Moving) return false;
+        var before=Here;
+        FaceRoad(.08f);
+        trail.Step(Vector3.zero,.42f);
+        Frame(Here-before,.06f);
+        return true;
+    }
+
     internal CampusSupper TestMeal=>supper;
     internal void WalkMeal()
     {

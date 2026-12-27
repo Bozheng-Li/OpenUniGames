@@ -56,5 +56,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/XisuYanta.unity
     guid: ca6ef399586e3470a948ea9edc681a05
+  - enabled: 1
+    path: Assets/Scenes/Ncut.unity
+    guid: 10dd5e11fcf37c5459801c2e35e3ca02
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 289c1b55c9541489481df5cc06664110, type: 3}

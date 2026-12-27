@@ -375,6 +375,19 @@ public sealed partial class CampusVisit : MonoBehaviour
         sound.Turn();
     }
 
+    bool followRoad;
+
+    void FaceRoad(float dt)
+    {
+        if (!followRoad || target==null || !trail.Moving || rig.LookMode.Enabled) return;
+        var forward=trail.Heading;
+        if (forward.sqrMagnitude<.0001f) return;
+        // Start turning several strides before arrival so the entrance stays in view.
+        float yaw=(Here-target.Door).sqrMagnitude<81 ? target.angle :
+            Atan2(forward.x,forward.z)*Rad2Deg;
+        Data.bearing=Repeat(MoveTowardsAngle(Data.bearing,yaw,dt*168),360);
+    }
+
     void Navigate(Keyboard k)
     {
         var site=map.Input(ui,k,out var close);
@@ -389,6 +402,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         {
             if (!trail.Aim(site.Door)) { Tell(W.blocked); return; }
         }
+        followRoad=!voyage.Riding && sheet.name==CampusDoor.Ncut;
         target=site;
         until=0;
         Turn(Page.Walking);
@@ -509,7 +523,11 @@ public sealed partial class CampusVisit : MonoBehaviour
             Tell(MenuText.Text.lenses[Data.lens]);
             dirty=true;
         }
-        dirty|=rig.Look(mouse,voyage.Riding);
+        if (rig.Look(mouse,voyage.Riding))
+        {
+            followRoad=false;
+            dirty=true;
+        }
         float dt=Min(settings.maxStep,Time.deltaTime);
         if (dt<=0) return;
         flock?.Step(Here,voyage,dt);
@@ -588,6 +606,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             jump=Max(0,jump+rising*dt);
             if (jump==0) sound.Land();
         }
+        FaceRoad(dt);
         trail.Step(rig.Direction(d),gait*dt);
         if (!trail.Moving) target=null;
         dirty|=Here!=before;
