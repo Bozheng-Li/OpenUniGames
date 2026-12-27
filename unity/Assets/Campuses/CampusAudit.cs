@@ -443,6 +443,52 @@ public static class CampusAudit
             Walk(new Vector3(150.57f,0,-180),"outside mesh");
             trail.Step(Vector3.right,6);
             Require(trail.Position.x<153.5f,"mesh outside the gate");
+            Walk(Site("HanxueNorth").Door,"return to north walk");
+            Walk(new Vector3(268.73f,0,-80.3f),"Houde approach");
+            trail.Step(Vector3.back,35.71f);
+            Require(trail.Position.z < -115.9f && trail.Position.y < .05f,"south through Yue");
+            trail.Step(Vector3.forward,35.71f);
+            Require(trail.Position.z > -80.4f && !trail.Top(new Vector3(265,0,-94),out _),
+                "north through Yue and solid dormitory wings");
+            foreach (var (id,dir,metres,height) in new[]{
+                ("Yue",Vector3.forward,5.7f,.75f),("YueMiddle",Vector3.forward,5.7f,.75f),
+                ("YueEast",Vector3.forward,6f,.75f),("DiningWest",Vector3.right,2.8f,.39f),
+                ("Shangde",Vector3.back,5f,.75f)})
+            {
+                var door=Site(id).Door;
+                Walk(door,id+" approach");
+                trail.Step(dir,metres);
+                Require(trail.Position.y>height,id+" ascent "+trail.Position);
+                trail.Step(-dir,metres);
+                Require((trail.Position-door).sqrMagnitude<.01f,id+" descent");
+            }
+            var bottom=new Vector3(252.10f,.029f,-127.2f);
+            var landing=new Vector3(241.76f,4.27f,-127.2f);
+            Walk(bottom,"outside stair");
+            trail.Step(Vector3.left,10.34f);
+            Require(Mathf.Abs(trail.Position.y-4.27f)<.04f,"Juxian landing "+trail.Position);
+            trail.Step(Vector3.right,10.34f);
+            Require(trail.Position.y<.05f && trail.Position.x>252f,"Juxian descent");
+            // The return path cuts across the corner of the first two risers.
+            // Exercise different frame distances in both directions.
+            foreach (float distance in new[]{.42f,.241f,.086f})
+            foreach (var tip in new[]{landing,bottom,Site("Shangde").Door,bottom})
+            {
+                Require(trail.Aim(tip),"Juxian route to "+tip);
+                for (int n=0;trail.Moving && n<500;n++) trail.Step(Vector3.zero,distance);
+                Require(!trail.Moving && (trail.Position-tip).sqrMagnitude<.0016f,
+                    "Juxian turn at "+distance+" m, stopped at "+trail.Position+" on way to "+tip);
+            }
+            Walk(landing,"return to upstairs platform");
+            Walk(Site("Shangde").Door,"navigate from platform to restaurant");
+            Walk(new Vector3(233,0,-146.26f),"service lane");
+            trail.Step(Vector3.right,48);
+            Require(trail.Position.x>280.9f,"pass between dining hall and centre "+trail.Position);
+            Walk(Site("International").Door,"Yangliu Road");
+            var before=trail.Position;
+            trail.Step(new Vector3(-1,0,1),6);
+            float approach=Vector3.Distance(before,trail.Position);
+            Require(approach>.9f && approach<2.15f,"revolving door "+trail.Position);
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");

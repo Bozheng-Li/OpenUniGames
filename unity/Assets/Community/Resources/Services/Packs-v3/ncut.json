@@ -3,7 +3,7 @@
   "service": "ncut",
   "scene": "Ncut",
   "branch": "campus/ncut",
-  "edition": 2,
+  "edition": 3,
   "sites": [
     {
       "id": "Gate",
@@ -69,6 +69,42 @@
       "id": "SmallField",
       "title": "小操场",
       "note": "从慧德路拐进围网的缺口，红跑道绕着绿地。站在中圈里，朝西看，图书馆和瀚学楼分列在视野两边。",
+      "caption": ""
+    },
+    {
+      "id": "Yue",
+      "title": "悦斋西侧入口",
+      "note": "网球场在街对面。向东沿着这排宿舍走，三处朝南的门廊之间，有一条能穿过楼底的步道。",
+      "caption": ""
+    },
+    {
+      "id": "YueMiddle",
+      "title": "悦斋中部入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "YueEast",
+      "title": "悦斋东侧入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Shangde",
+      "title": "尚德餐厅",
+      "note": "沿斑马线从悦斋走到食堂北门。门旁的外梯向西升高，平台上方挂着聚贤阁的招牌。",
+      "caption": ""
+    },
+    {
+      "id": "DiningWest",
+      "title": "食堂西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "International",
+      "title": "国际教育中心",
+      "note": "顺着杨柳路的弯道走，玻璃门厅和雨棚斜对着街道。转到楼的北侧，隔着窄巷就是食堂。",
       "caption": ""
     }
   ]

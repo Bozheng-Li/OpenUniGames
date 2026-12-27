@@ -239,12 +239,14 @@ internal static class CampusServices
                 return true;
             }
             var sheet=CampusSheet.Read(service.scene);
-            // The first NCUT sheet has five stops. Extend existing local captions
-            // in memory, then validate all IDs and texts through the usual checks.
-            if (service.scene==CampusDoor.Ncut && pack.edition==1 && sheet.edition==2 && pack.sites?.Length==5)
+            // NCUT editions append destinations. Only extend a known older layout
+            // in memory, preserving local text and the normal ID validation below.
+            if (service.scene==CampusDoor.Ncut && sheet.edition==3 &&
+                (pack.edition==1 && pack.sites?.Length==5 || pack.edition==2 && pack.sites?.Length==11))
             {
+                int existing=pack.sites.Length;
                 Array.Resize(ref pack.sites,sheet.sites.Length);
-                for (int i=5;i<sheet.sites.Length;i++)
+                for (int i=existing;i<sheet.sites.Length;i++)
                 {
                     var s=sheet.sites[i];
                     pack.sites[i]=new Caption { id=s.id, title=s.title, caption=s.caption, note=s.note };

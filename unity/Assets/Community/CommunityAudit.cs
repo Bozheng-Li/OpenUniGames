@@ -141,29 +141,33 @@ public partial class Letter
             int ncut=Array.FindIndex(CampusCatalog.Stock.services,s=>s.scene==CampusDoor.Ncut);
             var source=Path.Combine(root,"Services",CampusServices.At(ncut).path);
             var currentPack=File.ReadAllText(source);
-            var entrance=JsonUtility.FromJson<EntrancePack>(currentPack);
-            entrance.edition=1;
-            Array.Resize(ref entrance.sites,5);
-            entrance.sites[0].title="Local gate";
-            string legacy=JsonUtility.ToJson(entrance);
-            LocalRecords.Write(source,legacy);
-            Check(CampusServices.Select(ncut),"open NCUT entrance edition");
-            var extended=CampusServices.Take(CampusDoor.Ncut);
-            Check(extended.sites.Length==11 && extended.sites[0].title=="Local gate" &&
-                extended.total==8 && File.ReadAllText(source)==legacy,"extend NCUT without rewriting local captions");
-            LocalRecords.Write(source,currentPack);
-            var oldSheet=CampusSheet.Read(CampusDoor.Ncut);
-            oldSheet.edition=1;
-            Array.Resize(ref oldSheet.sites,5);
-            var ncutWalk=CampusWalk.Read();
-            var oldPage=new CampusArchive(oldSheet,ncutWalk);
-            foreach (var site in oldSheet.sites)
-                if (site.Collectible) oldPage.Data.stamps.Add(site.id);
-            var last=oldSheet.sites[4].Door+Vector3.forward;
-            Check(oldPage.Store(last,default),"save NCUT entrance visit");
-            var resumed=new CampusArchive(extended,ncutWalk);
-            Check(resumed.Recovered && resumed.Count==4 && resumed.Has("Dunpin") &&
-                (resumed.Data.position-last).sqrMagnitude<.001f,"restore NCUT stamps and position");
+            foreach (var (version,count,marks) in new[]{(1,5,4),(2,11,8)})
+            {
+                var oldPack=JsonUtility.FromJson<EntrancePack>(currentPack);
+                oldPack.edition=version;
+                Array.Resize(ref oldPack.sites,count);
+                oldPack.sites[count-1].title="Local title";
+                string legacy=JsonUtility.ToJson(oldPack);
+                LocalRecords.Write(source,legacy);
+                Check(CampusServices.Select(ncut),"open NCUT edition "+version);
+                var extended=CampusServices.Take(CampusDoor.Ncut);
+                Check(extended.sites.Length==17 && extended.sites[count-1].title=="Local title" &&
+                    extended.total==11 && File.ReadAllText(source)==legacy,"preserve local NCUT captions "+version);
+                LocalRecords.Write(source,currentPack);
+                var oldSheet=CampusSheet.Read(CampusDoor.Ncut);
+                oldSheet.edition=version;
+                Array.Resize(ref oldSheet.sites,count);
+                var ncutWalk=CampusWalk.Read();
+                var oldPage=new CampusArchive(oldSheet,ncutWalk);
+                oldPage.Data.stamps.Clear();
+                foreach (var site in oldSheet.sites)
+                    if (site.Collectible) oldPage.Data.stamps.Add(site.id);
+                var last=oldSheet.sites[count-1].Door+Vector3.forward;
+                Check(oldPage.Store(last,default),"save NCUT visit "+version);
+                var resumed=new CampusArchive(extended,ncutWalk);
+                Check(resumed.Recovered && resumed.Count==marks && resumed.Has("Dunpin") &&
+                    (resumed.Data.position-last).sqrMagnitude<.001f,"restore NCUT stamps and position "+version);
+            }
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
             foreach (var school in CampusCatalog.Stock.services)
             {

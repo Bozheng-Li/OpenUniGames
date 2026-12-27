@@ -227,7 +227,8 @@ internal sealed class EveningProof : MonoBehaviour
         Check(visitor && !visitor.TestMeal.Available && visitor.AtNcutStop("Gate",0),"Ncut gate arrival");
         int previous=-1;
         foreach (var (id,index) in new[]{("Gate",0),("Flag",1),("Dunpin",2),("Guangxue",3),("WestDoor",4),
-            ("Gate",0),("HanxueNorth",5),("Hanxue",6),("Circle",7),("Library",8),("FieldGate",9),("SmallField",10)})
+            ("Gate",0),("HanxueNorth",5),("Hanxue",6),("Circle",7),("Library",8),("FieldGate",9),("SmallField",10),
+            ("Yue",11),("YueMiddle",12),("YueEast",13),("Shangde",14),("DiningWest",15),("International",16)})
         {
             bool returning=index==0 && previous>=0;
             if (previous>=0)
@@ -236,6 +237,7 @@ internal sealed class EveningProof : MonoBehaviour
                 for (int k=0;k<Mathf.Abs(index-previous);k++)
                     yield return Press(index>previous ? Key.DownArrow : Key.UpArrow);
                 if (id=="HanxueNorth") yield return Shot("Ncut-route");
+                if (id=="Yue") yield return Shot("Ncut-east-map");
                 yield return Press(Key.Enter);
                 for (int n=0;n<1200 && visitor.AdvanceNcutTrail();n++)
                 {
@@ -243,6 +245,9 @@ internal sealed class EveningProof : MonoBehaviour
                     if (id=="Library" && n==106) yield return Shot("Ncut-Forecourt");
                     if (id=="Hanxue" && n==170) yield return Shot("Ncut-Bypass");
                     if (id=="HanxueNorth" && n==43) yield return Shot("Ncut-Fatong");
+                    if (id=="Yue" && n==235) yield return Shot("Ncut-Tennis");
+                    if (id=="Shangde" && n==71) yield return Shot("Ncut-SouthStreet");
+                    if (id=="International" && n==229) yield return Shot("Ncut-Yangliu");
                     if (n%8==0) yield return null;
                 }
                 yield return new WaitForSecondsRealtime(.45f);
@@ -251,12 +256,34 @@ internal sealed class EveningProof : MonoBehaviour
             Check(visitor.AtNcutStop(id,-1),"walk to "+id);
             if (returning) continue;
             yield return Shot("Ncut-"+id);
-            if (id is "WestDoor" or "HanxueNorth" or "FieldGate") continue;
+            if (id=="YueMiddle")
+            {
+                Check(visitor.NcutWalkTo(268.74f,-94,0),"under Yue");
+                yield return new WaitForSecondsRealtime(.55f);
+                yield return Shot("Ncut-Passage");
+                Check(visitor.NcutWalkTo(268.73f,-80.3f,180),"exit to Houde");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-Houde");
+                Check(visitor.NcutWalkTo(253.88f,-110.65f,0),"return through Yue");
+            }
+            if (id is "WestDoor" or "HanxueNorth" or "FieldGate" or "YueMiddle" or "YueEast" or "DiningWest")
+                continue;
             yield return Press(Key.E);
             Check(visitor.ReadNcutStamp(id),"stamp "+id);
             yield return new WaitForSecondsRealtime(.48f);
             yield return Shot("Ncut-stamp-"+id);
             yield return Press(Key.E);
+            if (id=="Shangde")
+            {
+                Check(visitor.NcutWalkTo(252.10f,-127.2f,270),"enter stair from Shangde");
+                yield return new WaitForSecondsRealtime(.55f);
+                yield return Shot("Ncut-Stairs");
+                Check(visitor.NcutWalkTo(241.76f,-127.2f,90,4.27f),"ascend Juxian");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-Juxian");
+                Check(visitor.NcutWalkTo(252.10f,-127.2f,90),"descend Juxian");
+                Check(visitor.NcutWalkTo(256.87f,-122.65f,180),"round the steps to Shangde");
+            }
             if (id is "Hanxue" or "Library")
             {
                 Check(visitor.NcutSteps(id=="Library",true),"climb "+id);
@@ -286,7 +313,7 @@ internal sealed class EveningProof : MonoBehaviour
         yield return Press(Key.Enter);
         yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
         visitor=FindAnyObjectByType<CampusVisit>();
-        Check(visitor.AtNcutStop("SmallField",8),"restored Ncut position and eight stamps");
+        Check(visitor.AtNcutStop("International",11),"restored Ncut position and eleven stamps");
         yield return Press(Key.Escape);
         yield return Press(Key.UpArrow);
         yield return Press(Key.Enter);
@@ -1024,6 +1051,17 @@ public sealed partial class CampusVisit
         (stamps<0 || archive.Count==stamps);
 
     internal bool ReadNcutStamp(string id) => page==Page.Reading && archive.Has(id);
+
+    internal bool NcutWalkTo(float x,float z,float bearing,float height=.029f)
+    {
+        Vector3 end=new(x,height,z);
+        if (!trail.Aim(end)) return false;
+        var before=Here;
+        for (int n=0;trail.Moving && n<250;n++) trail.Step(Vector3.zero,.42f);
+        Data.bearing=bearing;
+        Frame(Here-before,.06f);
+        return !trail.Moving && Vector3.Distance(Here,end)<.06f;
+    }
 
     internal bool NcutSteps(bool library,bool up)
     {
