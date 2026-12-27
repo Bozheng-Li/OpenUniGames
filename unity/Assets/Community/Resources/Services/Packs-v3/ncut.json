@@ -3,7 +3,7 @@
   "service": "ncut",
   "scene": "Ncut",
   "branch": "campus/ncut",
-  "edition": 4,
+  "edition": 5,
   "sites": [
     {
       "id": "Gate",
@@ -165,6 +165,84 @@
       "id": "NorthGate",
       "title": "北门",
       "note": "越过木秋路，路面收窄，门房藏在左边。转身向南，浩学楼的玻璃窗一路排到古松路。",
+      "caption": ""
+    },
+    {
+      "id": "Jingxue",
+      "title": "静学楼南门",
+      "note": "从广学楼过玉兰路，正对着静学楼南门。四面入口都往墙里收了一截，楼顶中央露出蓝色的玻璃亭。",
+      "caption": ""
+    },
+    {
+      "id": "JingxueEast",
+      "title": "静学楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JingxueWest",
+      "title": "静学楼西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JingxueNorth",
+      "title": "静学楼北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bocai",
+      "title": "博才楼南门",
+      "note": "隔着一条横路，两扇门几乎在同一条线上。绕过楼的东端，穿过架空廊下，实验楼的内院才出现在眼前。",
+      "caption": ""
+    },
+    {
+      "id": "BocaiNorth",
+      "title": "博才楼北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Boyi",
+      "title": "博艺楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bowen",
+      "title": "博闻楼南门",
+      "note": "门前小路朝西钻过楼底，两条细线勾出架空段的边缘。走出廊下，向西北就能看见内院的景柱。",
+      "caption": ""
+    },
+    {
+      "id": "Practice",
+      "title": "教学实习楼南门",
+      "note": "沿古松路走到西头，蓝顶下的斜撑一跨接着一跨。向上看，风轮立在塔顶。",
+      "caption": ""
+    },
+    {
+      "id": "Institute",
+      "title": "变频研究中心南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "InstituteEast",
+      "title": "变频研究中心东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WorksEast",
+      "title": "工厂东北院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WorksSouth",
+      "title": "工厂南院门",
+      "note": "",
       "caption": ""
     }
   ]

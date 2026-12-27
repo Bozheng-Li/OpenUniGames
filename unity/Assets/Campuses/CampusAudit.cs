@@ -540,6 +540,26 @@ public static class CampusAudit
             Walk(Site("Gate").Door,"south gate");
             Walk(Site("NorthGate").Door,"northbound across campus");
             Walk(Site("Gate").Door,"southbound across campus");
+            Walk(Site("Guangxue").Door,"Yulan south side");
+            OnFoot(new(-120.18f,0,-12.34f),Site("Jingxue").Door);
+            Walk(Site("JingxueNorth").Door,"north of Jingxue");
+            OnFoot(new(-135.84f,0,77.21f),Site("Bocai").Door);
+            Walk(Site("Bowen").Door,"Bowen east entrance");
+            var westPass=new Vector3(-112.29f,0,117.95f);
+            OnFoot(westPass,Site("Bowen").Door,westPass);
+            Require(!trail.Top(new Vector3(-105.4f,0,109),out _) &&
+                !trail.Top(new Vector3(-105.4f,0,128),out _),"solid wings around Bowen passage");
+            Walk(Site("Boyi").Door,"west end of laboratory court");
+            Walk(Site("Bowen").Door,"return under Bowen");
+            Walk(Site("Guangxue").Door,"back to Yulan");
+            Walk(Site("Practice").Door,"practice entrance");
+            Walk(Site("WorksSouth").Door,"outside factory drive");
+            trail.Step(Vector3.forward,6);
+            Require(trail.Position.z<174.2f,"do not cross works driveway");
+            Walk(Site("WorksEast").Door,"outside factory footgate");
+            trail.Step(Vector3.left,6);
+            Require(trail.Position.x>-135.76f,"do not cross works footgate");
+            Walk(Site("Lingxiu").Door,"back via Mingde");
         }
         else if (sheet.name!=CampusDoor.GdutDongfeng) Require(water>0,"no water samples");
         if (sheet.name==CampusDoor.YnuDonglu) Require(bridges==0,"walkable landing fountain");
