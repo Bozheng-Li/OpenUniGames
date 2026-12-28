@@ -111,6 +111,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         rig=new CampusCamera(eye,sun,spec,sheet,Data);
         walker=new ExploreWalker(transform,eye,floors,settings.footfall,settings.walk,sheet);
         sprigs=new CampusSprigs(gardens);
+        if (sheet.name==CampusDoor.Ncut) eye.gameObject.AddComponent<NcutFoliage>().Initialize(eye,gardens);
         var audio=JsonUtility.FromJson<VisitAudio>(Resources.Load<TextAsset>("VisitAudio").text);
         sound=new VisitSound(gameObject,audio,Data.audio,Data.audio,Data.audio);
         var flight=ExploreFlightPlan.Read();

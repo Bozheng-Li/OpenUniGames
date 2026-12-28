@@ -278,7 +278,15 @@ internal sealed class EveningProof : MonoBehaviour
             previous=index;
             Check(visitor.AtNcutStop(id,-1),"walk to "+id);
             if (returning) continue;
-            if (id=="Lingxiu") Check(visitor.NcutCutoutsAligned(),"Ncut tree cutouts follow body and lantern");
+            if (id=="Lingxiu")
+            {
+                Check(visitor.NcutCutoutsAligned(),"Ncut tree cutouts follow body and lantern");
+                var folds=visitor.eye.GetComponent<NcutFoliage>();
+                var stock=visitor.gardens.Part("Ginkgo").GetComponent<MeshRenderer>().sharedMaterial;
+                Check(folds && stock.GetFloat("_Mask")>.5f && stock.GetFloat("_Wind")<=.9f &&
+                      (!SystemInfo.supportsInstancing || (folds.enabled && folds.VisibleFolds>0)),
+                      "Ncut autumn paper and near foliage at Lingxiu");
+            }
             yield return Shot("Ncut-"+id);
             if (id=="YueMiddle")
             {
