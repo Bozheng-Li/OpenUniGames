@@ -16,7 +16,9 @@ internal sealed class CampusSheet
         public float[] front;
         [NonSerialized] internal Quaternion rotation;
         [NonSerialized] internal Vector3 signTop;
-        [NonSerialized] internal float plinth, approach;
+        [NonSerialized] internal float plinth;
+        // Outdoor entrances can open directly onto a raised landing.
+        [SerializeField] internal float approach;
         [NonSerialized] internal CampusDirectory.Building directory;
         [NonSerialized] internal ScutGuide.House house;
         internal bool Open => !string.IsNullOrEmpty(room);
@@ -38,7 +40,15 @@ internal sealed class CampusSheet
         }
     }
 
-    [Serializable] internal sealed class Road { public string kind; public float width; public float[] line; }
+    [Serializable] internal sealed class Road
+    {
+        public string kind;
+        public float width;
+        public float[] line;
+        // Optional elevation at each junction of a stacked stair or deck.
+        public float[] levels;
+        internal Vector3 Vertex(int i) => new(line[i],levels is { Length: >0 } ? levels[i/2] : 0,line[i+1]);
+    }
     // Each crease joins corresponding corners of two chamfered rectangles.
     // The diagonal moves in both axes, so its inset is half the sum.
     [Serializable] internal sealed class Terrace
@@ -147,7 +157,7 @@ internal sealed class CampusSheet
         if (sheet == null || sheet.name != scene || sheet.edition <= 0 ||
             sheet.regions?.Length != 3 || sheet.entry?.Length != 3 ||
             !(sheet.sites?.Length > 0) ||
-            sheet.waters == null || sheet.waters.Length == 0 && scene != CampusDoor.GdutDongfeng ||
+            sheet.waters == null || sheet.waters.Length == 0 && scene is not (CampusDoor.GdutDongfeng or CampusDoor.Ncut) ||
             !(sheet.roads?.Length > 0) || sheet.relief is { Length: not (0 or 6) } ||
             scene == CampusDoor.Tonglu && sheet.relief?.Length != 6)
             throw new FormatException("Incomplete campus plan for "+scene);
@@ -164,7 +174,7 @@ internal sealed class CampusSheet
         {
             if (string.IsNullOrEmpty(s.id) || !ids.Add(s.id) || string.IsNullOrEmpty(s.title) ||
                 s.front?.Length != 2 || !(s.w>0 && s.d>0) || s.zone is < 0 or > 2 ||
-                !sheet.border.Contains(s.Door))
+                !float.IsFinite(s.approach) || !sheet.border.Contains(s.Door))
                 throw new FormatException("Invalid site "+s.id);
             s.rotation = Quaternion.Euler(0,s.angle,0);
             if (sheet.terraces is { Length: >0 })
@@ -179,6 +189,10 @@ internal sealed class CampusSheet
                 sheet.bridge = s;
             }
         }
+        foreach (var road in sheet.roads)
+            if (road.levels is { Length: >0 } &&
+                (road.levels.Length*2!=road.line.Length || !Array.TrueForAll(road.levels,float.IsFinite)))
+                throw new FormatException("Invalid road elevations in "+scene);
         foreach (var w in sheet.waters) w.shore = new Outline(w.bank);
         if (!sheet.ValidBridge() || !sheet.border.Contains(sheet.Start))
             throw new FormatException("Missing crossing or entrance in "+scene);

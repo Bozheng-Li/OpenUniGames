@@ -48,6 +48,11 @@ public sealed class CampusDelivery
         using var sha=System.Security.Cryptography.SHA256.Create();
         return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
     }
+    public static string Digest(byte[] data)
+    {
+        using var sha=System.Security.Cryptography.SHA256.Create();
+        return BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant();
+    }
     public static string[] OptionalScenes() => Array.ConvertAll(Array.FindAll(CampusCatalog.Stock.services,
         s=>s.download),s=>s.scene);
 }

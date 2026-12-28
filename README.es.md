@@ -46,7 +46,7 @@ Empecé **Origami Campus** como un proyecto personal, independiente y de código
 
 | ¿Qué quieres hacer? | Por dónde empezar |
 | --- | --- |
-| Jugar al instante | [Abre la Community Edition en el navegador](https://sangcodex.github.io/OpenUniGames/). Explora Xiasha, Jiaogong Road y Tonglu (~174 MiB de descarga inicial, guardado en el navegador, solo un jugador). |
+| Jugar al instante | [Abre v0.5.0 en el navegador](https://sangcodex.github.io/OpenUniGames/). Incluye las **6 universidades / 15 campus** (~241 MiB iniciales con 3 campus de ZJSU y elenco 3D; los otros 12 campus se descargan bajo demanda a 31–55 MiB cada uno, guardado en el navegador, solo un jugador). |
 | Visitar el sitio oficial | Entra en el [sitio web de Origami Campus](https://sangcodex.github.io/OrigamiCampusSite/) para ver la presentación, el juego embebido y descargas. |
 | Ver el juego en acción | Mira el [recorrido de 30 segundos por los cinco campus](assets/demo/campus-tour.mp4?raw=true) (video mudo en Unity, 720p, ~8.7 MiB). Los enlaces de Bilibili y YouTube muestran la Community Edition anterior. |
 | Probar la versión en desarrollo | Abre [`unity/`](unity) en Unity **6000.7.1f1** y ejecuta [`Cover.unity`](unity/Assets/Scenes/Cover.unity) para explorar los quince campus y jugar en cooperativo (la interfaz del juego está en chino). Ver [Ejecutar y compilar en local](#ejecutar-y-compilar-en-local). |
@@ -155,7 +155,7 @@ Puedes encargarte de un campus entero o empezar con un gato de papel, un sello, 
 | Ruta / Rama | Propósito |
 | --- | --- |
 | [`unity/`](unity) | Proyecto Unity 6000.7.1f1 y flujo de arte y sonido en `Atelier/`. |
-| [`web/`](web) | Exportación estática Unity WebGL de la Community Edition. |
+| [`web/`](web) | Exportación estática Unity `6000.7.1f1` WebGL v0.5.0 (núcleo + 12 paquetes bajo demanda en `CampusPacks/`). |
 | [`prompts/`](prompts/README.md) | Prompts multiagente de producción ([controlador](prompts/controller) y ejemplos por escuela). |
 | [`assets/`](assets) | Logotipo, vistas de campus y clips de demostración. |
 | `main` / `dev` / `web` / `ideas` | `main` guarda la versión estable; **dirige los PR a `dev`**; `web` publica GitHub Pages; [`ideas`](https://github.com/sangcodex/OpenUniGames/tree/ideas/ideas) reúne notas de diseño y mantenimiento. |
@@ -210,7 +210,7 @@ Consulta [`unity/Atelier/Delivery.md`](unity/Atelier/Delivery.md) para empaqueta
 <details>
 <summary><strong>¿En qué se diferencia la vista web de la compilación de desarrollo en Unity?</strong></summary>
 
-La carpeta `web/` y GitHub Pages ejecutan la Community Edition anterior (tres campus de Zhejiang Gongshang, solo un jugador). GDUT, YNU, SCUT, GDUFE, XISU y el cooperativo de *Evening Letters* están en el proyecto Unity de la rama `dev`; la versión web se actualizará más adelante.
+La carpeta `web/` y GitHub Pages ejecutan la compilación WebGL **v0.5.0** sincronizada con los 15 campus (3 campus de ZJSU integrados más 12 paquetes bajo demanda en `CampusPacks/`), el elenco 3D de vinilo, 6 cielos dinámicos, vista en primera persona, Club Studio, History Hall, modo foto y el álbum día/noche de GDUFE. El cooperativo LAN de *Evening Letters* y el puente de voz local siguen disponibles en las versiones de escritorio y móvil.
 
 </details>
 

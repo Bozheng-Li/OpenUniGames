@@ -177,6 +177,9 @@ internal static class CampusServices
             {
                 var original=Array.Find(stock.services,s=>s.scene==entry.scene);
                 if(original==null)continue;
+                if (entry.scene==CampusDoor.Ncut && entry.campus is
+                    "正门片区" or "正门与南部教学区" or "正门与南北教学区" or "南北教学与生活区")
+                    entry.campus=original.campus;
                 entry.download=original.download;
                 entry.description=original.description;
                 entry.highlights=original.highlights;
@@ -237,6 +240,20 @@ internal static class CampusServices
                 return true;
             }
             var sheet=CampusSheet.Read(service.scene);
+            // NCUT editions append destinations. Only extend a known older layout
+            // in memory, preserving local text and the normal ID validation below.
+            if (service.scene==CampusDoor.Ncut && pack.edition<sheet.edition &&
+                (pack.edition,pack.sites?.Length) is (1,5) or (2,11) or (3,17) or (4,27) or (5,40) or (6,56) or (7,68))
+            {
+                int existing=pack.sites.Length;
+                Array.Resize(ref pack.sites,sheet.sites.Length);
+                for (int i=existing;i<sheet.sites.Length;i++)
+                {
+                    var s=sheet.sites[i];
+                    pack.sites[i]=new Caption { id=s.id, title=s.title, caption=s.caption, note=s.note };
+                }
+                pack.edition=sheet.edition;
+            }
             if (pack.edition!=sheet.edition || pack.sites?.Length!=sheet.sites.Length)
                 throw new InvalidDataException("Check the map edition and site count");
             var byId=new Dictionary<string,Caption>();

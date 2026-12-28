@@ -658,6 +658,13 @@ namespace OpenCampus.ClubStudio
                     stream.Flush(flushToDisk: true);
                 }
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+                if (File.Exists(destinationPath))
+                {
+                    File.Delete(destinationPath);
+                }
+                File.Move(tempPath, destinationPath);
+#else
                 if (File.Exists(destinationPath))
                 {
                     File.Replace(tempPath, destinationPath, destinationBackupFileName: null);
@@ -666,6 +673,7 @@ namespace OpenCampus.ClubStudio
                 {
                     File.Move(tempPath, destinationPath);
                 }
+#endif
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException or SecurityException)
             {

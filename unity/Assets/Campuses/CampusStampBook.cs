@@ -9,7 +9,12 @@ using Site = CampusSheet.Site;
 // Only on-foot interaction writes the stamp list. The album is a reader.
 internal sealed class CampusStampBook
 {
-    const int Columns=5;
+    const int Columns=5, PageSize=Columns*4;
+    static readonly Rect Earlier=new(855,53,42,42), Later=new(986,53,42,42);
+    int Page => index/PageSize;
+    int Pages => (marks.Length+PageSize-1)/PageSize;
+    int First => Page*PageSize;
+    int Limit => Min(First+PageSize,marks.Length);
     internal static readonly Rect TabRect=new(632,49,228,44);
     static readonly Rect Back=new(1045,53,156,42), Locate=new(892,533,286,47);
     readonly Texture2D plate;
@@ -30,7 +35,7 @@ internal sealed class CampusStampBook
         plate=sheet.Seals;
         marks=Array.FindAll(sheet.sites,s=>s.Collectible);
         rows=(marks.Length+Columns-1)/Columns;
-        if (rows==0 || rows>4 || !plate || plate.width*rows!=plate.height*Columns)
+        if (rows==0 || !plate || plate.width*rows!=plate.height*Columns)
             throw new FormatException("Check the stamp plate for "+sheet.name);
     }
 
@@ -43,7 +48,11 @@ internal sealed class CampusStampBook
 
     internal void Close() => Open=false;
 
-    Rect Slot(int i) => new(60+(i%Columns)*155,119+(4-rows)*61+(i/Columns)*122,146,113);
+    Rect Slot(int i)
+    {
+        int visibleRows=(Limit-First+Columns-1)/Columns;
+        return new(60+(i%Columns)*155,119+(4-visibleRows)*61+((i-First)/Columns)*122,146,113);
+    }
 
     internal Site Input(ExploreJournal ui, Keyboard k)
     {
@@ -61,8 +70,15 @@ internal sealed class CampusStampBook
             if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) delta=Columns;
             index=(index+delta+marks.Length)%marks.Length;
         }
-        for (int i=0;i<marks.Length;i++)
-            if (ui.Hit(Slot(i))) index=i;
+        if (Pages>1)
+        {
+            if (ui.Hit(Earlier) || k!=null && k.pageUpKey.wasPressedThisFrame)
+                index=((Page+Pages-1)%Pages)*PageSize;
+            if (ui.Hit(Later) || k!=null && k.pageDownKey.wasPressedThisFrame)
+                index=((Page+1)%Pages)*PageSize;
+        }
+        for (int i=First;i<Limit;i++)
+            if (ui.Hit(Slot(i))) { index=i; break; }
         if (ui.Hit(Locate) || k!=null && (k.enterKey.wasPressedThisFrame || k.eKey.wasPressedThisFrame))
         {
             Close();
@@ -108,7 +124,13 @@ internal sealed class CampusStampBook
 
     void Index(ExploreJournal ui)
     {
-        for(int i=0;i<marks.Length;i++)
+        if (Pages>1)
+        {
+            ui.Button("‹",Earlier,false,22);
+            ui.Button("›",Later,false,22);
+            ui.Text((Page+1)+" / "+Pages,new Rect(897,53,89,42),18,Navy);
+        }
+        for(int i=First;i<Limit;i++)
         {
             var rect=Slot(i);
             bool active=i==index;

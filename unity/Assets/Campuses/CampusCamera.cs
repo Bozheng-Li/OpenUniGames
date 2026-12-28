@@ -28,6 +28,8 @@ internal sealed class CampusCamera : System.IDisposable
         eye.nearClipPlane=.051f;
         eye.farClipPlane=spec.sky;
         ConfigureCamera(eye,45,.32f);
+        // Keep the paper cutouts in the same coordinate space with or without MSAA.
+        if (sheet.name==CampusDoor.Ncut) eye.forceIntoRenderTexture=true;
         eye.clearFlags=CameraClearFlags.Skybox;
         sky=new Material(Resources.Load<Shader>("Sky")) {
             mainTexture=Resources.Load<Material>("Stocks/Stationery").mainTexture
@@ -72,6 +74,7 @@ internal sealed class CampusCamera : System.IDisposable
                 "RainGallery" or "PaperBusStop" or "LibrarySteps" or "PaperLanding" or
                 "RoundCourt" or "TeachingStairs" or "StairGardens" or "SouthCycleShed" or
                 "LaundryRacks" or "RoadMedian" ||
+                (gardens.document=="NcutGardens" && name=="AxisGrove") ||
                 name.StartsWith("Street_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Fit_Street_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Avenue_",System.StringComparison.Ordinal) ||
@@ -368,6 +371,11 @@ internal sealed class CampusCamera : System.IDisposable
     internal void LightWalker(ExploreWalker walker)
     {
         if (LookMode.AtEye) { MouseLook.ClearHighlights(); return; }
+        if (sheet.name==CampusDoor.Ncut)
+        {
+            Letter.ExploreStage.FrameLight(eye,walker);
+            return;
+        }
         var q=eye.WorldToScreenPoint(walker.BodyPosition);
         var lamp=eye.WorldToScreenPoint(walker.LampPosition);
         // These two scenes draw directly to the display. SV_Position on

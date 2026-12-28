@@ -6,6 +6,13 @@ using UnityEngine;
 // Batch only. An unused, explicit QA profile is mandatory for this test.
 public partial class Letter
 {
+    [Serializable] sealed class EntrancePack
+    {
+        public int schema,edition;
+        public string service,scene,branch;
+        public CampusSheet.Site[] sites;
+    }
+
     public static void CheckCommunity()
     {
         string prefix=LocalRecords.Prefix;
@@ -125,13 +132,58 @@ public partial class Letter
             Check(new ExploreArchive(prefix).Last==null && PlayerPrefs.HasKey(keys[2]) && PlayerPrefs.HasKey(keys[5]) &&
                 before==File.ReadAllText(card) && story.LoadTravel(true).stage==7,"map removal and legacy receipts");
             CampusServices.Refresh();
-            Check(CampusServices.Count==15 && CampusServices.Count==CampusDoor.Scenes.Count &&
-                CampusDelivery.OptionalScenes().Length==12 && CampusServices.At(0).Allows(CampusMode.Duo) &&
+            Check(CampusServices.Count==16 && CampusServices.Count==CampusDoor.Scenes.Count &&
+                CampusDelivery.OptionalScenes().Length==13 && CampusServices.At(0).Allows(CampusMode.Duo) &&
                 !CampusServices.At(2).Allows(CampusMode.Story),"shipped services");
             for (int i=0;i<CampusServices.Count;i++)
                 Check(CampusServices.At(i).scene==CampusDoor.Scenes[i] && CampusServices.Select(i),
                     "load "+CampusDoor.Scenes[i]);
+            int ncut=Array.FindIndex(CampusCatalog.Stock.services,s=>s.scene==CampusDoor.Ncut);
+            var source=Path.Combine(root,"Services",CampusServices.At(ncut).path);
+            var currentPack=File.ReadAllText(source);
+            foreach (var (version,count,marks) in new[]{(7,68,32),(6,56,27),(5,40,20),(4,27,16),(1,5,4),(2,11,8),(3,17,11)})
+            {
+                var oldPack=JsonUtility.FromJson<EntrancePack>(currentPack);
+                oldPack.edition=version;
+                Array.Resize(ref oldPack.sites,count);
+                oldPack.sites[count-1].title="Local title";
+                string legacy=JsonUtility.ToJson(oldPack);
+                LocalRecords.Write(source,legacy);
+                Check(CampusServices.Select(ncut),"open NCUT edition "+version);
+                var extended=CampusServices.Take(CampusDoor.Ncut);
+                Check(extended.sites.Length==80 && extended.sites[count-1].title=="Local title" &&
+                    extended.total==39 && File.ReadAllText(source)==legacy,"preserve local NCUT captions "+version);
+                LocalRecords.Write(source,currentPack);
+                var oldSheet=CampusSheet.Read(CampusDoor.Ncut);
+                oldSheet.edition=version;
+                Array.Resize(ref oldSheet.sites,count);
+                var ncutWalk=CampusWalk.Read();
+                var oldPage=new CampusArchive(oldSheet,ncutWalk);
+                oldPage.Data.stamps.Clear();
+                foreach (var site in oldSheet.sites)
+                    if (site.Collectible) oldPage.Data.stamps.Add(site.id);
+                var last=oldSheet.sites[count-1].Door+Vector3.forward;
+                Check(oldPage.Store(last,default),"save NCUT visit "+version);
+                var resumed=new CampusArchive(extended,ncutWalk);
+                Check(resumed.Recovered && resumed.Count==marks && resumed.Has("Dunpin") &&
+                    (resumed.Data.position-last).sqrMagnitude<.001f,"restore NCUT stamps and position "+version);
+            }
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
+            var originalCatalog=File.ReadAllText(catalog);
+            Check(CampusServices.At(ncut).campus=="石景山校区","NCUT campus label");
+            foreach (string label in new[]{"南北教学与生活区","自定义校名"})
+            {
+                var local=JsonUtility.FromJson<CampusServices.Catalog>(originalCatalog);
+                local.services[ncut].campus=label;
+                string saved=JsonUtility.ToJson(local);
+                LocalRecords.Write(catalog,saved);
+                CampusServices.Refresh();
+                Check(CampusServices.Notice==null && CampusServices.At(ncut).campus==
+                    (label=="南北教学与生活区"?"石景山校区":label) && File.ReadAllText(catalog)==saved,
+                    "NCUT local label "+label);
+            }
+            LocalRecords.Write(catalog,originalCatalog);
+            CampusServices.Refresh();
             foreach (var school in CampusCatalog.Stock.services)
             {
                 if (school.schoolId!="gdufe") continue;

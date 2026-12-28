@@ -1,0 +1,489 @@
+{
+  "schema": 1,
+  "service": "ncut",
+  "scene": "Ncut",
+  "branch": "campus/ncut",
+  "edition": 8,
+  "sites": [
+    {
+      "id": "Gate",
+      "title": "正门",
+      "note": "从校名石旁向北望，旗杆和敦品楼的正门落在同一条线上。选一侧进校，石头上的六个红字便留在身后。",
+      "caption": ""
+    },
+    {
+      "id": "Flag",
+      "title": "升旗广场",
+      "note": "旗角折出一道亮边。绕过旗台，脚下的方砖接上玉兰路，路对面就是敦品楼。",
+      "caption": ""
+    },
+    {
+      "id": "Dunpin",
+      "title": "敦品楼",
+      "note": "灰瓦下的长窗在两翼转了弯，把一小片秋色围在楼前。站在台阶下回头，又能望见来时的旗杆。",
+      "caption": ""
+    },
+    {
+      "id": "Guangxue",
+      "title": "广学楼",
+      "note": "从敦品楼沿玉兰路向西走，先看见圆楼，再看见一长排窗。两处门都朝北开，隔着树影望向玉兰路。",
+      "caption": ""
+    },
+    {
+      "id": "WestDoor",
+      "title": "广学楼西侧入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "HanxueNorth",
+      "title": "瀚学楼北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hanxue",
+      "title": "瀚学楼南门",
+      "note": "沿外墙绕到南面，石阶在柱廊前铺展开来。走到台阶上回头看，圆形广场就落在树梢之间。",
+      "caption": ""
+    },
+    {
+      "id": "Circle",
+      "title": "圆形广场",
+      "note": "脚下的石纹围成一圈。抬头朝北能看见瀚学楼，转身向南，窄路穿过树影，通往图书馆。",
+      "caption": ""
+    },
+    {
+      "id": "Library",
+      "title": "图书馆",
+      "note": "走过广场，沿着草坪北边向西折。金色的「图书馆」三个字在墙上，门在西边，几级浅浅的台阶把人引到门前。",
+      "caption": ""
+    },
+    {
+      "id": "FieldGate",
+      "title": "小操场西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SmallField",
+      "title": "小操场",
+      "note": "从慧德路拐进围网的缺口，红跑道绕着绿地。站在中圈里，朝西看，图书馆和瀚学楼分列在视野两边。",
+      "caption": ""
+    },
+    {
+      "id": "Yue",
+      "title": "悦斋西侧入口",
+      "note": "网球场在街对面。向东沿着这排宿舍走，三处朝南的门廊之间，有一条能穿过楼底的步道。",
+      "caption": ""
+    },
+    {
+      "id": "YueMiddle",
+      "title": "悦斋中部入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "YueEast",
+      "title": "悦斋东侧入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Shangde",
+      "title": "尚德餐厅",
+      "note": "沿斑马线从悦斋走到食堂北门。门旁的外梯向西升高，平台上方挂着聚贤阁的招牌。",
+      "caption": ""
+    },
+    {
+      "id": "DiningWest",
+      "title": "食堂西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "International",
+      "title": "国际教育中心",
+      "note": "顺着杨柳路的弯道走，玻璃门厅和雨棚斜对着街道。转到楼的北侧，隔着窄巷就是食堂。",
+      "caption": ""
+    },
+    {
+      "id": "Bozhi",
+      "title": "博智楼南门",
+      "note": "穿过藤架，灰瓦屋脊在叶子间露出来。回头望向国槐路，敦品楼就在这条线的另一头。",
+      "caption": ""
+    },
+    {
+      "id": "BozhiWest",
+      "title": "博智楼西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Lingxiu",
+      "title": "灵秀园",
+      "note": "东西园路从博智楼通往明德路。走到交叉口，景石在东北角，向北穿过松林便是银杏路。",
+      "caption": ""
+    },
+    {
+      "id": "Lixue",
+      "title": "励学楼二层南门",
+      "note": "从银杏路抬头，两道阶梯沿红色扶栏向上。走到平台中央回望，能看见博智楼的灰瓦。",
+      "caption": ""
+    },
+    {
+      "id": "LixueWing",
+      "title": "励学楼弧翼入口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "LixueNorth",
+      "title": "励学楼一层北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Haoxue",
+      "title": "浩学楼主楼南门",
+      "note": "古松路在楼前向东弯去。沿着主楼细长的竖线往上看，屋顶的钢架像两张打开的纸页。",
+      "caption": ""
+    },
+    {
+      "id": "HaoxueLow",
+      "title": "浩学楼裙楼南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "HaoxueEast",
+      "title": "浩学楼裙楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthGate",
+      "title": "北门",
+      "note": "越过木秋路，路面收窄，门房藏在左边。转身向南，浩学楼的玻璃窗一路排到古松路。",
+      "caption": ""
+    },
+    {
+      "id": "Jingxue",
+      "title": "静学楼南门",
+      "note": "从广学楼过玉兰路，正对着静学楼南门。四面入口都往墙里收了一截，楼顶中央露出蓝色的玻璃亭。",
+      "caption": ""
+    },
+    {
+      "id": "JingxueEast",
+      "title": "静学楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JingxueWest",
+      "title": "静学楼西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "JingxueNorth",
+      "title": "静学楼北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bocai",
+      "title": "博才楼南门",
+      "note": "隔着一条横路，两扇门几乎在同一条线上。绕过楼的东端，穿过架空廊下，实验楼的内院才出现在眼前。",
+      "caption": ""
+    },
+    {
+      "id": "BocaiNorth",
+      "title": "博才楼北门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Boyi",
+      "title": "博艺楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Bowen",
+      "title": "博闻楼南门",
+      "note": "门前小路朝西钻过楼底，两条细线勾出架空段的边缘。走出廊下，向西北就能看见内院的景柱。",
+      "caption": ""
+    },
+    {
+      "id": "Practice",
+      "title": "教学实习楼南门",
+      "note": "沿古松路走到西头，蓝顶下的斜撑一跨接着一跨。向上看，风轮立在塔顶。",
+      "caption": ""
+    },
+    {
+      "id": "Institute",
+      "title": "变频研究中心南门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "InstituteEast",
+      "title": "变频研究中心东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WorksEast",
+      "title": "工厂东北院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "WorksSouth",
+      "title": "工厂南院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "First",
+      "title": "一公寓西门",
+      "note": "玉兰路和法桐路之间，灰瓦屋顶向东延伸。沿楼走到另一头，隔着慧德路就是二公寓。",
+      "caption": ""
+    },
+    {
+      "id": "FirstEast",
+      "title": "一公寓东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Second",
+      "title": "二公寓西门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SecondEast",
+      "title": "二公寓东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Xian",
+      "title": "贤斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Peony",
+      "title": "牡丹园",
+      "note": "慧德路把两排绿篱分在两侧。贤斋和齐斋的短翼各在外端，蓝色雨棚朝向园里。",
+      "caption": ""
+    },
+    {
+      "id": "Qi",
+      "title": "齐斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Moon",
+      "title": "毓秀园月亮门",
+      "note": "站在广场西沿，透过圆圆的门洞向西望。常青树在路两边排成两行，一直通到崇德路。",
+      "caption": ""
+    },
+    {
+      "id": "Student",
+      "title": "学生服务楼西门",
+      "note": "白柱下是红色柱脚。转身向西，广场的方形铺砖一层套一层，尽头的月亮门框住了园路。",
+      "caption": ""
+    },
+    {
+      "id": "De",
+      "title": "德斋",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Xin",
+      "title": "馨斋东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hongye",
+      "title": "红叶公寓",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Market",
+      "title": "校园超市",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Leshan",
+      "title": "学五食堂·乐膳轩",
+      "note": "北栋一层是乐膳轩。沿西墙向南走，两栋楼之间有一段向东升起的外梯。",
+      "caption": "乐膳轩"
+    },
+    {
+      "id": "Xinrong",
+      "title": "学五食堂·欣荣居",
+      "note": "从西向东上两段阶梯，在平台左转朝北，就到欣荣居的二层南门。隔着楼间小路，南边是综合服务楼。",
+      "caption": "欣荣居"
+    },
+    {
+      "id": "Comprehensive",
+      "title": "综合服务楼东门",
+      "note": "学五食堂南面是综合服务楼。楼下有打印店、理发店、蜜雪冰城和银行。",
+      "caption": ""
+    },
+    {
+      "id": "RoundStair",
+      "title": "广学桥北梯口",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "GuangBridge",
+      "title": "广学桥南平台",
+      "note": "从圆楼旁绕墙折返，登上广学桥。南端接体育馆东北角，桥下是晋元庄路。馆内暂未开放，请原路下桥。",
+      "caption": ""
+    },
+    {
+      "id": "WestGate",
+      "title": "西区东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Arena",
+      "title": "体育馆东阶",
+      "note": "宽台阶朝东展开，中段留了一块平缓的地方。站在高处回头，弧形水池就在台阶前。",
+      "caption": ""
+    },
+    {
+      "id": "ArenaLow",
+      "title": "体育馆一层东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "NorthCourt",
+      "title": "北篮球场旧址",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Track",
+      "title": "大操场东门",
+      "note": "从练习场向西，穿过绿色围网的开口。跑道绕着草地，在对面的看台下拐了个弯。",
+      "caption": ""
+    },
+    {
+      "id": "Baseball",
+      "title": "棒球练习场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "SouthCourt",
+      "title": "南篮球场",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Boyuan",
+      "title": "博远楼西门",
+      "note": "面向操场的一侧是一层西门。向北走到楼角，直梯通向二层，玻璃长廊一路向东。",
+      "caption": ""
+    },
+    {
+      "id": "BoyuanEast",
+      "title": "博远楼东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "BoyuanBridge",
+      "title": "博远楼二层北门",
+      "note": "北门外的直梯可以下到地面。沿玻璃廊向东，桥的另一端有两条路，一条去图书馆，一条下到人行横道。",
+      "caption": ""
+    },
+    {
+      "id": "Pavilion",
+      "title": "石亭",
+      "note": "从北门东边的小径拐进古松园，六根石柱撑着小巧的尖顶。亭外两条小路，一条回北门，一条去古松路。",
+      "caption": ""
+    },
+    {
+      "id": "PineGarden",
+      "title": "古松园",
+      "note": "石头从青绿色的池面探出头，松枝伸过矮矮的树池。绕过水边，东边的小路通向卫生服务中心。",
+      "caption": ""
+    },
+    {
+      "id": "Clinic",
+      "title": "社区卫生服务中心",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Exercise",
+      "title": "古松园健身角",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Hui",
+      "title": "慧斋南门",
+      "note": "沿木秋路向东走，过了充电站，抬头就能看见一排排阳台。慧斋也叫八公寓，南门在楼身中央。",
+      "caption": ""
+    },
+    {
+      "id": "GreenGate",
+      "title": "绿化院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "Ya",
+      "title": "雅斋东门",
+      "note": "雅斋也叫十公寓，从南往北，屋顶一级级降下来。入口在东边，沿楼前支路向南就是银杏路。",
+      "caption": ""
+    },
+    {
+      "id": "Fangxiu",
+      "title": "芳秀园",
+      "note": "国槐路南边，两座方花台把小路折成了几段。走到园子东头，隔着广德路就是清真餐厅。",
+      "caption": ""
+    },
+    {
+      "id": "HalalWest",
+      "title": "清真餐厅西门",
+      "note": "西门望向芳秀园。沿广德路向北，再从六号楼南边绕到餐厅背面，就能找到东门。",
+      "caption": ""
+    },
+    {
+      "id": "HalalEast",
+      "title": "清真餐厅东门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "MealGate",
+      "title": "餐厅东院门",
+      "note": "",
+      "caption": ""
+    },
+    {
+      "id": "PrintWorks",
+      "title": "印刷厂南侧",
+      "note": "从玉兰路向北看，几扇卷帘门并排立着。长屋顶上嵌着四道采光带，另一头对着清真餐厅。",
+      "caption": ""
+    }
+  ]
+}

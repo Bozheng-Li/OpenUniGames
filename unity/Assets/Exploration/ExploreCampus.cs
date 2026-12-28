@@ -117,13 +117,17 @@ public partial class Letter
             }
         }
 
-        internal void FrameLight(ExploreWalker walker)
+        internal void FrameLight(ExploreWalker walker) => FrameLight(Camera, walker);
+
+        internal static void FrameLight(Camera camera, ExploreWalker walker)
         {
-            var q = Camera.WorldToScreenPoint(walker.BodyPosition);
-            var lamp = Camera.WorldToScreenPoint(walker.LampPosition);
-            // The focus pass renders to a texture. The paper shader sees this camera's
-            // render-target coordinates, including Metal's projection flip.
-            float size = Camera.orthographic?walker.Scale*Camera.pixelHeight/(2*Camera.orthographicSize):walker.Scale * Screen.height / (2 * Max(1, q.z) * Tan(Camera.fieldOfView * Deg2Rad * .5f));
+            var q = camera.WorldToScreenPoint(walker.BodyPosition);
+            var lamp = camera.WorldToScreenPoint(walker.LampPosition);
+            // Both cameras render into a texture. The projection already accounts
+            // for its orientation, so keep the screen Y of both cutouts.
+            float halfHeight = camera.orthographic ? camera.orthographicSize :
+                Max(1, q.z) * Tan(camera.fieldOfView * Deg2Rad * .5f);
+            float size = walker.Scale * camera.pixelHeight / (2 * halfHeight);
             // A deep window cut used by a wide shot can reach the sill behind
             // the hood at arm's length. Keep the foreground bias in front of the
             // figure when inspecting the paper up close.

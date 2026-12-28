@@ -82,7 +82,7 @@ internal sealed class EveningProof : MonoBehaviour
         if(run=="journey")yield return Journey();
         else if(run=="delivery")yield return Delivery();
         else if(run=="duo")yield return Duo();
-        else if(run=="campus")yield return Visit();
+        else if(run=="campus" || run=="ncut")yield return Visit();
         else if(run=="naiwa")yield return NaiwaShowcase();
         else if(run!="cover" && run!="readers")throw new ArgumentException("Unknown proof");
         Debug.Log("PROOF complete "+run);
@@ -138,9 +138,11 @@ internal sealed class EveningProof : MonoBehaviour
         for(int i=0;i<CampusDoor.Scenes.Count;i++)
         {
             string scene=CampusDoor.Scenes[i];
+            if(run=="ncut" && scene!=CampusDoor.Ncut)continue;
             Check(PlayerProfile.Current.Save("CampusProof",PaperCast.Readers[(i+4)%PaperCast.Readers.Length],Gear.Lantern|Gear.Scarf),"profile "+scene);
             yield return Press(Key.Digit1);
             if(i==0)yield return Shot("catalog");
+            if(run=="ncut")yield return Shot("Ncut-catalog");
             yield return SelectCampus(i);
             yield return WaitFor(()=>!CampusPackages.Busy,"finished delivery "+scene);
             yield return Shot(scene+"-start");
@@ -161,6 +163,11 @@ internal sealed class EveningProof : MonoBehaviour
             yield return Press(Key.M);
             yield return Shot(scene+"-map");
             yield return Press(Key.M);
+            if(scene==CampusDoor.Ncut)
+            {
+                yield return NcutWalk(i);
+                continue;
+            }
             yield return Press(Key.B);
             yield return Shot(scene+"-meal");
             yield return Press(Key.E);
@@ -211,6 +218,255 @@ internal sealed class EveningProof : MonoBehaviour
                 yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"revisit complete "+scene);
             }
         }
+    }
+    // The entrance precinct has no dining hall. Follow the map from the gate
+    // to both north-facing entrances and verify the four outdoor stamps.
+    IEnumerator NcutWalk(int slot)
+    {
+        const string scene=CampusDoor.Ncut;
+        var visitor=FindAnyObjectByType<CampusVisit>();
+        Check(visitor && !visitor.TestMeal.Available && visitor.AtNcutStop("Gate",0),"Ncut gate arrival");
+        int previous=-1;
+        foreach (var (id,index) in new[]{("Gate",0),("Flag",1),("Dunpin",2),("Guangxue",3),("WestDoor",4),
+            ("Gate",0),("HanxueNorth",5),("Hanxue",6),("Circle",7),("Library",8),("FieldGate",9),("SmallField",10),
+            ("Yue",11),("YueMiddle",12),("YueEast",13),("Shangde",14),("DiningWest",15),("International",16),
+            ("Gate",0),("Bozhi",17),("BozhiWest",18),("Lingxiu",19),("Lixue",20),("LixueWing",21),
+            ("LixueNorth",22),("Haoxue",23),("HaoxueLow",24),("HaoxueEast",25),("NorthGate",26),
+            ("Jingxue",27),("JingxueEast",28),("JingxueWest",29),("JingxueNorth",30),
+            ("Bocai",31),("BocaiNorth",32),("Boyi",33),("Bowen",34),
+            ("Practice",35),("Institute",36),("InstituteEast",37),("WorksEast",38),
+            ("WorksSouth",39),
+            ("First",40),("FirstEast",41),("Second",42),("SecondEast",43),
+            ("Xian",44),("Peony",45),("Qi",46),("Moon",47),
+            ("Student",48),("De",49),("Xin",50),("Hongye",51),
+            ("Market",52),("Leshan",53),("Xinrong",54),("Comprehensive",55),
+            ("RoundStair",56),("GuangBridge",57),("WestGate",58),("Arena",59),
+            ("ArenaLow",60),("NorthCourt",61),("Track",62),("Baseball",63),
+            ("SouthCourt",64),("Boyuan",65),("BoyuanEast",66),("BoyuanBridge",67),
+            ("Pavilion",68),("PineGarden",69),("Clinic",70),("Exercise",71),
+            ("Hui",72),("GreenGate",73),("Ya",74),("Fangxiu",75),
+            ("HalalWest",76),("HalalEast",77),("MealGate",78),("PrintWorks",79),
+            ("Gate",0),("NorthGate",26)})
+        {
+            bool returning=previous>=0 && visitor.NcutVisitedStamp(id);
+            if (previous>=0)
+            {
+                yield return Press(Key.M);
+                for (int k=0;k<Mathf.Abs(index-previous);k++)
+                    yield return Press(index>previous ? Key.DownArrow : Key.UpArrow);
+                if (id=="HanxueNorth") yield return Shot("Ncut-route");
+                if (id=="Yue") yield return Shot("Ncut-east-map");
+                if (id=="Lixue") yield return Shot("Ncut-north-map");
+                if (id=="Fangxiu") yield return Shot("Ncut-HomesMap");
+                if (id=="Jingxue") yield return Shot("Ncut-west-map");
+                yield return Press(Key.Enter);
+                for (int n=0;n<2400 && visitor.AdvanceNcutTrail();n++)
+                {
+                    if (id=="Guangxue" && n==60) yield return Shot("Ncut-Yulan");
+                    if (id=="Library" && n==106) yield return Shot("Ncut-Forecourt");
+                    if (id=="Hanxue" && n==170) yield return Shot("Ncut-Bypass");
+                    if (id=="HanxueNorth" && n==43) yield return Shot("Ncut-Fatong");
+                    if (id=="Yue" && n==235) yield return Shot("Ncut-Tennis");
+                    if (id=="Shangde" && n==71) yield return Shot("Ncut-SouthStreet");
+                    if (id=="International" && n==229) yield return Shot("Ncut-Yangliu");
+                    if (id=="Bozhi" && n==300) yield return Shot("Ncut-Guohuai");
+                    if (id=="Lixue" && n==225) yield return Shot("Ncut-Ginkgo");
+                    if (n%8==0) yield return null;
+                }
+                yield return new WaitForSecondsRealtime(.45f);
+            }
+            previous=index;
+            Check(visitor.AtNcutStop(id,-1),"walk to "+id);
+            if (returning) continue;
+            if (id=="Lingxiu")
+            {
+                Check(visitor.NcutGroveViewClear(),"Ncut clear sight through Lingxiu grove");
+                Check(visitor.NcutCutoutsAligned(),"Ncut tree cutouts follow body and lantern");
+                var folds=visitor.eye.GetComponent<NcutFoliage>();
+                var stock=visitor.gardens.Part("Ginkgo").GetComponent<MeshRenderer>().sharedMaterial;
+                Check(folds && stock.GetFloat("_Mask")>.5f && stock.GetFloat("_Wind")<=.9f &&
+                      (!SystemInfo.supportsInstancing || (folds.enabled && folds.VisibleFolds>0)),
+                      "Ncut autumn paper and near foliage at Lingxiu");
+            }
+            yield return Shot("Ncut-"+id);
+            if (id=="YueMiddle")
+            {
+                Check(visitor.NcutWalkTo(268.74f,-94,0),"under Yue");
+                yield return new WaitForSecondsRealtime(.55f);
+                yield return Shot("Ncut-Passage");
+                Check(visitor.NcutWalkTo(268.73f,-80.3f,180),"exit to Houde");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-Houde");
+                Check(visitor.NcutWalkTo(253.88f,-110.65f,0),"return through Yue");
+            }
+            if (id=="Bowen")
+            {
+                Check(visitor.NcutWalkTo(-105.39f,118.34f,270),"under Bowen");
+                yield return new WaitForSecondsRealtime(.55f);
+                yield return Shot("Ncut-BowenPass");
+                yield return Press(Key.V);
+                yield return Press(Key.V);
+                yield return new WaitForSecondsRealtime(.35f);
+                Check(visitor.eye.orthographic && visitor.NcutCutoutsAligned(),"Ncut roof cutouts follow body and lantern");
+                yield return Shot("Ncut-BowenRoof");
+                yield return Press(Key.V);
+                Check(visitor.NcutWalkTo(-90.11f,119.22f,90),"back under Bowen");
+            }
+            if (id=="PineGarden")
+            {
+                Check(visitor.NcutFreeStep(72.92f,232.82f,135),"west along pine pool");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-PineBank");
+                Check(visitor.NcutFreeStep(80.42f,230.74f,180),"back to pine garden");
+            }
+            if (id=="Ya")
+            {
+                Check(visitor.NcutFreeStep(309.54f,156.04f,270),"east from Ya entrance");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-YaLane");
+                Check(visitor.NcutFreeStep(296.14f,156.02f,270),"back to Ya entrance");
+            }
+            if (id=="HalalEast")
+            {
+                Check(visitor.NcutFreeStep(407.97f,38.26f,270),"walk to restaurant yard gate");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-MealLane");
+                Check(visitor.NcutFreeStep(388.99f,38.78f,270),"walk back from restaurant yard gate");
+            }
+            if (id=="PrintWorks")
+            {
+                Check(visitor.NcutWalkTo(268.73f,-80.3f,180),"return along Houde");
+                Check(visitor.NcutFreeStep(268.75f,-116.01f,0),"through Yue from the north");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-YueReturn");
+                Check(visitor.NcutFreeStep(268.73f,-80.3f,0),"back to Houde from the south");
+                Check(visitor.NcutWalkTo(390.02f,-15.6f,0),"return to print works");
+            }
+            if (id=="RoundStair")
+            {
+                Check(visitor.NcutWalkTo(-48,-59.72f,270),"approach Jinyuanzhuang");
+                Check(visitor.NcutFreeStep(-56.7f,-59.72f,270),"walk below Guangxue");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-GuangUnder");
+                Check(visitor.NcutFreeStep(-64,-59.72f,90),"leave Guangxue underpass");
+                Check(visitor.NcutWalkTo(-57.1f,-29,180),"round stair return");
+            }
+            if (id=="Arena")
+            {
+                Check(visitor.NcutWalkTo(-49.4f,-103.71f,90,5.84f),"ascend gym fan stair");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-ArenaTop");
+                Check(visitor.NcutWalkTo(-33.06f,-103.71f,270),"descend gym fan stair");
+            }
+            if (id=="BoyuanEast")
+            {
+                Check(visitor.NcutWalkTo(-20.58f,-242,0),"approach below Boyuan");
+                Check(visitor.NcutFreeStep(-20.58f,-234.3f,0),"under Boyuan");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-BoyuanUnder");
+                Check(visitor.NcutFreeStep(-20.58f,-227,180),"past Boyuan");
+                Check(visitor.NcutWalkTo(-20.58f,-263.44f,270),"back to east door");
+            }
+            if (id=="BoyuanBridge")
+            {
+                Check(visitor.NcutWalkTo(5.02f,-235.44f,90,6.38f),"inside glass truss");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-Truss");
+                Check(visitor.NcutWalkTo(44.73f,-229.58f,90,4.38f),"crosswalk branch");
+                yield return new WaitForSecondsRealtime(.7f);
+                yield return Shot("Ncut-Branch");
+                Check(visitor.NcutWalkTo(50.2f,-223.6f,180),"descend crosswalk branch");
+                Check(visitor.NcutWalkTo(-30.26f,-233.58f,180,5.74f),"return to Boyuan door");
+                Check(visitor.NcutWalkTo(62.79f,-228.7f,180),"down to Library");
+                yield return new WaitForSecondsRealtime(.6f);
+                yield return Shot("Ncut-LibraryBridge");
+                Check(visitor.NcutWalkTo(-30.26f,-233.58f,180,5.74f),"walk back across truss");
+            }
+            if (!visitor.NcutCollectible)
+                continue;
+            yield return Press(Key.E);
+            Check(visitor.ReadNcutStamp(id),"stamp "+id);
+            yield return new WaitForSecondsRealtime(.48f);
+            yield return Shot("Ncut-stamp-"+id);
+            yield return Press(Key.E);
+            if (id=="Shangde")
+            {
+                Check(visitor.NcutWalkTo(252.10f,-127.2f,270),"enter stair from Shangde");
+                yield return new WaitForSecondsRealtime(.55f);
+                yield return Shot("Ncut-Stairs");
+                Check(visitor.NcutWalkTo(241.76f,-127.2f,90,4.27f),"ascend Juxian");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-Juxian");
+                Check(visitor.NcutWalkTo(252.10f,-127.2f,90),"descend Juxian");
+                Check(visitor.NcutWalkTo(256.87f,-122.65f,180),"round the steps to Shangde");
+            }
+            if (id=="Moon")
+            {
+                Check(visitor.NcutWalkTo(152,79.78f,270),"west through moon gate");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-MoonPass");
+                Check(visitor.NcutWalkTo(162.52f,79.78f,90),"east through moon gate");
+            }
+            if (id=="Xinrong")
+            {
+                Check(visitor.NcutWalkTo(208.12f,.02f,90),"down west from Xinrong");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-XinrongFoot");
+                Check(visitor.NcutWalkTo(220.76f,.02f,0,3.84f),"east up Xinrong");
+                yield return new WaitForSecondsRealtime(.65f);
+                yield return Shot("Ncut-XinrongTurn");
+                Check(visitor.NcutWalkTo(220.76f,1.65f,0,3.84f),"turn north to Xinrong");
+            }
+            if (id=="Lixue")
+            {
+                foreach (var (x,side) in new[]{(7.1f,"West"),(24.98f,"East")})
+                {
+                    Check(visitor.NcutWalkTo(x,126.1f,0),"descend Lixue "+side);
+                    yield return new WaitForSecondsRealtime(.7f);
+                    yield return Shot("Ncut-foot-"+side);
+                    Check(visitor.NcutWalkTo(x,141.48f,180,4.25f),"ascend Lixue "+side);
+                    yield return new WaitForSecondsRealtime(.7f);
+                    yield return Shot("Ncut-top-"+side);
+                    Check(visitor.NcutWalkTo(16.04f,141.48f,180,4.25f),"cross upper landing "+side);
+                }
+            }
+            if (id is "Hanxue" or "Library")
+            {
+                Check(visitor.NcutSteps(id=="Library",true),"climb "+id);
+                yield return new WaitForSecondsRealtime(.75f);
+                yield return Shot("Ncut-landing-"+id);
+                Check(visitor.NcutSteps(id=="Library",false) && visitor.AtNcutStop(id,-1),"descend "+id);
+            }
+        }
+        yield return Press(Key.M);
+        yield return Press(Key.P);
+        yield return Shot("Ncut-album");
+        yield return Press(Key.PageDown);
+        yield return Shot("Ncut-album-next");
+        yield return Press(Key.PageUp);
+        yield return Press(Key.M);
+        yield return Press(Key.Escape);
+        yield return Press(Key.UpArrow);
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"return Ncut");
+        var pack=CampusPackages.Package(scene);
+        if(pack!=null)
+        {
+            Check(CampusPackages.Installed(pack),"cache Ncut");
+            CampusPackages.Remove(pack);
+            Check(!CampusPackages.Installed(pack),"uninstall Ncut");
+        }
+        yield return Press(Key.Digit1);
+        yield return SelectCampus(slot);
+        yield return WaitFor(()=>!CampusPackages.Busy,"reinstall Ncut");
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==scene,"revisit Ncut");
+        visitor=FindAnyObjectByType<CampusVisit>();
+        Check(visitor.AtNcutStop("NorthGate",39),"restored Ncut north gate and all stamps");
+        yield return Press(Key.Escape);
+        yield return Press(Key.UpArrow);
+        yield return Press(Key.Enter);
+        yield return WaitFor(()=>SceneManager.GetActiveScene().name==CampusDoor.Cover,"revisit complete Ncut");
     }
     IEnumerator Delivery()
     {
@@ -938,6 +1194,77 @@ internal sealed partial class ExploreMode
 }
 public sealed partial class CampusVisit
 {
+    internal bool NcutGroveViewClear()
+    {
+        var grove=gardens.Part("AxisGrove").GetComponentInChildren<MeshCollider>();
+        var body=walker.BodyPosition;
+        var sight=eye.transform.position-body;
+        return grove && !grove.Raycast(new Ray(body,sight),out _,sight.magnitude);
+    }
+
+    internal bool NcutCutoutsAligned()
+    {
+        bool Aligned(string key,Vector3 point)
+        {
+            Vector4 mask=Shader.GetGlobalVector(key);
+            Vector2 pixel=eye.WorldToScreenPoint(point);
+            return mask.w>0 && Vector2.Distance(pixel,new Vector2(mask.x,mask.y))<1;
+        }
+        return eye.forceIntoRenderTexture && Aligned("_Reader",walker.BodyPosition) && Aligned("_Friend",walker.LampPosition);
+    }
+
+    internal bool AtNcutStop(string id,int stamps) =>
+        page==Page.Walking && !trail.Moving && nearest.id==id &&
+        Vector3.Distance(Here,nearest.Door)<(id=="Gate"?2f:.1f) &&
+        (stamps<0 || archive.Count==stamps);
+
+    internal bool NcutCollectible => nearest.Collectible;
+    internal bool NcutVisitedStamp(string id) => archive.Has(id);
+    internal bool ReadNcutStamp(string id) => page==Page.Reading && archive.Has(id);
+
+    internal bool NcutWalkTo(float x,float z,float bearing,float height=.029f)
+    {
+        Vector3 end=new(x,height,z);
+        if (!trail.Aim(end)) return false;
+        var before=Here;
+        for (int n=0;trail.Moving && n<2200;n++) trail.Step(Vector3.zero,.42f);
+        Data.bearing=bearing;
+        Frame(Here-before,.06f);
+        return !trail.Moving && Vector3.Distance(Here,end)<.06f;
+    }
+
+    internal bool NcutFreeStep(float x,float z,float bearing)
+    {
+        var before=Here;
+        var target=new Vector3(x,.029f,z);
+        var delta=target-before;
+        delta.y=0;
+        trail.Step(delta,delta.magnitude);
+        Data.bearing=bearing;
+        Frame(Here-before,.06f);
+        return Vector3.Distance(Here,target)<.06f;
+    }
+
+    internal bool NcutSteps(bool library,bool up)
+    {
+        var before=Here;
+        Vector3 direction=library ? Vector3.back : Vector3.forward;
+        trail.Step(up ? direction : -direction,library ? 6.7f : 11.65f);
+        Data.bearing=library ? 0 : 180;
+        Frame(Here-before,.06f);
+        return up ? Here.y>(library ? .6f : 1.7f) : Here.y<.05f;
+    }
+
+    internal bool AdvanceNcutTrail()
+    {
+        if (!trail.Moving) return false;
+        var before=Here;
+        FaceRoad(.08f);
+        trail.Step(Vector3.zero,.42f);
+        Frame(Here-before,.06f);
+        return true;
+    }
+
     internal CampusSupper TestMeal=>supper;
     internal void WalkMeal()
     {

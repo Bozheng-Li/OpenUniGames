@@ -15,7 +15,7 @@ public static class Paper {
  {
     bool mobile=Application.isMobilePlatform;
     bool limited=mobile && SystemInfo.systemMemorySize>0 && SystemInfo.systemMemorySize<3500;
-    Application.targetFrameRate=limited?30:60;
+    Application.targetFrameRate=Application.platform==RuntimePlatform.WebGLPlayer?-1:limited?30:60;
     QualitySettings.vSyncCount=0;
     eye.allowHDR=false;
     eye.allowMSAA=!limited;
