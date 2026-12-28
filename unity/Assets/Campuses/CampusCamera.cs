@@ -74,6 +74,7 @@ internal sealed class CampusCamera : System.IDisposable
                 "RainGallery" or "PaperBusStop" or "LibrarySteps" or "PaperLanding" or
                 "RoundCourt" or "TeachingStairs" or "StairGardens" or "SouthCycleShed" or
                 "LaundryRacks" or "RoadMedian" ||
+                (gardens.document=="NcutGardens" && name=="AxisGrove") ||
                 name.StartsWith("Street_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Fit_Street_",System.StringComparison.Ordinal) ||
                 name.StartsWith("Avenue_",System.StringComparison.Ordinal) ||

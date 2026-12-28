@@ -280,6 +280,7 @@ internal sealed class EveningProof : MonoBehaviour
             if (returning) continue;
             if (id=="Lingxiu")
             {
+                Check(visitor.NcutGroveViewClear(),"Ncut clear sight through Lingxiu grove");
                 Check(visitor.NcutCutoutsAligned(),"Ncut tree cutouts follow body and lantern");
                 var folds=visitor.eye.GetComponent<NcutFoliage>();
                 var stock=visitor.gardens.Part("Ginkgo").GetComponent<MeshRenderer>().sharedMaterial;
@@ -1193,6 +1194,14 @@ internal sealed partial class ExploreMode
 }
 public sealed partial class CampusVisit
 {
+    internal bool NcutGroveViewClear()
+    {
+        var grove=gardens.Part("AxisGrove").GetComponentInChildren<MeshCollider>();
+        var body=walker.BodyPosition;
+        var sight=eye.transform.position-body;
+        return grove && !grove.Raycast(new Ray(body,sight),out _,sight.magnitude);
+    }
+
     internal bool NcutCutoutsAligned()
     {
         bool Aligned(string key,Vector3 point)
