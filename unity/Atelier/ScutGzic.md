@@ -23,7 +23,7 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 - 在 E3 门前按 **F** 进楼，先看古籍展柜。沿折返楼梯经过二楼新书区，到三楼的阶梯座位，再上四楼从国际特藏旁俯瞰中庭。四楼还有音乐坊，五楼设有研讨空间。
 - 按 **L** 展开楼层图，查看楼梯、中庭和桌椅的位置。点选楼层或按对应数字键，角色会沿楼梯前往。**Page Up / Page Down** 选择相邻楼层。也可走到平台，转身自己上楼。
-- 按 **K** 打开校园活动，选「圆窗观测计划」。靠近海报按 **Q** 参加，沿路线到 D3，在双圆窗附近找到纸签。也可以去 D1 屋顶花园参加「屋顶种植日志」。现场答错可以重试，完成后能重读小记。
+- 按 **9** 打开校园活动，选「圆窗观测计划」。靠近海报按 **Q** 参加，沿路线到 D3，在双圆窗附近找到纸签。也可以去 D1 屋顶花园参加「屋顶种植日志」。现场答错可以重试，完成后能重读小记。
 
 ![E3 中庭、古籍展柜、阶梯阅览区和国际特藏](../../assets/scut-gzic/atrium.jpg)
 
@@ -31,11 +31,23 @@ South China University of Technology, Guangzhou International Campus · [ScutGzi
 
 ![南门海报、智核车棚、北区校巴与音乐坊](../../assets/scut-gzic/street.jpg)
 
+## 找纸景、逛招新摊、乘校巴
+
+从湖边看 D3 的四面钟和双圆窗，再上五楼，在望远镜旁找「钟声与圆窗」。去 E3 沿中庭上到五楼，研讨区里有一群从书页上飞起的纸鸟。回到 D1 的屋顶花园，花架下还藏着「花架下的午后」。
+
+![D3 钟楼和五楼纸景、E3 中庭与「飞出图册」展台](../../assets/scut-gzic/detail.jpg)
+
+- **纸景册**　步行时按 **O** 或点「纸景册」。选一页，按回车跟随楼层图上的紫色标记走到展台正面，再按 **O** 收录。每个校区有 8 件纸景，收录后可以拖动旋转、滚轮缩放、空格复位。进度按校区保存。
+- **招新摊**　在双创工坊找「折出一双翅膀」，或去船模社参加「纸船的吃水线」。本校区 8 项活动中有 4 项可以在摊位报名。走到摊位正面按 **Q**，也能从原来的海报参加同一项活动。
+- **校巴**　室外步行时按主键盘 **7** 或点「校园巴士」，在南门、东区、湖畔、学生宿舍、北门五站中选一站，按回车步行到站。到站后再选其他站，线路图会显示乘车进度。选择本站可以步行去附近地标。
+
+按主键盘 **9** 或点「校园活动」打开活动列表。**Y** 坐下，**K** 打开工坊，**I** 进入校史馆，**C** 切换第一人称。室内按 **L** 看楼层图，主键盘 **7** 在楼层图或纸景册中仍用于选择第七项。
+
 ## 方位与创作
 
 楼号、分区和校门参考学校的[校园地图](https://www2.scut.edu.cn/gzic/30317/list.htm)与[校区交通指引](https://www2.scut.edu.cn/gzic/2021/1025/c30320a448333/page.htm)。建筑轮廓和取色参考[校园风光](https://www2.scut.edu.cn/gzic/30322/list.htm)、[校区图书服务](https://www2.scut.edu.cn/gzic/2021/1117/c30957a451555/page.htm)及[图书馆概况](https://www.lib.scut.edu.cn/bggk/list.htm)。相对方位另参考 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)。
 
-本页预览取自游戏场景。图书馆分区参考[馆藏分布](https://www.lib.scut.edu.cn/gzfb/list.htm)。游戏按步行节奏缩短路程，合并了部分楼群，简化了湖岸和桥梁。楼层动线、室内布置、校园活动、纸船埠、航行玩法与纸印故事为游戏创作，实际通行请以校方指引为准。校名使用文字标注，资源中未收录校徽、参考照片或地图截图。
+本页预览取自游戏场景。图书馆分区参考[馆藏分布](https://www.lib.scut.edu.cn/gzfb/list.htm)。游戏按步行节奏缩短路程，合并了部分楼群，简化了湖岸和桥梁。楼层动线、室内布置、校园活动、纸景、校巴路线、航行玩法与纸印故事为游戏创作，楼层与房间未经逐室实测。实际通行请以校方指引为准。校名使用文字标注，资源中未收录校徽、参考照片或地图截图。
 
 ## 维护校区
 
@@ -70,7 +82,8 @@ Unity -batchmode -nographics -projectPath . -executeMethod CampusPortraits.Trips
 Unity -batchmode -nographics -projectPath . -executeMethod CampusAudit.Check -quit
 Unity -batchmode -nographics -projectPath . -executeMethod Letter.CheckCommunity -foldprofile OCCheckScut01 -quit
 Unity -batchmode -nographics -projectPath . -executeMethod ScutAudit.Check -foldprofile OCCheckScutFloors01 -quit
+Unity -batchmode -nographics -projectPath . -executeMethod CampusEggAudit.Check -quit
 Unity -batchmode -nographics -projectPath . -executeMethod TandemDriver.CheckLetters -foldprofile OCCheckScutDuo01 -quit
 ```
 
-手动检查时，从高校目录进入华工，确认初始视角能看清校名。收下南门纸印，进出图书馆，经智核走过廊桥。按 **N** 切到夜晚，查看桥灯和两侧栏杆。到纸船埠下水、靠岸，按 **G** 切换到下沙，重返华工后核对落脚点、地图足迹和纸印记录。
+手动检查时，从高校目录进入华工，确认初始视角能看清校名。收下南门纸印，进出图书馆，经智核走过廊桥。按 **N** 切到夜晚，查看桥灯和两侧栏杆。到纸船埠下水、靠岸，按 **G** 切换到下沙，重返华工后核对落脚点、地图足迹、纸景册和纸印记录。

@@ -7,6 +7,7 @@ from craft import CREAM, CORE, CUT, GOLD, NAVY, KRAFT, Y, tint
 from scut_levels import BASE, STEEL, INK, OAK, EDGE, CLAY, rail
 from scut_arch import hip, arch, identifier, service_deck, screen, JADE, STONE, DARK, FRAME, BRICK
 from joinery import wall
+from scut_frontage import lattice_bay, entrances, brick_arch
 
 WHITE,GLASS,SHADOW,LAMP='f2eedf','78adb8','344d5a','ffe2a3'
 
@@ -55,6 +56,7 @@ def porch(h,p):
         arch(p,0,1.59,1.58,-2.94,2.94,base+.31,z-.59,.51,'9d4232')
         for side in (-1,1):
             h.book.block((side*2.26,0,z-.299),1.36,.56,base,parent=p)
+        brick_arch(p,0,1.59,1.58,z-.59,.51)
         plaque(h.book,s,p,(0,3.59,z-.647),4.21,FRAME,.458)
         return
     if h.key in ('Stacks','Library'): return
@@ -99,8 +101,9 @@ def street_floor(h,p,brick):
         spans=[(-width/2,-door/2),(door/2,width/2)] if face==0 else [(-width/2,width/2)]
         for a,b in spans:
             clear=h.key in ('Core','Create','Stacks','Library','Cafe','Music')
-            glazing(p,a,b,y,height,brick,face*7+2,sill=.172 if clear else .493,
-                    module=1.41 if clear else 1.92,post=.121 if clear else .295,blind=not clear)
+            if h.key=='Renhou':lattice_bay(p,a,b,y,height,0,face)
+            else:glazing(p,a,b,y,height,brick,face*7+2,sill=.172 if clear else .493,
+                         module=1.41 if clear else 1.92,post=.121 if clear else .295,blind=not clear)
             mid=(a+b)/2
             h.book.block((x*(1-.168/s.w)+mid,BASE,z*(1-.168/s.d)),b-a,.168,height,yaw,parent=p)
         if face==0:
@@ -113,6 +116,7 @@ def street_floor(h,p,brick):
                 p.slab((u,y+1.175,.016),(.136,2.35,.235),INK,'Book',CORE)
                 p.slab((u-side*.054,y+1.175,-.112),(.031,2.349,.034),GOLD,'Gold')
                 h.book.block((u,y,z+.016),.136,.251,2.37,parent=p)
+                if h.key=='Renhou':continue
                 xx=side*(door/2+.594)
                 p.slab((xx,y+1.16,-.083),(1.16,2.32,.031),'8ac8c2','Cellophane')
                 for t in (.056,1.03,2.281):p.slab((xx,y+t,-.097),(1.16,.046,.049),STEEL)
@@ -122,6 +126,7 @@ def street_floor(h,p,brick):
             h.book.block((0,.02,z-.32),2.34,.64,.081,role='Deck',parent=p)
     p.local()
     porch(h,p)
+    entrances(h,p)
 
 
 def upper_walls(h,p,brick):
@@ -136,14 +141,14 @@ def upper_walls(h,p,brick):
             if face==0 and key in ('D3','F3'):
                 wing=6.08 if key=='D3' else 5.42
                 ends=[(-x+wing,x-wing)]
-            elif key=='Renhou' and face%2==1:
-                ends=[(-width*.23,width*.23)]
-                for side in (-1,1):wall(p,side*width*.365,y+height*.5,0,width*.27,height,.19,brick,'Kraft',DARK)
             if key=='Core' and not face:
                 # Glass setbacks follow the three offset lintels at the lake.
                 inset=(.28,.094,.19)[j-1]
                 p.local((u,0,v-inset),(0,yaw,0))
             for a,b in ends:
+                if key=='Renhou':
+                    lattice_bay(p,a,b,y,height,j,face)
+                    continue
                 light=key in ('Library','Stacks','Core','Create','Music','F3','D3','Arena')
                 glazing(p,a,b,y,height,brick,23*face+j*3+len(key),sill=.39 if light else .716,
                         module=1.36 if key in ('Stacks','Create','Core') else 1.74 if face%2==0 else 2.08,
@@ -349,7 +354,11 @@ def red_court(h,p):
     for side in (-1,1):
         u=side*(x-wing/2)
         if lab or side>0:
-            r=wing*.335;centre=h.heights[3]+1.76;edge=wing/2
+            # Keep the oculus visible both on the half landing and from the
+            # west observation gallery on 5F. The frame is split by the floor.
+            r=wing*(.363 if lab else .335)
+            centre=h.heights[4]-.21 if lab else h.heights[3]+1.76
+            edge=wing/2
             # The view through this window is of the same staircase that
             # the player climbs. No dummy flight or backing card in the hole.
             inner=[];outer=[];ring=[]
@@ -367,6 +376,16 @@ def red_court(h,p):
                 wall(p,u,(a+b)/2,z-.63,wing,b-a,.701,c,'Kraft',DARK,STONE)
                 for j in range(1,ceil((b-a)/.33)):
                     p.slab((u,a+j*.33,z-.638),(wing-.034,.015,.024),'be6e4e')
+            if lab:
+                # Return the sill to the inner wall with a brass reveal.
+                def circle(radius,v):
+                    return [(u+radius*cos(i*tau/48),centre+radius*sin(i*tau/48),v) for i in range(49)]
+                p.band(circle(r+.14,z+.078),circle(r-.017,z+.078),(0,0,.067),EDGE,'Book',DARK)
+                p.band(circle(r+.043,z+.15),circle(r-.012,z+.15),(0,0,.024),GOLD,'Gold',EDGE)
+                for j in range(24):
+                    a=tau*j/24
+                    p.beam((u+(r+.231)*cos(a),centre+(r+.231)*sin(a),z-.643),
+                           (u+(r+.451)*cos(a),centre+(r+.451)*sin(a),z-.643),.033,'cc7755')
             p.face(inner[:-1],'8ac3c2','Cellophane')
             identifier(p,h.key,u+side*(wing*.5-1.05),t-1.29,z-.779,.843)
         else:
@@ -490,13 +509,6 @@ def ancestral_house(h,p):
         v=a+sign*w*.5;end=sign*(x+.42)
         p.slab(((v+end)*.5,roof+.318,b),(abs(end-v),.292,d+.26),'3f5858','Book',EDGE)
         for k in range(15):p.slab(((v+end)*.5,roof+.49,b+(k-7)*d/14),(abs(end-v),.093,.081),'607872')
-        for k in range(4):
-            u=sign*(2.67+k*1.44)
-            p.slab((u,roof*.5,-z-.172),(.166,roof,.278),'80392a','Kraft',DARK)
-            h.book.block((u,.03,-z-.135),.181,.292,roof,parent=p)
-            for y in (1.68,4.92):
-                for j in range(4):p.slab((u+.192+.305*j,y,-z-.073),(.043,2.13,.084),EDGE)
-                for dy in (-.96,-.68,.68,.96):p.slab((u+.657,y+dy,-z-.085),(1.31,.042,.071),EDGE)
     h.book.block((0,roof,0),h.w+.92,h.d+1.41,1.86,parent=p)
 
 

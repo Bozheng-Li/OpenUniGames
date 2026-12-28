@@ -185,7 +185,11 @@ class Street:
                           merge(volumes).buffer(.27),merge(portal),walkways])
         self.spare=plan.land.buffer(-.47)-self.solid
         sh.prepare(self.spare)
-        self.placed=[];self.count=Counter()
+        # Leave the full keyboard apron (U2) and the E5 workbench approach
+        # (I3) clear for walking, including the ends of the interactive strip.
+        interactive=(box_at(-26.45,-55.65,9.36,2.074,0) if self.town else
+                     box_at(10.12,39.87,5.12,3.94,0))
+        self.placed=[interactive];self.count=Counter()
         self.holders={}
 
     def can(self,x,z,w,d,yaw,margin=.263):
@@ -380,4 +384,6 @@ def street(book,plan,reserve):
     displays(st)
     st.parked()
     st.notices()
+    from scut_fair import campus_life
+    campus_life(st)
     return st.finish()

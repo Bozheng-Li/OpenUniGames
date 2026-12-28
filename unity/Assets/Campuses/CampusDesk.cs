@@ -68,6 +68,8 @@ public sealed partial class CampusVisit
                 case Page.Campuses: CampusDoor.Paint(ui,failed?W.error:null); break;
                 case Page.Reading: Read(); break;
                 case Page.Album: AlbumPage(); break;
+                case Page.ScutAlbum: ScutAlbumPage(); break;
+                case Page.ScutShuttle: ScutShuttlePage(); break;
                 case Page.Floors:
                 case Page.Activities:
                     if (sheet.guide!=null) ScutDirectoryPage();

@@ -8,11 +8,29 @@ using Building = ScutGuide.House;
 
 public sealed partial class CampusVisit
 {
+    static readonly Rect ScutActivityTag=new(642,161,405,36);
+    ScutInteriors scutInteriors;
+    ScutClock scutClock;
     Building scutLastBuilding;
     int scutLastStorey=-1;
     bool scutFromBulletin;
     Activity[] ScutEvents => sheet.guide.stops;
     string ScutProgress => Data.completed.Count+" / "+ScutEvents.Length;
+
+    void ScutBindCampus()
+    {
+        if (sheet.guide==null) return;
+        scutInteriors=new ScutInteriors(sheet.guide,halls);
+        if (sheet.name==CampusDoor.ScutGzic) scutClock=ScutClock.Bind(halls);
+        foreach (var stop in sheet.guide.platforms) stop.Bind(gardens,trail);
+        ScutResumeActivity();
+    }
+
+    void ScutUpdateCampus()
+    {
+        scutInteriors.ShowAround(eye.transform.position);
+        scutClock?.Tick();
+    }
 
     void ScutResumeActivity()
     {
@@ -24,9 +42,13 @@ public sealed partial class CampusVisit
 
     void ScutFindActivity()
     {
+        ScutFindPlatform();
+        scutNearbyExhibit=null;
         var b=room?.house;
         if (b!=null && !b.OnStair(Here))
         {
+            foreach (var e in ScutExhibits)
+                if (e.building==b && e.InReach(Here)) { scutNearbyExhibit=e; break; }
             int i=b.Floor(Here);
             if (scutLastBuilding!=b || scutLastStorey!=i)
             {
@@ -42,6 +64,7 @@ public sealed partial class CampusVisit
             if (room==null)
             {
                 float d=(Here-a.Board).sqrMagnitude;
+                if (a.AtStall(Here)) d=Min(d,(Here-a.Counter).sqrMagnitude);
                 if (d<best) { scutEventAt=a; best=d; }
             }
             else if (a.building==b && a.AtGoal(Here) && Data.accepted.Contains(a.key))
@@ -57,6 +80,16 @@ public sealed partial class CampusVisit
         if (sheet.guide==null || voyage.Busy || jump>0) return false;
         var b=room?.house;
         bool free=!rig.LookMode.Enabled;
+        if (ScutExhibits.Length>0 && (k!=null && k.oKey.wasPressedThisFrame || free && ui.Hit(ScutAlbumTab)))
+        {
+            ScutOpenAlbum();
+            return true;
+        }
+        if (scutNearestStop!=null && (k!=null && k.digit7Key.wasPressedThisFrame || free && ui.Hit(FloorsTag)))
+        {
+            ScutOpenShuttle();
+            return true;
+        }
         if (b!=null && (k!=null && k.lKey.wasPressedThisFrame || free && ui.Hit(FloorsTag)))
         {
             Turn(Page.Floors);
@@ -72,19 +105,21 @@ public sealed partial class CampusVisit
             else Tell(up?W.directory.topFloor:W.directory.groundFloor);
             return true;
         }
-        if (ScutEvents.Length>0 && (k!=null && k.kKey.wasPressedThisFrame || free && ui.Hit(BulletinTag)))
+        // Keep Y for sitting and K for the workshop, even beside a stall.
+        if (ScutEvents.Length>0 && (k!=null && k.digit9Key.wasPressedThisFrame || free && ui.Hit(BulletinTag)))
         {
             Turn(Page.Activities);
             choice=Max(0,Array.IndexOf(ScutEvents,scutEventAt??scutActiveEvent));
             return true;
         }
-        if ((scutEventAt??scutActiveEvent)!=null && (free && ui.Hit(ActivityTag) || k!=null && k.qKey.wasPressedThisFrame))
+        if ((scutEventAt??scutActiveEvent)!=null && (free && ui.Hit(ScutActivityTag) || k!=null && k.qKey.wasPressedThisFrame))
         {
             ScutShowEvent(scutEventAt??scutActiveEvent,false);
             return true;
         }
-        if (click && free && (b!=null && ui.Over(FloorsTag) || ScutEvents.Length>0 && ui.Over(BulletinTag) ||
-            (scutEventAt??scutActiveEvent)!=null && ui.Over(ActivityTag)))
+        if (click && free && (ScutExhibits.Length>0 && ui.Over(ScutAlbumTab) ||
+            (b!=null || scutNearestStop!=null) && ui.Over(FloorsTag) || ScutEvents.Length>0 && ui.Over(BulletinTag) ||
+            (scutEventAt??scutActiveEvent)!=null && ui.Over(ScutActivityTag)))
             return true;
         return false;
     }
@@ -114,7 +149,7 @@ public sealed partial class CampusVisit
         bool levels=page==Page.Floors;
         int count=levels?room.house.Count:ScutEvents.Length;
         if (ui.Hit(levels?ScutBack:DirectoryBack) || k!=null && (k.escapeKey.wasPressedThisFrame ||
-            (levels?k.lKey:k.kKey).wasPressedThisFrame)) { Turn(Page.Walking); return; }
+            (levels?k.lKey:k.digit9Key).wasPressedThisFrame)) { Turn(Page.Walking); return; }
         int id=-1;
         if (k!=null)
         {
@@ -186,12 +221,15 @@ public sealed partial class CampusVisit
     {
         var d=W.directory;
         var b=room?.house;
+        if (ScutExhibits.Length>0) ScutAlbumBadge();
+        if (scutNearestStop!=null)
+            ui.Button((TouchDeck.Enabled?"":"7   ")+(scutBoarding!=null?scutBoarding.title+"站":"校园巴士"),FloorsTag,scutBoarding!=null,16);
         if (b!=null) ui.Button(TouchDeck.Enabled?d.floorsTab:"L   "+d.floorsTab,FloorsTag,ui.Over(FloorsTag),16);
-        ui.Button((TouchDeck.Enabled?"":"K   ")+d.activitiesTab+"    "+ScutProgress,BulletinTag,ui.Over(BulletinTag),16);
+        ui.Button((TouchDeck.Enabled?"":"9   ")+d.activitiesTab+"    "+ScutProgress,BulletinTag,ui.Over(BulletinTag),16);
         var a=scutEventAt??scutActiveEvent;
         if (a==null || jump>0) return;
-        string verb=ScutCanFinish(a)?d.readTicket:ScutCanRead(a)?d.readPoster:d.viewProgress;
-        ui.Button((TouchDeck.Enabled?"":"Q   ")+verb+"    \u00b7    "+a.title,ActivityTag,scutEventAt!=null,16);
+        string verb=ScutCanFinish(a)?d.readTicket:ScutCanRead(a)?(a.AtStall(Here)?"逛招新摊":d.readPoster):d.viewProgress;
+        ui.Button((TouchDeck.Enabled?"":"Q   ")+verb+"    \u00b7    "+a.title,ScutActivityTag,scutEventAt!=null,16);
     }
 
     string ScutDirectoryHint()
@@ -199,8 +237,12 @@ public sealed partial class CampusVisit
         if (sheet.guide==null || voyage.Riding) return null;
         var d=W.directory;
         var b=room?.house;
+        if (ScutAtCase && !ScutCollected(scutNearbyExhibit))
+            return "发现纸景「"+scutNearbyExhibit.title+"」    ·    "+(TouchDeck.Enabled?"点纸景册收录":"按 O 收录并查看");
         if (scutEventAt!=null && ScutCanFinish(scutEventAt)) return d.ticketHint;
         if (scutActiveEvent!=null && !trail.Moving && b==scutActiveEvent.building) return scutActiveEvent.hint;
+        if (scutBoarding!=null && !trail.Moving)
+            return scutBoarding.title+"站    ·    "+(TouchDeck.Enabled?"点站名":"按 7")+"选择目的站或附近地标";
         if (b==null) return null;
         if (b.OnStair(Here)) return d.stairTurnHint;
         int i=b.Floor(Here);
@@ -228,12 +270,12 @@ public sealed partial class CampusVisit
             ui.Box(r,focus?Navy:hover?Wheat:Alpha(Wheat,.35f));
             ui.Box(new Rect(r.x,r.y,5,r.height),focus?Gold:Fawn);
             string name=a.heading+"    \u00b7    "+a.title;
-            string state=Data.completed.Contains(a.key)?d.done:Data.accepted.Contains(a.key)?d.active:d.findPoster;
+            string state=Data.completed.Contains(a.key)?d.done:Data.accepted.Contains(a.key)?d.active:a.HasStall?"海报或摊位":d.findPoster;
             ui.Text((i+1).ToString(),new Rect(r.x+9,r.y,54,r.height),17,focus?Gold:Rust);
             ui.Text(name,new Rect(r.x+72,r.y,466,r.height),18,focus?PaperWhite:Navy,TextAnchor.MiddleLeft);
             ui.Text(state,new Rect(r.xMax-112,r.y,108,r.height),16,focus?Gold:Teal);
         }
-        ui.Text(d.activitiesFooter,new Rect(313,594,652,40),16,Rust);
+        ui.Text(Array.Exists(ScutEvents,a=>a.HasStall)?"在海报或招新摊位报名，跟着线索找到纸签。完成后可重读小记。":d.activitiesFooter,new Rect(313,594,652,40),16,Rust);
     }
 
     void ScutEventPage()
@@ -245,6 +287,7 @@ public sealed partial class CampusVisit
         bool here=ScutCanRead(a);
         string action=done?d.closeNote:accepted?d.continueGo:here?d.joinAndGo:d.walkToPoster;
         string line=done?a.body:accepted || here?a.hint:string.Format(d.findBoardLine,a.place.title);
+        if (!done && !accepted && !here && a.HasStall) line+="也可以在「"+a.heading+"」的招新摊位报名。";
         ui.Dim();
         ui.Tab(new Rect(293,128,694,464),PaperWhite);
         ui.Box(new Rect(293,128,10,464),done?Seal:Teal);

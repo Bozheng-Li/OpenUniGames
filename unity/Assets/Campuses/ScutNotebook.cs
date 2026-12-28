@@ -79,17 +79,35 @@ public sealed partial class CampusVisit
         }
         ui.Text((selected+1)+"F    "+h.names[selected],new Rect(696,167,378,43),19,Navy,TextAnchor.MiddleLeft);
         var pad=new Rect(694,219,379,260);
+        ScutFloorPlan(h,selected,pad);
+        void Legend(int i,string text,Color ink)
+        {
+            float x=701+i*76;
+            ui.Dot(new Vector2(x,509),5.5f,ink);
+            ui.Text(text,new Rect(x+10,491,66,36),14,Navy,TextAnchor.MiddleLeft);
+        }
+        Legend(0,d.currentPos,Seal);Legend(1,d.stairLegend,Teal);Legend(2,d.atriumLegend,Courtyard);Legend(3,d.arrivalLegend,Gold);Legend(4,"纸景",ScutIndigo);
+        ui.Text(string.Format(d.exploredFloors,count,h.Count),new Rect(694,539,377,34),17,Teal);
+        ui.Box(new Rect(198,588,877,2),Rule);
+        ui.Text(TouchDeck.Enabled?d.scutFloorsFooterTouch:d.scutFloorsFooter,new Rect(198,598,877,39),16,Rust);
+    }
+
+    static readonly Color ScutIndigo=Paper.Dye("594783");
+
+    void ScutFloorPlan(ScutGuide.House h,int selected,Rect pad,ScutGuide.Exhibit highlight=null)
+    {
+        var place=h.site;
         ui.Box(pad,Alpha(Wheat,.33f));
-        float scale=Min(334/room.w,207/room.d);
+        float scale=Min((pad.width-45)/place.w,(pad.height-48)/place.d);
         var centre=pad.center-new Vector2(0,3);
         Vector2 At(float x,float z) => centre+scale*new Vector2(x,-z);
-        void PlanBox(float x,float z,float w,float dVal,Color color)
+        void PlanBox(float x,float z,float w,float d,Color color)
         {
-            var area=new Vector2(Max(1.5f,scale*w),Max(1.5f,scale*dVal));
+            var area=new Vector2(Max(1.5f,scale*w),Max(1.5f,scale*d));
             ui.Box(new Rect(At(x,z)-area*.5f,area),color);
         }
-        PlanBox(0,0,room.w,room.d,Navy);
-        PlanBox(0,0,room.w-.32f,room.d-.32f,PaperWhite);
+        PlanBox(0,0,place.w,place.d,Navy);
+        PlanBox(0,0,place.w-.32f,place.d-.32f,PaperWhite);
         if (h.layout!=null && selected<h.layout.Length)
         {
             var plan=h.layout[selected].rects;
@@ -104,29 +122,29 @@ public sealed partial class CampusVisit
             float v=h.run*j/9;
             PlanBox(h.x+(rotated?v:0),h.z+(rotated?0:v),rotated?.06f:h.half*1.7f,rotated?h.half*1.7f:.06f,PaperWhite);
         }
-        if (selected==0)PlanBox(0,-room.d/2,2.27f,.43f,Gold);
+        if (selected==0)PlanBox(0,-place.d/2,2.27f,.43f,Gold);
         var pos=At(h.aims[selected*2],h.aims[selected*2+1]);
         ui.Dot(pos,6.2f,Gold);ui.Dot(pos,3.35f,PaperWhite);
-        if(now==selected)
+        foreach (var e in ScutExhibits)
+            if (e.building==h && e.level==selected+1)
+            {
+                var cabinet=place.Local(e.Stand);
+                var dot=At(cabinet.x,cabinet.z);
+                float r=e==highlight?10:7;
+                ui.Dot(dot,r+2,PaperWhite);
+                ui.Dot(dot,r,ScutIndigo);
+                ui.Dot(dot,r*.4f,ScutCollected(e)?Gold:PaperWhite);
+            }
+        if(room==place && h.Floor(Here)==selected)
         {
-            var local=room.Local(Here);var loc=At(local.x,local.z);
+            var local=place.Local(Here);var loc=At(local.x,local.z);
             ui.Dot(loc,7.4f,PaperWhite);ui.Dot(loc,5.6f,Seal);
         }
         foreach(var e in ScutEvents)
-            if(e.destination==room.id && e.floor-1==selected && Data.accepted.Contains(e.key))
+            if(e.destination==place.id && e.floor-1==selected && Data.accepted.Contains(e.key))
             {
                 var goal=At(e.goalX,e.goalZ);
                 ui.Dot(goal,8,Teal);ui.Dot(goal,4.1f,Gold);
             }
-        void Legend(int i,string text,Color ink)
-        {
-            float x=706+i*95;
-            ui.Dot(new Vector2(x,509),5.5f,ink);
-            ui.Text(text,new Rect(x+12,491,80,36),15,Navy,TextAnchor.MiddleLeft);
-        }
-        Legend(0,d.currentPos,Seal);Legend(1,d.stairLegend,Teal);Legend(2,d.atriumLegend,Courtyard);Legend(3,d.arrivalLegend,Gold);
-        ui.Text(string.Format(d.exploredFloors,count,h.Count),new Rect(694,539,377,34),17,Teal);
-        ui.Box(new Rect(198,588,877,2),Rule);
-        ui.Text(TouchDeck.Enabled?d.scutFloorsFooterTouch:d.scutFloorsFooter,new Rect(198,598,877,39),16,Rust);
     }
 }

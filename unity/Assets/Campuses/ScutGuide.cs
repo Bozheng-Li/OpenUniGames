@@ -79,6 +79,11 @@ internal sealed class ScutGuide
     {
         public string key, site, part, title, hint, body, action, destination, heading, ticket;
         public string[] options;
+        public string stall;
+        public float stallX,stallZ;
+        internal bool HasStall=>!string.IsNullOrEmpty(stall);
+        internal Vector3 Counter=>new(stallX,0,stallZ);
+        internal bool AtStall(Vector3 foot)=>HasStall && (foot-Counter).sqrMagnitude<1.56f*1.56f;
         public int answer;
         public int level, floor;
         public float x,z,yaw,goalX,goalZ,lift;
@@ -91,6 +96,40 @@ internal sealed class ScutGuide
             (foot-Goal).sqrMagnitude<1.65f*1.65f;
 
     }
+    [Serializable] internal sealed class Exhibit
+    {
+        public string key, site, title, note;
+        public int level, order;
+        public float x, z, yaw;
+        [NonSerialized] internal House building;
+        internal string Pivot => "Miniature_"+key;
+        internal Vector3 Goal => building.World(x,building.heights[level-1],z);
+        internal Quaternion Facing => building.site.rotation*Quaternion.Euler(0,yaw,0);
+        internal Vector3 Stand => Goal+Facing*Vector3.forward*1.416f;
+        internal bool InReach(Vector3 foot) => Abs(foot.y-Goal.y)<.14f && (foot-Goal).sqrMagnitude<1.12f*1.12f &&
+            building.site.Inside(foot) && !building.OnStair(foot);
+    }
+    [Serializable] internal sealed class Platform
+    {
+        public string part, title, site;
+        public int index;
+        [NonSerialized] internal Site destination;
+        [NonSerialized] internal Vector3 point;
+        [NonSerialized] internal float bearing;
+
+        // Use the shelter's actual axes. The D5 canopy predates the other stops.
+        internal void Bind(PaperModel gardens, CampusTrail trail)
+        {
+            if (!gardens.Find(part,out var shelter)) throw new FormatException("Missing shelter "+part);
+            var approach=shelter.TransformPoint(0,0,-1.39f);
+            if (!trail.Top(approach,out point,true) || Abs(point.y-approach.y)>.21f)
+                throw new FormatException("Check bus platform clearance at "+part);
+            bearing=shelter.eulerAngles.y;
+        }
+        internal bool At(Vector3 p) => Abs(p.y-point.y)<.22f && (point-p).sqrMagnitude<1.34f*1.34f;
+    }
+    public Platform[] platforms;
+    public Exhibit[] exhibits;
     public House[] houses;
     public Print[] prints;
     public Stop[] stops;
@@ -117,6 +156,16 @@ internal sealed class ScutGuide
         var streets=Load("Streets");
         guide.street=streets.prints;
         var visited=new HashSet<string>();
+        guide.platforms=streets.platforms ?? Array.Empty<Platform>();
+        if (guide.platforms.Length is 1 or >5) throw new FormatException("Invalid shuttle circuit");
+        for (int i=0;i<guide.platforms.Length;i++)
+        {
+            var stop=guide.platforms[i];
+            if (stop==null || stop.index!=i || string.IsNullOrWhiteSpace(stop.part) || !visited.Add(stop.part) ||
+                string.IsNullOrWhiteSpace(stop.title)) throw new FormatException("Invalid shelter "+i);
+            stop.destination=Array.Find(sheet.sites,s=>s.id==stop.site) ?? throw new FormatException("Missing stop landmark "+stop.site);
+        }
+        visited.Clear();
         foreach (var h in guide.houses)
         {
             if(!visited.Add(h.id)) throw new FormatException("Duplicate room "+h.id);
@@ -141,9 +190,25 @@ internal sealed class ScutGuide
                 Abs(n.lift)>.3f || !n.building.site.Inside(n.Goal) || string.IsNullOrWhiteSpace(n.title) ||
                 string.IsNullOrWhiteSpace(n.hint) || string.IsNullOrWhiteSpace(n.body))
                 throw new FormatException("Invalid activity "+n.key);
+            if (n.HasStall && (!float.IsFinite(n.stallX+n.stallZ) || !sheet.border.Contains(n.Counter)))
+                throw new FormatException("Invalid student fair "+n.key);
             n.options=ticket.options; n.answer=ticket.answer; n.action=ticket.action;
         }
         guide.stops=streets.stops;
+        // Older packs have no display cases. Their activity and stamp pages still work.
+        guide.exhibits ??= Array.Empty<Exhibit>();
+        if (guide.exhibits.Length>8) throw new FormatException("Too many display cases");
+        visited.Clear();
+        for (int i=0;i<guide.exhibits.Length;i++)
+        {
+            var e=guide.exhibits[i];
+            if (e==null || e.order!=i || string.IsNullOrWhiteSpace(e.key) || !visited.Add(e.key) ||
+                string.IsNullOrWhiteSpace(e.note) || string.IsNullOrWhiteSpace(e.title) || !float.IsFinite(e.x+e.z+e.yaw))
+                throw new FormatException("Invalid exhibition entry "+i);
+            e.building=Array.Find(guide.houses,h=>h.id==e.site);
+            if (e.building==null || e.level<1 || e.level>e.building.Count || !e.InReach(e.Goal) ||
+                !e.building.site.Inside(e.Stand)) throw new FormatException("Invalid exhibit position "+e.key);
+        }
         return guide;
     }
 }

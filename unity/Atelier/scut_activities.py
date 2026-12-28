@@ -128,6 +128,7 @@ def activity_at(floor):
         p=h.book.part('Ticket_'+row[0],(x,lift(x,z),z),(0,angle,0),floor.p)
         beacon(p)
         h.book.block((0,0,0),.72,.467,1.538,parent=p)
+        floor.taken.append(box_at(x,z,.72,.467,angle))
         h.label(p,'寻迹  '+str(index+1).zfill(2),0,1.069,-.057,.123,INK)
         h.label(p,'寻迹  '+str(index+1).zfill(2),0,1.069,.057,.123,INK,180)
         h.guide.stops.append(dict(key=row[0],part=p.name,site=h.key,level=floor.i+1,x=u,z=v,lift=lift(u,v),

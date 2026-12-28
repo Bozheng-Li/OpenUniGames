@@ -25,9 +25,18 @@ class Guide:
         self.town = campus == 'ScutDxc'
         self.houses, self.prints, self.stops = [], [], []
         self.parts = {}
+        self.exhibits = []
+        self.platforms = []
 
     def write(self, suffix):
         data = dict(houses=self.houses, prints=self.prints, stops=self.stops)
+        if suffix=='Floors':
+            if len(self.exhibits)!=8: raise ValueError(f'{self.campus} has {len(self.exhibits)} exhibition pieces')
+            data['exhibits']=sorted(self.exhibits,key=lambda e:e['order'])
+        if suffix=='Streets':
+            if sorted(s['index'] for s in self.platforms)!=list(range(5)):
+                raise ValueError(f'Incomplete shuttle circuit for {self.campus}')
+            data['platforms']=sorted(self.platforms,key=lambda s:s['index'])
         (RESOURCES / (self.campus+suffix+'.json')).write_text(
             json.dumps(data, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
 
@@ -210,9 +219,9 @@ class House:
             for side in (-1,1):
                 p.slab((.67*side,dy/2+.036,RUN+RETURN*.5),(.73,.022,.067),self.ink)
             # Projecting ribbon sign visible from the aisle, above head height.
-            p.slab((0,2.47,-.18),(3.22,.425,.094),self.ink,'Kraft',EDGE)
-            for u in (-1.3,1.3):p.slab((u,(dy+2.49)/2,-.18),(.027,dy-2.49,.026),STEEL)
-            self.label(p,f'{i+1}F   ↑   {i+2}F  {self.names[i+1]}',0,2.47,-.242,.183)
+            p.slab((0,2.646,-.542),(3.22,.397,.083),self.ink,'Kraft',EDGE)
+            for u in (-1.3,1.3):p.slab((u,(dy+2.724)/2,-.542),(.027,dy-2.724,.026),STEEL)
+            self.label(p,f'{i+1}F   ↑   {i+2}F  {self.names[i+1]}',0,2.646,-.598,.175)
 
 
 from craft import Y as UP

@@ -12,7 +12,7 @@
 
 | 从哪里出发 | 沿途可以做什么 |
 | --- | --- |
-| 文雅广场 | 按 **K** 选「第八层的光」，到立牌前按 **Q** 读海报。参加后跟随路线去图书馆八楼，观察窗外的立面构件，再按 **Q** 打开纸签。选错可以重试。 |
+| 文雅广场 | 按 **9** 选「第八层的光」，到立牌前按 **Q** 读海报。参加后跟随路线去图书馆八楼，观察窗外的立面构件，再按 **Q** 打开纸签。选错可以重试。 |
 | 音乐厅 | 沿路找音乐社的活动牌。走进音乐厅看看三角钢琴，再沿楼梯到楼座，从另一层看舞台。按 **B** 接受晚饭邀请，去第一饭堂选豉油鸡腿饭或红豆双皮奶，给饭盒盖印后收信。 |
 | 琴湖 | 从博学桥往湖边走。在纸船埠按 **T** 选择纸船，靠岸后收船，去仁厚里看木构展廊，再到研究生宿舍的书房。 |
 
@@ -26,9 +26,21 @@
 
 ![沿路的活动牌、路口导向、第一饭堂和夜间喷泉](../../assets/scut-dxc/street.jpg)
 
+## 找纸景、逛招新摊、乘校巴
+
+从音乐厅一楼的三角钢琴旁上楼，在楼座找到「开演之前」。穿过音乐厅门前的黑白琴键，去仁厚里二楼找「四水归堂」。在院子里抬头看天井，再旋转纸模，看看几面屋檐怎样围合。
+
+![音乐厅的舞台与折返楼梯、楼座钢琴展台、仁厚里的木门和天井](../../assets/scut-dxc/detail.jpg)
+
+- **纸景册**　步行时按 **O** 或点「纸景册」。选一页，按回车跟随楼层图上的紫色标记走到展台正面，再按 **O** 收录。每个校区有 8 件纸景，收录后可以拖动旋转、滚轮缩放、空格复位。进度按校区保存。
+- **招新摊**　找音乐社的「钢琴旁的空座」或设计协会的「桥梁模型征集」。本校区 8 项活动中有 4 项可以在摊位报名。走到摊位正面按 **Q**，也能从原来的海报参加同一项活动。
+- **校巴**　室外步行时按主键盘 **7** 或点「校园巴士」，在南门、文雅广场、琴湖、第一饭堂、北门五站中选一站，按回车步行到站。到站后再选其他站，线路图会显示乘车进度。选择本站可以步行去附近地标。
+
+按主键盘 **9** 或点「校园活动」打开活动列表。**Y** 坐下，**K** 打开工坊，**I** 进入校史馆，**C** 切换第一人称。室内按 **L** 看楼层图，主键盘 **7** 在楼层图或纸景册中仍用于选择第七项。
+
 ## 取材与尺度
 
-校区与景观参考华南理工大学的[大学城校区公开资料](https://www2.scut.edu.cn/dxc/)，图书馆分区参考[馆藏分布](https://www.lib.scut.edu.cn/gzfb/list.htm)。图片均来自游戏场景。纸模按步行节奏缩短路程，合并部分楼群。室内动线、陈设、活动和故事为游戏创作，包含虚构空间。实际通行请以校方指引为准。
+校区与景观参考华南理工大学的[大学城校区公开资料](https://www2.scut.edu.cn/dxc/)，图书馆分区参考[馆藏分布](https://www.lib.scut.edu.cn/gzfb/list.htm)。图片均来自游戏场景。纸模按步行节奏缩短路程，合并部分楼群。室内动线、陈设、活动、纸景和校巴路线为游戏创作，楼层与房间未经逐室实测。实际通行请以校方指引为准。
 
 ## 维护与验证
 
@@ -44,8 +56,9 @@ Unity -batchmode -nographics -projectPath . -executeMethod Press.Import -cuts Sc
 Unity -batchmode -nographics -projectPath . -executeMethod CampusAudit.Check -quit
 Unity -batchmode -nographics -projectPath . -executeMethod ScutAudit.Check -foldprofile OCCheckDxcFloors01 -quit
 Unity -batchmode -nographics -projectPath . -executeMethod Letter.CheckCommunity -foldprofile OCCheckDxcCommunity01 -quit
+Unity -batchmode -nographics -projectPath . -executeMethod CampusEggAudit.Check -quit
 Unity -batchmode -nographics -projectPath . -executeMethod TandemDriver.CheckLetters -foldprofile OCCheckDxcDuo01 -quit
 Unity -batchmode -nographics -projectPath . -executeMethod Bind.PrintWindows -quit
 ```
 
-手动复查时，在楼上完成一张纸签，退回封面。移除后重新安装校区包，再次进校，确认楼层、纸印、活动与回信记录都能恢复。
+手动复查时，在楼上完成一张纸签，退回封面。移除后重新安装校区包，再次进校，确认楼层、纸景册、纸印、活动与回信记录都能恢复。

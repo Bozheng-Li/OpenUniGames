@@ -23,7 +23,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     readonly Wardrobe wardrobe=new();
     CampusSupper supper;
-    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving }
+    enum Page { Walking, Supper, Outfit, Map, Reading, Floors, Activities, Event, ActivityDone, Album, Campuses, Travel, Pause, Leaving, ScutAlbum, ScutShuttle }
     CampusSheet sheet;
     CampusWalk spec;
     CampusArchive archive;
@@ -127,7 +127,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         LetterSigns();
         InitNaiwaAndDiy();
         ResumeActivity();
-        ScutResumeActivity();
+        ScutBindCampus();
         ReadAlbum();
         if (archive.Recovered) Tell(archive.Damaged ? MenuText.Text.repair : W.recovered);
         entered=Time.unscaledTime;
@@ -287,6 +287,8 @@ public sealed partial class CampusVisit : MonoBehaviour
                 else DirectoryInput(keys);
                 break;
             case Page.Album: AlbumInput(keys); break;
+            case Page.ScutAlbum: ScutAlbumInput(keys,mouse); break;
+            case Page.ScutShuttle: ScutShuttleInput(keys); break;
             case Page.Event:
                 if (sheet.guide!=null) ScutEventInput(keys);
                 else EventInput(keys);
@@ -320,7 +322,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void Turn(Page next)
     {
-        if(next is Page.Map or Page.Campuses or Page.Travel or Page.Floors or Page.Activities or Page.Event or Page.Reading or Page.Album)supper.Stop();
+        if(next is Page.Map or Page.Campuses or Page.Travel or Page.Floors or Page.Activities or Page.Event or Page.Reading or Page.Album or Page.ScutAlbum or Page.ScutShuttle)supper.Stop();
         if (next==Page.Outfit && rig.LookMode.AtEye)
         {
             resumeFirstPerson=true;
@@ -343,7 +345,8 @@ public sealed partial class CampusVisit : MonoBehaviour
         }
         if(next==Page.Campuses) CampusDoor.Open(CampusMode.Explore);
         if (page==Page.Album) ClearPrint();
-        if (page==Page.Walking || page==Page.Event || page==Page.ActivityDone) Save();
+        if (page is Page.Walking or Page.Event or Page.ActivityDone or Page.ScutAlbum) Save();
+        if (page==Page.ScutAlbum && next!=Page.ScutAlbum) ScutClosePreview();
         choice=0;
         if (next==Page.Map)
         {
@@ -449,7 +452,7 @@ public sealed partial class CampusVisit : MonoBehaviour
             photoMode.Enter(eye, walker.PhotoFocus(Here));
             return;
         }
-        bool activityPromptActive = eventAt != null || scutEventAt != null;
+        bool activityPromptActive = eventAt != null;
         if (diyWorkshop != null && (diyWorkshop.ProcessInput(k, hudMouse, allowShortcutToggle: !activityPromptActive && !GdufeActivityShortcut) || diyWorkshop.CheckHudBadgeClicked(hudMouse, DiyBadgeRect)))
         {
             if (diyWorkshop.IsOpen)
@@ -575,12 +578,12 @@ public sealed partial class CampusVisit : MonoBehaviour
             if (voiceSprint) gait = settings.run;
         }
         if(d.sqrMagnitude>0){target=null;supper.Stop();}
-        if (d.sqrMagnitude==0 && room?.house is { } house && trail.Moving &&
-            !rig.LookMode.Enabled && (mouse==null || !mouse.rightButton.isPressed) && house.OnStair(Here))
+        if (d.sqrMagnitude==0 && room?.house!=null && trail.Moving &&
+            !rig.LookMode.Enabled && (mouse==null || !mouse.rightButton.isPressed))
         {
             var forward=trail.Heading;
             if(forward.sqrMagnitude>.001f)
-                Data.bearing=Repeat(MoveTowardsAngle(Data.bearing,Atan2(forward.x,forward.z)*Rad2Deg,dt*186),360);
+                Data.bearing=Repeat(MoveTowardsAngle(Data.bearing,Atan2(forward.x,forward.z)*Rad2Deg,dt*163),360);
         }
         if (jump>0 || rising>0)
         {
@@ -600,6 +603,7 @@ public sealed partial class CampusVisit : MonoBehaviour
         room=voyage.Riding?null:sheet.Room(Here);
         Nearby();
         rig.Frame(Here,jump,room,nearest,voyage,dt);
+        if (sheet.guide!=null) ScutUpdateCampus();
         walker.Visible(!rig.LookMode.AtEye);
         bool movingNow = delta.sqrMagnitude > 0.00001f;
         if (emoteController != null)
@@ -1050,6 +1054,7 @@ public sealed partial class CampusVisit : MonoBehaviour
 
     void OnDestroy()
     {
+        ScutClosePreview();
         diyWorkshop?.Dispose();
         ClearPrint();
         voiceBridge?.Dispose();

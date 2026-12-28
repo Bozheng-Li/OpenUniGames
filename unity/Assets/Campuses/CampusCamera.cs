@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 using static UnityEngine.Mathf;
 using static Paper;
 
-internal sealed class CampusCamera : System.IDisposable
+internal sealed partial class CampusCamera : System.IDisposable
 {
     readonly Camera eye;
     readonly Light sun;
@@ -61,7 +61,8 @@ internal sealed class CampusCamera : System.IDisposable
             var shell=surface.AddComponent<MeshCollider>();
             shell.sharedMesh=filter.sharedMesh;
         }
-        foreach (var part in halls.Parts) Register(part);
+        foreach (var part in halls.Parts)
+            if (!ScutClock.IsHand(halls,part)) Register(part);
         foreach (var part in gardens.Parts)
         {
             var name=part.name;
@@ -129,20 +130,22 @@ internal sealed class CampusCamera : System.IDisposable
     internal Vector3 Direction(Vector3 d) => Quaternion.Euler(0,page.bearing,0)*d;
 
     // Every proposed sight line has to clear the same solid volumes as the walker.
-    float Length(Vector3 pivot, Vector3 back, float wanted, float ceiling)
+    float Length(Vector3 pivot, Vector3 back, float wanted, float ceiling, int sightMask=~0, Vector3 shift=default)
     {
+        pivot+=shift;
+        var body=chest+shift;
         if (back.y>.001f) wanted=Min(wanted,(ceiling-pivot.y)/back.y);
         if (sheet.DeckHit(new Ray(pivot,back),spec.front,out var deck) && deck<wanted)
             wanted=Max(.11f,deck-.044f);
-        if (Physics.SphereCast(pivot,spec.front,back,out var hit,wanted,~0,QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(pivot,spec.front,back,out var hit,wanted,sightMask,QueryTriggerInteraction.Ignore))
             wanted=Max(.11f,hit.distance-.071f);
         // A view aimed above the hood can clear a low rail while the
         // actual line from the chest is still blocked.
-        var sight=pivot+back*wanted-chest;
+        var sight=pivot+back*wanted-body;
         float span=sight.magnitude;
-        if (span>.001f && sheet.DeckHit(new Ray(chest,sight/span),spec.front*.57f,out deck) && deck<span)
+        if (span>.001f && sheet.DeckHit(new Ray(body,sight/span),spec.front*.57f,out deck) && deck<span)
             wanted=Min(wanted,Max(.11f,wanted*deck/span-.046f));
-        if (span>.001f && Physics.SphereCast(chest,spec.front,sight/span,out hit,span,~0,QueryTriggerInteraction.Ignore))
+        if (span>.001f && Physics.SphereCast(body,spec.front,sight/span,out hit,span,sightMask,QueryTriggerInteraction.Ignore))
             wanted=Min(wanted,Max(.11f,wanted*hit.distance/span-.046f));
         return wanted;
     }
@@ -229,16 +232,16 @@ internal sealed class CampusCamera : System.IDisposable
         return seat;
     }
 
-    Vector3 ClearSeat(Vector3 pivot, Vector3 back)
+    Vector3 ClearSeat(Vector3 pivot, Vector3 back, int sightMask)
     {
         var seat=Seat(pivot,back,arm);
         for (int i=0;i<8 && arm>.19f;i++)
         {
             var line=chest-seat;
             float span=line.magnitude;
-            if (Physics.CheckSphere(seat,.09f,~0,QueryTriggerInteraction.Ignore))
+            if (Physics.CheckSphere(seat,.09f,sightMask,QueryTriggerInteraction.Ignore))
                 arm=Max(.11f,arm-.22f);
-            else if (span>.01f && Physics.SphereCast(seat,.085f,line/span,out var hit,span,~0,QueryTriggerInteraction.Ignore))
+            else if (span>.01f && Physics.SphereCast(seat,.085f,line/span,out var hit,span,sightMask,QueryTriggerInteraction.Ignore))
                 arm=Max(.11f,arm*(1-hit.distance/span)-.23f);
             else break;
             seat=Seat(pivot,back,arm);
@@ -257,6 +260,10 @@ internal sealed class CampusCamera : System.IDisposable
         if(page.lens==1&&room==null&&!ride.Riding){desiredPitch=42;desiredReach=12;}
         float desiredYaw=page.bearing;
         float fov=lens[0];
+        ScutGuide.House scutRoom=null;
+        float entry=0;
+        if (sheet.guide!=null && !ride.Riding)
+            scutRoom=ScutEntrance(p,room,nearby,ref altitude,ref desiredPitch,ref desiredReach,ref fov,out entry);
         if (ride.Riding)
         {
             float weight=ride.Manifold;
@@ -308,7 +315,9 @@ internal sealed class CampusCamera : System.IDisposable
             }
         }
         pitch=Lerp(pitch,Clamp(desiredPitch+pitchOffset,-6,73),t);
-        var back=Follow(pivot,ceiling,t,out float limit);
+        if (scutRoom==null && sheet.guide!=null) scutRoomTilt=pitch;
+        var back=scutRoom==null ? Follow(pivot,ceiling,t,out float limit) :
+            ScutFollowRoom(scutRoom,p,pivot,ceiling,dt,entry,out limit);
         var target=ride.Airborne && dt>0 && dt<.2f ? Anticipate(pivot,back,limit,dt) : limit;
         previousPivot=pivot;
         previousBack=back;
@@ -316,7 +325,7 @@ internal sealed class CampusCamera : System.IDisposable
         if (ride.Airborne && dt<.2f)
             next=target<arm ? MoveTowards(arm,target,dt*20) : Min(next,arm+dt*13);
         arm=Min(limit,next);
-        var seat=ClearSeat(pivot,back);
+        var seat=ClearSeat(pivot,back,scutRoom==null?~0:ScutPaperSight);
         float lead=room!=null?.22f:ride.Riding?.27f:.51f;
         var aim=pivot-Vector3.ProjectOnPlane(back,Vector3.up)*(lead*Clamp01(arm/3));
         var direction=Quaternion.LookRotation(aim-seat);

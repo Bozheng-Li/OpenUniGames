@@ -161,7 +161,7 @@ class Floor:
 
     def lights(self):
         h=self.h;p=self.p
-        if self.use=='garden':return
+        if self.use=='garden' or self.key=='Renhou':return
         high=self.dy-.292
         if self.i+1<len(h.names):flat=h.treads[self.i+1]
         else:flat=h.treads[self.i]
@@ -326,10 +326,15 @@ class Floor:
 
     def food(self):
         x,z=self.x,self.z
+        if self.key=='D5Dining' and self.use=='tea':
+            # A short row of two-seat tables faces the tea counter. The west
+            # side remains open between the ticket machines and the service lane.
+            for u,v,angle in ((-5.637,1.421,-90),(-2.691,2.166,0),(-2.517,-3.847,180),(-4.906,-2.761,180)):
+                self.chair_pair(u,v,angle,'dining')
         if self.i==0 and self.use=='food':
             service(self.room);self.room.turn(0,0)
             self.taken.append(box_at(0,self.room.z-.68,self.room.x*1.53+.067,1.087,0))
-        else:
+        elif self.use!='tea' and self.key not in ('E1','GradYard','F5c'):
             labels=('手冲咖啡','鲜奶','红茶') if self.use=='cafe' else ('虾饺','凤爪','叉烧包') if self.use=='tea' else ('烧味','小炒','糖水')
             for j in (-1,0,1):
                 u=j*2.704
@@ -374,7 +379,7 @@ class Floor:
             self.partition(-x*.51,1.247,min(6.12,self.h.d-3.39),90,'宿舍样板间',True)
             for side in (-1,1):
                 for j in range(4):
-                    u=side*(x-.981)
+                    u=side*(x-1.113)
                     v=z-1.667-2.351*j
                     idx=(self.i+j)%4
                     self.add('dorm',u,v,2.086,1.529,2.096,lambda p:f.dorm(p,idx),90*side,'Wall',variant=idx)
@@ -389,14 +394,6 @@ class Floor:
             for side in (-1,1):
                 self.board(side*2.462,z-.531,0,'exhibit','城市记忆' if use=='heritage' else '作品展')
                 self.sofa(side*2.989,-z+.916,180)
-            if use=='heritage':
-                # A sunken courtyard planting and clay pot below the open sky.
-                a,b,w,d=self.h.wells[0]
-                self.p.slab((a,.012,b),(w,.019,d),'9d9d89','Kraft',EDGE)
-                for j in range(6):self.p.slab((a,.023,b+(j-2.5)*.534),(w,.007,.023),'666f69')
-                self.pot(-1.776,b,-90)
-                for side in (-1,1):self.partition(side*3.587,.232,6.717,90*side,'乡土建筑展' if side<0 else '木作与砖雕')
-
 
     def venue(self):
         p=self.p;x,z=self.x,self.z;use=self.use
@@ -439,40 +436,18 @@ class Floor:
                 self.board(0,z-.534,0,'exhibit','演出季')
                 self.shelf(-x+.576,-z+2.776,-90,True)
             return
-        concert=use in ('orchestra','concert')
         radius=min(x-1.37,4.53)
-        if concert:
-            # A low, walkable stage. Keys and bench face the audience.
-            y=.143;depth=3.646
-            self.stage=(box_at(0,z-depth/2-.271,2*radius,depth,0),y)
-            p.slab((0,y/2,z-depth/2-.271),(2*radius,y,depth),'ad6743','Book',EDGE)
-            self.book.block((0,0,z-depth/2-.271),2*radius,depth,y,role='Deck',parent=p)
-            for k in range(9):p.slab((0,y+.002,z-.573-.394*k),(2*radius,.005,.011),EDGE)
-            piano=self.book.part('Piano_'+self.key+'_'+str(self.i),(-.914,y,z-1.919),(0,22,0),p)
-            f.grand(piano)
-            self.book.block((0,.01,0),1.561,2.106,1.815,parent=piano)
-            self.book.block((0,0,-1.35),.837,.46,.536,role='Seat',parent=piano)
-            self.taken.extend([box_at(-.914,z-1.919,1.63,2.22,22),box_at(-1.42,z-3.178,.863,.485,22)])
-            for k in range(18):
-                high=1.219+.879*(.5+.5*cos(.655*k))
-                p.slab(((k-8.5)*.226,.432+high/2,z-.256),(.169,high,.112),'af6139' if k%2 else 'bf874c','Book',EDGE)
-            for side in (-1,1):
-                for j in range(5):
-                    u=side*(radius-.984+.193*j)
-                    p.slab((u,1.563,z-.523+.104*(j%2)),(.212,2.779,.185),'9b3028' if j%2 else 'b44232','Kraft',DARK)
-                    p.slab((u,1.188,z-.636+.104*(j%2)),(.22,.073,.071),GOLD,'Gold')
-        else:
-            p.slab((0,1.712,z-.525),(radius*1.461,1.913,.141),INK,'Book',EDGE)
-            p.slab((0,1.712,z-.628),(radius*1.407,1.762,.078),'fcf3d6','Book',EDGE)
-            self.book.block((0,.716,z-.563),radius*1.47,.221,1.922,parent=p)
-            self.sign(p,self.name,0,2.109,z-.699,.291,self.dye)
-            for k in range(13):
-                v=.311+.372*(.51+.461*sin(k*.498))
-                p.slab(((k-6)*.317,1.061+.5*v,z-.689),(.243,v,.022),self.dye if k<9 else CLAY)
-            self.work(-radius*.59,z-1.729,0,'reception')
+        p.slab((0,1.712,z-.525),(radius*1.461,1.913,.141),INK,'Book',EDGE)
+        p.slab((0,1.712,z-.628),(radius*1.407,1.762,.078),'fcf3d6','Book',EDGE)
+        self.book.block((0,.716,z-.563),radius*1.47,.221,1.922,parent=p)
+        self.sign(p,self.name,0,2.109,z-.699,.291,self.dye)
+        for k in range(13):
+            v=.311+.372*(.51+.461*sin(k*.498))
+            p.slab(((k-6)*.317,1.061+.5*v,z-.689),(.243,v,.022),self.dye if k<9 else CLAY)
+        self.work(-radius*.59,z-1.729,0,'reception')
         for side in (-1,1):
             for j in range(6):
-                v=z-(4.58 if concert else 2.996)-1.218*j
+                v=z-2.996-1.218*j
                 for k in range(max(1,int((x-1.234)/1.649))):
                     self.add('seat',side*(1.672+1.673*k),v,1.463,.826,.983,seat,0,'Seat')
 
@@ -481,9 +456,8 @@ class Floor:
         for sign in (-1,1):
             for i in range(6):self.pot(sign*(2.283+i*2.381),sign*(z-.932))
             for j in range(3):self.pot(sign*(x-.936),z-1.589-j*2.63,90*sign)
-        for side in (-1,1):
-            self.sofa(-4.212,side*1.696,0 if side>0 else 180)
-            self.round(2.761,1.537,True)
+        for side in (-1,1):self.sofa(-4.212,side*1.696,0 if side>0 else 180)
+        self.round(2.761,1.537,True)
         for i in range(15):p.slab((-7.529+.44*i,2.906,.216),(.14,.16,5.719),OAK,'Book',EDGE)
         for v in (-2.357,2.771):
             p.slab((-4.448,2.756,v),(6.517,.187,.182),STEEL)
@@ -496,7 +470,11 @@ class Floor:
     def furnish(self):
         self.lights()
         if self.key in ('Forum','Arena') and self.i==0 and not self.h.town:self.inscription()
-        if self.use in ('court','stands','gallery','concert','orchestra','auditorium'):self.venue()
+        from scut_landmarks import showcase
+        if showcase(self):return
+        from scut_commons import enhance
+        enhance(self)
+        if self.use in ('court','stands','gallery','auditorium'):self.venue()
         elif self.use=='garden':self.garden()
         elif self.use in ('food','tea','feast','cafe'):self.food()
         elif self.use in ('exhibition','stacks','rare','arts','timber','periodicals','services') or self.key=='Library' and self.use=='desk':self.library()
@@ -536,7 +514,9 @@ def interiors(h):
     floors=[]
     for i in range(len(h.names)):
         from scut_activities import activity_at
+        from scut_cabinets import install
         room=Floor(h,i)
+        install(room)
         room.furnish()
         activity_at(room)
         floors.append(room)

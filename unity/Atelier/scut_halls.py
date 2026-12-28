@@ -6,6 +6,7 @@ from random import Random
 
 from campus_detail import canopy_tag
 from campus_facades import plaque
+from scut_frontage import gate_detail, brick_arch, clockwork
 from campus_plan import OPEN, Plan, Plot
 from campus_rooms import Room
 from joinery import wall
@@ -42,6 +43,7 @@ def entry(book: Book, s: Plot) -> None:
     for x,r,spring,left,right in ((-8,2.35,1.77,-13.4,-4),(0,3.17,1.82,-4,4),(8,2.35,1.77,4,13.4)):
         head = max(eave,spring+r+.23)
         arch(hall,x,spring,r,left,right,head,-depth/2,depth,"994a3c")
+        brick_arch(hall,x,spring,r,-depth/2,depth)
         for a,b in ((left,x-r),(x+r,right)):
             book.block(((a+b)/2,0,0),b-a,depth,head,parent=hall)
             for j in range(1,17):
@@ -71,6 +73,7 @@ def entry(book: Book, s: Plot) -> None:
         for j in range(27):
             u = (j+.5)*end/27
             hall.slab((u,roofline(u)+.174,0),(.052,.044,4.24),"647267")
+    gate_detail(hall)
     hall.slab((0,5.58,-1.783),(.239,.57,.071),FRAME)
     book.block((0,eave,0),26.8,depth,ridge-eave,parent=hall)
     # The name stone occupies a grass island. Two paved approaches pass beside it.
@@ -99,7 +102,6 @@ def clock(book: Book, s: Plot) -> None:
         for j in range(12):
             dx,dy = sin(j*tau/12),cos(j*tau/12)
             p.beam((dx*.591,14.39+dy*.591,-1.291),(dx*.746,14.39+dy*.746,-1.291),.058,FRAME)
-        p.stroke([(-.349,14.68,-1.34),(0,14.39,-1.34),(.441,14.79,-1.34)],.085,FRAME)
         p.slab((0,h,-1.22),(2.6,.19,.22),BRICK,"Kraft",DARK)
         for x in (-1.049,0):
             p.slab((x,h+1.84,-1.049),(.273,3.72,.273),BRICK,"Kraft",DARK)
@@ -108,7 +110,7 @@ def clock(book: Book, s: Plot) -> None:
         p.beam((-1.32,h+3.718,-1.32),(0,h+5.33,0),.06,JADE)
     p.local()
     p.slab((0,h+3.57,0),(2.48,.19,2.48),DARK)
-    p.rod((0,h+.21,0),(0,h+3.55,0),.46,"ffc679","Lamplight",8,.27)
+    clockwork(book,p,h)
     p.rod((0,h+5.21,0),(0,h+6.02,0),.043,GOLD,"Gold",6,.009)
     book.block((0,0,0),2.91,2.91,h+6.02,parent=p)
     plaque(book,s,p,(0,1.53,-1.197),2.07,FRAME)

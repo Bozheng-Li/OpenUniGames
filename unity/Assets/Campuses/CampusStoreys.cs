@@ -226,5 +226,23 @@ internal sealed partial class CampusTrail
         return true;
     }
 
-    internal Vector3 Heading => Moving ? Vector3.ProjectOnPlane(steps.Peek()-Position,Vector3.up) : Vector3.zero;
+    // A stair landing consists of several short waypoints. Aim along the
+    // next metre of walking so the view enters the turn before the boots.
+    internal Vector3 Heading
+    {
+        get
+        {
+            var from=Position;
+            float ahead=1.16f;
+            foreach(var next in steps)
+            {
+                var delta=Vector3.ProjectOnPlane(next-from,Vector3.up);
+                float span=delta.magnitude;
+                if(span>ahead)return Vector3.ProjectOnPlane(from-Position,Vector3.up)+delta*(ahead/span);
+                from=next;
+                ahead-=span;
+            }
+            return Vector3.ProjectOnPlane(from-Position,Vector3.up);
+        }
+    }
 }

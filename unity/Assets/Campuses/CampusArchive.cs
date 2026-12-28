@@ -22,6 +22,7 @@ internal sealed class CampusArchive
         public Vector3 position, offset;
         public List<string> seen, stamps;
         public List<string> accepted, completed, floors;
+        public List<string> scutMiniatures;
         public List<Vector3> trail;
         public ExploreVoyage.Entry passage;
     }
@@ -69,6 +70,12 @@ internal sealed class CampusArchive
         }
         if (sheet.guide!=null)
         {
+            Data.scutMiniatures ??= new();
+            if (sheet.guide.exhibits.Length>0)
+            {
+                var found=new HashSet<string>();
+                Data.scutMiniatures.RemoveAll(id=>!found.Add(id) || !Array.Exists(sheet.guide.exhibits,e=>e.key==id));
+            }
             bool Unknown(string id) => !Array.Exists(sheet.guide.stops,a=>a.key==id);
             Data.completed.RemoveAll(Unknown);
             Data.accepted.RemoveAll(id=>Unknown(id) || Data.completed.Contains(id));
