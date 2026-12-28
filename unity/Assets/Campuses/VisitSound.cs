@@ -121,6 +121,12 @@ internal sealed class VisitSound : IDisposable
     internal void Turn()=>paper.PlayOneShot(turn,settings.effect);
     internal void Fold()=>paper.PlayOneShot(fold,settings.effect);
     internal void Letter()=>paper.PlayOneShot(letter,settings.effect);
+    // The memory lamps use the existing stamp sound and respect the effects mute.
+    internal void Chime(int key)
+    {
+        ring.pitch=.68f+.24f*key;
+        ring.PlayOneShot(stamp,settings.effect*.84f);
+    }
     internal void Pick(bool page)
     {
         ring.pitch=page?1.41f:1.09f;
