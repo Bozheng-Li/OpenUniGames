@@ -12,6 +12,7 @@ internal static class CampusPackages
     static CampusDelivery delivery;
     static AssetBundle current, next;
     static string active, pending, source;
+    static string currentWebFile, nextWebFile;
     static int timeout;
     static string Cache => Path.Combine(LocalRecords.Root,"Services",CampusDelivery.DirectoryName);
     internal static string Error {get;private set;}
@@ -76,11 +77,19 @@ internal static class CampusPackages
         catch(Exception ex) when(ex is IOException or InvalidDataException or ArgumentException)
         { Debug.LogWarning("Cannot read web campus delivery index: "+ex.Message); }
     }
+    static void DeleteTemp(string path)
+    {
+        if(path==null)return;
+        try { if(File.Exists(path))File.Delete(path); }
+        catch(Exception e) when(e is IOException or UnauthorizedAccessException){Debug.LogWarning(e.Message);}
+    }
     internal static void Cancel()
     {
         cancellation?.Cancel();
         if(next)next.Unload(true);
         next=null;
+        DeleteTemp(nextWebFile);
+        nextWebFile=null;
         pending=Error=null;
     }
     internal static void Arrived(string scene)
@@ -89,8 +98,17 @@ internal static class CampusPackages
         {
             if(current)current.Unload(true);
             current=null;
+            DeleteTemp(currentWebFile);
+            currentWebFile=null;
             active=null;
-            if(scene==pending){current=next;next=null;active=scene;pending=null;}
+            if(scene==pending)
+            {
+                current=next;
+                currentWebFile=nextWebFile;
+                next=null;
+                nextWebFile=null;
+                active=scene;
+            }
         }
         Cancel();
     }
@@ -104,8 +122,10 @@ internal static class CampusPackages
     }
     static async Task<bool> Verified(string path,Entry entry,CancellationToken token)
     {
-        return await Task.Run(()=>File.Exists(path)&&new FileInfo(path).Length==entry.length &&
-            CampusDelivery.Digest(path)==entry.digest,token);
+        bool Matches()=>File.Exists(path)&&new FileInfo(path).Length==entry.length &&
+            CampusDelivery.Digest(path)==entry.digest;
+        if(IsWebGL)return Matches();
+        return await Task.Run(Matches,token);
     }
     static bool AllowedSource(Uri uri)
     {
@@ -115,12 +135,13 @@ internal static class CampusPackages
         if(IsWebGL && uri.IsLoopback && uri.Scheme==Uri.UriSchemeHttp)return true;
         return uri.Scheme==Uri.UriSchemeHttps;
     }
-    static Uri WebPackUri(Entry entry)
+    static Uri PackUri(Entry entry)
     {
         Uri uri;
         if(!string.IsNullOrEmpty(source))
         {
-            if(!Uri.TryCreate(source.TrimEnd('/')+"/",UriKind.Absolute,out var remote))
+            if(!Uri.TryCreate(source.TrimEnd('/')+"/",UriKind.Absolute,out var remote) ||
+                remote.Query.Length>0 || remote.Fragment.Length>0 || remote.UserInfo.Length>0)
                 throw new InvalidDataException("Expected HTTPS pack directory");
             uri=new Uri(remote,entry.Name);
         }
@@ -134,27 +155,6 @@ internal static class CampusPackages
         if(!AllowedSource(uri)||uri.Query.Length>0||uri.Fragment.Length>0||uri.UserInfo.Length>0)
             throw new InvalidDataException("Expected HTTPS pack directory");
         return uri;
-    }
-    static async Task<byte[]> DownloadWebBytes(Entry entry,CancellationToken token)
-    {
-        var uri=WebPackUri(entry);
-        using var request=UnityWebRequest.Get(uri.AbsoluteUri);
-        request.timeout=timeout;
-        var operation=request.SendWebRequest();
-        while(!operation.isDone)
-        {
-            if(token.IsCancellationRequested || request.downloadedBytes>(ulong)entry.length)
-            {
-                request.Abort();
-                token.ThrowIfCancellationRequested();
-                throw new InvalidDataException("Package too large");
-            }
-            Progress=.85f*(entry.length>0?Math.Min(1f,(float)request.downloadedBytes/entry.length):request.downloadProgress);
-            await Task.Yield();
-        }
-        if(request.result!=UnityWebRequest.Result.Success)
-            throw new IOException("Campus request failed: "+request.responseCode);
-        return request.downloadHandler.data;
     }
     static async Task Transfer(Entry entry,string temp,CancellationToken token)
     {
@@ -172,9 +172,8 @@ internal static class CampusPackages
             },token);
             return;
         }
-        if(!Uri.TryCreate(source.TrimEnd('/')+"/",UriKind.Absolute,out var uri)||!AllowedSource(uri)||
-            uri.Query.Length>0||uri.Fragment.Length>0||uri.UserInfo.Length>0)throw new InvalidDataException("Expected HTTPS pack directory");
-        using var request=new UnityWebRequest(new Uri(uri,entry.Name).AbsoluteUri,UnityWebRequest.kHttpVerbGET);
+        var uri=PackUri(entry);
+        using var request=new UnityWebRequest(uri.AbsoluteUri,UnityWebRequest.kHttpVerbGET);
         request.downloadHandler=new DownloadHandlerFile(temp){removeFileOnAbort=true};
         request.timeout=timeout;
         var operation=request.SendWebRequest();
@@ -198,46 +197,36 @@ internal static class CampusPackages
         using var sourceToken=cancellation=new CancellationTokenSource();
         var token=sourceToken.Token;
         Progress=0;
-        string path=Cached(entry), temp=path+"."+Guid.NewGuid().ToString("N")+".part";
+        // Keep large Web bundles off the managed heap. Unity reads the temporary
+        // file on demand, so retain it until the corresponding bundle is unloaded.
+        string path=IsWebGL ? Path.Combine(Application.temporaryCachePath,entry.Name) : Cached(entry);
+        string temp=path+"."+Guid.NewGuid().ToString("N")+".part";
         AssetBundle opened=null;
         try
         {
-            if(IsWebGL)
+            if(!IsWebGL)Directory.CreateDirectory(Cache);
+            if(IsWebGL || !await Verified(path,entry,token))
             {
-                var bytes=await DownloadWebBytes(entry,token);
+                token.ThrowIfCancellationRequested();
+                await Transfer(entry,temp,token);
                 Progress=.86f;
-                if(bytes==null || bytes.LongLength!=entry.length || CampusDelivery.Digest(bytes)!=entry.digest)
-                    throw new InvalidDataException("Campus checksum mismatch");
+                if(!await Verified(temp,entry,token))throw new InvalidDataException("Campus checksum mismatch");
                 token.ThrowIfCancellationRequested();
-                Progress=.94f;
-                var memOp=AssetBundle.LoadFromMemoryAsync(bytes);
-                while(!memOp.isDone)await Task.Yield();
-                opened=memOp.assetBundle;
+                if(IsWebGL)path=temp;
+                else if(File.Exists(path))File.Replace(temp,path,null);
+                else File.Move(temp,path);
             }
-            else
-            {
-                Directory.CreateDirectory(Cache);
-                if(!await Verified(path,entry,token))
-                {
-                    token.ThrowIfCancellationRequested();
-                    await Transfer(entry,temp,token);
-                    Progress=.86f;
-                    if(!await Verified(temp,entry,token))throw new InvalidDataException("Campus checksum mismatch");
-                    token.ThrowIfCancellationRequested();
-                    if(File.Exists(path))File.Replace(temp,path,null);
-                    else File.Move(temp,path);
-                }
-                token.ThrowIfCancellationRequested();
-                Progress=.94f;
-                var operation=AssetBundle.LoadFromFileAsync(path);
-                while(!operation.isDone)await Task.Yield();
-                opened=operation.assetBundle;
-            }
+            token.ThrowIfCancellationRequested();
+            Progress=.94f;
+            var operation=AssetBundle.LoadFromFileAsync(path);
+            while(!operation.isDone)await Task.Yield();
+            opened=operation.assetBundle;
             token.ThrowIfCancellationRequested();
             string[] paths=opened?opened.GetAllScenePaths():null;
             if(paths?.Length!=1 || paths[0]!="Assets/Scenes/"+entry.scene+".unity")
                 throw new InvalidDataException("Unexpected campus scene");
             next=opened;
+            if(IsWebGL){nextWebFile=temp;temp=null;}
             pending=entry.scene;
             opened=null;
             Progress=1;
@@ -253,8 +242,7 @@ internal static class CampusPackages
         {
             cancellation=null;
             if(opened)opened.Unload(true);
-            try { if(File.Exists(temp))File.Delete(temp); }
-            catch(Exception e) when(e is IOException or UnauthorizedAccessException){Debug.LogWarning(e.Message);}
+            DeleteTemp(temp);
         }
     }
 }
