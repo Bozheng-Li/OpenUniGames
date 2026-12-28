@@ -177,7 +177,8 @@ internal static class CampusServices
             {
                 var original=Array.Find(stock.services,s=>s.scene==entry.scene);
                 if(original==null)continue;
-                if (entry.scene==CampusDoor.Ncut && entry.campus is "正门片区" or "正门与南部教学区" or "正门与南北教学区")
+                if (entry.scene==CampusDoor.Ncut && entry.campus is
+                    "正门片区" or "正门与南部教学区" or "正门与南北教学区" or "南北教学与生活区")
                     entry.campus=original.campus;
                 entry.download=original.download;
                 entry.description=original.description;

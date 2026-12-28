@@ -304,18 +304,18 @@
       "school": "北方工业大学",
       "schoolId": "ncut",
       "region": 0,
-      "campus": "南北教学与生活区",
+      "campus": "石景山校区",
       "scene": "Ncut",
       "repository": "https://github.com/knight02-bit/OpenUniGames",
       "branch": "campus/ncut",
       "path": "Packs-v3/ncut.json",
-      "maintenance": "维护南北教学与生活区的室外步行路线、入口和纸印。",
+      "maintenance": "维护石景山校区的室外步行路线、入口和纸印。",
       "since": 14,
       "modes": [
         "Explore"
       ],
       "download": true,
-      "description": "从北门绕过古松园，经毓秀园回到正门。沿广学桥登上体育馆北侧平台，再从博远桥走向图书馆。",
+      "description": "从北门绕过古松园，穿过毓秀园月亮门，再到图书馆。",
       "highlights": "古松园   /   毓秀园   /   博远桥",
       "art": "Dunpin"
     }

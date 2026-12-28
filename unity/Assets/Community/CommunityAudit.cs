@@ -169,6 +169,21 @@ public partial class Letter
                     (resumed.Data.position-last).sqrMagnitude<.001f,"restore NCUT stamps and position "+version);
             }
             var catalog=Path.Combine(root,"Services","catalog-v3.json");
+            var originalCatalog=File.ReadAllText(catalog);
+            Check(CampusServices.At(ncut).campus=="石景山校区","NCUT campus label");
+            foreach (string label in new[]{"南北教学与生活区","自定义校名"})
+            {
+                var local=JsonUtility.FromJson<CampusServices.Catalog>(originalCatalog);
+                local.services[ncut].campus=label;
+                string saved=JsonUtility.ToJson(local);
+                LocalRecords.Write(catalog,saved);
+                CampusServices.Refresh();
+                Check(CampusServices.Notice==null && CampusServices.At(ncut).campus==
+                    (label=="南北教学与生活区"?"石景山校区":label) && File.ReadAllText(catalog)==saved,
+                    "NCUT local label "+label);
+            }
+            LocalRecords.Write(catalog,originalCatalog);
+            CampusServices.Refresh();
             foreach (var school in CampusCatalog.Stock.services)
             {
                 if (school.schoolId!="gdufe") continue;

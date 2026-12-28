@@ -142,6 +142,7 @@ internal sealed class EveningProof : MonoBehaviour
             Check(PlayerProfile.Current.Save("CampusProof",PaperCast.Readers[(i+4)%PaperCast.Readers.Length],Gear.Lantern|Gear.Scarf),"profile "+scene);
             yield return Press(Key.Digit1);
             if(i==0)yield return Shot("catalog");
+            if(run=="ncut")yield return Shot("Ncut-catalog");
             yield return SelectCampus(i);
             yield return WaitFor(()=>!CampusPackages.Busy,"finished delivery "+scene);
             yield return Shot(scene+"-start");
@@ -277,6 +278,7 @@ internal sealed class EveningProof : MonoBehaviour
             previous=index;
             Check(visitor.AtNcutStop(id,-1),"walk to "+id);
             if (returning) continue;
+            if (id=="Lingxiu") Check(visitor.NcutCutoutsAligned(),"Ncut tree cutouts follow body and lantern");
             yield return Shot("Ncut-"+id);
             if (id=="YueMiddle")
             {
@@ -293,6 +295,12 @@ internal sealed class EveningProof : MonoBehaviour
                 Check(visitor.NcutWalkTo(-105.39f,118.34f,270),"under Bowen");
                 yield return new WaitForSecondsRealtime(.55f);
                 yield return Shot("Ncut-BowenPass");
+                yield return Press(Key.V);
+                yield return Press(Key.V);
+                yield return new WaitForSecondsRealtime(.35f);
+                Check(visitor.eye.orthographic && visitor.NcutCutoutsAligned(),"Ncut roof cutouts follow body and lantern");
+                yield return Shot("Ncut-BowenRoof");
+                yield return Press(Key.V);
                 Check(visitor.NcutWalkTo(-90.11f,119.22f,90),"back under Bowen");
             }
             if (id=="PineGarden")
@@ -1177,6 +1185,17 @@ internal sealed partial class ExploreMode
 }
 public sealed partial class CampusVisit
 {
+    internal bool NcutCutoutsAligned()
+    {
+        bool Aligned(string key,Vector3 point)
+        {
+            Vector4 mask=Shader.GetGlobalVector(key);
+            Vector2 pixel=eye.WorldToScreenPoint(point);
+            return mask.w>0 && Vector2.Distance(pixel,new Vector2(mask.x,mask.y))<1;
+        }
+        return eye.forceIntoRenderTexture && Aligned("_Reader",walker.BodyPosition) && Aligned("_Friend",walker.LampPosition);
+    }
+
     internal bool AtNcutStop(string id,int stamps) =>
         page==Page.Walking && !trail.Moving && nearest.id==id &&
         Vector3.Distance(Here,nearest.Door)<(id=="Gate"?2f:.1f) &&
