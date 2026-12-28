@@ -14,6 +14,7 @@ This folder holds the multi-agent production prompts for Origami Campus.
 | [`gdut/`](gdut) | Guangdong University of Technology, University Town Campus. |
 | [`ynu/`](ynu) | Yunnan University, Chenggong Campus. |
 | [`xisu/`](xisu) | Xi'an International Studies University, Chang'an Campus. |
+| [`ncut/`](ncut) | North China University of Technology, Shijingshan Campus. Outdoor routes, autumn foliage and walk tests across seven areas. |
 
 ## Naming and order
 
@@ -53,5 +54,6 @@ This folder holds the multi-agent production prompts for Origami Campus.
 | [`ynu/`](ynu) | Yunnan University | [`ynu/README.zh.md`](ynu/README.zh.md) · [`ynu/README.md`](ynu/README.md) |
 | [`scut/`](scut) | South China University of Technology | [`scut/README.zh.md`](scut/README.zh.md) · [`scut/README.md`](scut/README.md) |
 | [`xisu/`](xisu) | Xi'an International Studies University | [`xisu/README.zh.md`](xisu/README.zh.md) · [`xisu/README.md`](xisu/README.md) |
+| [`ncut/`](ncut) | North China University of Technology | [`ncut/README.zh.md`](ncut/README.zh.md) · [`ncut/README.md`](ncut/README.md) |
 
 Chinese notes: [README.zh.md](README.zh.md)
